@@ -1,6 +1,6 @@
 {
   "template_id": "city_night",
-  "version": "0.1",
+  "version": "0.2",
   "status": "defined",
   "title_i18n": {
     "zh-TW": "城市夜景",
@@ -11,7 +11,7 @@
   "conditions": [
     {
       "template_ref": "T1",
-      "metric": "cloud_cover_total",
+      "metric": "cloud_cover_low",
       "role": "REQUIRED",
       "domain": "WEATHER",
       "evaluation_mode": "GUIDANCE",
@@ -22,14 +22,18 @@
       "unknown_policy": "propagate_unknown",
       "threshold_source": "formula_derived",
       "calibration_status": "provisional",
+      "marginal_band": {
+        "operator": "lte",
+        "limit": 50
+      },
       "rationale_i18n": {
-        "zh-TW": "夜景主體是城市燈火：總雲量 ≤30% 保證天際線與燈火可見；薄雲會吃掉遠處燈海層次。",
-        "en": "The subject is city lights: total cloud <= 30% keeps the skyline and light field visible; thin veils wash out the distant light layers.",
-        "ja": "主題は都市の灯り。全雲量≤30%でスカイラインと灯りの層が見える。薄い雲でも遠方の灯りが消える。"
+        "zh-TW": "夜景是從地面判讀的題材：遮住天際線與燈火的是低雲，不是高空捲雲。低雲 ≤30% 為推薦；31–50% 為可拍（○，邊緣帶，不否決）；>50% 不宜。CL-PHYS-05：原本的總雲量 ≤30% 已移除——捲雲 95% 而低雲 0% 的夜晚（台北 101 實測）天際線完全清楚，不得被否決。",
+        "en": "A ground-judged subject: what hides the skyline and light field is LOW cloud, never high cirrus. Low cloud <= 30% is recommendable; 31-50% is shootable (o, marginal band, no veto); > 50% is not. CL-PHYS-05: the old total-cloud <= 30% clause is gone — a 95% cirrus / 0% low-cloud night (measured on Taipei 101) shows the skyline perfectly and must not be vetoed.",
+        "ja": "地上から見る題材。スカイラインと灯りを隠すのは下層雲であり、上空の巻雲ではない。下層雲≤30%は推奨、31–50%は撮影可（○・境界帯・否決しない）、50%超は不適。CL-PHYS-05：旧「全雲量≤30%」は撤去。巻雲95%・下層雲0%の夜（台北101で実測）はスカイラインが完全に見えるため否決できない。"
       },
       "binding": {
         "dataset": "gfs_0p25",
-        "field": "cloud_cover_total_percent",
+        "field": "cloud_cover_low_percent",
         "role": "MID"
       },
       "threshold": 30
@@ -47,10 +51,14 @@
       "unknown_policy": "propagate_unknown",
       "threshold_source": "formula_derived",
       "calibration_status": "provisional",
+      "marginal_band": {
+        "operator": "gte",
+        "limit": 6
+      },
       "rationale_i18n": {
-        "zh-TW": "能見度 ≥10 km：夜間霧霾讓遠處燈火糊化，能見度是夜景清晰度的主要代理（夜間無 AOD 觀測，以能見度為主判據）。",
-        "en": "Visibility >= 10 km: night haze smears distant lights, so visibility is the main proxy for night clarity (no nighttime AOD observation; visibility is the primary criterion).",
-        "ja": "視程≥10km。夜間の煙霾は遠方の灯りをぼかす。夜間AOD観測がないため視程を主判準とする。"
+        "zh-TW": "能見度 ≥10 km 為推薦：夜間霧霾讓遠處燈火糊化，能見度是夜景清晰度的主要代理（夜間無 AOD 觀測，以能見度為主判據）。CL-PHYS-05 邊緣帶：6–9.9 km 為可拍（○，輕霾仍能拍），<6 km 不宜。",
+        "en": "Visibility >= 10 km is recommendable: night haze smears distant lights, and visibility is the main proxy for night clarity (no nighttime AOD observation). CL-PHYS-05 marginal band: 6-9.9 km is shootable (o, light haze), < 6 km is not.",
+        "ja": "視程≥10kmは推奨。夜間の煙霾は遠方の灯りをぼかす（夜間AOD観測なし、視程が主判準）。CL-PHYS-05境界帯：6–9.9kmは撮影可（○・軽い霾）、6km未満は不適。"
       },
       "binding": {
         "dataset": "gfs_0p25",
@@ -108,7 +116,32 @@
         "role": "AEROSOL"
       },
       "threshold": 0.5
+    },
+    {
+      "template_ref": "T5",
+      "metric": "cloud_cover_mid",
+      "role": "QUALITY",
+      "domain": "WEATHER",
+      "evaluation_mode": "GUIDANCE",
+      "capability": "CONDITIONS",
+      "condition_tier": "MODIFIER",
+      "operator": "lte",
+      "unit": "%",
+      "unknown_policy": "propagate_unknown",
+      "threshold_source": "formula_derived",
+      "calibration_status": "provisional",
+      "rationale_i18n": {
+        "zh-TW": "中雲 ≤60% 為加分項（CL-PHYS-05 owner 裁決）：中雲會柔化燈火層次、壓低遠景對比，降低評分但不否決任何時段。高空捲雲不列入任何條件——它不影響從地面判讀的城市燈火。",
+        "en": "Mid cloud <= 60% is a bonus (CL-PHYS-05 owner ruling): mid cloud softens the light layers and flattens distant contrast, lowering the score but never vetoing an hour. High cirrus is not a condition at all — it does not affect reading city lights from the ground.",
+        "ja": "中層雲≤60%は加点（CL-PHYS-05オーナー裁定）。中層雲は灯りの層を柔らかくし遠景のコントラストを下げるが時間帯を否決しない。上空の巻雲は条件に含めない（地上から見る都市の灯りの判読に影響しない）。"
+      },
+      "binding": {
+        "dataset": "gfs_0p25",
+        "field": "cloud_cover_mid_percent",
+        "role": "MID"
+      },
+      "threshold": 60
     }
   ],
-  "owner_review": "2026-10-26 approved as drafted (T1 <=30% to be recalibrated by field feedback)"
+  "owner_review": "2026-10-26 approved as drafted. CL-PHYS-05 (owner ruling): the REQUIRED total-cloud <=30% gate is replaced by REQUIRED cloud_cover_low <=30% (high cirrus must not gate a ground-judged subject); mid cloud becomes a QUALITY advisory weight; low cloud 31-50% and visibility 6-9.9 km are the marginal (o shootable) band, never a veto."
 }

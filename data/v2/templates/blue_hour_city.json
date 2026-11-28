@@ -1,6 +1,6 @@
 {
   "template_id": "blue_hour_city",
-  "version": "0.1",
+  "version": "0.2",
   "status": "defined",
   "title_i18n": {
     "zh-TW": "城市藍調",
@@ -36,7 +36,7 @@
     },
     {
       "template_ref": "T2",
-      "metric": "cloud_cover_total",
+      "metric": "cloud_cover_low",
       "role": "REQUIRED",
       "domain": "WEATHER",
       "evaluation_mode": "GUIDANCE",
@@ -47,17 +47,21 @@
       "unknown_policy": "propagate_unknown",
       "threshold_source": "formula_derived",
       "calibration_status": "provisional",
+      "marginal_band": {
+        "operator": "lte",
+        "limit": 50
+      },
       "rationale_i18n": {
-        "zh-TW": "天頂須透出藍色天空；70% 允許局部雲。",
-        "en": "The zenith must show blue sky; 70% still allows partial cloud.",
-        "ja": "天頂から青空が透けて見える必要がある。70%なら部分的な雲を許容。"
+        "zh-TW": "天頂須透出藍色天空；判讀同樣從地面：遮住天際線與藍調天空的是低雲，高空捲雲不影響（CL-PHYS-05 owner 裁決）。低雲 ≤30% 為推薦，31–50% 為可拍（○），>50% 不宜；中雲另列為加分項（T5）。",
+        "en": "The zenith must show blue sky, judged from the ground the same way: low cloud hides the skyline and the blue gradient, high cirrus does not (CL-PHYS-05 owner ruling). Low cloud <= 30% is recommendable, 31-50% is shootable (o), > 50% is not; mid cloud is a separate bonus item (T5).",
+        "ja": "天頂から青空が透けて見える必要があり、判読も地上基準：スカイラインとブルーの階調を隠すのは下層雲で、上空の巻雲は影響しない（CL-PHYS-05オーナー裁定）。下層雲≤30%は推奨、31–50%は撮影可（○）、50%超は不適。中層雲は別途加点（T5）。"
       },
       "binding": {
         "dataset": "gfs_0p25",
-        "field": "cloud_cover_total_percent",
+        "field": "cloud_cover_low_percent",
         "role": "MID"
       },
-      "threshold": 70
+      "threshold": 30
     },
     {
       "template_ref": "T3",
@@ -108,6 +112,32 @@
         "role": "MID"
       },
       "threshold": 0.2
+    },
+    {
+      "template_ref": "T5",
+      "metric": "cloud_cover_mid",
+      "role": "QUALITY",
+      "domain": "WEATHER",
+      "evaluation_mode": "GUIDANCE",
+      "capability": "CONDITIONS",
+      "condition_tier": "MODIFIER",
+      "operator": "lte",
+      "unit": "%",
+      "unknown_policy": "propagate_unknown",
+      "threshold_source": "formula_derived",
+      "calibration_status": "provisional",
+      "rationale_i18n": {
+        "zh-TW": "中雲 ≤60% 為加分項（CL-PHYS-05）：中雲偏多會壓掉藍調的漸層對比，降低評分但不否決時段。高空捲雲不列入條件。",
+        "en": "Mid cloud <= 60% is a bonus (CL-PHYS-05): a heavy mid deck flattens the blue-hour gradient contrast, lowering the score but never vetoing an hour. High cirrus is not a condition.",
+        "ja": "中層雲≤60%は加点（CL-PHYS-05）：中層雲が多いとブルーアワーの階調コントラストが低下する。評価は下がるが時間帯を否決しない。上空の巻雲は条件に含めない。"
+      },
+      "binding": {
+        "dataset": "gfs_0p25",
+        "field": "cloud_cover_mid_percent",
+        "role": "MID"
+      },
+      "threshold": 60
     }
-  ]
+  ],
+  "owner_review": "2026-10-26 approved as drafted. CL-PHYS-05 (owner ruling): the REQUIRED total-cloud <=70% gate is replaced by REQUIRED cloud_cover_low <=30% (a ground-read skyline is hidden by low cloud, not by cirrus); low cloud 31-50% is the marginal (o shootable) band; mid cloud is a QUALITY advisory weight."
 }
