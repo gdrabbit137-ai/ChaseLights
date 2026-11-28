@@ -60,10 +60,32 @@ jobs:
           python -m pip install --upgrade pip
 
       - name: Run Weather Analysis for All Regions
+        env:
+          # CL-DATA-124: Open-Meteo 429s used to abort a whole run on the last
+          # places. Coordinates are now batched (25 per request), requests are
+          # paced, 429/5xx retried, and one region failing does not stop the
+          # other two from being attempted.
+          WEATHER_BATCH_SIZE: "25"
+          WEATHER_REQUESTS_PER_SECOND: "1.0"
+          WEATHER_MIN_COVERAGE_FRACTION: "0.95"
+          PYTHONUNBUFFERED: "1"
         run: |
-          python analyze_weather.py tw
-          python analyze_weather.py jp
-          python analyze_weather.py us
+          status=0
+          for region in tw jp us; do
+            echo "::group::Weather analysis ${region}"
+            if python -u analyze_weather.py "${region}"; then
+              echo "::endgroup::"
+            else
+              code=$?
+              echo "::endgroup::"
+              echo "::warning::weather refresh for ${region} exited ${code}; continuing so other regions still refresh"
+              status=${code}
+            fi
+          done
+          if [ "${status}" -ne 0 ]; then
+            echo "::error::Weather refresh failed (coverage floor or fatal error); see the region log above."
+            exit "${status}"
+          fi
 
       # CL-PAGES-06: weather_details/ is 948 MiB of per-spot 96h shards that
       # churn every run. It is served from R2 (data.chaselights.app) and is no
