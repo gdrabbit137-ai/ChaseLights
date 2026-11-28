@@ -476,6 +476,14 @@
                             }
                           }
                         }
+                      },
+                      "marginal_hours": {
+                        "type": "array",
+                        "description": "CL-PHYS-05: hours that pass only inside their marginal band (card tier 可拍), published alongside good_hours.",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^\\d{2}:\\d{2}$"
+                        }
                       }
                     }
                   }
