@@ -3,8 +3,8 @@
   "research_only": true,
   "forecast_available": false,
   "selected_date_recommendation_eligible": false,
-  "source_index_commit_sha": "b9b34c8f8e9ed02896cf618cebf56663b5ab062a",
-  "source_index_revision": "sha256:67d7730f669dc7610326f6c172ce7be5b03e159064dae3b10f3bbb8fd1ae7604",
+  "source_index_commit_sha": "3e9b330907914ce9437bf306b9d60a08d70f06fc",
+  "source_index_revision": "sha256:47bae401c9c2e309c392a2099cf358d3db32b2483c08c63785fc27a71817767f",
   "source_pins": {
     "jp-001-P01": {
       "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
@@ -2605,21 +2605,21 @@
       "revision": 1
     },
     "tw-151-P01": {
-      "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
+      "source_commit_sha": "2b81a39468f3f72f201e2232ff987d6b75177b0a",
       "source_path": "data/v2/opportunities/tw-151-P01.json",
-      "source_blob_sha": "86b31acd275e414955e8a408c86ee57120d79822",
+      "source_blob_sha": "764684855e4c1c06cf7da137cd93b726fbb1be6c",
       "revision": 1
     },
     "tw-151-P02": {
-      "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
+      "source_commit_sha": "2b81a39468f3f72f201e2232ff987d6b75177b0a",
       "source_path": "data/v2/opportunities/tw-151-P02.json",
-      "source_blob_sha": "824c81e62b6919467c5d4223b50ed4c2d7af0906",
+      "source_blob_sha": "49211a72084b30eeef61fc6aacd32441104fa246",
       "revision": 1
     },
     "tw-151-P03": {
-      "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
+      "source_commit_sha": "2b81a39468f3f72f201e2232ff987d6b75177b0a",
       "source_path": "data/v2/opportunities/tw-151-P03.json",
-      "source_blob_sha": "ab42f35512528b9ae1e0edcbffa44b53540a28a6",
+      "source_blob_sha": "f0fb9fe5c39c3579e4616eab2eff4aa1eabad413",
       "revision": 1
     },
     "tw-152-P01": {
@@ -169313,12 +169313,12 @@
             "geojson": {
               "type": "Point",
               "coordinates": [
-                121.5478222,
-                24.8165785
+                121.5268794,
+                24.8276994
               ]
             },
             "uncertainty_m": null,
-            "derivation_method": "CL-DATA-66 wave-2 admission web verification 2026-11-11 (OSM Nominatim 內洞國家森林遊樂區（nature_reserve）＋zh.wikipedia（園區標高約230-800公尺，取入口帶230m）; source URLs: https://zh.wikipedia.org/wiki/%E5%85%A7%E6%B4%9E%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+            "derivation_method": "CL-DATA-122 camera correction 2026-11-28: camera sits on the 觀瀑台 waterfall-viewing platform at the end of 觀瀑步道 (OSM tourism=viewpoint node 8938449460), 71.9 m at 117.1 deg from 內洞瀑布. Place identity verified 2026-11-28 against 林業署 台灣山林悠遊網 https://recreation.forest.gov.tw/Forest/RA?typ_id=0200002 (233 新北市烏來區信賢里娃娃谷46號; '內洞瀑布…在觀瀑步道終點') and 交通部觀光署 https://www.tad.gov.tw/m1.aspx?sNo=0001091&id=9658 (park pin 121.52632/24.827958, 63 m from this platform). Supersedes the CL-DATA-66 admission point, an OSM nature_reserve centroid that fell on a ridge 2.45 km ESE of the park and sampled every weather hour ~450 m too high. Ground elevation at the platform: 289 m (SRTM30m), 304 m (Open-Meteo grid cell).",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
@@ -169334,7 +169334,7 @@
             "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
             "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
           },
-          "altitude_m": 230.0
+          "altitude_m": 290.0
         }
       ],
       "targets": [
@@ -169352,12 +169352,12 @@
             "geojson": {
               "type": "Point",
               "coordinates": [
-                121.5478222,
-                24.8165785
+                121.5275132,
+                24.8274039
               ]
             },
             "uncertainty_m": null,
-            "derivation_method": "CL-DATA-66 wave-2 admission web verification 2026-11-11 (OSM Nominatim 內洞國家森林遊樂區（nature_reserve）＋zh.wikipedia（園區標高約230-800公尺，取入口帶230m）; source URLs: https://zh.wikipedia.org/wiki/%E5%85%A7%E6%B4%9E%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+            "derivation_method": "CL-DATA-122 target correction 2026-11-28: 內洞瀑布 (the three-tier waterfall) is fixed at OSM waterway=waterfall node 6654723592, named 內洞瀑布; 林業署 台灣山林悠遊網 https://recreation.forest.gov.tw/Forest/RA?typ_id=0200002 locates the falls at the 觀瀑步道 terminus. Camera (觀瀑台) stands 71.9 m at 117.1 deg from this point; ground elevation ~295 m (SRTM30m).",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
@@ -169372,29 +169372,29 @@
           "camera_context_id": "CZ-tw-151-P01-01",
           "target_id": "SG-tw-151-P01-01",
           "type": "foreground_background",
-          "geometry_mode": "unknown",
-          "azimuth_deg": null,
+          "geometry_mode": "static_derived",
+          "azimuth_deg": 117.1,
           "elevation_deg": null,
-          "distance_m": null,
+          "distance_m": 71.9,
           "evidence_refs": [],
-          "derivation_method": null,
-          "uncertainty_note": "CL-DATA-66 wave-2 admission reference; angles and distance unknown pending field survey."
+          "derivation_method": "CL-DATA-122 recomputed 2026-11-28: WGS84 geodesic (Vincenty) between the 觀瀑台 camera anchor and the 內洞瀑布 node. Vertical angle left null (no field survey of the deck eye height).",
+          "uncertainty_note": "CL-DATA-122: camera (觀瀑台, OSM node 8938449460) and target (內洞瀑布, OSM node 6654723592) are both mapped points; distance/bearing are derived from them, not field-surveyed. Vertical angle unknown."
         }
       ],
       "navigation_targets": [
         {
           "id": "NAV-tw-151-P01-01",
           "status": "needs_review",
-          "target_type": "other",
-          "lat": 24.8165785,
-          "lon": 121.5478222,
+          "target_type": "entrance",
+          "lat": 24.8344256,
+          "lon": 121.52614,
           "label_i18n": {
             "zh-TW": "內洞森林遊樂區",
             "en": "Neidong National Forest Recreation Area",
             "ja": "內洞森林遊樂區"
           },
           "evidence_refs": [],
-          "confidence": "low"
+          "confidence": "medium"
         }
       ],
       "condition_contract": {
@@ -169555,12 +169555,12 @@
             "geojson": {
               "type": "Point",
               "coordinates": [
-                121.5478222,
-                24.8165785
+                121.5268794,
+                24.8276994
               ]
             },
             "uncertainty_m": null,
-            "derivation_method": "CL-DATA-66 wave-2 admission web verification 2026-11-11 (OSM Nominatim 內洞國家森林遊樂區（nature_reserve）＋zh.wikipedia（園區標高約230-800公尺，取入口帶230m）; source URLs: https://zh.wikipedia.org/wiki/%E5%85%A7%E6%B4%9E%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+            "derivation_method": "CL-DATA-122 2026-11-28: camera anchor corrected to the 觀瀑台 waterfall-viewing platform (OSM tourism=viewpoint node 8938449460) — the same verified place anchor as tw-151-P01 (sources there). It supersedes the CL-DATA-66 admission point, an OSM nature_reserve centroid on a ridge 2.45 km ESE of the park. The firefly subject is the 內洞溪 valley along 觀瀑步道; the exact burst position is not field-surveyed.",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
@@ -169576,7 +169576,7 @@
             "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
             "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
           },
-          "altitude_m": 230.0
+          "altitude_m": 290.0
         }
       ],
       "targets": [
@@ -169594,12 +169594,12 @@
             "geojson": {
               "type": "Point",
               "coordinates": [
-                121.5478222,
-                24.8165785
+                121.5268794,
+                24.8276994
               ]
             },
             "uncertainty_m": null,
-            "derivation_method": "CL-DATA-66 wave-2 admission web verification 2026-11-11 (OSM Nominatim 內洞國家森林遊樂區（nature_reserve）＋zh.wikipedia（園區標高約230-800公尺，取入口帶230m）; source URLs: https://zh.wikipedia.org/wiki/%E5%85%A7%E6%B4%9E%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+            "derivation_method": "CL-DATA-122 2026-11-28: subject anchor follows the corrected place anchor (觀瀑台, OSM node 8938449460); the firefly subject is an area along 觀瀑步道, not a single point.",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
@@ -169627,16 +169627,16 @@
         {
           "id": "NAV-tw-151-P02-01",
           "status": "needs_review",
-          "target_type": "other",
-          "lat": 24.8165785,
-          "lon": 121.5478222,
+          "target_type": "entrance",
+          "lat": 24.8344256,
+          "lon": 121.52614,
           "label_i18n": {
             "zh-TW": "內洞森林遊樂區",
             "en": "Neidong National Forest Recreation Area",
             "ja": "內洞森林遊樂區"
           },
           "evidence_refs": [],
-          "confidence": "low"
+          "confidence": "medium"
         }
       ],
       "condition_contract": {
@@ -169884,12 +169884,12 @@
             "geojson": {
               "type": "Point",
               "coordinates": [
-                121.5478222,
-                24.8165785
+                121.5268794,
+                24.8276994
               ]
             },
             "uncertainty_m": null,
-            "derivation_method": "inherited_from_place_opportunity_geometry",
+            "derivation_method": "inherited_from_place_opportunity_geometry | CL-DATA-122 2026-11-28: place anchor corrected to the 觀瀑台 viewing platform (OSM node 8938449460); sources in tw-151-P01 derivation_method.",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
@@ -169923,12 +169923,12 @@
             "geojson": {
               "type": "Point",
               "coordinates": [
-                121.5478222,
-                24.8165785
+                121.5268794,
+                24.8276994
               ]
             },
             "uncertainty_m": null,
-            "derivation_method": "inherited_from_place_opportunity_geometry",
+            "derivation_method": "inherited_from_place_opportunity_geometry | CL-DATA-122 2026-11-28: place anchor corrected to the 觀瀑台 viewing platform (OSM node 8938449460); sources in tw-151-P01 derivation_method.",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
@@ -169956,16 +169956,16 @@
         {
           "id": "NAV-tw-151-P03-01",
           "status": "needs_review",
-          "target_type": "other",
-          "lat": 24.8165785,
-          "lon": 121.5478222,
+          "target_type": "entrance",
+          "lat": 24.8344256,
+          "lon": 121.52614,
           "label_i18n": {
             "zh-TW": "內洞國家森林遊樂區",
             "en": "Neidong National Forest Recreation Area",
             "ja": "内洞国家森林遊楽区"
           },
           "evidence_refs": [],
-          "confidence": "low"
+          "confidence": "medium"
         }
       ],
       "evidence_claims": [
