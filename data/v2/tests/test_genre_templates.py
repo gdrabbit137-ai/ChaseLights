@@ -146,6 +146,16 @@ class ExpansionTests(unittest.TestCase):
         # promoted QUALITY/MODIFIER -> REQUIRED/MAIN on the canonical record;
         # the template registry keeps the pre-promotion generic values.
         TIER_PROMOTED = {('tw-016-P01', 'sunset_window')}
+        # CL-PHYS-05 (owner ruling): the ground-urban templates (city_night,
+        # blue_hour_city) were re-gated onto cloud_cover_low and their pinned
+        # canonical opportunity records are FROZEN by the same ticket ("do not
+        # touch data/v2/opportunities/**, pinned records"), so the expansion of
+        # the new template deliberately differs from the pinned record. The
+        # behaviour change ships in the evaluation layer instead
+        # (evaluate_batch.regate_ground_urban_cloud), which is what the live
+        # pipeline reads. Parity for these two is restored only when the owner
+        # repins the records.
+        LAYER_DIVERGED = {'blue_hour_city'}
         for template_id, opp in PROTOTYPE_SPOTS.items():
             expanded = self._expand(template_id, opp,
                                     {'viewpoint_altitude_m': 1092}
@@ -154,6 +164,17 @@ class ExpansionTests(unittest.TestCase):
             canonical = json.loads((REPO / 'data/v2/opportunities' / f'{opp}.json').read_text(encoding='utf-8'))
             ec = expanded['condition_contract']['conditions']
             cc = canonical['condition_contract']['conditions']
+            if template_id in LAYER_DIVERGED:
+                # The pinned record keeps its pre-CL-PHYS-05 total-cloud clause
+                # (proof it was not edited) and the template no longer matches
+                # it — that divergence is the ticket, not a regression.
+                self.assertTrue(
+                    any(c.get('metric') == 'cloud_cover_total'
+                        and c.get('role') == 'REQUIRED' for c in cc), opp)
+                self.assertFalse(
+                    any(c.get('metric') == 'cloud_cover_total'
+                        for c in ec), opp)
+                continue
             self.assertEqual(len(ec), len(cc), opp)
             # CL-DATA-11 appended the reviewed light_window condition to the
             # canonical (id C-*-LW1, trailing) while the template expansion

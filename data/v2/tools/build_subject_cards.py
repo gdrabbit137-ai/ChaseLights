@@ -131,6 +131,15 @@ TIER_NOTE_WINDOW_PASSED = {
     "en": "windows passed · still shootable today",
     "ja": "撮影窓は終了・本日は撮影可",
 }
+# CL-PHYS-05 §2 (owner ruling): a published window made only of marginal
+# (near-miss) hours — low cloud 31–50 %, visibility 6–9.9 km — is ○ 可拍, not
+# ✓ 推薦. The note names why, on the same tier_reason channel the time-aware
+# tier already uses, so no UI key is invented.
+TIER_NOTE_MARGINAL = {
+    "zh-TW": "邊緣條件·可拍",
+    "en": "marginal conditions · shootable",
+    "ja": "境界条件・撮影可",
+}
 
 
 def parse_evaluated_at(bundle):
@@ -643,6 +652,15 @@ def derive_place_days(bundle, genres, fails):
                         "genre": genre,
                         "subject_short": dict(genre_short),
                         "window": list(day["good_hours"]),
+                        # CL-PHYS-05 §2: a window made ONLY of near-miss
+                        # (marginal) hours is ○ 可拍, never ✓ 推薦 — the day
+                        # still publishes the window, it just cannot claim the
+                        # top tier for it. Kept additive (absent when False) so
+                        # the committed artifact stays byte-identical for every
+                        # day that carries no marginal hour.
+                        **({"marginal": True} if day["good_hours"] and all(
+                            hour in (day.get("marginal_hours") or ())
+                            for hour in day["good_hours"]) else {}),
                         # CL-DATA-68: the opportunity's sun-elevation window
                         # metrics — the remaining-window end for the
                         # time-aware tier reads their minute-level intervals
@@ -767,6 +785,14 @@ def derive_place_days(bundle, genres, fails):
                 tier = "not_recommended"
             else:
                 tier = None
+            # CL-PHYS-05 §2: the ○ 可拍 ceiling. When every qualifying subject
+            # of the day qualified only through its marginal band, the day is
+            # shootable — the window is published, the note says why — and it
+            # never reads ✓ 推薦. Same tier ladder, one ceiling lower.
+            if (tier == "recommend" and row["suitable"]
+                    and all(entry.get("marginal") for entry in row["suitable"])):
+                tier = "shootable"
+                tier_reason = dict(TIER_NOTE_MARGINAL)
             # CL-UI-73: hourly granularity — each weather hour of the day gets
             # its own general-floor verdict and its fitting-subject bucket
             # (a curated subject fits the hour when the hour is inside its
