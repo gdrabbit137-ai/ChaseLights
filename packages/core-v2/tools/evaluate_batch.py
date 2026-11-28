@@ -677,12 +677,21 @@ def condition_value(condition, values, astro_row, local_date=None,
     return boolean_value_label(cell.get("value"))
 
 
-def hour_status(roles, verdicts):
+def hour_status(roles, verdicts, marginal=None):
     """Aggregate one hour into its status, honouring role semantics:
     REQUIRED FAIL or BLOCKER PASS -> UNFAVORABLE; REQUIRED/BLOCKER UNKNOWN ->
-    NOT_EVALUABLE; QUALITY never gates (advisory only)."""
+    NOT_EVALUABLE; QUALITY never gates (advisory only).
+
+    `marginal` (CL-PHYS-05) is the set of REQUIRED condition ids whose FAIL
+    lands inside the condition's declared marginal band. Those hours are a
+    near miss, not a miss: they stay GUIDANCE_SATISFIED (○ 可拍) and the
+    caller caps their QUALITY tier below recommend. Omitting the argument keeps
+    the pre-CL-PHYS-05 behaviour exactly.
+    """
+    marginal = marginal or ()
     fails = [cid for cid, v in verdicts.items()
-             if v == "FAIL" and roles.get(cid) == "REQUIRED"]
+             if v == "FAIL" and roles.get(cid) == "REQUIRED"
+             and cid not in marginal]
     blockers = [cid for cid, v in verdicts.items()
                 if v == "PASS" and roles.get(cid) == "BLOCKER"]
     unknowns = [cid for cid, v in verdicts.items()
@@ -2116,6 +2125,233 @@ def daylight_gates_for(contract):
 PHYS_GATE_METRICS = PHYS_GATE_METRICS + (DAYLIGHT_GATE_METRIC,)
 
 
+# ---------------------------------------------------------------------------
+# CL-PHYS-05 — GROUND-URBAN CLOUD METRIC RE-GATE + MARGINAL (○ 可拍) BAND.
+#
+# Defect (tw-179-P01 台北101, 2026-11-28 18:00–22:00): the city_night contract
+# gated on cloud_cover_TOTAL <= 30. The measured cells for a perfectly
+# shootable night were low cloud 0 %, mid cloud 0 %, HIGH cloud (cirrus) 95 %,
+# visibility 31 km — the camera showed Taipei 101 crisply, and the evaluator
+# scored the whole night 不宜 on the total-cloud clause alone.
+#
+# Owner ruling: a subject judged FROM THE GROUND (city lights, skyline,
+# street) is hidden by LOW cloud, never by cirrus. High cloud must not gate at
+# all; mid cloud is an advisory weight, never a veto. So for the ground-urban
+# genres the REQUIRED total-cloud clause is replaced by the SAME-shaped
+# REQUIRED low-cloud clause, and the "kept unchanged" visibility <= 10/lt rain
+# thresholds stay as written.
+#
+# Two parts, both evaluation-layer only (no contract edit, contract_sha256
+# stays over the owner contract, exactly like the CL-PHYS-02/03/04 gates):
+#
+# 1. RE-GATE. cloud_cover_total loses its REQUIRED role (QUALITY = advisory
+#    weight) and a REQUIRED cloud_cover_low <= 30 clause takes its place when
+#    the contract has no low-cloud clause of its own. A REQUIRED
+#    cloud_cover_mid advisory MAY count but can never veto (QUALITY).
+#
+# 2. MARGINAL BAND. A near miss must not collapse to zero. A REQUIRED FAIL
+#    whose raw value still sits inside the condition's declared marginal band
+#    (low cloud 31–50 %, visibility 6–9.9 km) leaves the hour
+#    GUIDANCE_SATISFIED — shootable, ○ 可拍 — instead of UNFAVORABLE. This is
+#    the SAME ladder the rest of the product uses (recommend ✓ / good ○ /
+#    marginal ✗): the hour keeps its publishable window and the QUALITY tier
+#    ceiling drops from recommend to good, exactly like the CL-PHYS-03 haze
+#    cap. There is no fourth hour status: a marginal hour is a satisfied hour
+#    whose advisory band is naming itself.
+# ---------------------------------------------------------------------------
+GROUND_URBAN_GENRES = frozenset({"city_night", "blue_hour_city"})
+GROUND_URBAN_TOTAL_CLOUD_METRIC = "cloud_cover_total"
+GROUND_URBAN_LOW_CLOUD_METRIC = "cloud_cover_low"
+GROUND_URBAN_MID_CLOUD_METRIC = "cloud_cover_mid"
+# The owner contract's own thresholds (unchanged as gates).
+GROUND_URBAN_LOW_CLOUD_MAX = 30.0          # REQUIRED low cloud > 30 % fails
+GROUND_URBAN_LOW_CLOUD_MARGINAL_MAX = 50.0  # 31–50 % is ○ 可拍, not 不宜
+GROUND_URBAN_MID_CLOUD_ADVISORY_MAX = 60.0  # advisory note only, never a veto
+GROUND_URBAN_VISIBILITY_MARGINAL_MIN = 6.0  # 6–9.9 km is ○ 可拍, not 不宜
+
+# Declared marginal bands, keyed by (genre, metric, operator, threshold).
+#
+# The key carries the clause's OWN semantics, not just its metric. A band is
+# a statement about ONE requirement — "low cloud must be <= 30 %, and 31–50 %
+# is a near miss" — so it may only ever be applied to that requirement:
+#   * a clause demanding MORE cloud (`cloud_cover_low gte 60`, a cloud deck)
+#     has no band: 0 % low cloud is the opposite of a near miss, not a miss;
+#   * an `lte` clause with a different threshold (tw-001-P04 pins its own
+#     `cloud_cover_low lte 40`) has no band either: it is a per-spot override
+#     whose pass/fail line is the contract's, and the evaluator must not
+#     silently grade it against the template's 30 %.
+# Keying on (genre, metric) alone graded both of those through the `lte 50`
+# band and published a cloudless sky at a cloud-deck spot as ○ 可拍.
+MARGINAL_BANDS = {
+    ("city_night", GROUND_URBAN_LOW_CLOUD_METRIC, "lte", 30.0):
+        {"operator": "lte", "limit": GROUND_URBAN_LOW_CLOUD_MARGINAL_MAX},
+    ("city_night", "visibility", "gte", 10.0):
+        {"operator": "gte", "limit": GROUND_URBAN_VISIBILITY_MARGINAL_MIN},
+    ("blue_hour_city", GROUND_URBAN_LOW_CLOUD_METRIC, "lte", 30.0):
+        {"operator": "lte", "limit": GROUND_URBAN_LOW_CLOUD_MARGINAL_MAX},
+}
+
+
+def _band_number(value):
+    """A comparable float for a threshold/limit, or None when not numeric."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return float(value)
+
+
+def marginal_band_for(genre, metric, operator, threshold, condition=None):
+    """The declared marginal band for ONE clause, or None.
+
+    The clause must match the band's semantics exactly — (genre, metric,
+    operator, threshold) — otherwise there is no band and the clause keeps its
+    own verdict. A condition-level `marginal_band` declaration wins over the
+    genre table (it is what a future contract import carries) but is likewise
+    only honoured when its operator agrees with the clause it sits on; a
+    declaration that contradicts its own clause (e.g. an `lte` band on a `gte`
+    requirement) is ignored rather than applied, so no band can ever land on a
+    clause it was not written for.
+    """
+    declared = (condition or {}).get("marginal_band")
+    if (isinstance(declared, dict)
+            and _band_number(declared.get("limit")) is not None):
+        declared_operator = declared.get("operator")
+        declared_threshold = declared.get("threshold")
+        operator_matches = (declared_operator is None
+                            or declared_operator == operator)
+        threshold_matches = (
+            declared_threshold is None
+            or _band_number(declared_threshold) == _band_number(threshold))
+        return declared if operator_matches and threshold_matches else None
+    key_threshold = _band_number(threshold)
+    if key_threshold is None:
+        return None
+    return MARGINAL_BANDS.get((genre, metric, operator, key_threshold))
+
+
+def _ground_urban_condition(cond_id, metric, operator, threshold, role, notes):
+    return {
+        "id": cond_id,
+        "role": role,
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": metric,
+        "operator": operator,
+        "threshold": threshold,
+        "condition_tier": "MAIN" if role == "REQUIRED" else "MODIFIER",
+        "unknown_policy": "propagate_unknown",
+        "threshold_source": "formula_derived",
+        "calibration_status": "provisional",
+        "claim_refs": [],
+        "notes_i18n": notes,
+        "cl_phys_05": "ground_urban_cloud_regate",
+    }
+
+
+def regate_ground_urban_cloud(conditions, contract):
+    """CL-PHYS-05 §1: judge ground-urban subjects on LOW cloud.
+
+    For city_night / blue_hour_city:
+      * every REQUIRED cloud_cover_total clause becomes QUALITY (advisory
+        weight) — cirrus is not a veto for a subject lit from the ground;
+      * a REQUIRED cloud_cover_low <= 30 clause joins the set unless the
+        contract already carries a low-cloud clause of its own (a contract
+        that deliberately wants a deck, e.g. the cloud-sea copies filed under
+        blue_hour_city, must never be handed a contradictory `<= 30`);
+        that clause is then judged by ITSELF — no marginal band, no demotion —
+        because the band table is keyed on (genre, metric, operator,
+        threshold) and holds nothing for a `cloud_cover_low gte 60` demand;
+      * a QUALITY cloud_cover_mid <= 60 advisory joins when no mid-cloud
+        clause exists: mid cloud is a scoring weight / advisory note.
+
+    Evaluation-layer only: the owner contract (and its sha) is untouched.
+    """
+    genre = contract.get("genre_template")
+    if genre not in GROUND_URBAN_GENRES:
+        return conditions
+    out = []
+    has_low = False
+    has_mid = False
+    for condition in conditions:
+        metric = condition.get("metric")
+        if metric == GROUND_URBAN_LOW_CLOUD_METRIC:
+            has_low = True
+        if metric == GROUND_URBAN_MID_CLOUD_METRIC:
+            has_mid = True
+        if (metric == GROUND_URBAN_TOTAL_CLOUD_METRIC
+                and condition.get("role") == "REQUIRED"):
+            condition = dict(
+                condition, role="QUALITY", condition_tier="MODIFIER",
+                cl_phys_05="total_cloud_is_advisory_for_ground_subjects")
+        out.append(condition)
+    if not has_low:
+        out.append(_ground_urban_condition(
+            f"EVALGATE-{genre}-low-cloud", GROUND_URBAN_LOW_CLOUD_METRIC,
+            "lte", GROUND_URBAN_LOW_CLOUD_MAX, "REQUIRED", {
+                "zh-TW": "低雲 ≤30%（CL-PHYS-05 owner 裁決）：城市燈火／天際線"
+                         "由地面判讀，遮住主體的是低雲，不是高空捲雲；"
+                         "31–50% 為可拍（○），>50% 不宜。",
+                "en": "Low cloud <= 30% (CL-PHYS-05 owner ruling): a subject "
+                      "judged from the ground is hidden by low cloud, never "
+                      "by high cirrus; 31-50% is shootable (o), >50% is not.",
+                "ja": "下層雲≤30%（CL-PHYS-05 オーナー裁定）：地上から見る"
+                      "被写体を隠すのは下層雲であり、上空の巻雲ではない。"
+                      "31–50%は撮影可（○）、50%超は不適。",
+            }))
+    if not has_mid:
+        out.append(_ground_urban_condition(
+            f"EVALGATE-{genre}-mid-cloud-advisory", GROUND_URBAN_MID_CLOUD_METRIC,
+            "lte", GROUND_URBAN_MID_CLOUD_ADVISORY_MAX, "QUALITY", {
+                "zh-TW": "中雲 ≤60% 僅為加分項（CL-PHYS-05）：中雲會柔化燈火"
+                         "層次，降低評分但不否決任何時段。",
+                "en": "Mid cloud <= 60% is a bonus only (CL-PHYS-05): mid "
+                      "cloud softens the light layers and lowers the score, "
+                      "but never vetoes an hour.",
+                "ja": "中層雲≤60%は加点のみ（CL-PHYS-05）：中層雲は灯りの層を"
+                      "柔らかくし評価を下げるが、時間帯を否決しない。",
+            }))
+    return out
+
+
+def marginal_condition_ids(conditions, verdicts, values, genre):
+    """CL-PHYS-05 §2: REQUIRED FAILs that sit inside their marginal band.
+
+    A near miss is not a failure. Returned ids stay in `verdicts` as FAIL (the
+    clause really did not pass) but hour_status() is told not to gate on them;
+    the caller then publishes the hour as ○ 可拍.
+
+    The band is looked up by the clause's OWN (genre, metric, operator,
+    threshold): a clause that demands MORE cloud, or an `lte` clause with a
+    threshold other than the one the band was declared for, has no band and
+    keeps its verdict. A contract's own low-cloud clause is therefore never
+    re-graded by a band written for the template's `lte 30` clause.
+    """
+    inside = set()
+    for condition in conditions:
+        if condition.get("role") != "REQUIRED":
+            continue
+        cid = condition.get("id")
+        if verdicts.get(cid) != "FAIL":
+            continue
+        operator = condition.get("operator")
+        band = marginal_band_for(genre, condition.get("metric"), operator,
+                                 condition.get("threshold"), condition)
+        if not band:
+            continue
+        value = _cell_value(values, condition.get("metric"))
+        if value is None:
+            continue
+        limit = band.get("limit")
+        if not isinstance(limit, (int, float)) or isinstance(limit, bool):
+            continue
+        band_operator = band.get("operator") or operator
+        if (band_operator == "lte" and value <= float(limit)) or \
+                (band_operator == "gte" and value >= float(limit)):
+            inside.add(cid)
+    return inside
+
+
+
 # CL-PHYS-03 §5 — NIGHT WINDOWS (data half only; the display collapse is
 # CL-UI-45 and lives outside this package).
 #
@@ -2771,6 +3007,10 @@ def main():
             # still produce a verdict.
             conditions_eval = demote_unresolvable_cloud_base(
                 conditions_eval, contract, camera_alt)
+            # CL-PHYS-05: ground-urban subjects (city lights / skyline) are
+            # hidden by LOW cloud, not by cirrus — the total-cloud clause
+            # becomes advisory and a low-cloud clause takes its place.
+            conditions_eval = regate_ground_urban_cloud(conditions_eval, contract)
             # CL-PHYS-02 §2/§3: the evaluation-layer gates (In-Cloud Fog hard
             # block, data-contradiction downgrade, cloud-sea inversion) join
             # the condition set for this opportunity. They are NEVER written
@@ -2833,7 +3073,15 @@ def main():
                 # role gate — a met anchor stands the dependents down, a failed
                 # anchor hands the gate to them.
                 apply_moon_alternation(states, alternation)
-                status, fails, unknowns = hour_status(roles, states)
+                # CL-PHYS-05 §2: a REQUIRED clause that missed by less than
+                # its declared marginal band does not veto the hour. Computed
+                # from the SAME verdict map, through the ONE band table.
+                marginal_ids = marginal_condition_ids(
+                    conditions_eval, states, hour_row["values"],
+                    contract.get("genre_template"))
+                status, fails, unknowns = hour_status(roles, states,
+                                                      marginal=marginal_ids)
+                marginal = bool(marginal_ids) and status == "GUIDANCE_SATISFIED"
                 local_stamp = at + timedelta(hours=local_offset)
                 # CL-PHYS-03 §1: a haze-capped hour (visibility < 5 km, not a
                 # white-out) stays GUIDANCE_SATISFIED — it is still shootable —
@@ -2843,7 +3091,7 @@ def main():
                           and visibility_cap_applies(hour_row["values"]))
                 day_key = local_stamp.date().isoformat()
                 entry = days.setdefault(day_key, {"local_date": day_key, "hours": [],
-                                                  "capped": set()})
+                                                  "capped": set(), "marginal": set()})
                 # CL-DATA-31: a qualifying hour bucket is stamped at its
                 # EARLIEST passing sub-hour sample, never at the bucket start —
                 # any()-aggregated narrow windows (sunrise/sunset ±40 min,
@@ -2894,12 +3142,20 @@ def main():
                     engine_tier = qe.get("tier") if qe else None
                     if capped and engine_tier == "recommend":
                         qe = dict(qe, tier="good")
+                    # CL-PHYS-05 §2 cap: a marginal (near-miss) hour is
+                    # ○ 可拍 — it keeps its place in the published window, but
+                    # it never reaches 推薦 (tier recommend). Same ceiling
+                    # mechanism as the haze cap above, one line lower.
+                    if marginal and qe and qe.get("tier") == "recommend":
+                        qe = dict(qe, tier="good")
                     if (qe["eligible"] and not capped
                             and (best_s_quality is None
                                  or qe["s_quality"] > best_s_quality)):
                         best_s_quality = qe["s_quality"]
                 if capped:
                     entry["capped"].add(local_stamp.strftime("%H:%M"))
+                if marginal:
+                    entry["marginal"].add(local_stamp.strftime("%H:%M"))
                 entry["hours"].append({
                     "utc": hour_row["valid_at_utc"],
                     "local": local_stamp.strftime("%H:%M"),
@@ -2907,6 +3163,11 @@ def main():
                     "status": status,
                     "failed": fails,
                     "unknown": unknowns,
+                    # CL-PHYS-05 §2: the advisory band that made this a
+                    # near miss (○ 可拍) instead of 不宜 — metric ids only.
+                    **({"marginal": sorted({c["metric"] for c in conditions_eval
+                                            if c.get("id") in marginal_ids})}
+                       if marginal else {}),
                     # CL-DATA-80: eligible hours only — ineligible hours carry
                     # no score fields (G=0 -> S_quality=0 by spec §4, tier ✗).
                     **({"s_quality": qe["s_quality"], "tier_v2": qe["tier"]}
@@ -2962,6 +3223,9 @@ def main():
                 _capped_only = state == "GUIDANCE_SATISFIED" and not _good_hours
                 if _capped_only:
                     state = "UNFAVORABLE"
+                _marginal_hours = [h.get("local_precise") or h["local"]
+                                   for h in hours_out
+                                   if h.get("marginal") and _recommendable(h)]
                 day_out.append({
                     "local_date": day_key,
                     "state": state,
@@ -2970,6 +3234,11 @@ def main():
                     # sub-hour instant (local_precise) when one was computed —
                     # never a bucket-start stamp earlier than the light window.
                     "good_hours": _good_hours,
+                    # CL-PHYS-05 §2: the near-miss (○ 可拍) subset of the
+                    # published window — a marginal hour is still a shootable
+                    # hour, it just never carries 推薦. Empty unless a
+                    # declared marginal band actually fired that day.
+                    "marginal_hours": _marginal_hours,
                     # CL-DATA-80: per-hour QUALITY-engine scores for the same
                     # eligible buckets (additive; legacy consumers read
                     # good_hours unchanged).
@@ -3042,7 +3311,10 @@ def main():
                 # schema-gated — so the cap is observable without re-deriving
                 # it, while the published bundle keeps its v0.1 shape.
                 "days": [{"local_date": key, "hours": days[key]["detail_hours"],
-                          "capped_hours": sorted(days[key].get("capped") or ())}
+                          "capped_hours": sorted(days[key].get("capped") or ()),
+                          # CL-PHYS-05 §2: the near-miss (○ 可拍) hours, for
+                          # the same reason capped_hours is published here.
+                          "marginal_hours": sorted(days[key].get("marginal") or ())}
                          for key in sorted(days)],
                 "live": live,
             })
