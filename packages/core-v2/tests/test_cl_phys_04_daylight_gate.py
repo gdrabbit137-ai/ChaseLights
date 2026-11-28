@@ -33,8 +33,12 @@ eb = importlib.util.module_from_spec(spec)
 sys.modules["evaluate_batch"] = eb
 spec.loader.exec_module(eb)
 
-# 內洞國家森林遊樂區 (tw-151-P01) — the verified camera geometry of the ticket.
-WATERFALL_LAT, WATERFALL_LON = 24.8165785, 121.5478222
+# 內洞國家森林遊樂區 (tw-151-P01) — the verified camera geometry, i.e. the
+# 觀瀑台 shooting platform at 24.8276994,121.5268794 (OSM node 8938449460).
+# CL-DATA-122 moved this off the OSM nature_reserve centroid that sat on a
+# ridge 2.45 km ESE of the park; the gate is coordinate-driven, so the fixture
+# must be the record's real point, not the retired one.
+WATERFALL_LAT, WATERFALL_LON = 24.8276994, 121.5268794
 # 大雪山 (tw-140-P03) — a star_trails subject used to prove no over-reach.
 NIGHT_LAT, NIGHT_LON = 24.5242406, 121.6228895
 LOCAL = timezone(timedelta(hours=8))
@@ -119,7 +123,7 @@ class DaylightPredicateTests(unittest.TestCase):
 
     def test_civil_twilight_floor_is_minus_six_degrees(self):
         self.assertEqual(eb.DAYLIGHT_MIN_ALTITUDE_DEG, -6.0)
-        # 17:00 local on 11-28 sits at the horizon (+0.02 deg): civil twilight
+        # 17:00 local on 11-28 sits at the horizon (~+0.02 deg): civil twilight
         # or brighter, so the hour is NOT closed by this gate.
         cell = eb.daylight_hour_state(local_instant((2026, 11, 28), 17),
                                       WATERFALL_LAT, WATERFALL_LON)
