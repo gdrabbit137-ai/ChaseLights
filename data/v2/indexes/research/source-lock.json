@@ -2108,9 +2108,9 @@
     {
       "opportunity_id": "tw-151-P03",
       "path": "data/v2/opportunities/tw-151-P03.json",
-      "blob_sha": "ab42f35512528b9ae1e0edcbffa44b53540a28a6",
-      "sha256": "8ec4a2fb4df04ab7bff01f83604833d8c35cba09011646efd0b563bf76609ca3",
-      "commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68"
+      "blob_sha": "f0fb9fe5c39c3579e4616eab2eff4aa1eabad413",
+      "sha256": "886383558870a40dc3c36f78cf8a10922ece7940458ca936c6f8fd92bf9dd1b4",
+      "commit_sha": "2b81a39468f3f72f201e2232ff987d6b75177b0a"
     },
     {
       "opportunity_id": "tw-173-P03",
@@ -4425,9 +4425,9 @@
     {
       "opportunity_id": "tw-151-P01",
       "path": "data/v2/opportunities/tw-151-P01.json",
-      "blob_sha": "86b31acd275e414955e8a408c86ee57120d79822",
-      "sha256": "b3e6c0616472dc06c95cb431fbc6f6f6f00742f0171ad3aeb9bbca02892cc20e",
-      "commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68"
+      "blob_sha": "764684855e4c1c06cf7da137cd93b726fbb1be6c",
+      "sha256": "c72f4a83ac2bfdd3f6646ba876816d7f26808049cd99c417ca2c56eebd0172d6",
+      "commit_sha": "2b81a39468f3f72f201e2232ff987d6b75177b0a"
     },
     {
       "opportunity_id": "tw-152-P01",
@@ -5153,9 +5153,9 @@
     {
       "opportunity_id": "tw-151-P02",
       "path": "data/v2/opportunities/tw-151-P02.json",
-      "blob_sha": "824c81e62b6919467c5d4223b50ed4c2d7af0906",
-      "sha256": "66758db65fe6fc88353ff6fb957db807574d67affdb005b16fc555f8b8084658",
-      "commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68"
+      "blob_sha": "49211a72084b30eeef61fc6aacd32441104fa246",
+      "sha256": "fbbe42a928b5a347807f53822a3a403a804e7be64cf706b5b3b96ffec56932da",
+      "commit_sha": "2b81a39468f3f72f201e2232ff987d6b75177b0a"
     },
     {
       "opportunity_id": "tw-144-P03",
@@ -5920,5 +5920,6 @@
   "repin_note_cl-data-69_20261115": "CL-DATA-69: jp-030-P99 re-pinned after general-template title rename 一般拍攝/General shooting/一般撮影 -> 可拍/Shootable/撮影可 (owner copy unification, template v0.2); name/description/target wording + revision 1->2; conditions unchanged; pin commit a923ee67a",
   "repin_note_cl_data_71_20261115": "CL-DATA-72 semantic merge of task/CL-DATA-71 56630d7d6: canonical_records resolved per-record — all 705 pins verified against the merged tree (71's 13-record re-anchor was already superseded by this branch's a0ad3da55 closure pins; no byte change on this side).",
   "repin_note_cl_int_192_20261116": "CL-INT-192: merged CL-DATA-73 (12 misty_forest mounts) + CL-DATA-74 (17 five-genre mounts). Four same-next-slot collisions resolved by renumbering the CL-DATA-73 records to the next free slot (tw-024-P06->tw-024-P07, tw-120-P02->tw-120-P03, tw-140-P03->tw-140-P04, tw-151-P02->tw-151-P03); the CL-DATA-74 records keep their original ids. Renumbered records re-pinned to the merge commit (tree-verified); all other pins re-verified byte-identical against the merged tree.",
-  "admission_note_cl_data_84c_20261122": "CL-DATA-84C: tw-001-P04 (大屯山俯瞰台北盆地城市夜景, city_night template) admitted as a new canonical record derived from tw-001-P03's night segment; thresholds provisional."
+  "admission_note_cl_data_84c_20261122": "CL-DATA-84C: tw-001-P04 (大屯山俯瞰台北盆地城市夜景, city_night template) admitted as a new canonical record derived from tw-001-P03's night segment; thresholds provisional.",
+  "repin_note_cl_data_122_20261128": "CL-DATA-122 2026-11-28: the three tw-151 canonical records carried the OSM nature_reserve centroid (previously pinned lat 24.8165 / lon 121.5478), a ridge ~2.45 km ESE of 內洞國家森林遊樂區 and ~450 m too high — every weather hour for the place was sampled 2.45 km away. Re-anchored to the 觀瀑台 shooting platform 24.8276994,121.5268794 (OSM node 8938449460, 71.9 m at 117.1 deg from 內洞瀑布 OSM node 6654723592), targets to the falls, nav to the park entrance 24.8344256,121.52614, camera altitude 230->290 m. Verified 2026-11-28 against 林業署 台灣山林悠遊網 https://recreation.forest.gov.tw/Forest/RA?typ_id=0200002 and 交通部觀光署 https://www.tad.gov.tw/m1.aspx?sNo=0001091&id=9658. Only these three pins moved."
 }

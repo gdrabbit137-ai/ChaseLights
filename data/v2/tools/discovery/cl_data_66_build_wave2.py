@@ -108,8 +108,11 @@ PLACES = [
  dict(place_id="tw-151", region="tw", slug="neidong-forest-recreation", score=None,
   names={"zh-TW": "內洞國家森林遊樂區", "en": "Neidong National Forest Recreation Area",
          "ja": "内洞国家森林遊楽区", "local": "內洞森林遊樂區"},
-  lat=24.8165785, lon=121.5478222, elev_m=230, coord_conf="high",
-  coord_source="OSM Nominatim 內洞國家森林遊樂區（nature_reserve）＋zh.wikipedia（園區標高約230-800公尺，取入口帶230m）",
+  # CL-DATA-122 (2026-11-28): was 24.8165785,121.5478222 — the OSM
+  # nature_reserve centroid, a ridge ~2.45 km ESE of the park. The camera now
+  # sits on the 觀瀑台 viewing platform next to 內洞瀑布 (ground ~290 m).
+  lat=24.8276994, lon=121.5268794, elev_m=290, coord_conf="high",
+  coord_source="CL-DATA-122 2026-11-28: 觀瀑台 viewing platform (OSM node 8938449460) next to 內洞瀑布 (OSM node 6654723592); verified against 林業署 台灣山林悠遊網 https://recreation.forest.gov.tw/Forest/RA?typ_id=0200002 and 交通部觀光署 https://www.tad.gov.tw/m1.aspx?sNo=0001091&id=9658",
   coord_sources=["https://zh.wikipedia.org/wiki/%E5%85%A7%E6%B4%9E%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80"],
   admin="新北市", category="本島", tags=["forest", "waterfall"],
   subjects=[

@@ -339,7 +339,10 @@ class TestContracts(unittest.TestCase):
             doc = load(f"data/v2/opportunities/{pid}-P01.json")
             self.assertIsNone(doc["camera_contexts"][0]["altitude_m"], pid)
         self.assertEqual(load("data/v2/opportunities/tw-149-P01.json")["camera_contexts"][0]["altitude_m"], 1173.0)
-        self.assertEqual(load("data/v2/opportunities/tw-151-P01.json")["camera_contexts"][0]["altitude_m"], 230.0)
+        # CL-DATA-122: the camera moved from the 230 m valley-mouth guess to the
+        # 觀瀑台 platform (24.8276994,121.5268794), whose ground elevation is
+        # 289 m on SRTM30m; the record carries the rounded 290 m.
+        self.assertEqual(load("data/v2/opportunities/tw-151-P01.json")["camera_contexts"][0]["altitude_m"], 290.0)
 
     def test_wave3_honest_null_and_verified_elevations(self):
         for pid in WAVE3_NULL_ELEV:
