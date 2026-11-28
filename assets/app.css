@@ -3089,3 +3089,31 @@ body:not([data-cp-has-private="1"]) .cl-cp-view-bar{display:none}
 .card-layer-subject .cl-headline[data-state="ok"]{background:var(--cl-green-bg);box-shadow:inset 3px 0 0 var(--cl-green)}
 .card-layer-subject .cl-headline[data-state="chance"]{background:var(--cl-amber-bg);box-shadow:inset 3px 0 0 var(--cl-amber)}
 .card-layer-subject .cl-headline[data-state="no"]{background:var(--cl-grey-bg);box-shadow:inset 3px 0 0 var(--cl-grey)}
+
+/* ===== CL-UI-121: 「supported, but no window today」 =====
+   ONE muted line at the END of the subject band, naming the subjects this place
+   supports whose qualifying windows all fall outside today (owner-observed:
+   碧山巖's card showed only 眺望 while its 夜景 subject existed and the panel
+   already listed it as 「今日無符合時段」). It is strictly SECONDARY: one type
+   step below the row text, muted colour, no state tint, no left colour bar, so
+   it never competes with the L3 headline row. Plain text only — no role, no
+   tabindex, no hover affordance.
+
+   ONE LINE, always: `nowrap` + ellipsis means the hint can never paint a second
+   line, so it cannot grow the subject band. The band itself is the CL-UI-118
+   flexible row (minmax(--cl-card-r-subject, 1fr)) and both the hint card and its
+   neighbours stretch to the same card height, so every layer top — and the
+   action row — stays on one y within 1 px. */
+.card-layer-subject .cl-subject-hint{
+  display:block;
+  margin:2px 0 0;
+  font-size:11px;
+  line-height:1.3;
+  color:var(--cl-text-3);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  background:none;
+  border:0;
+  box-shadow:none;
+}
