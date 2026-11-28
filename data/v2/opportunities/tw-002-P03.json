@@ -6,13 +6,13 @@
  "lifecycle_status": "draft",
  "name_i18n": {
   "zh-TW": "台北101跨年煙火全景",
-  "en": "台北101跨年煙火全景",
-  "ja": "台北101跨年煙火全景"
+  "en": "Taipei 101 New Year fireworks panorama from Xiangshan",
+  "ja": "象山からの台北101カウントダウン花火"
  },
  "description_i18n": {
   "zh-TW": "台北101跨年煙火全景（V1 最佳時段：活動時段；V1 季節：跨年限定。V1 遷移骨架；內容待第二輪研究完善。）",
-  "en": "台北101跨年煙火全景 (V1 best time: 活動時段; V1 season: 跨年限定 V1 migration skeleton; content to be refined in round 2.)",
-  "ja": "台北101跨年煙火全景（V1ベスト時間帯: 活動時段；V1季節: 跨年限定。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
+  "en": "Taipei 101 New Year fireworks panorama seen from Xiangshan (V1 best time: the fireworks hour after midnight; V1 season: New Year's Eve only, window 12-31 to 01-01. V1 migration skeleton; content to be refined in round 2.)",
+  "ja": "象山から望む台北101のカウントダウン花火全景（V1ベスト時間帯：年明けの花火の時間帯；V1季節：大晦日限定、窓は12-31〜01-01。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
  },
  "camera_contexts": [
   {
@@ -56,8 +56,8 @@
    "kind": "multi_component",
    "name_i18n": {
     "zh-TW": "台北101跨年煙火全景",
-    "en": "台北101跨年煙火全景",
-    "ja": "台北101跨年煙火全景"
+    "en": "Taipei 101 New Year fireworks panorama",
+    "ja": "台北101カウントダウン花火全景"
    },
    "geometry": {
     "kind": "point",
@@ -199,14 +199,14 @@
     "threshold_source": "computed",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "季節／活動窗判定（window_open/closed）：主導條件為活動行事曆（跨年煙火/燈節）；現無活動資料源，誠實 propagate unknown",
-     "en": "Season/event-window verdict (window_open/closed): the governing condition is the event calendar (fireworks / lantern festivals / parades / firefly season). No live event source exists, so this honestly propagates unknown (established 2026-11-01); only the minimum weather thresholds evaluate.",
-     "ja": "季節・イベント窓判定（window_open/closed）：支配的条件はイベントカレンダー（花火・灯節・パレード・蛍シーズン）。現在イベントソースがなく、誠実にunknownを伝播する"
+     "zh-TW": "季節／活動窗判定（window_open/closed）：主導條件為跨年煙火行事曆窗（data/v2/seasonal-calendar.json 之 tw-002-P03 例年窗 12-31–01-01，跨年接續）。窗外（例如 7 月）判 closed，不再以 unknown 放行；實際小時仍受夜間時間窗約束。",
+     "en": "Season/event-window verdict (window_open/closed): the governing window is the New Year fireworks entry in data/v2/seasonal-calendar.json for tw-002-P03 (typical window 12-31..01-01, wrapping the year). Dates outside it (e.g. July) are closed instead of passing through as unknown; the hour itself is still constrained by the night-time window.",
+     "ja": "季節・イベント窓判定（window_open/closed）：支配的窓は data/v2/seasonal-calendar.json の tw-002-P03（年越し花火、例年窓 12-31〜01-01、年跨ぎ）。窓外（例：7月）は closed とし、unknown で通さない。時間そのものは夜間時間窓で制約される。"
     },
     "notes_i18n": {
-     "zh-TW": "2026-11-01 manager 依既有已審模板訂立，未校準。",
-     "en": "Established 2026-11-01 by the manager from already-reviewed template values; not calibrated.",
-     "ja": "2026-11-01、マネージャーが承認済みテンプレート値に基づき設定。未校正。"
+     "zh-TW": "2026-11-01 manager 依既有已審模板訂立，未校準。2026-11-29 CL-DATA-123：本題為跨年煙火（非常年夜景），登錄 seasonal-calendar.json 例年窗 12-31–01-01；維持 city_night 模板（無 fireworks 題材模板），以日期窗排除全年推薦。",
+     "en": "Established 2026-11-01 by the manager from already-reviewed template values; not calibrated. 2026-11-29 CL-DATA-123: this is a New Year fireworks subject, not an all-year night view; an annual 12-31..01-01 window is registered in seasonal-calendar.json. The city_night template is kept (no fireworks genre template exists); the date window is what stops year-round recommendation.",
+     "ja": "2026-11-01、マネージャーが承認済みテンプレート値に基づき設定。未校正。2026-11-29 CL-DATA-123：本件は年越し花火であり通年夜景ではない。seasonal-calendar.json に例年窓 12-31〜01-01 を登録。fireworks 題材テンプレートが存在しないため city_night を維持し、日付窓で通年推奨を排除する。"
     }
    },
    {
