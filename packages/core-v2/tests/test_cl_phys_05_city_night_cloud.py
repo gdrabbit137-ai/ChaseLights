@@ -50,8 +50,14 @@ def available(value):
     return {"value": value, "state": "AVAILABLE", "reason_code": None}
 
 
-def weather(low=0.0, mid=0.0, high=95.0, total=95.0, vis=31.0, precip=0.0):
-    """The ticket's measured cells by default (cirrus 95 %, low cloud 0 %)."""
+def weather(low=0.0, mid=0.0, high=95.0, total=95.0, vis=31.0, precip=0.0,
+            rh925=70.0, rh850=60.0):
+    """The ticket's measured cells by default (cirrus 95 %, low cloud 0 %).
+
+    `rh925`/`rh850` exist for the cloud-deck contracts (tw-020-P03 /
+    tw-023-P03), whose RH gates must PASS so the low-cloud demand is the only
+    clause under test.
+    """
     return {
         "temperature_2m": available(21.0),
         "dew_point_2m": available(16.0),
@@ -65,8 +71,8 @@ def weather(low=0.0, mid=0.0, high=95.0, total=95.0, vis=31.0, precip=0.0):
         "visibility": available(vis),
         "precipitation": available(precip),
         "precipitation_probability": available(0.0),
-        "relative_humidity_925hpa": available(70.0),
-        "relative_humidity_850hpa": available(60.0),
+        "relative_humidity_925hpa": available(rh925),
+        "relative_humidity_850hpa": available(rh850),
         "wind_speed_850hpa": available(3.0),
         "aod_550nm": available(0.17),
     }
@@ -165,6 +171,56 @@ class BandPredicateTests(unittest.TestCase):
             self._conditions("cloud_cover_low", "lte", 30), {"C1": "FAIL"},
             values, "blue_hour_city"))
 
+    def test_band_is_keyed_on_the_clauses_own_operator(self):
+        # `cloud_cover_low >= 60` is a DECK demand (tw-020-P03 / tw-023-P03):
+        # 0 % low cloud is the OPPOSITE of a near miss, so no band exists and
+        # the FAIL stands.
+        self.assertIsNone(eb.marginal_band_for(
+            "blue_hour_city", "cloud_cover_low", "gte", 60))
+        self.assertEqual(eb.marginal_condition_ids(
+            self._conditions("cloud_cover_low", "gte", 60), {"C1": "FAIL"},
+            {"cloud_cover_low": available(0.0)}, "blue_hour_city"), set())
+        # 80 % is inside the `lte 50` band numerically, but the clause demands
+        # MORE cloud, so it is not banded either.
+        self.assertEqual(eb.marginal_condition_ids(
+            self._conditions("cloud_cover_low", "gte", 60), {"C1": "FAIL"},
+            {"cloud_cover_low": available(80.0)}, "blue_hour_city"), set())
+
+    def test_band_is_keyed_on_the_clauses_own_threshold(self):
+        # tw-001-P04 pins its own `lte 40`; the band is declared for `lte 30`
+        # only, so 35 % is a PASS there and is never re-graded as marginal.
+        self.assertIsNone(eb.marginal_band_for(
+            "city_night", "cloud_cover_low", "lte", 40))
+        # A real FAIL of the `lte 40` clause (45 %) is not rescued by the
+        # template's 31-50 band either: the hour stays UNFAVORABLE.
+        marginal = eb.marginal_condition_ids(
+            self._conditions("cloud_cover_low", "lte", 40), {"C1": "FAIL"},
+            {"cloud_cover_low": available(45.0)}, "city_night")
+        self.assertEqual(marginal, set())
+        status, _, _ = eb.hour_status({"C1": "REQUIRED"}, {"C1": "FAIL"},
+                                      marginal=marginal)
+        self.assertEqual(status, "UNFAVORABLE")
+
+    def test_a_declared_band_contradicting_its_own_clause_is_ignored(self):
+        condition = {"id": "C1", "metric": "cloud_cover_low",
+                     "operator": "gte", "threshold": 60, "role": "REQUIRED",
+                     "marginal_band": {"operator": "lte", "limit": 50}}
+        self.assertIsNone(eb.marginal_band_for(
+            "blue_hour_city", "cloud_cover_low", "gte", 60, condition))
+        self.assertEqual(eb.marginal_condition_ids(
+            [condition], {"C1": "FAIL"},
+            {"cloud_cover_low": available(0.0)}, "blue_hour_city"), set())
+
+    def test_visibility_band_needs_the_clauses_own_threshold(self):
+        self.assertIsNone(eb.marginal_band_for(
+            "city_night", "visibility", "gte", 12))
+        self.assertEqual(
+            eb.marginal_band_for("city_night", "visibility", "gte", 10),
+            {"operator": "gte", "limit": 6.0})
+        self.assertEqual(eb.marginal_condition_ids(
+            self._conditions("visibility", "gte", 12), {"C1": "FAIL"},
+            {"visibility": available(9.0)}, "city_night"), set())
+
     def test_genres_without_a_declared_band_never_degrade(self):
         values = {"cloud_cover_total": available(40.0)}
         self.assertEqual(eb.marginal_condition_ids(
@@ -211,6 +267,21 @@ class RegateTests(unittest.TestCase):
         lows = [c for c in out if c["metric"] == "cloud_cover_low"]
         self.assertEqual(len(lows), 1)
         self.assertEqual(lows[0]["threshold"], 60)
+        # ...and it is left COMPLETELY untouched: same operator, same role,
+        # no CL-PHYS-05 tag, and therefore no marginal band.
+        self.assertEqual(lows[0]["operator"], "gte")
+        self.assertEqual(lows[0]["role"], "REQUIRED")
+        self.assertNotIn("cl_phys_05", lows[0])
+        # The deck contract's verdict at 0 % low cloud is still UNFAVORABLE:
+        # the hour keeps gating, it is not demoted to ○ 可拍.
+        marginal = eb.marginal_condition_ids(
+            out, {"C1": "FAIL"}, {"cloud_cover_low": available(0.0)},
+            "blue_hour_city")
+        self.assertEqual(marginal, set())
+        status, fails, _ = eb.hour_status({"C1": "REQUIRED"}, {"C1": "FAIL"},
+                                          marginal=marginal)
+        self.assertEqual(status, "UNFAVORABLE")
+        self.assertEqual(fails, ["C1"])
 
     def test_other_genres_are_untouched(self):
         conditions = [{"id": "C1", "metric": "cloud_cover_total",
@@ -253,9 +324,15 @@ class TaipeiOneOhOneCityNightTests(unittest.TestCase):
         self.assertEqual(d["state"], "GUIDANCE_SATISFIED", d["hour_counts"])
         self.assertTrue(d["good_hours"])
         self.assertEqual(sorted(d["marginal_hours"]), sorted(d["good_hours"]))
-        # ○ 可拍, never ✓ 推薦: the QUALITY tier ceiling moved.
-        tiers = {h["tier_v2"] for h in d.get("good_hours_v2") or []}
+        # ○ 可拍, never ✓ 推薦: the QUALITY tier ceiling moved. Assert the
+        # tier rows EXIST first — over an empty list `assertNotIn` would pass
+        # vacuously and grade a broken export as a capped window.
+        self.assertTrue(d.get("good_hours_v2"),
+                        f"no tier rows to inspect: {d['hour_counts']}")
+        tiers = {h["tier_v2"] for h in d["good_hours_v2"]}
+        self.assertTrue(tiers, tiers)
         self.assertNotIn("recommend", tiers, tiers)
+        self.assertIn("good", tiers, tiers)
 
     def test_low_cloud_60_is_unfavorable(self):
         opp = opportunity(run_place("tw-179", weather(low=60.0, total=60.0,
@@ -310,6 +387,99 @@ class BlueHourCityTests(unittest.TestCase):
         d = day(opp, "2026-11-28")
         self.assertEqual(d["state"], "UNFAVORABLE")
         self.assertEqual(d["good_hours"], [])
+
+
+class CloudDeckContractTests(unittest.TestCase):
+    """CL-PHYS-05 review fix: a spot that wants a DECK keeps its deck.
+
+    tw-020-P03 (金龍山盆地低雲琉璃光) and tw-023-P03 are cloud-deck subjects
+    filed under blue_hour_city; both carry REQUIRED `cloud_cover_low >= 60`.
+    They are NOT ground-urban clears — the low cloud IS the subject — so the
+    contract's own clause is the only thing that judges them. Keying the
+    marginal band on (genre, metric) alone graded a 0 % sky through the `lte
+    50` band and published ○ 可拍 at a spot that wanted fog on the valley.
+    """
+
+    PLACES = (("tw-020", "tw-020-P03"), ("tw-023", "tw-023-P03"))
+
+    @staticmethod
+    def _deck(low):
+        # RH gates PASS so the low-cloud demand is the only live clause.
+        return weather(low=low, mid=low, total=low, vis=31.0,
+                       rh925=92.0, rh850=80.0)
+
+    def test_cloudless_sky_at_a_cloud_deck_spot_is_unfavorable(self):
+        for place, oid in self.PLACES:
+            d = day(opportunity(run_place(place, self._deck(0.0)), oid),
+                    "2026-11-28")
+            self.assertEqual(d["state"], "UNFAVORABLE",
+                             f"{oid} at low 0 %: {d['hour_counts']}")
+            self.assertEqual(d["good_hours"], [], oid)
+            self.assertEqual(d["marginal_hours"], [], oid)
+
+    def test_the_deck_contract_keeps_its_own_low_cloud_gte_60(self):
+        for place, oid in self.PLACES:
+            d = day(opportunity(run_place(place, self._deck(0.0)), oid),
+                    "2026-11-28")
+            lows = [c for c in d["conditions"]
+                    if c["metric"] == "cloud_cover_low"]
+            self.assertEqual(len(lows), 1, f"{oid} low clauses: {lows}")
+            self.assertEqual(lows[0]["role"], "REQUIRED", oid)
+            self.assertEqual(lows[0]["day_verdict"], "FAIL", oid)
+
+    def test_the_deck_case_still_works(self):
+        for place, oid in self.PLACES:
+            d = day(opportunity(run_place(place, self._deck(80.0)), oid),
+                    "2026-11-28")
+            self.assertEqual(d["state"], "GUIDANCE_SATISFIED",
+                             f"{oid} at low 80 %: {d['hour_counts']}")
+            self.assertIn("17:25", d["good_hours"], oid)
+            self.assertEqual(d["marginal_hours"], [], oid)
+
+
+class PerSpotLowCloudOverrideTests(unittest.TestCase):
+    """DEFECT 3, pinned: 35 % low cloud is deliberately not one verdict.
+
+    tw-001-P04 carries its own REQUIRED `cloud_cover_low <= 40` (and
+    visibility >= 10). That is a deliberate per-spot override, not an
+    oversight: the 31-50 % marginal band is declared for `lte 30` only, so the
+    35 % hour PASSES there (recommendable) while the same 35 % is a marginal
+    ○ hour at tw-179-P01, which runs the template's `lte 30`. Both verdicts
+    are pinned here so neither can drift silently.
+    """
+
+    def test_tw_001_p04_lte_40_passes_at_35_percent(self):
+        d = day(opportunity(
+            run_place("tw-001", weather(low=35.0, total=0.0, vis=31.0)),
+            "tw-001-P04"), "2026-11-28")
+        self.assertTrue(d["good_hours"], d["hour_counts"])
+        self.assertEqual(d["state"], "GUIDANCE_SATISFIED", d["hour_counts"])
+        self.assertEqual(d["marginal_hours"], [])
+        lows = [c for c in d["conditions"] if c["metric"] == "cloud_cover_low"]
+        self.assertEqual(len(lows), 1, lows)
+        self.assertEqual(lows[0]["day_verdict"], "PASS")
+        self.assertTrue(d.get("good_hours_v2"), "no tier rows to inspect")
+        tiers = {h["tier_v2"] for h in d["good_hours_v2"]}
+        self.assertIn("recommend", tiers, tiers)
+
+    def test_tw_179_lte_30_bands_the_same_35_percent(self):
+        d = day(opportunity(
+            run_place("tw-179", weather(low=35.0, total=0.0, vis=31.0)),
+            "tw-179-P01"), "2026-11-28")
+        self.assertEqual(d["state"], "GUIDANCE_SATISFIED", d["hour_counts"])
+        self.assertTrue(d["marginal_hours"], d["hour_counts"])
+        self.assertEqual(sorted(d["marginal_hours"]), sorted(d["good_hours"]))
+        lows = [c for c in d["conditions"] if c["metric"] == "cloud_cover_low"]
+        self.assertEqual(lows[0]["day_verdict"], "FAIL")
+
+    def test_tw_001_p04_does_not_band_a_real_lte_40_failure(self):
+        # 45 % fails tw-001-P04's own ≤40 clause and is NOT rescued by the
+        # 31-50 band written for the template's ≤30 clause.
+        d = day(opportunity(
+            run_place("tw-001", weather(low=45.0, total=0.0, vis=31.0)),
+            "tw-001-P04"), "2026-11-28")
+        self.assertEqual(d["state"], "UNFAVORABLE", d["hour_counts"])
+        self.assertEqual(d["marginal_hours"], [])
 
 
 class TemplateSweepTests(unittest.TestCase):

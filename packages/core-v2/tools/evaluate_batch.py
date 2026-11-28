@@ -2169,32 +2169,63 @@ GROUND_URBAN_LOW_CLOUD_MARGINAL_MAX = 50.0  # 31–50 % is ○ 可拍, not 不�
 GROUND_URBAN_MID_CLOUD_ADVISORY_MAX = 60.0  # advisory note only, never a veto
 GROUND_URBAN_VISIBILITY_MARGINAL_MIN = 6.0  # 6–9.9 km is ○ 可拍, not 不宜
 
-# Declared marginal bands, keyed by (genre, metric). This is the ONE table the
-# evaluator reads; a template may declare the same band per condition under
-# "marginal_band" for future contract imports, but a pinned contract that
-# predates the declaration still gets the genre default here.
+# Declared marginal bands, keyed by (genre, metric, operator, threshold).
+#
+# The key carries the clause's OWN semantics, not just its metric. A band is
+# a statement about ONE requirement — "low cloud must be <= 30 %, and 31–50 %
+# is a near miss" — so it may only ever be applied to that requirement:
+#   * a clause demanding MORE cloud (`cloud_cover_low gte 60`, a cloud deck)
+#     has no band: 0 % low cloud is the opposite of a near miss, not a miss;
+#   * an `lte` clause with a different threshold (tw-001-P04 pins its own
+#     `cloud_cover_low lte 40`) has no band either: it is a per-spot override
+#     whose pass/fail line is the contract's, and the evaluator must not
+#     silently grade it against the template's 30 %.
+# Keying on (genre, metric) alone graded both of those through the `lte 50`
+# band and published a cloudless sky at a cloud-deck spot as ○ 可拍.
 MARGINAL_BANDS = {
-    ("city_night", GROUND_URBAN_LOW_CLOUD_METRIC):
+    ("city_night", GROUND_URBAN_LOW_CLOUD_METRIC, "lte", 30.0):
         {"operator": "lte", "limit": GROUND_URBAN_LOW_CLOUD_MARGINAL_MAX},
-    ("city_night", "visibility"):
+    ("city_night", "visibility", "gte", 10.0):
         {"operator": "gte", "limit": GROUND_URBAN_VISIBILITY_MARGINAL_MIN},
-    ("blue_hour_city", GROUND_URBAN_LOW_CLOUD_METRIC):
+    ("blue_hour_city", GROUND_URBAN_LOW_CLOUD_METRIC, "lte", 30.0):
         {"operator": "lte", "limit": GROUND_URBAN_LOW_CLOUD_MARGINAL_MAX},
 }
 
 
-def marginal_band_for(genre, metric, condition=None):
-    """The declared marginal band for one (genre, metric), or None.
+def _band_number(value):
+    """A comparable float for a threshold/limit, or None when not numeric."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return float(value)
 
-    A condition-level `marginal_band` declaration wins over the genre table
-    (it is what a future contract import carries); the genre table is the
-    bridge for pinned contracts written before the declaration existed.
+
+def marginal_band_for(genre, metric, operator, threshold, condition=None):
+    """The declared marginal band for ONE clause, or None.
+
+    The clause must match the band's semantics exactly — (genre, metric,
+    operator, threshold) — otherwise there is no band and the clause keeps its
+    own verdict. A condition-level `marginal_band` declaration wins over the
+    genre table (it is what a future contract import carries) but is likewise
+    only honoured when its operator agrees with the clause it sits on; a
+    declaration that contradicts its own clause (e.g. an `lte` band on a `gte`
+    requirement) is ignored rather than applied, so no band can ever land on a
+    clause it was not written for.
     """
     declared = (condition or {}).get("marginal_band")
-    if isinstance(declared, dict) and isinstance(declared.get("limit"),
-                                                 (int, float)):
-        return declared
-    return MARGINAL_BANDS.get((genre, metric))
+    if (isinstance(declared, dict)
+            and _band_number(declared.get("limit")) is not None):
+        declared_operator = declared.get("operator")
+        declared_threshold = declared.get("threshold")
+        operator_matches = (declared_operator is None
+                            or declared_operator == operator)
+        threshold_matches = (
+            declared_threshold is None
+            or _band_number(declared_threshold) == _band_number(threshold))
+        return declared if operator_matches and threshold_matches else None
+    key_threshold = _band_number(threshold)
+    if key_threshold is None:
+        return None
+    return MARGINAL_BANDS.get((genre, metric, operator, key_threshold))
 
 
 def _ground_urban_condition(cond_id, metric, operator, threshold, role, notes):
@@ -2227,6 +2258,9 @@ def regate_ground_urban_cloud(conditions, contract):
         contract already carries a low-cloud clause of its own (a contract
         that deliberately wants a deck, e.g. the cloud-sea copies filed under
         blue_hour_city, must never be handed a contradictory `<= 30`);
+        that clause is then judged by ITSELF — no marginal band, no demotion —
+        because the band table is keyed on (genre, metric, operator,
+        threshold) and holds nothing for a `cloud_cover_low gte 60` demand;
       * a QUALITY cloud_cover_mid <= 60 advisory joins when no mid-cloud
         clause exists: mid cloud is a scoring weight / advisory note.
 
@@ -2285,6 +2319,12 @@ def marginal_condition_ids(conditions, verdicts, values, genre):
     A near miss is not a failure. Returned ids stay in `verdicts` as FAIL (the
     clause really did not pass) but hour_status() is told not to gate on them;
     the caller then publishes the hour as ○ 可拍.
+
+    The band is looked up by the clause's OWN (genre, metric, operator,
+    threshold): a clause that demands MORE cloud, or an `lte` clause with a
+    threshold other than the one the band was declared for, has no band and
+    keeps its verdict. A contract's own low-cloud clause is therefore never
+    re-graded by a band written for the template's `lte 30` clause.
     """
     inside = set()
     for condition in conditions:
@@ -2293,7 +2333,9 @@ def marginal_condition_ids(conditions, verdicts, values, genre):
         cid = condition.get("id")
         if verdicts.get(cid) != "FAIL":
             continue
-        band = marginal_band_for(genre, condition.get("metric"), condition)
+        operator = condition.get("operator")
+        band = marginal_band_for(genre, condition.get("metric"), operator,
+                                 condition.get("threshold"), condition)
         if not band:
             continue
         value = _cell_value(values, condition.get("metric"))
@@ -2302,9 +2344,9 @@ def marginal_condition_ids(conditions, verdicts, values, genre):
         limit = band.get("limit")
         if not isinstance(limit, (int, float)) or isinstance(limit, bool):
             continue
-        operator = band.get("operator") or condition.get("operator")
-        if (operator == "lte" and value <= float(limit)) or \
-                (operator == "gte" and value >= float(limit)):
+        band_operator = band.get("operator") or operator
+        if (band_operator == "lte" and value <= float(limit)) or \
+                (band_operator == "gte" and value >= float(limit)):
             inside.add(cid)
     return inside
 
