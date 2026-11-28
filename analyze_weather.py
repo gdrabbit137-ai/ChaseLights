@@ -1,4 +1,5 @@
 import sys
+import os
 import json
 from datetime import datetime, timezone, timedelta
 from collections import defaultdict
@@ -12,8 +13,15 @@ from fetch_data import (
     fetch_weather_for_spot,
     fetch_noaa_kp,
     fetch_noaa_kp_series,
+    prefetch_weather_batches,
     I18N_MESSAGES,
     FACTOR_TEMPLATES,
+)
+
+# CL-DATA-124: a run that cannot refresh enough Places is not publishable.
+# Overridable for tests and for an owner-ordered one-off run.
+WEATHER_MIN_COVERAGE_FRACTION = float(
+    os.environ.get("WEATHER_MIN_COVERAGE_FRACTION", "0.95")
 )
 
 
@@ -545,19 +553,32 @@ def main():
     previous_summaries = _load_previous_spot_map(summary_name)
     previous_details = _load_previous_detail_shard_map(region)
 
+    # CL-DATA-124: one batched multi-location request per group of Places
+    # replaces the per-Place forecast call that 429'd the tail of every run.
+    batch_stats = prefetch_weather_batches(spots)
+    print(
+        f"🌐 {region}: {batch_stats['places']} place(s) prefetched in "
+        f"{batch_stats['requests']} batched request(s); {batch_stats['cached']} cached"
+    )
+
     summaries, details = [], []
-    stale_spot_ids, failed_spot_ids = [], []
+    fresh_spot_ids, stale_spot_ids, skipped_spot_ids = [], [], []
+    # Detail shards to (re)write this run. A place that fell back to its
+    # previous row is NOT in this list: see preserved_shard_names below.
+    shard_writes = []
+    preserved_shard_names = set()
     for n, spot in enumerate(spots, 1):
         print(f"[{n}/{len(spots)}] {spot['name_i18n'].get('zh-TW')} ...")
         summary, detail = analyze_spot(spot, kp_rows=kp_rows)
+        spot_id = spot.get("spot_id")
         if summary:
             summary["data_stale"] = False
             detail["data_stale"] = False
             summaries.append(summary)
-            details.append(detail)
+            shard_writes.append(detail)
+            fresh_spot_ids.append(spot_id)
             continue
 
-        spot_id = spot.get("spot_id")
         previous_summary = previous_summaries.get(spot_id)
         previous_detail = previous_details.get(spot_id)
         if previous_summary and previous_detail:
@@ -565,21 +586,46 @@ def main():
             summaries.append(
                 _mark_stale(_summary_spot_projection(previous_summary), "weather_fetch_failed")
             )
-            details.append(_mark_stale(previous_detail, "weather_fetch_failed"))
             stale_spot_ids.append(spot_id)
+            # CL-DATA-124: the previous detail shard is left BYTE-IDENTICAL.
+            # Rewriting it with this run's `updated_at` and yesterday's contents
+            # is exactly what let the sidecar's per-shard freshness check pass on
+            # day-old weather; the sidecar's freshness gate only works if a
+            # skipped place keeps its old stamp.
+            preserved_shard_names.add(f"{spot_id}.json")
         else:
-            failed_spot_ids.append(spot_id)
+            print(
+                f"  ⚠ no weather for {spot_id} and no previous shard to fall back to; "
+                "leaving it out of this run"
+            )
+            skipped_spot_ids.append(spot_id)
 
-    if failed_spot_ids:
-        raise RuntimeError(
-            "Refusing to publish incomplete weather catalog; no fallback for active Places: "
-            + ", ".join(failed_spot_ids)
+    total = len(spots)
+    covered = len(summaries)
+    coverage = covered / total if total else 0.0
+    print(
+        f"📊 {region}: coverage {covered}/{total} ({coverage:.1%}) — "
+        f"fresh={len(fresh_spot_ids)} stale_fallback={len(stale_spot_ids)} "
+        f"skipped={len(skipped_spot_ids)}"
+    )
+    if coverage < WEATHER_MIN_COVERAGE_FRACTION:
+        # Fail closed, but name every place so the next run is diagnosable.
+        missing = sorted(set(skipped_spot_ids) | set(stale_spot_ids))
+        raise SystemExit(
+            f"ERROR WEATHER_COVERAGE_FLOOR: {region} covered {covered}/{total} "
+            f"({coverage:.1%}) < floor {WEATHER_MIN_COVERAGE_FRACTION:.0%}; "
+            f"missing place ids: {', '.join(missing)}"
         )
-    if len(summaries) != len(spots) or len(details) != len(spots):
+    if len(fresh_spot_ids) + len(stale_spot_ids) != len(summaries) or (
+        len(fresh_spot_ids) + len(stale_spot_ids) + len(skipped_spot_ids) != total
+    ):
         raise RuntimeError(
-            f"Weather catalog completeness regression: active={len(spots)} "
-            f"summary={len(summaries)} details={len(details)}"
+            f"Weather catalog completeness regression: active={total} "
+            f"summary={len(summaries)} fresh={len(fresh_spot_ids)} "
+            f"stale={len(stale_spot_ids)} skipped={len(skipped_spot_ids)}"
         )
+    if stale_spot_ids:
+        print(f"⚠ stale Place ids ({len(stale_spot_ids)}): {', '.join(sorted(stale_spot_ids))}")
 
     base_meta = {
         "schema_version": 10,
@@ -600,12 +646,14 @@ def main():
         json.dump(summary_data, f, ensure_ascii=False, separators=(",", ":"))
 
     # B45: per-Place 96H detail shards are the only persisted detail artifact.
-    # They also provide the previous committed detail row used by transient-
-    # failure fallback, so no oversized regional detail payload is required.
+    # CL-DATA-124: only rows fetched by THIS run are rewritten; a stale fallback
+    # keeps the shard already on disk (and its original `updated_at`), which is
+    # what the now-sidecar's per-shard freshness check reads.
     shard_dir = Path("weather_details") / region
     shard_dir.mkdir(parents=True, exist_ok=True)
-    expected_shard_names = set()
-    for detail in details:
+    expected_shard_names = set(preserved_shard_names)
+    written = 0
+    for detail in shard_writes:
         spot_id = detail.get("spot_id")
         if not spot_id:
             raise RuntimeError("Cannot publish weather detail shard without spot_id")
@@ -619,6 +667,13 @@ def main():
         }
         with (shard_dir / shard_name).open("w", encoding="utf-8") as f:
             json.dump(shard_payload, f, ensure_ascii=False, separators=(",", ":"))
+        written += 1
+
+    # A Place with no data and no previous shard still owns its old file: never
+    # delete a shard we merely failed to refresh this run.
+    for spot_id in skipped_spot_ids:
+        if spot_id:
+            expected_shard_names.add(f"{spot_id}.json")
 
     # Remove shards for Places that have been retired from the active catalog.
     for existing in shard_dir.glob("*.json"):
@@ -626,7 +681,10 @@ def main():
             existing.unlink()
 
     print(f"✅ {summary_name}: {len(summaries)} spots")
-    print(f"✅ {shard_dir.as_posix()}/: {len(expected_shard_names)} place detail shards")
+    print(
+        f"✅ {shard_dir.as_posix()}/: {written} place detail shard(s) rewritten, "
+        f"{len(preserved_shard_names)} left untouched (stale fallback)"
+    )
 
 
 if __name__ == "__main__":

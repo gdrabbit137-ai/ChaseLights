@@ -1,4 +1,5 @@
 import json
+import random
 import urllib.request
 import urllib.error
 import time
@@ -192,6 +193,30 @@ _SHINHOTAKA_ACCESS_CACHE = None
 _YAHIKO_ACCESS_CACHE = None
 _JOHNSTON_RIDGE_ACCESS_CACHE = None
 _DENALI_ACCESS_CACHE = None
+_LAST_WEATHER_REQUEST_AT = [0.0]
+
+# CL-DATA-124: Open-Meteo rate limits (HTTP 429) used to abort a whole refresh
+# run. The old path issued one sequential request per Place (~219 per region),
+# which trips the provider's per-minute allowance on the last places of the
+# run; the region then exited 1 and no shard was refreshed for hours.
+# Three defences, in this order:
+#   1. BATCH — the forecast API accepts comma-separated latitude/longitude
+#      (and elevation) lists and answers with one object per coordinate, in
+#      request order, so N places cost ceil(N / WEATHER_BATCH_SIZE) requests;
+#   2. RETRY — 429/5xx are retried with jittered backoff, honouring
+#      Retry-After when the provider sends one;
+#   3. PACE  — a token bucket keeps sustained request rate near 1 req/s so a
+#      batch failure cannot cascade into a burst.
+# Transport and clock are module-level hooks so tests can drive them offline.
+_HTTP_OPEN = urllib.request.urlopen
+_SLEEP = time.sleep
+WEATHER_BATCH_SIZE = int(os.environ.get("WEATHER_BATCH_SIZE", "25"))
+# Sustained request rate. 0 disables pacing (tests only).
+WEATHER_REQUESTS_PER_SECOND = float(os.environ.get("WEATHER_REQUESTS_PER_SECOND", "1.0"))
+WEATHER_RETRY_BACKOFF_S = (6.0, 12.0, 24.0)
+# A place may keep its previous shard, but a run whose fresh coverage drops
+# below this fraction of active Places is not publishable. Documented floor.
+WEATHER_MIN_COVERAGE_FRACTION = 0.95
 
 
 def _fetch_shinhotaka_access_provider():
@@ -254,23 +279,72 @@ def _fetch_yahiko_access_provider():
     return _YAHIKO_ACCESS_CACHE
 
 
+def _pace_weather_request():
+    """Token bucket: keep sustained provider request rate near 1 req/s."""
+    rate = float(WEATHER_REQUESTS_PER_SECOND or 0.0)
+    if rate <= 0:
+        return
+    interval = 1.0 / rate
+    wait = _LAST_WEATHER_REQUEST_AT[0] + interval - time.monotonic()
+    if wait > 0:
+        _SLEEP(wait)
+    _LAST_WEATHER_REQUEST_AT[0] = time.monotonic()
+
+
+def _retryable_status(code):
+    """429 and 5xx are transient; other 4xx are a bad request and are not retried."""
+    return code == 429 or code >= 500
+
+
+def _retry_after_seconds(exc, fallback):
+    """Honour Retry-After when the provider sends one (seconds, capped at 120 s)."""
+    headers = getattr(exc, "headers", None)
+    if headers is None:
+        return fallback
+    try:
+        value = headers.get("Retry-After")
+    except (AttributeError, TypeError):
+        return fallback
+    if value is None:
+        return fallback
+    try:
+        return max(0.0, min(float(value), 120.0))
+    except (TypeError, ValueError):
+        return fallback
+
+
+def _retry_delay(attempt, exc):
+    schedule = WEATHER_RETRY_BACKOFF_S or (6.0, 12.0, 24.0)
+    base = schedule[min(attempt, len(schedule) - 1)]
+    if _retry_after_seconds(exc, 0.0) > 0:
+        return _retry_after_seconds(exc, base)
+    # Jitter spreads a burst of parallel-ish retries that failed together.
+    return base + random.uniform(0.0, min(base * 0.25, 1.5))
+
+
 def _request_json(url, timeout=12, attempts=3):
-    """Fetch JSON with bounded retries for transient network/TLS failures."""
+    """Fetch JSON with paced requests and bounded retry/backoff.
+
+    CL-DATA-124: 429 (rate limited) and 5xx are retried with 6/12/24 s backoff
+    plus jitter, honouring Retry-After; other 4xx still raise immediately
+    because retrying a bad request only hides it.
+    """
     req = urllib.request.Request(url, headers={"User-Agent": "ChaseLights/2.0 (+weather photography)"})
     last_error = None
-    for attempt in range(max(1, int(attempts))):
+    total = max(1, int(attempts))
+    for attempt in range(total):
+        _pace_weather_request()
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as response:
+            with _HTTP_OPEN(req, timeout=timeout) as response:
                 return json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
-            # Retrying client errors only wastes time and can hide a bad request.
-            if 400 <= int(getattr(exc, "code", 0) or 0) < 500:
+            if not _retryable_status(int(getattr(exc, "code", 0) or 0)):
                 raise
             last_error = exc
         except (urllib.error.URLError, TimeoutError) as exc:
             last_error = exc
-        if attempt + 1 < max(1, int(attempts)):
-            time.sleep(1.25 * (attempt + 1))
+        if attempt + 1 < total:
+            _SLEEP(_retry_delay(attempt, last_error))
     if last_error is not None:
         raise last_error
     raise RuntimeError("weather request failed without an exception")
@@ -1712,6 +1786,152 @@ def _fetch_weather_response(spot):
     raw = _request_json(_build_open_meteo_url(spot))
     _WEATHER_RESPONSE_CACHE[key] = raw
     return raw
+
+
+# --- CL-DATA-124 batched forecast fetch ------------------------------------
+# Open-Meteo answers a multi-coordinate request with a JSON ARRAY whose entries
+# follow the order of the requested latitude/longitude lists (documented
+# provider contract; coordinates are model grid cells, so the echoed
+# latitude/longitude is snapped and cannot be used as a lookup key). The
+# splitter therefore maps by index, and refuses a chunk whose shape does not
+# match, or whose echoed coordinate is implausibly far from the requested one —
+# a mismatch must drop the place, never hand its payload to a neighbour.
+
+# One model grid step is ~0.25°, so a correct echo can differ from the request
+# by up to ~0.14°. Anything past this is not the coordinate we asked for.
+BATCH_COORDINATE_TOLERANCE_DEG = 0.5
+
+_HOURLY_VARIABLES = (
+    "temperature_2m,dew_point_2m,relative_humidity_2m,cloud_cover_low,"
+    "cloud_cover_mid,cloud_cover_high,wind_speed_10m,visibility,weather_code,"
+    "precipitation,precipitation_probability,snowfall,snow_depth,"
+    "direct_normal_irradiance,is_day"
+)
+
+
+def _weather_cache_key(spot):
+    return (
+        round(float(spot.get("lat")), 6),
+        round(float(spot.get("lon")), 6),
+        spot.get("elevation"),
+    )
+
+
+def _weather_request_signature(spot):
+    """Places may share one batched request only when every provider parameter matches.
+
+    The single-Place URL only varies by coordinates and elevation, and elevation
+    is itself a comma-separated list on the batch endpoint, so the signature is
+    whether the Place carries an explicit elevation at all (mixed requests would
+    silently fall back to the model's elevation for some places).
+    """
+    return (OPEN_METEO_WEATHER_MODEL, FORECAST_HOURS, spot.get("elevation") is not None)
+
+
+def build_batched_forecast_url(spots):
+    """Build one forecast URL for N Places (same parameter set)."""
+    if not spots:
+        raise ValueError("batched forecast request needs at least one spot")
+    latitudes = ",".join(f"{float(s['lat']):.6f}" for s in spots)
+    longitudes = ",".join(f"{float(s['lon']):.6f}" for s in spots)
+    params = [
+        f"latitude={latitudes}",
+        f"longitude={longitudes}",
+        f"hourly={_HOURLY_VARIABLES}",
+        "daily=sunrise,sunset",
+        "past_hours=24",
+        f"forecast_hours={FORECAST_HOURS}",
+        "timezone=auto",
+        "timeformat=unixtime",
+        "wind_speed_unit=ms",
+        f"models={OPEN_METEO_WEATHER_MODEL}",
+    ]
+    if all(s.get("elevation") is not None for s in spots):
+        params.append("elevation=" + ",".join(f"{float(s['elevation']):.1f}" for s in spots))
+    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params)
+
+
+def _split_batched_forecast_response(spots, payload):
+    """Map a multi-location response back to {cache_key: payload}.
+
+    Places that cannot be mapped are simply absent from the result: the caller
+    reports them as missing and the run's coverage policy decides.
+    """
+    if isinstance(payload, dict):
+        rows = [payload]
+    elif isinstance(payload, list):
+        rows = list(payload)
+    else:
+        raise ValueError(f"unexpected batched forecast payload type {type(payload).__name__}")
+    if len(rows) != len(spots):
+        raise ValueError(
+            f"batched forecast returned {len(rows)} location(s) for {len(spots)} requested"
+        )
+    mapped = {}
+    for spot, row in zip(spots, rows):
+        if not isinstance(row, dict) or not isinstance(row.get("hourly"), dict):
+            continue
+        echoed_lat = row.get("latitude")
+        echoed_lon = row.get("longitude")
+        if echoed_lat is not None and echoed_lon is not None:
+            drift = max(
+                abs(float(echoed_lat) - float(spot["lat"])),
+                abs(float(echoed_lon) - float(spot["lon"])),
+            )
+            if drift > BATCH_COORDINATE_TOLERANCE_DEG:
+                # Refuse to attribute another location's weather to this Place.
+                print(
+                    f"  ↳ batch response for {spot.get('spot_id')} is {drift:.2f}° away "
+                    "from the requested coordinate; skipping it"
+                )
+                continue
+        mapped[_weather_cache_key(spot)] = row
+    return mapped
+
+
+def prefetch_weather_batches(spots, chunk_size=None, log=print):
+    """Warm _WEATHER_RESPONSE_CACHE with batched multi-location forecast calls.
+
+    Returns a stats dict: places, requests, cached, chunks, failed_spot_ids.
+    A failed chunk is NOT fatal — the affected Places are reported and the
+    per-Place path in fetch_weather_for_spot still gets its own chance.
+    """
+    size = max(1, int(chunk_size or WEATHER_BATCH_SIZE or 1))
+    pending = [s for s in spots if s.get("lat") is not None and s.get("lon") is not None]
+    stats = {"places": len(pending), "requests": 0, "cached": 0, "chunks": 0, "failed_spot_ids": []}
+    groups = {}
+    for spot in pending:
+        groups.setdefault(_weather_request_signature(spot), []).append(spot)
+    for signature in sorted(groups, key=repr):
+        group = groups[signature]
+        for start in range(0, len(group), size):
+            chunk = group[start:start + size]
+            todo = [s for s in chunk if _weather_cache_key(s) not in _WEATHER_RESPONSE_CACHE]
+            if not todo:
+                continue
+            stats["requests"] += 1
+            try:
+                payload = _request_json(build_batched_forecast_url(todo))
+                mapped = _split_batched_forecast_response(todo, payload)
+            except Exception as exc:
+                log(f"  ↳ batched weather request failed for {len(todo)} place(s): {exc}")
+                stats["failed_spot_ids"].extend(s.get("spot_id") for s in todo)
+                continue
+            stats["chunks"] += 1
+            missing = []
+            for spot in todo:
+                row = mapped.get(_weather_cache_key(spot))
+                if row is None:
+                    missing.append(spot.get("spot_id"))
+                    continue
+                _WEATHER_RESPONSE_CACHE[_weather_cache_key(spot)] = row
+                stats["cached"] += 1
+            stats["failed_spot_ids"].extend(missing)
+            log(
+                f"  ↳ batch {stats['chunks']}: {len(todo) - len(missing)}/{len(todo)} place(s) "
+                f"({stats['requests']} request(s), {stats['cached']} cached)"
+            )
+    return stats
 
 
 
