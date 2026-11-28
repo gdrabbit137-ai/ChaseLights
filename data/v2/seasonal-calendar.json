@@ -1874,6 +1874,46 @@
           }
         }
       ]
+    },
+    {
+      "plant_id": "new_year_fireworks",
+      "spots": [
+        "tw-002-P03"
+      ],
+      "name_i18n": {
+        "zh-TW": "台北101跨年煙火",
+        "en": "Taipei 101 New Year fireworks",
+        "ja": "台北101カウントダウン花火"
+      },
+      "typical_window": {
+        "start": "12-31",
+        "end": "01-01"
+      },
+      "sources": [
+        {
+          "url": "https://www.taipei-101.com.tw/en/explore/fireshow",
+          "kind": "official",
+          "note_i18n": {
+            "zh-TW": "TAIPEI 101 官方跨年煙火頁（每年 12/31 舉行）",
+            "en": "TAIPEI 101 official New Year fireworks page (held every 12/31)",
+            "ja": "TAIPEI 101 公式の年越し花火ページ（毎年12/31開催）"
+          }
+        },
+        {
+          "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_a15010000h_081802",
+          "kind": "official",
+          "note_i18n": {
+            "zh-TW": "交通部觀光署「臺北最HIGH新年城–跨年晚會」活動頁（每年 12/31 晚間至元旦凌晨，含台北101煙火）",
+            "en": "Taiwan Tourism Administration event page for the Taipei New Year's Eve party (every 12/31 evening into 01-01, with the Taipei 101 fireworks)",
+            "ja": "台湾観光署「台北カウントダウンパーティー」イベントページ（毎年12/31夜から元旦未明、台北101花火を含む）"
+          }
+        }
+      ],
+      "note_i18n": {
+        "zh-TW": "非植物窗：跨年煙火之年度活動窗，供 seasonal_state 使用（CL-DATA-123）。日期粒度：12-31 與 01-01（元旦凌晨之煙火落在 01-01）；當日小時另受 city_night 夜間窗約束。",
+        "en": "Not a plant window: the annual event window of the New Year fireworks, consumed by seasonal_state (CL-DATA-123). Date granularity: 12-31 and 01-01 (the post-midnight fireworks fall on 01-01); the hour itself is further constrained by the city_night window.",
+        "ja": "植物窓ではない：年越し花火の年度イベント窓で、seasonal_state が参照する（CL-DATA-123）。日付粒度は 12-31 と 01-01（年明け直後の花火は 01-01）。時間は city_night の夜間窓でさらに制約される。"
+      }
     }
   ]
 }
