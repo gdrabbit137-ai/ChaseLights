@@ -92,6 +92,11 @@ class ResearchIndexTests(unittest.TestCase):
             # is re-pinned to 405466719 (blob+sha256 identity per record
             # verified above), so the new holder joins the set.
             '405466719bbe11cf25bb4f2a50879913d51a0e94',
+            # CL-DATA-121 re-anchor: the canonical rename of five 夜景 records
+            # re-pinned those five records to the rename commit (blob+sha256
+            # identity per record verified above), so the rename holder joins
+            # the set.
+            '02cf853fb84e39227bdfc0d8f9028529a1c7e97f',
         }, {p['commit_sha'] for p in self.lock['canonical_records']})
         p01=next(p for p in self.lock['canonical_records'] if p['opportunity_id']=='tw-026-P01')
         # CL-DATA-72: tw-026-P01 canonical evolved past the 2026-11-02 owner
