@@ -42,7 +42,7 @@ test('CL-UI-112 source: legend title row carries the ⓘ slot, wired to the same
   assert.ok(MAP_JS.includes("'資料說明':'データ解説'"), 'ja phrase present');
   // stamp bump
   assert.match(WG_HTML, /assets\/weather-map\.js\?v=bclwg54/);
-  assert.match(WG_HTML, /assets\/weather-map\.css\?v=bclwg50/);
+  assert.match(WG_HTML, /assets\/weather-map\.css\?v=bclwg55/);
 });
 
 test('CL-UI-112 CSS: base hides the legend ⓘ (desktop zero change); mobile block shrinks the legend box', () => {
@@ -66,7 +66,10 @@ test('CL-UI-112 CSS: base hides the legend ⓘ (desktop zero change); mobile blo
     '↺ 模型範圍 leaves the map top-right');
   // desktop block untouched by the relocation
   const desktopBlock = MAP_CSS.slice(MAP_CSS.indexOf('@media (min-width:769px) and (min-height:769px){'));
-  assert.ok(!desktopBlock.includes('#reset-view'), 'desktop reset positioning unchanged');
+  // CL-UI-123 moved the desktop reset button clear of the sidebar (it sat
+  // underneath it and was unclickable at 1440) — assert the new position.
+  assert.match(desktopBlock, /#reset-view\{right:calc\(var\(--cl-sp-3\) \+ 292px\)\}/,
+    'desktop ↺ 重設視角 clears the 280px 景點列表 sidebar');
   assert.ok(!desktopBlock.includes('legend-info'), 'desktop legend carries no ⓘ');
 });
 

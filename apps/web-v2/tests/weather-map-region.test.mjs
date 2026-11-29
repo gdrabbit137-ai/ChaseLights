@@ -264,9 +264,12 @@ test('weather-map.js confines the camera per region (CL-WG-06)', () => {
   const resizeBlock = js.slice(js.indexOf("map.on('resize'"), js.indexOf("map.on('click'"));
   assert.ok(resizeBlock.includes('applyCameraLimits({preserveCamera:true})'),
     'viewport resize must re-apply camera limits (CL-WG-10: preserveCamera so the user view survives resize)');
-  // Reset returns to the region bbox.
-  assert.ok(js.includes('setViewBbox(regionBbox(),{animate:true,maxZoom:8})'),
-    'reset-view must target the region bbox');
+  // Reset runs the shared region-open camera routine (CL-UI-123), then
+  // re-applies the camera limits.
+  assert.ok(js.includes('applyRegionDefaultCamera({force:true,animate:true})'),
+    'reset-view must run the shared region camera routine (CL-UI-123 supersedes the raw region-bbox fit)');
+  assert.ok(!js.includes('setViewBbox(regionBbox(),{animate:true,maxZoom:8})'),
+    'reset-view must no longer duplicate a region-bbox fit with its own numbers');
 });
 
 test('the initial basemap camera fits the region bbox at first load (CL-WG-09)', () => {
@@ -292,19 +295,21 @@ test('the initial basemap camera fits the region bbox at first load (CL-WG-09)',
   assert.ok(!js.includes('location.hash'), 'no location.hash camera state (CL-WG-09)');
 });
 
-test('reset-view re-applies the camera limits after returning to the region bbox', () => {
+test('reset-view re-applies the camera limits after restoring the region view', () => {
   const js = require('node:fs').readFileSync(
     require('node:path').join(require('node:url').fileURLToPath(new URL('../../../assets/weather-map.js', import.meta.url))), 'utf8');
   const start = js.indexOf("$('reset-view').addEventListener('click'");
   assert.ok(start !== -1, 'reset-view handler must exist');
   const block = js.slice(start, js.indexOf('\n    });', start));
-  const setView = block.indexOf('setViewBbox(regionBbox(),{animate:true,maxZoom:8})');
+  const setView = block.indexOf('applyRegionDefaultCamera({force:true,animate:true})');
   const applyLimits = block.indexOf('applyCameraLimits()');
-  assert.ok(setView !== -1, 'reset-view must fit the region bbox');
+  assert.ok(setView !== -1, 'reset-view must run the shared region camera routine (CL-UI-123)');
   assert.ok(applyLimits !== -1,
     'reset-view must re-apply applyCameraLimits so the camera is re-confined to the region bbox');
-  assert.ok(setView < applyLimits,
-    'camera limits must be applied after the reset view is set');
+  // Limits are applied FIRST (duration 0) and the shared camera then animates;
+  // fitting after the animation started would snap the camera back.
+  assert.ok(applyLimits < setView,
+    'camera limits must be (re)applied before the animated region camera');
 });
 
 test('the single WeatherGrid page has no V2 experiment entry left', () => {

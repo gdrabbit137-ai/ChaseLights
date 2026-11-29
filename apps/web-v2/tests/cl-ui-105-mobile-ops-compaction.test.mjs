@@ -35,9 +35,9 @@ function grab(src, start, end) {
 // ---------------------------------------------------------------------------
 // 1. Source pins: CSS compaction + JS inspector collapse + stamps
 // ---------------------------------------------------------------------------
-test('CL-UI-105 source: cache-bust stamps bumped to bclwg50 in weather-map.html', () => {
+test('CL-UI-105 source: cache-bust stamps bumped to bclwg55 in weather-map.html', () => {
   assert.match(WG_HTML, /assets\/weather-map\.js\?v=bclwg54/);
-  assert.match(WG_HTML, /assets\/weather-map\.css\?v=bclwg50/);
+  assert.match(WG_HTML, /assets\/weather-map\.css\?v=bclwg55/);
 });
 
 test('CL-UI-105 CSS: 細帶＋滑桿合併一行；控制列 2 欄換行 grid（CL-I18N-12B）；inspector 預設收合（僅 ≤768）', () => {

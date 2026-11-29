@@ -800,6 +800,10 @@ body{padding:18px}
 @media (min-width:769px) and (min-height:769px){
   .wm-side{display:flex}
   .wm-sheet-btn{display:none}
+  /* CL-UI-123: the desktop 景點列表 sidebar (right:12px, 280px wide, z-index 8)
+     sat exactly on top of the ↺ 重設視角 button (right:50px, z-index 7), so the
+     button was unclickable at 1440 desktop. Park it just left of the panel. */
+  #reset-view{right:calc(var(--cl-sp-3) + 292px)}
   /* CL-UI-102 DESIGN-9/10：桌面 1280 零改動——收摺細帶與 bottom sheet 只存在於 ≤768 */
   .wm-tl-bar{display:none}
   .wm-sheet{display:none}

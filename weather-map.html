@@ -14,9 +14,9 @@
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png">
   <!-- CL-UI-109 (P2-3): maplibre CSS 本地化，移除 unpkg 第三方 CDN 依賴 -->
-  <link rel="stylesheet" href="./assets/vendor/maplibre-gl.css?v=bclwg50">
+  <link rel="stylesheet" href="./assets/vendor/maplibre-gl.css?v=bclwg55">
   <link rel="stylesheet" href="./assets/site-nav.css?v=clui117">
-  <link rel="stylesheet" href="./assets/weather-map.css?v=bclwg50">
+  <link rel="stylesheet" href="./assets/weather-map.css?v=bclwg55">
 </head>
 <body>
   <nav class="site-nav" aria-label="全站導覽">
@@ -65,7 +65,7 @@
         <div id="weather-basemap" aria-label="WeatherGrid cartographic basemap"></div>
         <canvas id="weather-canvas" width="1200" height="820" aria-label="WeatherGrid weather overlay"></canvas>
         <div id="basemap-status" class="basemap-status loading" data-i18n="wm_basemap_loading">底圖載入中…</div>
-        <button id="reset-view" class="map-reset-button" type="button" aria-label="回到目前資料來源範圍" data-i18n-aria="wm_reset_aria">↺ <span data-i18n="wm_reset_text">模型範圍</span></button>
+        <button id="reset-view" class="map-reset-button" type="button" aria-label="回到地區預設視角" data-i18n-aria="wm_reset_aria">↺ <span data-i18n="wm_reset_text">重設視角</span></button>
         <div id="legend" class="legend"></div>
         <div id="cursor-readout" class="cursor-readout" hidden></div>
 
