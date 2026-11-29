@@ -691,7 +691,7 @@ REGIONS = {
             (24.9672358, 121.6196361, "石門二格山觀景台", "Ergeshan viewing platform (Shiding)", "二格山の展望台", "二格山", "本島", ["mountain", "starlight", "city"]),  # CL-DATA-66
             (23.854861, 120.83806, "集集大山轉播站", "Jiji Dashan broadcast-station viewpoint", "集集大山の中継局展望", "集集大山", "本島", ["mountain", "starlight", "city"]),  # CL-DATA-66
             (23.559532, 120.6789157, "1314觀景台", "1314 Observation Deck (Meishan Ruifeng)", "1314観景台", "1314觀景台", "本島", ["mountain", "starlight", "city"]),  # CL-DATA-66
-            (25.07278, 121.77278, "五分山雷達站", "Wufenshan Weather Radar Station", "五分山気象レーダー站", "五分山雷達站", "本島", ["mountain", "starlight", "city"]),  # CL-DATA-66
+            (25.071838, 121.781285, "五分山雷達站", "Wufenshan Weather Radar Station", "五分山気象レーダー站", "五分山雷達站", "本島", ["mountain", "starlight", "city"]),  # CL-DATA-66
             (23.964167, 120.989944, "埔里虎頭山虎嘯山莊", "Huxiao Farm, Hutoushan (Puli)", "虎嘯山荘（埔里虎頭山）", "虎嘯山莊", "本島", ["mountain", "starlight", "city"]),  # CL-DATA-66
             (25.1136611, 121.8596306, "報時山觀景台", "Baoshishan viewing platform (Jinguashi)", "報時山の展望台", "報時山", "本島", ["coast", "starlight", "city"]),  # CL-DATA-66
             (25.003363, 121.403214, "大同山/青龍嶺", "Datongshan / Qinglongling (Shulin)", "大同山・青龍嶺", "大同山/青龍嶺", "本島", ["city", "starlight"]),  # CL-DATA-66
@@ -700,9 +700,9 @@ REGIONS = {
             (23.9489652, 121.1875001, "奧萬大楓林步道", "Aowanda maple trail", "奥万大の楓林古道", "奧萬大楓林步道", "本島", ["forest", "mountain"]),  # CL-DATA-66
             (22.9965428, 120.16379, "安平漁人碼頭/大魚的祝福", "Anping Fisherman's Wharf / The Blessing of the Big Fish", "安平漁人碼頭／大魚的祝福", "安平漁人碼頭", "本島", ["coast", "city"]),  # CL-DATA-66
             (25.298217, 121.536583, "富貴角風稜石", "Fuguijiao wind-cut stones", "富貴角の風稜石", "富貴角風稜石", "本島", ["coast", "geology"]),  # CL-DATA-66
-            (24.818749, 121.4161228, "東眼山國家森林遊樂區三角點", "Dongyanshan tri-point (Fuxing)", "東眼山国家森林遊楽区の三角点", "東眼山", "本島", ["forest", "mountain", "starlight"]),  # CL-DATA-66
+            (24.825135, 121.417492, "東眼山國家森林遊樂區三角點", "Dongyanshan tri-point (Fuxing)", "東眼山国家森林遊楽区の三角点", "東眼山", "本島", ["forest", "mountain", "starlight"]),  # CL-DATA-66
             (24.9379719, 121.5198804, "東華聖宮", "Donghua Shengong temple night", "東華聖宮", "東華聖宮", "本島", ["city", "starlight"]),  # CL-DATA-66
-            (23.0657536, 120.7470591, "藤枝國家森林遊樂區", "Tengjhih National Forest Recreation Area", "藤枝国家森林遊楽区", "藤枝", "本島", ["forest", "mountain"]),  # CL-DATA-66
+            (23.067917, 120.7545, "藤枝國家森林遊樂區", "Tengjhih National Forest Recreation Area", "藤枝国家森林遊楽区", "藤枝", "本島", ["forest", "mountain"]),  # CL-DATA-66
             (23.3271039, 120.4860274, "關仔嶺枕頭山觀景台", "Zhenitoushan viewpoint (Guanziling)", "関子嶺枕頭山の展望台", "關仔嶺枕頭山觀景台", "本島", ["mountain", "city"]),  # CL-DATA-66
             (22.8302177, 120.432777, "中寮山蓮花亭", "Zhongliaoshan Lianhua Pavilion viewpoint", "中寮山蓮花亭", "中寮山蓮花亭", "本島", ["mountain", "starlight", "city"]),  # CL-DATA-66
             (23.9345856, 120.84163, "九份二山國家地震紀念地", "Jiufenershan earthquake memorial", "九份二山国家地震紀念地", "九份二山", "本島", ["mountain", "starlight"]),  # CL-DATA-66
@@ -738,7 +738,7 @@ REGIONS = {
             (25.0970721, 121.5875981, "碧山巖", "Bishanyan viewpoint (Neihu, Taipei)", "碧山巖", "碧山巖", "本島", ["mountain", "city"]),  # CL-DATA-66
             (24.58306, 120.97444, "神桌山", "Shenzhuoshan ridge (Sanyuan/Nanzhuang)", "神卓山", "神桌山", "本島", ["mountain", "forest"]),  # CL-DATA-66
             (24.0453035, 121.2796483, "能高天池山莊", "Nenggao Tianchi hut (Mountains of Nantou)", "能高天池山荘", "天池山莊", "本島", ["mountain", "starlight"]),  # CL-DATA-66
-            (23.5917017, 120.8748369, "望高寮瞭望台（獵人古道）", "Wanggaoliao watchtower (Hunter trail, Xinyi)", "望高寮展望台（獵人古道）", "望高寮瞭望台", "本島", ["mountain", "starlight"]),  # CL-DATA-66
+            (23.5873719, 120.8690938, "望高寮瞭望台（獵人古道）", "Wanggaoliao watchtower (Hunter trail, Xinyi)", "望高寮展望台（獵人古道）", "望高寮瞭望台", "本島", ["mountain", "starlight"]),  # CL-DATA-66
             (24.6185541, 121.2851526, "秀巒軍艦岩／控溪吊橋", "Xiuluan warship-rock and Kongxi footbridge", "秀巒軍艦岩・控溪吊橋", "秀巒軍艦岩／控溪吊橋", "本島", ["mountain", "forest"]),  # CL-DATA-66
             (23.9119974, 120.8850126, "蓮華池研究中心", "Lianhuachi Research Center (Yuchi)", "蓮華池研究中心", "蓮華池研究中心", "本島", ["forest"]),  # CL-DATA-66
             (25.074203, 121.12928, "觀音草漯沙丘", "Caota sand dunes (Guanyin, Taoyuan)", "草漯砂丘（観音）", "草漯沙丘", "本島", ["coast", "geology"]),  # CL-DATA-66
@@ -1073,6 +1073,9 @@ REGIONS = {
 # elevation helps Open-Meteo select/downscale to a terrain height closer to
 # the photographer instead of relying only on the grid-cell DEM.
 ELEVATION_OVERRIDES = {
+    "東眼山國家森林遊樂區三角點": 1212,  # CL-DATA-128 camera correction
+    "望高寮瞭望台（獵人古道）": 1517,  # CL-DATA-128 camera correction
+    "藤枝國家森林遊樂區": 1564,  # CL-DATA-128 camera correction
     "嶺頂岬海蝕平台": 14,  # CL-DATA-128 camera correction
     "銀河洞瀑布": 220,  # CL-DATA-128 camera correction
     "太平山森林遊樂區": 1950,  # CL-DATA-128 camera correction
@@ -1223,7 +1226,7 @@ ELEVATION_OVERRIDES = {
     "太平山": 1950,  # CL-DATA-66
     "奧萬大楓林步道": 1100,  # CL-DATA-66
     "東眼山": 1212,  # CL-DATA-66
-    "藤枝": 1500,  # CL-DATA-66
+    "藤枝": 1564,  # CL-DATA-66
     "塘后道沙灘": 3,  # CL-DATA-64
     "福正沙灘": 3,  # CL-DATA-64
     "Old Faithful": 2240,  # CL-DATA-64
@@ -1960,11 +1963,11 @@ SPOT_OVERRIDES = {
            "map_query": "天池山莊",
            "coordinate_source": "CL-DATA-66 wave-4 admission web verification 2026-11-11: 林業保育署南投分署天池山莊頁（南投仁愛精英村，海拔2,860公尺，能高北峰西側山坳）＋OSM Nominatim 天池山莊（alpine_hut 節點）",
            "coordinate_confidence": "high"},
- "望高寮瞭望台（獵人古道）": {"lat": 23.5917017,
-           "lon": 120.8748369,
+ "望高寮瞭望台（獵人古道）": {"lat": 23.5873719,
+           "lon": 120.8690938,
            "map_query": "望高寮瞭望台",
-           "coordinate_source": "CL-DATA-66 wave-4 admission web verification 2026-11-11: 自由時報望鄉部落獵人古道（登上海拔1517公尺的望高寮瞭望台，能眺望玉山群峰）＋OSM Nominatim 獵人古道（信義卡里布安村 path 節點；瞭望台實址沿古道向上約1.5km，座標以古道節點對位、待現場校準）",
-           "coordinate_confidence": "medium"},
+           "coordinate_source": "CL-DATA-128 camera correction 2026-11-30: 23.5873719,120.8690938, 13 m NE of OSM node 5614483477 台大實驗林點 37 man_made=survey_point ele 1504 (https://www.openstreetmap.org/node/5614483477, retrieved 2026-11-30) — 望高寮瞭望台 carries 台大基石 編號37 at 1,517 m (自由時報 2022-04-19); supersedes 望美山 758 m NE",
+           "coordinate_confidence": "high"},
  "秀巒軍艦岩／控溪吊橋": {"lat": 24.6185541,
            "lon": 121.2851526,
            "map_query": "秀巒軍艦岩／控溪吊橋",
@@ -2158,10 +2161,10 @@ SPOT_OVERRIDES = {
            "map_query": "1314觀景台",
            "coordinate_source": "CL-DATA-66 wave-1 admission web verification 2026-11-11: OSM Nominatim 海鼠山（嘉義梅山）＋阿里山國家風景區管理處官方（海鼠山最高點海拔1,311m＋觀景台=1,314m）",
            "coordinate_confidence": "high"},
- "五分山雷達站": {"lat": 25.07278,
-           "lon": 121.77278,
+ "五分山雷達站": {"lat": 25.071838,
+           "lon": 121.781285,
            "map_query": "五分山雷達站",
-           "coordinate_source": "CL-DATA-66 wave-1 admission web verification 2026-11-11: 中央氣象署官方站況頁（東經121.77305 北緯25.07305 海拔740m）＋zh.wikipedia 五分山氣象雷達站",
+           "coordinate_source": "CL-DATA-128 camera correction 2026-11-30: 五分山雷達站 compound 25.071838,121.781285 = OSM node 5000819854 氣象雷達 man_made=mast (https://www.openstreetmap.org/node/5000819854, retrieved 2026-11-30) with 氣象雷達 communications_tower 18 m S and CWA GNSS station FIVE ele 754.4 89 m SW; the CWA page's 121.77305/25.07305 is a rounded listing 863 m W on the 五分山西峰 ridge where OSM maps no structure; 740 m",
            "coordinate_confidence": "high"},
  "埔里虎頭山虎嘯山莊": {"lat": 23.964167,
            "lon": 120.989944,
@@ -2203,21 +2206,21 @@ SPOT_OVERRIDES = {
            "map_query": "富貴角風稜石",
            "coordinate_source": "CL-DATA-66 wave-1 admission web verification 2026-11-11: 交通部航港局 富貴角燈塔官方（WGS84 北緯25°17.893′ 東經121°32.195′）；海拔誠實留空",
            "coordinate_confidence": "high"},
- "東眼山國家森林遊樂區三角點": {"lat": 24.818749,
-           "lon": 121.4161228,
+ "東眼山國家森林遊樂區三角點": {"lat": 24.825135,
+           "lon": 121.417492,
            "map_query": "東眼山",
-           "coordinate_source": "CL-DATA-66 wave-1 admission web verification 2026-11-11: OSM Nominatim 東眼山國家森林遊樂區；東眼山海拔1,212m（林業保育署官方）",
-           "coordinate_confidence": "medium"},
+           "coordinate_source": "CL-DATA-128 camera correction 2026-11-30: 東眼山 summit 24.825135,121.417492 = OSM node 5588811615 三等三角點 6261 ele 1213.165 (https://www.openstreetmap.org/node/5588811615, retrieved 2026-11-30) with 東眼山 summit board 3 m and 東眼山瞭望台 26 m; 1,212 m (林業保育署); supersedes the 東滿步道 traverse 723 m SSE",
+           "coordinate_confidence": "high"},
  "東華聖宮": {"lat": 24.9379719,
            "lon": 121.5198804,
            "map_query": "東華聖宮",
            "coordinate_source": "CL-DATA-66 wave-1 admission web verification 2026-11-11: OSM Nominatim 東華聖宮（新店華城里）＋廟宇登錄——知名琉璃光/百萬夜景點為新店東華聖宮（mook/欣傳媒列名）；候選清單 region 欄『南投魚池』疑為誤植，座標以新店東華聖宮對位；海拔誠實留空",
            "coordinate_confidence": "medium"},
- "藤枝國家森林遊樂區": {"lat": 23.0657536,
-           "lon": 120.7470591,
+ "藤枝國家森林遊樂區": {"lat": 23.067917,
+           "lon": 120.7545,
            "map_query": "藤枝",
-           "coordinate_source": "CL-DATA-66 wave-1 admission web verification 2026-11-11: OSM Nominatim 藤枝（桃源區）＋林業保育署官方（園區海拔500-1,804m；主要遊憩帶1,500-1,804m）",
-           "coordinate_confidence": "medium"},
+           "coordinate_source": "CL-DATA-128 camera correction 2026-11-30: 藤枝遊客中心 23.067917,120.754500, 5 m N of OSM parking node 3061266976 at the head of 藤枝林下步道 (https://www.openstreetmap.org/node/3061266976, retrieved 2026-11-30); 1,564 m; supersedes the 藤枝舊聚落 hamlet 798 m SW at 1,515 m",
+           "coordinate_confidence": "high"},
     # CL-DATA-64 admission (web-verified 2026-11-10; keyed to full display names per get_spots contract)
  "北竿塘后道沙灘藍眼淚": {"lat": 26.222827,
            "lon": 120.00476,
