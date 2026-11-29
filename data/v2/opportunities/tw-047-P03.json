@@ -2,7 +2,7 @@
  "schema_version": "2.2.0",
  "opportunity_id": "tw-047-P03",
  "place_id": "tw-047",
- "revision": 4,
+ "revision": 5,
  "lifecycle_status": "draft",
  "name_i18n": {
   "zh-TW": "北大武主峰高山全景",
@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.752,
-      22.627
+      120.76139,
+      22.627056
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-37 2026-11-09: geometry no-conflict — no conflicting authoritative coordinate found in this pass; provisional/derived geometry retained as-is (documented, batch3-progress.json)",
+    "uncertainty_m": 60.0,
+    "derivation_method": "CL-DATA-125 camera correction 2026-11-29: 北大武山 summit triangulation point (一等三角點), 22.627056,120.76139, 3,092 m — the stance the 主峰高山全景 is taken from. Supersedes the V1 'best-effort summit coordinate', which lies 965.3 m almost due west of the summit and samples ~2,264 m of ground (750 m too low). Verified 2026-11-29 against zh.wikipedia 中央山脈 山岳表 (北大武山 3,092 m, 三角點 一等, 22°37′37.4″N 120°45′41″E) https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%A4%AE%E5%B1%B1%E8%84%88 and 北大武山 https://zh.wikipedia.org/zh-tw/%E5%8C%97%E5%A4%A7%E6%AD%A6%E5%B1%B1 (海拔 3,092 公尺, 22.627056/120.76139); trail mileage from 林業署 北大武山國家步道 檜谷山莊 page https://kgonline.forest.gov.tw/introduction/index.php?parent_id=48. Open-Meteo/SRTM at the node 3,065 m (the 3,092 m official survey value is recorded).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [
     "e-d37-access-beidawushan"
    ],
@@ -47,7 +47,7 @@
     "en": "Follow on-site safety guidance.",
     "ja": "現地の安全指示に従ってください。"
    },
-   "altitude_m": null
+   "altitude_m": 3092.0
   }
  ],
  "targets": [
@@ -61,16 +61,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.752,
-      22.627
+      120.76139,
+      22.627056
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference",
+    "uncertainty_m": 150.0,
+    "derivation_method": "CL-DATA-125 target correction 2026-11-29: the subject is the summit ridge panorama, anchored on the same summit triangulation point (22.627056,120.76139); the camera stands there, so the derived ground distance is 0 m and the bearing is undefined. Summit elevation 3,092 m (zh.wikipedia 中央山脈 / 北大武山).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -87,13 +87,13 @@
    "camera_context_id": "CZ-tw-047-P03-01",
    "target_id": "SG-tw-047-P03-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-125): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Area subject: the summit panorama is anchored on the summit the camera stands on; the two recorded points coincide, so the ground distance is 0 m."
   }
  ],
  "navigation_targets": [
@@ -101,12 +101,12 @@
    "id": "NAV-tw-047-P03-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 22.627,
-   "lon": 120.752,
+   "lat": 22.627056,
+   "lon": 120.76139,
    "label_i18n": {
-    "zh-TW": "北大武山",
-    "en": "Beidawu Mountain",
-    "ja": "北大武山"
+    "zh-TW": "北大武山三角點（新登山口待查證）",
+    "en": "Beidawu summit triangulation point (new trailhead pending verification)",
+    "ja": "北大武山三角点（新登山口は確認待ち）"
    },
    "evidence_refs": [],
    "confidence": "low"

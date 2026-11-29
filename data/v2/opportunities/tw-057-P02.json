@@ -2,7 +2,7 @@
  "schema_version": "2.2.0",
  "opportunity_id": "tw-057-P02",
  "place_id": "tw-057",
- "revision": 3,
+ "revision": 4,
  "lifecycle_status": "draft",
  "name_i18n": {
   "zh-TW": "加羅湖平靜湖面倒影",
@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.4645,
-      24.5218
+      121.47876,
+      24.47557
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-37 2026-11-09: geometry no-conflict — no conflicting authoritative coordinate found in this pass; provisional/derived geometry retained as-is (documented, batch3-progress.json)",
+    "uncertainty_m": 150.0,
+    "derivation_method": "CL-DATA-125 camera correction 2026-11-29: the camera stands on the 加羅湖 north-bank camp flat where 加羅湖山徑 reaches the water (OSM campsite amenity node 8937230704 / path way 264131246), 152.1 m at 172.0 deg from the lake centre. Supersedes the CL-DATA-37/V1 point on 四季林道 5,320.8 m NNE of the lake with only 1,273 m of ground under it. Lake level 2,242 m per 宜蘭縣政府 宜蘭景點網 https://www.scenic.goilan.tw/datong.php and 原展群博 https://lcm.tacp.gov.tw/index.php?inter=info&category=3&museum=11&menu=tours&did=139 (both '標高 2,242 公尺'); permit/route per 林業及自然保育署宜蘭分署 太加縱走山徑(加羅湖山徑) https://yilan.forest.gov.tw/0000357. Open-Meteo/SRTM DEM at this stance 2,255 m; the surveyed lake level 2,242 m is recorded. Verified 2026-11-29.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [
     "e-d37-access-jialuo-lake"
    ],
@@ -47,7 +47,7 @@
     "en": "Follow on-site safety guidance.",
     "ja": "現地の安全指示に従ってください。"
    },
-   "altitude_m": null
+   "altitude_m": 2242.0
   }
  ],
  "targets": [
@@ -61,16 +61,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.4645,
-      24.5218
+      121.47897,
+      24.47421
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference",
+    "uncertainty_m": 200.0,
+    "derivation_method": "CL-DATA-125 target correction 2026-11-29: the subject is the 加羅湖 water surface, mapped at the centroid of OSM water way 197805452 (加羅湖, 24.47421,121.47897). The camera stands on the north-bank camp flat 152.1 m at 172.0 deg from this point (WGS84 Vincenty, recomputed 2026-11-29); lake level 2,242 m (宜蘭景點網 / 原展群博). Supersedes the old 四季林道 point 5,320.8 m away.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -87,13 +87,13 @@
    "camera_context_id": "CZ-tw-057-P02-01",
    "target_id": "SG-tw-057-P02-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 172.0,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 152.1,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+   "derivation_method": "WGS84 Vincenty inverse camera->lake centre, recomputed 2026-11-29 (CL-DATA-125): 152.1 m, initial bearing 172.0 deg.",
+   "uncertainty_note": "Area subject: the lake is a few hundred metres across; the recorded target is its centroid and the camera the north-bank stance used for the wide/reflection frames, so the bearing is the line of sight across the water."
   }
  ],
  "navigation_targets": [
@@ -101,12 +101,12 @@
    "id": "NAV-tw-057-P02-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 24.5218,
-   "lon": 121.4645,
+   "lat": 24.47557,
+   "lon": 121.47876,
    "label_i18n": {
-    "zh-TW": "加羅湖登山入口待查證",
-    "en": "Jialuo Lake trail access pending verification",
-    "ja": "加羅湖登山口は確認待ち"
+    "zh-TW": "加羅湖湖畔營地（神木登山口待查證）",
+    "en": "Jialuo Lake north-bank camp (trailhead pending verification)",
+    "ja": "加羅湖湖畔の露営地（登山口は確認待ち）"
    },
    "evidence_refs": [],
    "confidence": "low"

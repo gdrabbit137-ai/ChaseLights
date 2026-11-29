@@ -199,8 +199,11 @@ PLACES = [
     desc_ja="砂岩の海食台と風化奇岩が続く（大鵬湾風管処公式）。鵝鑾鼻灯台や野柳の奇岩とは題材が別。")]),
  dict(place_id="tw-109", region="tw", slug="longtoushan-meander", score=4.2,
   names={"zh-TW": "龍頭山／多納環流丘", "en": "Longtoushan Incised Meander", "ja": "龍頭山（多納の環流丘）", "local": "龍頭山"},
-  lat=22.8820, lon=120.6590, elev_m=300, coord_conf="medium",
-  coord_source="茂林國家風景區管理處官方（龍頭山遊憩區，高132線12K附近，約22公頃環流丘地形，三面環山溪流蜿蜒）；座標 medium（高132線12K推定）",
+  # CL-DATA-125 (2026-11-29): was 22.8820,120.6590 / 300 m — a 茂林谷 point
+  # 4.27 km SW of the feature. The camera now sits on the 龍頭山 環流丘 ridge
+  # (OSM peak node 3750474730) that 龍頭步道 crosses; ground 253 m.
+  lat=22.91127, lon=120.68617, elev_m=253, coord_conf="high",
+  coord_source="CL-DATA-125 2026-11-29: 龍頭山 環流丘 ridge, OSM peak node 3750474730; 交通部觀光署 龍頭山步道 https://media.taiwan.net.tw/zh-tw/portal/travel/details/trail_a15010900h_000400 (高132線10.5K, 環流丘, 兩處觀景台) ＋ 茂林國家風景區管理處 https://www.maolin-nsa.gov.tw/zh-tw/attraction/62/; ground elevation 253 m (Open-Meteo/SRTM at the node; 環流丘 比高 >100 m)",
   coord_sources=["https://www.maolin-nsa.gov.tw/zh-tw/attraction/62/"],
   admin="高雄市", category="本島", tags=["mountain"],
   subjects=[dict(suffix="P01", template="geological_landform", seasonal=None,

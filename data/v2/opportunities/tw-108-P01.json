@@ -2,7 +2,7 @@
  "schema_version": "2.2.0",
  "opportunity_id": "tw-108-P01",
  "place_id": "tw-108",
- "revision": 1,
+ "revision": 2,
  "lifecycle_status": "draft",
  "name_i18n": {
   "zh-TW": "龍頭山環流丘曲流",
@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.659,
-      22.882
+      120.68617,
+      22.91127
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (茂林國家風景區管理處官方（龍頭山遊憩區，高132線12K附近，約22公頃環流丘地形，三面環山溪流蜿蜒）；座標 medium（高132線12K推定）; source URLs: https://www.maolin-nsa.gov.tw/zh-tw/attraction/62/).",
+    "uncertainty_m": 120.0,
+    "derivation_method": "CL-DATA-125 camera correction 2026-11-29: the camera sits on the 龍頭山 環流丘 ridge itself (OSM peak node 3750474730, 龍頭山, 22.91127,120.68617) — the raised stance 龍頭步道 crosses and the meander loop is framed from. Supersedes the V1/CL-DATA-51 point in 茂林谷 4,275.3 m SW of the feature with 161 m of ground. Ground elevation at the node 253 m (Open-Meteo/SRTM); the 環流丘's >100 m 比高 matches 茂林國家風景區管理處 曲流地質景觀 https://www.maolin-nsa.gov.tw/zh-tw/column/3771/. 交通部觀光署 龍頭山步道 https://media.taiwan.net.tw/zh-tw/portal/travel/details/trail_a15010900h_000400 publishes 380 m for the whole 0.526 km trail loop (高132線10.5K, '沿線有兩處觀景台'), not for this ridge node; 茂林風管處 https://www.maolin-nsa.gov.tw/zh-tw/attraction/62/ places 龍頭山 at 高132線12K, 約22公頃. Verified 2026-11-29.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "濁口溪環流丘地形：三面環山的曲流丘與溪谷環抱（茂林風管處官方）；與 tw-027 月世界（惡地）與 tw-108 佳樂水（海蝕）題材錯位——本點為環流丘曲流。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 300.0
+   "altitude_m": 253.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.659,
-      22.882
+      120.68617,
+      22.91127
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (茂林國家風景區管理處官方（龍頭山遊憩區，高132線12K附近，約22公頃環流丘地形，三面環山溪流蜿蜒）；座標 medium（高132線12K推定）; source URLs: https://www.maolin-nsa.gov.tw/zh-tw/attraction/62/).",
+    "uncertainty_m": 200.0,
+    "derivation_method": "CL-DATA-125 target correction 2026-11-29: the subject is the 龍頭山 環流丘 landform, whose mapped anchor is the same OSM peak node 3750474730 (22.91127,120.68617); the camera stands on that ridge, so the derived ground distance between the two recorded points is 0 m and the bearing is undefined. 茂林風管處 龍頭山遊憩區 https://www.maolin-nsa.gov.tw/zh-tw/attraction/62/ (高132線12K, 22 公頃, 三面環山曲流).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-108-P01-01",
    "target_id": "SG-tw-108-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-51 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-125): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Area subject: the camera stands on the 環流丘 ridge that is the subject, so the two recorded points coincide; the stance is within the mapped landform (≈22 ha)."
   }
  ],
  "navigation_targets": [
@@ -97,12 +97,12 @@
    "id": "NAV-tw-108-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 22.882,
-   "lon": 120.659,
+   "lat": 22.91127,
+   "lon": 120.68617,
    "label_i18n": {
-    "zh-TW": "龍頭山",
-    "en": "Longtoushan Incised Meander",
-    "ja": "龍頭山"
+    "zh-TW": "龍頭山（高132線12K遊憩區入口待查證）",
+    "en": "Longtoushan ridge (Highway 132 12K recreation-area entrance pending verification)",
+    "ja": "龍頭山（高132線12Kレクリエーション区入口は確認待ち）"
    },
    "evidence_refs": [],
    "confidence": "low"
