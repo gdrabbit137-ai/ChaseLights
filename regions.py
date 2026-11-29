@@ -576,7 +576,7 @@ REGIONS = {
             (23.9670, 120.3340, "王功漁港", "Wanggong Fishing Port", "王功漁港", "王功漁港", "本島", ["coast"]),
             (23.862754, 120.901874, "日月潭", "Sun Moon Lake", "日月潭", "日月潭", "本島", ["lake", "cloud_sea", "starlight"]),
             (24.1426, 121.2712, "合歡山主峰", "Mt. Hehuan Main Peak", "合歓山主峰", "合歡山主峰", "本島", ["mountain", "cloud_sea", "starlight"]),
-            (23.9120, 120.9310, "金龍山", "Jinlong Mountain", "金龍山", "金龍山", "本島", ["mountain", "cloud_sea", "starlight"]),
+            (23.903848, 120.906425, "金龍山", "Jinlong Mountain", "金龍山", "金龍山", "本島", ["mountain", "cloud_sea", "starlight"]),
             (23.914451, 121.044127, "武界部落", "Wujie Tribe", "武界集落", "武界部落", "本島", ["mountain", "forest", "cloud_sea"]),
             (23.4720, 120.6830, "二延平步道", "Eryanping Trail", "二延平歩道", "二延平步道", "本島", ["mountain", "cloud_sea"]),
             (23.474492, 120.701277, "頂石棹", "Dingfazhao Trail", "頂石棹", "頂石棹", "本島", ["mountain", "forest", "cloud_sea"]),
@@ -751,11 +751,11 @@ REGIONS = {
             (23.2269268, 121.4186, "長濱烏石鼻柱狀火山岩", "Wushibi columnar volcanic rocks (Changbin)", "長浜・烏石鼻の柱状火山岩", "烏石鼻", "本島", ["coast", "geology"]),  # CL-DATA-66
             (24.0612506, 120.7135114, "阿罩霧山", "Azhaowushan (Wufeng, Taichung)", "阿罩霧山", "阿罩霧山", "本島", ["mountain", "city"]),  # CL-DATA-66
             (23.1062397, 120.0383364, "頂頭額沙洲", "Dingtoue sandbar (Qigu, Tainan)", "頂頭額砂洲", "頂頭額沙洲", "本島", ["coast"]),  # CL-DATA-66
-            (24.7665291, 121.118965, "飛鳳山觀日亭", "Feifengshan sun-watching pavilion (Qionglin)", "飛鳳山・観日亭", "飛鳳山觀日亭", "本島", ["mountain", "city"]),  # CL-DATA-66
+            (24.765667, 121.112232, "飛鳳山觀日亭", "Feifengshan sun-watching pavilion (Qionglin)", "飛鳳山・観日亭", "飛鳳山觀日亭", "本島", ["mountain", "city"]),  # CL-DATA-66
             (24.3672289, 120.913804, "馬那邦山頂峰展望", "Manapanshan summit outlook (Dahu/Tai'an)", "馬那邦山の山頂展望", "馬那邦山", "本島", ["mountain", "forest"]),  # CL-DATA-66
             (24.2711925, 120.581588, "鰲峰山觀景平台", "Aofengshan viewing platform (Qingshui)", "鰲峰山の展望台", "鰲峰山觀景平台", "本島", ["mountain", "city"]),  # CL-DATA-66
             (24.8421501, 121.2786819, "十一指古道", "Shiyizhi historic trail (Daxi)", "十一指古道", "十一指古道", "本島", ["forest"]),  # CL-DATA-66
-            (22.8150524, 121.143347, "卑南溪/利吉惡地", "Liji badland by the Beinan river (Taitung)", "卑南渓・利吉悪地", "利吉惡地", "本島", ["geology"]),  # CL-DATA-66
+            (22.81549, 121.13836, "卑南溪/利吉惡地", "Liji badland by the Beinan river (Taitung)", "卑南渓・利吉悪地", "利吉惡地", "本島", ["geology"]),  # CL-DATA-66
             (24.4014567, 121.7891201, "南澳海蝕洞", "Nan'ao sea cave (Su'ao-Hualien coast)", "南澳の海蝕洞", "南澳海蝕洞", "本島", ["coast", "geology"]),  # CL-DATA-66
             (25.1553203, 121.7476317, "基隆燈塔", "Keelung Lighthouse (Baimiwong cape)", "基隆燈塔", "基隆燈塔", "本島", ["coast", "city"]),  # CL-DATA-66
             (23.528333, 120.625, "塘湖古道", "Tanghu historic trail (Zhuqi, Chiayi)", "塘湖古道", "塘湖古道", "本島", ["mountain", "forest"]),  # CL-DATA-66
@@ -1073,6 +1073,8 @@ REGIONS = {
 # elevation helps Open-Meteo select/downscale to a terrain height closer to
 # the photographer instead of relying only on the grid-cell DEM.
 ELEVATION_OVERRIDES = {
+    "卑南溪/利吉惡地": 61,  # CL-DATA-128 camera correction
+    "飛鳳山觀日亭": 423,  # CL-DATA-128 camera correction
     "東眼山國家森林遊樂區三角點": 1212,  # CL-DATA-128 camera correction
     "望高寮瞭望台（獵人古道）": 1517,  # CL-DATA-128 camera correction
     "藤枝國家森林遊樂區": 1564,  # CL-DATA-128 camera correction
@@ -1892,11 +1894,11 @@ SPOT_OVERRIDES = {
            "map_query": "頂頭額沙洲",
            "coordinate_source": "CL-DATA-66 wave-5 admission web verification 2026-11-11: OSM Nominatim 頂頭額汕（台南七股十份里，sand 節點）；海拔查無權威源誠實留空",
            "coordinate_confidence": "high"},
- "飛鳳山觀日亭": {"lat": 24.7665291,
-           "lon": 121.118965,
+ "飛鳳山觀日亭": {"lat": 24.765667,
+           "lon": 121.112232,
            "map_query": "飛鳳山觀日亭",
-           "coordinate_source": "CL-DATA-66 wave-5 admission web verification 2026-11-11: OSM Nominatim 中坑山（新竹芎林，peak 節點；飛鳳山步道最高點/觀日亭所在）；海拔查無權威源誠實留空",
-           "coordinate_confidence": "medium"},
+           "coordinate_source": "CL-DATA-128 camera correction 2026-11-30: 飛鳳山 summit 24.765667,121.112232 = OSM node 2293771773 natural=peak ele 423.9 (https://www.openstreetmap.org/node/2293771773, retrieved 2026-11-30) with summit board 28 m NNE; 423 m; supersedes 中坑山 (460.9 m) 688 m E — a different named mountain",
+           "coordinate_confidence": "high"},
  "馬那邦山頂峰展望": {"lat": 24.3672289,
            "lon": 120.913804,
            "map_query": "馬那邦山",
@@ -1912,11 +1914,11 @@ SPOT_OVERRIDES = {
            "map_query": "十一指古道",
            "coordinate_source": "CL-DATA-66 wave-5 admission web verification 2026-11-11: OSM Nominatim 十一指古道（桃園大溪義和里，path 節點）；海拔查無權威源誠實留空",
            "coordinate_confidence": "medium"},
- "卑南溪/利吉惡地": {"lat": 22.8150524,
-           "lon": 121.143347,
+ "卑南溪/利吉惡地": {"lat": 22.81549,
+           "lon": 121.13836,
            "map_query": "利吉惡地",
-           "coordinate_source": "CL-DATA-66 wave-5 admission web verification 2026-11-11: OSM Nominatim 利吉月世界（台東卑南利吉村利吉路，scree 節點）；海拔查無權威源誠實留空",
-           "coordinate_confidence": "high"},
+           "coordinate_source": "CL-DATA-128 camera correction 2026-11-30: 22.815490,121.138360 = 利吉惡地地質公園 viewing ground, 41 m SW of OSM node 6797072074 tourism=attraction 利吉惡地地質公園 with shelter node 2264380016 5 m E (https://www.openstreetmap.org/node/6797072074, retrieved 2026-11-30); 61 m; supersedes the 卑南溪 gravel bed 513 m E",
+           "coordinate_confidence": "medium"},
  "南澳海蝕洞": {"lat": 24.4014567,
            "lon": 121.7891201,
            "map_query": "南澳海蝕洞",
@@ -3141,10 +3143,10 @@ SPOT_OVERRIDES = {
            'coordinate_source': 'national park summit waypoint',
            'coordinate_confidence': 'high',
            'elevation': 3417},
- '金龍山': {'lat': 23.90023,
-         'lon': 120.90869,
+ '金龍山': {'lat': 23.903848,
+         'lon': 120.906425,
          'map_query': '金龍山曙光亭',
-         'coordinate_source': 'curated camera point',
+         'coordinate_source': 'CL-DATA-128 camera correction 2026-11-30: 金龍山觀景臺 23.903848,120.906425 = OSM node 2178660157 amenity=shelter (https://www.openstreetmap.org/node/2178660157, retrieved 2026-11-30); 820 m (日月潭風管處); supersedes the valley-floor car park 464 m S at 641 m',
          'coordinate_confidence': 'high'},
  '武界部落': {'lat': 23.914451,
           'lon': 121.044127,
