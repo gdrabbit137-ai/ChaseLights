@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.113833,
-      24.506139
+      121.114228,
+      24.490653
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (zh.wikipedia 觀霧國家森林遊樂區 (24°30′22.1″N 121°06′49.8″E = 24.506139,121.113833, 園區/管理站代表點; 榛山步道觀景點在園區內約1.5 km 範圍) — area anchor + medium-high; source URLs: https://zh.wikipedia.org/zh-tw/%E8%A7%80%E9%9C%A7%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80 ; https://recreation.forest.gov.tw/Forest/RA?typ_id=0200004). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 25,
+    "derivation_method": "CL-DATA-127 camera correction 2026-11-29: 榛山觀景台, OSM node 2218539301 tourism=viewpoint (https://www.openstreetmap.org/node/2218539301, retrieved 2026-11-29) 24.490653,121.114228, on the north-east ridge shoulder of 榛山 (peak node 2482551623, 2,486 m, 1.47 km SW). Supersedes the CL-DATA-25 point 24.506139,121.113833 (觀霧山莊／管理站 car park, 1,716 m NNW at 2,102 m) and the batch-4 survey estimate 24.4838,121.1103 (857 m SSW on the trail below 榛山北峰, where OSM maps no platform). Ground 2,294 m (SRTM30m); the 榛山步道 literature quotes ~2,350 m for this platform.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "雲海的故鄉——秋末至春雲海季；榛山步道來回約2小時，雪霸園區步道；冬季步道結冰；大霸尖山為登頂型題材、無雲海拍點，此點補足聖稜線雲海。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 2100.0
+   "altitude_m": 2294.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.113833,
-      24.506139
+      121.114228,
+      24.490653
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (zh.wikipedia 觀霧國家森林遊樂區 (24°30′22.1″N 121°06′49.8″E = 24.506139,121.113833, 園區/管理站代表點; 榛山步道觀景點在園區內約1.5 km 範圍) — area anchor + medium-high; source URLs: https://zh.wikipedia.org/zh-tw/%E8%A7%80%E9%9C%A7%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80 ; https://recreation.forest.gov.tw/Forest/RA?typ_id=0200004). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 25,
+    "derivation_method": "CL-DATA-127 target correction 2026-11-29: the subject is the 聖稜線 skyline / trail mist seen from the platform, so the camera stands on it; camera and subject share OSM node 2218539301.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-089-P01-01",
    "target_id": "SG-tw-089-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-127): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Area subject: the camera stands inside the feature the record names, so the two recorded points coincide."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-089-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 24.506139,
-   "lon": 121.113833,
+   "lat": 24.490653,
+   "lon": 121.114228,
    "label_i18n": {
     "zh-TW": "觀霧國家森林遊樂區 榛山步道",
     "en": "Guanwu Zhenshan Trail Viewpoint",

@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.113833,
-      24.506139
+      121.114228,
+      24.490653
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "inherited_from_place_opportunity_geometry",
+    "uncertainty_m": 25,
+    "derivation_method": "CL-DATA-127 camera correction 2026-11-29: 榛山觀景台, OSM node 2218539301 tourism=viewpoint (https://www.openstreetmap.org/node/2218539301, retrieved 2026-11-29) 24.490653,121.114228, on the north-east ridge shoulder of 榛山 (peak node 2482551623, 2,486 m, 1.47 km SW). Supersedes the CL-DATA-25 point 24.506139,121.113833 (觀霧山莊／管理站 car park, 1,716 m NNW at 2,102 m) and the batch-4 survey estimate 24.4838,121.1103 (857 m SSW on the trail below 榛山北峰, where OSM maps no platform). Ground 2,294 m (SRTM30m); the 榛山步道 literature quotes ~2,350 m for this platform.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "存取資訊沿用該遊樂區／步道既有入口記錄；清晨拍霧請先確認入園與道路開放時間。",
@@ -45,7 +45,7 @@
     "en": "Visibility inside fog is low: hike in company, wear bright clothing, carry a light; beware slippery trail sections.",
     "ja": "霧中は視界が悪い。同行者を連れ、目立つ服装とライトを携行し、滑りやすい遊歩道に注意すること。"
    },
-   "altitude_m": null
+   "altitude_m": 2294.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.113833,
-      24.506139
+      121.114228,
+      24.490653
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "inherited_from_place_opportunity_geometry",
+    "uncertainty_m": 25,
+    "derivation_method": "CL-DATA-127 target correction 2026-11-29: the subject is the 聖稜線 skyline / trail mist seen from the platform, so the camera stands on it; camera and subject share OSM node 2218539301.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-089-P02-01",
    "target_id": "SG-tw-089-P02-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Inherited from the place's existing canonical opportunity geometry (provisional)."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-127): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Area subject: the camera stands inside the feature the record names, so the two recorded points coincide."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-089-P02-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 24.506139,
-   "lon": 121.113833,
+   "lat": 24.490653,
+   "lon": 121.114228,
    "label_i18n": {
     "zh-TW": "觀霧榛山步道觀景點",
     "en": "Guanwu Zhenshan Trail Viewpoint",
