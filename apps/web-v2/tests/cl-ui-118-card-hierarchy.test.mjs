@@ -1063,7 +1063,9 @@ browserTest('CL-UI-118 B (1): the headline subject line is larger than the now r
 test('CL-UI-118 B (2): L3 is typography + paint only — no copy, no i18n key, no verdict change', () => {
   const i = APPJS.indexOf('// CL-UI-118 L3: the headline subject');
   assert.ok(i >= 0, 'the L3 headline wiring exists');
-  const j = APPJS.indexOf('// CL-UI-118 L1: the ONE spot-level bell opens its reminder menu.', i);
+  // CL-UX-04: the block is delimited by the popover controller that replaced the
+  // per-card bell handler this slice used to end at.
+  const j = APPJS.indexOf('// CL-UX-04: the card bell is driven by the ONE document-level controller', i);
   assert.ok(j > i, 'the L3 block is delimited');
   const block = APPJS.slice(i, j);
   assert.match(block, /classList\.add\('cl-headline'\)/, 'the focus is a class on the existing line');

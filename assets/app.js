@@ -2998,7 +2998,66 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       return byName || free[0];
     }
     // CL-UX-03 BELL HELPERS END
+    // CL-UX-04 BELL POPOVER — ONE document-level controller for every card bell.
+    // Before this, each card installed its OWN trigger handler and closed the
+    // menu on ANY click inside it: opening a second card's bell left the first
+    // open (4–5 stacked menus), a background click did nothing, ESC did nothing,
+    // and a subject tap dismissed the menu mid multi-select. Now exactly one
+    // open wrap exists site-wide; a click outside any open wrap closes it, ESC
+    // closes it and returns focus to that card's trigger, and a click INSIDE the
+    // open menu is left alone (the subject toggle is a multi-select). Listeners
+    // live on `document`, installed once at boot — card re-renders never add
+    // another.
+    let clBellOpenWrap=null;
+    function clBellWrapSet(wrap,open){
+      if(!wrap)return;
+      const trig=wrap.querySelector('[data-rem-menu-trigger]');
+      const menu=wrap.querySelector('[data-rem-menu]');
+      if(!trig||!menu)return;
+      if(open&&clBellOpenWrap&&clBellOpenWrap!==wrap)clBellWrapSet(clBellOpenWrap,false);
+      trig.setAttribute('aria-expanded',open?'true':'false');
+      menu.hidden=!open;
+      if(open)clBellOpenWrap=wrap;
+      else if(clBellOpenWrap===wrap)clBellOpenWrap=null;
+    }
+    // SINGLE ACTIVE: only the wrap that is being opened survives.
+    function clBellCloseAll(){if(clBellOpenWrap)clBellWrapSet(clBellOpenWrap,false);}
+    // The listeners are registered ONCE, from the first card render. Keeping the
+    // registration inside a function matters: the card-renderer harnesses slice
+    // this source and execute it, where a top-level document listener would throw.
+    let clBellInstalled=false;
+    function clBellInstall(){
+      if(clBellInstalled)return;
+      clBellInstalled=true;
+      document.addEventListener('click',e=>{
+        const t=e.target;
+        if(!t||!t.closest)return;
+        const trig=t.closest('[data-rem-menu-trigger]');
+        if(trig){
+          e.preventDefault();
+          const wrap=trig.closest('.cl-bell-wrap');
+          clBellWrapSet(wrap,trig.getAttribute('aria-expanded')!=='true');
+          return;
+        }
+        if(!clBellOpenWrap)return;
+        // A wrap that a re-render detached can never be closed by a click on it.
+        if(!document.documentElement.contains(clBellOpenWrap)){clBellOpenWrap=null;return;}
+        const inside=t.closest('[data-rem-menu]');
+        if(inside&&clBellOpenWrap.contains(inside))return; // multi-select stays open
+        clBellCloseAll();
+      },true);
+      document.addEventListener('keydown',e=>{
+        if(e.key!=='Escape'&&e.key!=='Esc'&&e.keyCode!==27)return;
+        const wrap=clBellOpenWrap;
+        if(!wrap)return;
+        clBellWrapSet(wrap,false);
+        const trig=wrap.querySelector('[data-rem-menu-trigger]');
+        if(trig){try{trig.focus({preventScroll:true});}catch(_){try{trig.focus();}catch(__){}}}
+      });
+    }
+    // CL-UX-04 BELL POPOVER END
     function createSpotCard(spot,metric,opts){
+      clBellInstall(); // CL-UX-04: one-time, idempotent popover controller
       // CL-APP-09 patch-6: private points render through THIS renderer too —
       // opts.private swaps only the interaction targets (private forecast
       // popup) and adds the ◉私人 badge; the anatomy (tier badge, subject
@@ -3302,17 +3361,9 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
         clHeadline.onclick=e=>{e.preventDefault();e.stopPropagation();try{clHeadline.focus({preventScroll:true});}catch(_){clHeadline.focus();}cpOpenPlace(spot,metric);};
         clHeadline.onkeydown=e=>{if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();e.stopPropagation();cpOpenPlace(spot,metric);}};
       }
-      // CL-UI-118 L1: the ONE spot-level bell opens its reminder menu. The menu
-      // rows are real .cl-rem-btn mounts, so reminders-client.js still owns the
-      // rule write — this handler only toggles visibility and never swallows the
-      // event (the card's own click guard already ignores buttons).
-      const clBellTrigger=card.querySelector('[data-rem-menu-trigger]');
-      if(clBellTrigger){
-        const clBellMenu=card.querySelector('[data-rem-menu]');
-        const clBellSet=open=>{clBellTrigger.setAttribute('aria-expanded',open?'true':'false');if(clBellMenu)clBellMenu.hidden=!open;};
-        clBellTrigger.onclick=e=>{e.preventDefault();e.stopPropagation();clBellSet(clBellTrigger.getAttribute('aria-expanded')!=='true');};
-        if(clBellMenu)clBellMenu.addEventListener('click',()=>clBellSet(false));
-      }
+      // CL-UX-04: the card bell is driven by the ONE document-level controller
+      // above (single-active, click-outside, ESC + focus return). Nothing is
+      // attached per card, so a re-render can never stack another listener.
       const scMoreBtn=card.querySelector('[data-sc-more]');
       if(scMoreBtn){scMoreBtn.onclick=e=>{e.stopPropagation();const extras=card.querySelectorAll('.cl-subject-extra');const open=scMoreBtn.getAttribute('aria-expanded')==='true';extras.forEach(el=>{el.hidden=open;});scMoreBtn.setAttribute('aria-expanded',open?'false':'true');scMoreBtn.textContent=open?d().clui69_more_subjects.replace('{n}',clSubjectExtra.length):d().clui69_less;};}
       // CL-APP-09 patch-6: private cards attach their private-only extras (the
