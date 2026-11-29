@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.666,
-      24.9326
+      121.632838,
+      24.939942
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (新北市觀光旅遊網官方（石碇永安里，翡翠水庫上游北勢溪集水區；鱷魚島/土虱頭觀景台）；海拔推定約500 m（北宜公路沿線山頭），座標 medium; source URLs: https://newtaipei.travel/zh-tw/Attractions/Detail/403133 ; https://www.walkerland.com.tw/article/view/74460).",
+    "uncertainty_m": 80,
+    "derivation_method": "CL-DATA-126 camera correction 2026-11-29: the 鱷魚島觀景處 (Crocodile Islet overlook) above 石碇 永安里, OSM node 2657329332 tourism=viewpoint (https://www.openstreetmap.org/node/2657329332, retrieved 2026-11-29), the platform 新北市觀光旅遊網 names for the 鱷魚島/土虱頭 view (https://newtaipei.travel/zh-tw/Attractions/Detail/403133, retrieved 2026-11-29). Supersedes the CL-DATA-51 point, which sat 3,447 m E of the overlook on the 北宜公路 side at 351 m ground. Ground 406 m (Open-Meteo/SRTM DEM at this stance).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "翡翠水庫上游北勢溪彎曲湖面群島與晨霧（秋冬晨前，官方）；與 tw-018 日月潭水社壩（大湖定番）與 tw-098 渭水之丘（平原霧）題材錯位——本點為水庫灣澳群島型。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 500.0
+   "altitude_m": 406.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.666,
-      24.9326
+      121.639727,
+      24.931361
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (新北市觀光旅遊網官方（石碇永安里，翡翠水庫上游北勢溪集水區；鱷魚島/土虱頭觀景台）；海拔推定約500 m（北宜公路沿線山頭），座標 medium; source URLs: https://newtaipei.travel/zh-tw/Attractions/Detail/403133 ; https://www.walkerland.com.tw/article/view/74460).",
+    "uncertainty_m": 80,
+    "derivation_method": "CL-DATA-126 target correction 2026-11-29: the subject is 鱷魚島, the reservoir islet the viewpoint faces, OSM node 6129830607 tourism=attraction 鱷魚島 (https://www.openstreetmap.org/node/6129830607); the camera stands 1,178 m from it.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-100-P01-01",
    "target_id": "SG-tw-100-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 143.8,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 1178.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-126): 1178.0 m, initial bearing 143.8 deg.",
+   "uncertainty_note": "Area subject: 鱷魚島 is the wooded islet at the centre of the 翡翠水庫 headwater arm; the recorded target is its mapped centroid, the camera the official overlook across the water."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-100-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 24.9326,
-   "lon": 121.666,
+   "lat": 24.939942,
+   "lon": 121.632838,
    "label_i18n": {
     "zh-TW": "石碇千島湖",
     "en": "Shiding Qiandao Lake / Crocodile Islet",

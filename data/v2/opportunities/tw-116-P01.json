@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.9959,
-      22.6113
+      120.952489,
+      22.643162
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (太麻里鄉公所官方（金針山休閒農業區，462公頃）＋太麻里山小百岳1,340m（samejantravel）；座標 low_medium（雙乳峰一帶推定）——誠實標註; source URLs: https://www.taimali.gov.tw/home/index.php/2020-04-23-04-32-60.html ; https://www.samejantravel.tw/small-peaks/94).",
+    "uncertainty_m": 120,
+    "derivation_method": "CL-DATA-126 camera correction 2026-11-29: 太麻里山 (the 金針山 ridge summit), OSM peak node 2482530525 and summit board node 12468294985, ele 1339.93 (https://www.openstreetmap.org/node/2482530525, retrieved 2026-11-29). Supersedes the CL-DATA-51 point, which sat 5,689 m SSE in the 太麻里溪 valley at 128 m ground — the 金針山 slopes it is supposed to sample are 1,000 m above it. Elevation 1,340 m per 太麻里鄉公所 金針山休閒農業區 and 太麻里山 小百岳; DEM 1,317 m.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "約110公頃金針花海面向太平洋日出（鄉公所官方；花季約8–9月）；與 tw-115 赤科山（同花季、花蓮縱谷內陸側）題材近緣但本點迎東海岸日出；與 tw-037 多良（11.3km，海線）錯位。（開放/營運狀態以現場公告為準。）",
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.9959,
-      22.6113
+      120.952489,
+      22.643162
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (太麻里鄉公所官方（金針山休閒農業區，462公頃）＋太麻里山小百岳1,340m（samejantravel）；座標 low_medium（雙乳峰一帶推定）——誠實標註; source URLs: https://www.taimali.gov.tw/home/index.php/2020-04-23-04-32-60.html ; https://www.samejantravel.tw/small-peaks/94).",
+    "uncertainty_m": 120,
+    "derivation_method": "CL-DATA-126 target correction 2026-11-29: ridge subject — camera and target coincide at the 太麻里山 summit (OSM node 2482530525).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-116-P01-01",
    "target_id": "SG-tw-116-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-126): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Ridge subject: the camera stands on the 金針山 ridge crest that is the subject, so the points coincide; the daylily terraces fall away on all sides."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-116-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 22.6113,
-   "lon": 120.9959,
+   "lat": 22.643162,
+   "lon": 120.952489,
    "label_i18n": {
     "zh-TW": "太麻里金針山",
     "en": "Taimali Golden-Needle Mountain",

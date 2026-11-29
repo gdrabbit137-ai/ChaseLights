@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.4744167,
-      24.1742639
+      121.475663,
+      24.178283
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (zh.wikipedia 白楊瀑布（座標 24°10′27.35″N 121°28′27.90″E，太魯閣族語『達歐拉斯＝斷崖瀑布』）；海拔推定約480m（白楊步道沿線）medium; source URLs: https://zh.wikipedia.org/zh-tw/%E7%99%BD%E6%A5%8A%E7%80%91%E5%B8%83).",
+    "uncertainty_m": 50,
+    "derivation_method": "CL-DATA-126 camera correction 2026-11-29: the 白楊瀑布 observation platform across 白楊吊橋 on the far bank of 塔次基里溪, OSM node 2372854838 tourism=viewpoint 觀景平台 (https://www.openstreetmap.org/node/2372854838, retrieved 2026-11-29); the park's 白楊步道 page documents the trail, its tunnels and the fall on 塔次基里溪 (https://www.taroko.gov.tw/ch/trailsAttractions/trail-list/46, retrieved 2026-11-29); the platform position is the OSM node's own tag. Supersedes the CL-DATA-51 point, which sat 463 m S on the cliff face at 817 m ground — 230 m above the fall base. Ground 586 m (Open-Meteo/SRTM DEM at the platform); 白楊步道 starts at 480 m at 天祥.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "白楊步道終點水簾洞與雙段瀑布（zh.wikipedia）；與 tw-055 五峰旗（宜蘭，三層瀑布）與 tw-016 鳶嘴山題材錯位——本點為隧道步道＋斷崖雙瀑。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 480.0
+   "altitude_m": 586.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.4744167,
-      24.1742639
+      121.475528,
+      24.177886
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (zh.wikipedia 白楊瀑布（座標 24°10′27.35″N 121°28′27.90″E，太魯閣族語『達歐拉斯＝斷崖瀑布』）；海拔推定約480m（白楊步道沿線）medium; source URLs: https://zh.wikipedia.org/zh-tw/%E7%99%BD%E6%A5%8A%E7%80%91%E5%B8%83).",
+    "uncertainty_m": 50,
+    "derivation_method": "CL-DATA-126 target correction 2026-11-29: the subject is 白楊瀑布 (達歐拉斯瀑布), OSM node 4846878421 (https://www.openstreetmap.org/node/4846878421); the camera looks 46 m SSW at the twin fall from the platform.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-113-P01-01",
    "target_id": "SG-tw-113-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 197.3,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 46.1,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-51 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-126): 46.1 m, initial bearing 197.3 deg.",
+   "uncertainty_note": "Point subject: the double fall on the 三棧溪 cliff; the recorded target is the OSM fall node at the base of the lower drop, the camera the platform across the stream."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-113-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 24.1742639,
-   "lon": 121.4744167,
+   "lat": 24.178283,
+   "lon": 121.475663,
    "label_i18n": {
     "zh-TW": "白楊瀑布",
     "en": "Baiyang Waterfall",

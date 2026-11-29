@@ -20,16 +20,16 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.72806,
-      24.369396
+      120.716533,
+      24.330141
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference; CL-DATA-16 elevation 602 m verified 2026-11-06; source: https://www.forest.gov.tw/0007960（火炎山 602 m，林業及自然保育署官方；報告區間 596–614 內取官方值） CL-DATA-35 2026-11-08: geometry re-checked against official/Wikimedia coordinates for the named feature; no conflicting authoritative coordinate found in this pass (see batch1-progress.json).",
+    "uncertainty_m": 150,
+    "derivation_method": "CL-DATA-126 camera correction 2026-11-29: the 火炎山觀景台 behind 泰安服務區 northbound (國道一號158K, 后里), OSM node 9882390235 tourism=viewpoint 火炎山觀景台 (https://www.openstreetmap.org/node/9882390235, retrieved 2026-11-29) — an off-mountain stance across the 大安溪 for the 外部遠眺 record, as its name requires. Supersedes the V1 point, which was the same south-ridge point as tw-013-P01 and is on the mountain itself, not an external view. Ground 196 m (Open-Meteo/SRTM DEM at the platform).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -47,7 +47,7 @@
     "en": "Follow on-site safety guidance.",
     "ja": "現地の安全指示に従ってください。"
    },
-   "altitude_m": 602.0
+   "altitude_m": 196.0
   }
  ],
  "targets": [
@@ -61,16 +61,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.72806,
-      24.369396
+      120.730975,
+      24.377324
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference",
+    "uncertainty_m": 150,
+    "derivation_method": "CL-DATA-126 target correction 2026-11-29: the subject is the 火炎山 red wall / summit block, OSM node 12031269004; the camera stands 5,428 m SSW of it.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -87,13 +87,13 @@
    "camera_context_id": "CZ-tw-013-P02-01",
    "target_id": "SG-tw-013-P02-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 15.7,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 5427.7,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-126): 5427.7 m, initial bearing 15.7 deg.",
+   "uncertainty_note": "Distant subject: the recorded target is the summit block that carries the red cliff; the camera is the mapped external platform across the valley, so the weather sample follows the observer's own air mass rather than the mountain's."
   }
  ],
  "navigation_targets": [
@@ -101,8 +101,8 @@
    "id": "NAV-tw-013-P02-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 24.369396,
-   "lon": 120.72806,
+   "lat": 24.330141,
+   "lon": 120.716533,
    "label_i18n": {
     "zh-TW": "火炎山",
     "en": "Huoyan Mountain",
