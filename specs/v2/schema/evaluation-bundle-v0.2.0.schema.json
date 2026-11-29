@@ -205,6 +205,34 @@
         "type": "object"
       }
     },
+    "skipped_places": {
+      "type": "array",
+      "description": "CL-CI-141: every place this run SCOPED IN but could not evaluate, named with a machine-readable reason (FETCH_FAILED, NO_FORECAST, SHARD_STALE, NO_CONTRACTED_OPPORTUNITY, NO_VERIFIED_GEOMETRY, INTERNAL_EVALUATION_ERROR). Empty array when nothing dropped. The identity place_count + len(skipped_places) == the run's place scope: a place may never disappear unnamed.",
+      "items": {
+        "type": "object",
+        "required": [
+          "place_id",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "place_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "enum": [
+              "FETCH_FAILED",
+              "NO_FORECAST",
+              "SHARD_STALE",
+              "NO_CONTRACTED_OPPORTUNITY",
+              "NO_VERIFIED_GEOMETRY",
+              "INTERNAL_EVALUATION_ERROR"
+            ]
+          }
+        }
+      }
+    },
     "provider_runs_count": {
       "type": "integer",
       "minimum": 0

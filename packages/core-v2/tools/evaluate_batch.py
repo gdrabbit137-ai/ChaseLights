@@ -2819,6 +2819,123 @@ def coordinate_of(opportunity):
     return geo[1], geo[0], "camera_context_provisional"
 
 
+# ---------------------------------------------------------------------------
+# CL-CI-141 — NAME every place the run could not evaluate.
+#
+# The 2026-11-29 CI run (#79, step 「Run batch evaluation」) published
+# {"status": "PASS", "places": 458, ..., "failures": 1} and the log never said
+# WHICH place the fetch failure belonged to: `failures` carried a coordinate,
+# the place rows were simply absent, and step 10 then failed on a count
+# assertion nobody could reproduce (the same code against the same shards
+# returns 459/0 locally). A drop that is only observable as a number is a
+# defect report without a subject.
+#
+# Every place the evaluator SCOPE-in but does not publish now enters
+# `skipped_places` as {"place_id", "reason"} and prints one greppable line:
+#
+#   SKIPPED_PLACE id=tw-002 reason=FETCH_FAILED detail=HTTP_502 coord=24.1234,121.5678
+#
+# Reason vocabulary (stable strings — CI greps them):
+#   FETCH_FAILED               provider fetch raised (transport/5xx/timeout)
+#   NO_FORECAST                the fetch produced no usable forecast to evaluate
+#   SHARD_STALE                the shard/artifact was missing or unreadable
+#                              (404 / NOT_JSON / oversized / stale shard)
+#   NO_CONTRACTED_OPPORTUNITY  the place has no contracted subject to evaluate
+#   NO_VERIFIED_GEOMETRY       the contract exists but the camera geometry is
+#                              unverified, so there is no coordinate to fetch
+#   INTERNAL_EVALUATION_ERROR  the per-place evaluation raised
+#
+# RESILIENCE (§3): one (or a few) named drops leave the run PASS — the places
+# that DID evaluate are published, and the loss is visible. A REGION whose
+# every in-scope place dropped is a hard failure: that is a dead shard feed,
+# not a transient, and silently publishing a region-less bundle is the failure
+# mode this ticket exists to end.
+# ---------------------------------------------------------------------------
+SKIP_FETCH_FAILED = "FETCH_FAILED"
+SKIP_NO_FORECAST = "NO_FORECAST"
+SKIP_SHARD_STALE = "SHARD_STALE"
+SKIP_NO_CONTRACTED_OPPORTUNITY = "NO_CONTRACTED_OPPORTUNITY"
+SKIP_INTERNAL_ERROR = "INTERNAL_EVALUATION_ERROR"
+SKIP_NO_VERIFIED_GEOMETRY = "NO_VERIFIED_GEOMETRY"
+SKIP_REASONS = (SKIP_FETCH_FAILED, SKIP_NO_FORECAST, SKIP_SHARD_STALE,
+                SKIP_NO_CONTRACTED_OPPORTUNITY, SKIP_INTERNAL_ERROR,
+                SKIP_NO_VERIFIED_GEOMETRY)
+
+
+def skip_reason_for_failure(error):
+    """Map an adapter FetchFailure message to the stable skip reason.
+
+    A missing/corrupt shard (404, non-JSON, oversized body, an explicitly
+    stale shard) is a different operational animal from a 5xx/timeout storm:
+    the first needs a re-pull, the second needs a retry. The log must be able
+    to tell them apart without a human reading the coordinate.
+    """
+    code = str(error or "").strip().upper()
+    if ("SHARD" in code or "STALE" in code or "HTTP_404" in code
+            or "NOT_JSON" in code or "OVERSIZED_BODY" in code):
+        return SKIP_SHARD_STALE
+    if ("NO_FORECAST" in code or "EMPTY" in code
+            or "INVALID_TIME_AXIS" in code or "NON_CONTIGUOUS" in code):
+        return SKIP_NO_FORECAST
+    return SKIP_FETCH_FAILED
+
+
+def region_of(place_id):
+    """Region key of a place id (tw-002 -> tw). A malformed id keeps itself."""
+    pid = str(place_id or "")
+    return pid.split("-", 1)[0] or pid
+
+
+def note_skipped_place(skipped_places, place_id, reason, detail=None,
+                       coordinate=None, stream=None):
+    """Record (once per place) + PRINT one named line for a dropped place.
+
+    First reason wins: a place can be attempted from several coordinate
+    groups, and the first failure is the one that explains the drop. Returns
+    True when the record was new.
+    """
+    if not place_id:
+        return False
+    if any(entry["place_id"] == place_id for entry in skipped_places):
+        return False
+    if reason not in SKIP_REASONS:  # pragma: no cover - guarded vocabulary
+        reason = SKIP_FETCH_FAILED
+    skipped_places.append({"place_id": place_id, "reason": reason})
+    parts = ["SKIPPED_PLACE", f"id={place_id}", f"reason={reason}"]
+    if detail:
+        parts.append("detail=" + str(detail).replace(" ", "_")[:120])
+    if coordinate:
+        parts.append("coord=%.4f,%.4f" % (coordinate[0], coordinate[1]))
+    print(" ".join(parts), file=stream or sys.stdout, flush=True)
+    return True
+
+
+# Reasons that are a RUNTIME loss of a shard/fetch this run expected to work.
+# Structural skips (no contract, no verified geometry) are catalog facts, not a
+# dead feed, so they never make a region count as failed.
+SKIP_FAILURE_REASONS = frozenset({SKIP_FETCH_FAILED, SKIP_NO_FORECAST,
+                                  SKIP_SHARD_STALE, SKIP_INTERNAL_ERROR})
+
+
+def regions_fully_dropped(in_scope_place_ids, skipped_places):
+    """Regions where EVERY in-scope place dropped (CL-CI-141 §3).
+
+    Returns a sorted list of region keys. Only RUNTIME failures count (a
+    structural skip is not a dead feed), and a region with no in-scope place
+    (nothing was attempted) is never a failure.
+    """
+    in_scope = {}
+    for place_id in in_scope_place_ids:
+        in_scope.setdefault(region_of(place_id), set()).add(place_id)
+    dropped = {entry["place_id"] for entry in skipped_places
+               if entry.get("reason") in SKIP_FAILURE_REASONS}
+    dead = []
+    for region, places in sorted(in_scope.items()):
+        if places and places <= dropped:
+            dead.append(region)
+    return dead
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default=str(ROOT / "apps/web-v2/evaluations-latest.json"))
@@ -2885,16 +3002,27 @@ def main():
 
     by_coordinate = {}
     skipped = []
+    # CL-CI-141: the places this run set out to evaluate, and the ones it could
+    # not ({"place_id", "reason"}). Both are populated as the run proceeds.
+    scope_place_ids = []
+    skipped_places = []
     for doc in opportunities:
         # CL-UI-25: targeted regeneration filter — applied before coordinate
         # grouping so only the requested place's coordinates are fetched.
         if arguments.only_place_id and doc["place_id"] != arguments.only_place_id:
             continue
+        if doc["place_id"] not in scope_place_ids:
+            scope_place_ids.append(doc["place_id"])
         coord = coordinate_of(doc)
         if coord is None:
             skipped.append({"opportunity_id": doc["opportunity_id"],
                             "place_id": doc["place_id"],
                             "reason": "NO_VERIFIED_GEOMETRY"})
+            # CL-CI-141: a contracted place with no geometry is a place this run
+            # cannot evaluate — name it in skipped_places too, or the identity
+            # (published + skipped == scope) would be a lie.
+            note_skipped_place(skipped_places, doc["place_id"],
+                               SKIP_NO_VERIFIED_GEOMETRY)
             continue
         lat, lon, source = coord
         by_coordinate.setdefault((round(lat, 4), round(lon, 4)),
@@ -2950,6 +3078,11 @@ def main():
     places_out = []
     provider_runs = []
     failures = []
+    # CL-CI-141 §1: every place this run SCOPED IN but did not publish lands
+    # here with a reason, and prints a named line (note_skipped_place). Scope =
+    # the contracted places this run set out to evaluate (post --only-place-id
+    # filter), so `place_count + len(skipped_places)` is the run's own total.
+    in_scope_place_ids = list(scope_place_ids)
     # CL-UI-25: detail artifacts are keyed by place_id, but a place_id can span
     # more than one coordinate group (e.g. tw-002 evaluates P01 from one
     # viewpoint and P02/P03 from another ~300 m away). Writing one file per
@@ -2979,6 +3112,22 @@ def main():
             artifact = adapter.fetch_place(lat, lon, arguments.forecast_hours)
         except adapter.FetchFailure as failure:
             failures.append({"coordinate": [lat, lon], "error": str(failure)})
+            # CL-CI-141 §1: name every place this failed group carried. The
+            # log line is the whole point — a count is not a subject.
+            reason = skip_reason_for_failure(failure)
+            for doc in group["opportunities"]:
+                note_skipped_place(skipped_places, doc["place_id"], reason,
+                                   detail=str(failure), coordinate=(lat, lon))
+            continue
+        # CL-CI-141: a fetch that returns no hour rows cannot be evaluated.
+        # Previously it crashed the provider_runs append (artifact["hours"][0])
+        # or produced a place_OUT with empty days — either way unnamed.
+        if not (artifact.get("hours") or []):
+            failures.append({"coordinate": [lat, lon], "error": "EMPTY_HOURS"})
+            for doc in group["opportunities"]:
+                note_skipped_place(skipped_places, doc["place_id"],
+                                   SKIP_NO_FORECAST, detail="EMPTY_HOURS",
+                                   coordinate=(lat, lon))
             continue
         provider_runs.append({
             "run_id": f"om-{lat:.4f}-{lon:.4f}-{artifact['retrieved_at_utc']}",
@@ -3521,6 +3670,21 @@ def main():
             place_order.append(pid)
     places_out = [merged_places[pid] for pid in place_order]
 
+    # CL-CI-141 §1 reconciliation: anything scoped in that never became a
+    # place row and was not already named gets a reason too. This is the
+    # catch-all that makes a silent drop impossible — if the count moves, a
+    # line in the log (and an entry here) explains it.
+    evaluated_place_ids_out = {place_out["place_id"] for place_out in places_out}
+    for place_id in in_scope_place_ids:
+        if place_id in evaluated_place_ids_out:
+            continue
+        note_skipped_place(skipped_places, place_id, SKIP_NO_FORECAST,
+                           detail="NOT_EVALUATED")
+    # §3 resilience: a single named drop leaves the run PASS (the loss is
+    # visible above); a region with NO surviving place is a hard failure.
+    dropped_regions = regions_fully_dropped(in_scope_place_ids, skipped_places)
+    run_status = "FAIL" if dropped_regions else "PASS"
+
     bundle = {
         "evaluation_bundle_version": BUNDLE_VERSION,
         "generated_at": generated_iso,
@@ -3566,6 +3730,9 @@ def main():
         "opportunity_count": sum(len(p["opportunities"]) for p in places_out),
         "fetch_failures": failures,
         "skipped": skipped,
+        # CL-CI-141 §2: NEW top-level field. A place this run could not
+        # evaluate is named here with a reason — empty array when none.
+        "skipped_places": skipped_places,
         "provider_runs_count": len(provider_runs),
         "places": places_out,
     }
@@ -3578,11 +3745,22 @@ def main():
     stamp = generated_at.strftime("%Y%m%dT%H%M%SZ")
     (archive / f"bundle-{stamp}.json").write_text(
         json.dumps(bundle, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps({"status": "PASS", "places": len(places_out),
+    print(json.dumps({"status": run_status, "places": len(places_out),
                       "opportunities": bundle["opportunity_count"],
                       "failures": len(failures),
                       "skipped": len(skipped),
+                      # CL-CI-141: the drops are part of the summary line, and
+                      # every one of them was already named on its own
+                      # SKIPPED_PLACE line above.
+                      "skipped_places": skipped_places,
+                      "dropped_regions": dropped_regions,
                       "bytes": output.stat().st_size}))
+    if dropped_regions:
+        print("EVALUATION_REGION_DEAD: every place dropped in region(s) %s — "
+              "a whole-region loss is a hard failure, not a transient "
+              "(see the SKIPPED_PLACE lines)" % ",".join(dropped_regions),
+              file=sys.stderr, flush=True)
+        return 1
     return 0
 
 

@@ -8,7 +8,9 @@
 //       reason, driven by fog_visibility / in_cloud_fog FAIL or visibility < 1 km.
 //   (3) the subject-window model: per subject, today + the next six days, every
 //       cell carries a window or an explicit 「今日無符合時段」/「資料不足」 string.
-//       Asserted over ALL 459 places of the committed subject-cards artifact.
+//       Asserted over every EVALUATED place of the committed subject-cards
+//       artifact, against the CL-CI-141 identity over the served catalog
+//       (place_count + len(skipped_places) == catalog place count).
 //
 // Harness: the shipped functions are sliced out of assets/app.js and re-run with
 // the real artifact — the same technique CL-UI-45/46/69 use (the V1 shell has no
@@ -24,6 +26,8 @@ const CARDS_FILE=(APP.match(/V2_SUBJECT_CARDS_FILE='([^']+)'/)||[])[1];
 assert.ok(CARDS_FILE,'app.js pins the subject-cards artifact filename');
 const CARDS=JSON.parse(readFileSync(new URL('../../../data/v2/evaluations/'+CARDS_FILE,import.meta.url),'utf8'));
 const BUNDLE=JSON.parse(readFileSync(new URL('../../web-v2/evaluations-latest.json',import.meta.url),'utf8'));
+// CL-CI-141: the served catalog is the denominator of the place identity.
+const CATALOG=JSON.parse(readFileSync(new URL('../../web-v2/catalog.v2.json',import.meta.url),'utf8'));
 
 const DICT={
   clui115_fog_now:'目前起霧，能見度低',clui115_no_window_today:'今日無符合時段',clui115_no_window_day:'無符合時段',
@@ -252,9 +256,27 @@ test('CL-UI-115 §2 (subject windows): today + the following six days, per subje
   }
 });
 
-test('CL-UI-115 §2 (subject windows): ZERO empty cells across all 459 places',()=>{
+// CL-CI-141: this used to be `assert.equal(places.length,459)` — a magic number.
+// It could not tell "we evaluated 458 and know WHY" from "something vanished",
+// and a silent drop failed here as an unexplained count mismatch (CI run #79).
+// The assertion is now the IDENTITY over the served catalog: every catalog place
+// is either evaluated or NAMED in the bundle's skipped_places. Stricter, not
+// looser — a vanished place has no place to hide.
+function skippedReport(){
+  const skipped=(BUNDLE&&Array.isArray(BUNDLE.skipped_places))?BUNDLE.skipped_places:null;
+  if(skipped===null)return 'the bundle carries no skipped_places array (CL-CI-141)';
+  if(!skipped.length)return 'skipped_places: (none)';
+  return 'skipped_places: '+skipped.map(s=>`${s&&s.place_id}(${s&&s.reason})`).join(', ');
+}
+
+test('CL-UI-115 §2 (subject windows): ZERO empty cells across every catalog place',()=>{
+  const catalogPlaces=(CATALOG.places||[]).length;
+  const skipped=BUNDLE.skipped_places||[];
+  assert.equal(BUNDLE.place_count+skipped.length,catalogPlaces,
+    `CL-CI-141 place identity broken: ${BUNDLE.place_count} evaluated + ${skipped.length} skipped != ${catalogPlaces} catalog places — ${skippedReport()}`);
   const places=Object.keys(CARDS.places);
-  assert.equal(places.length,459,`the artifact carries 459 places (got ${places.length})`);
+  assert.equal(places.length,BUNDLE.place_count,
+    `the subject-cards artifact covers every EVALUATED place (cards ${places.length} vs bundle ${BUNDLE.place_count}) — ${skippedReport()}`);
   const genresByPlace=new Map();
   for(const place of BUNDLE.places||[]){
     const gs=(place.opportunities||[]).map(o=>o&&o.genre_template).filter(Boolean);
