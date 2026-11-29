@@ -3,8 +3,8 @@
   "research_only": true,
   "forecast_available": false,
   "selected_date_recommendation_eligible": false,
-  "source_index_commit_sha": "1c66c5848279373190cfc7a29dacb3ffa83cd4f7",
-  "source_index_revision": "sha256:37820cc7caa36b33e68af80af1b00b1f28d18a0277e625dee78405a29e8d7ccc",
+  "source_index_commit_sha": "62032b72b056c758ef551b75829cd95de6b54d4a",
+  "source_index_revision": "sha256:9e004f37d14c62889df1185449e911f482b54094cd2d687b0ace2e0aea74ad25",
   "source_pins": {
     "jp-001-P01": {
       "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
@@ -1633,22 +1633,22 @@
       "revision": 1
     },
     "tw-047-P01": {
-      "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
+      "source_commit_sha": "f722e27ab50f2efcd8b3dac9c35c038d766b81de",
       "source_path": "data/v2/opportunities/tw-047-P01.json",
-      "source_blob_sha": "27c1c0afb87efd82f78d5fa294f34f11bcd6da9d",
-      "revision": 4
+      "source_blob_sha": "7c4689134a124e6cf925c2c428cca74154a753d6",
+      "revision": 5
     },
     "tw-047-P02": {
-      "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
+      "source_commit_sha": "f722e27ab50f2efcd8b3dac9c35c038d766b81de",
       "source_path": "data/v2/opportunities/tw-047-P02.json",
-      "source_blob_sha": "3b7aaa67c0aee8a017bac2bdb2acfe06d0d3525a",
-      "revision": 3
+      "source_blob_sha": "ca73b24610017d3178ba3350f11666e13e795982",
+      "revision": 4
     },
     "tw-047-P03": {
-      "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
+      "source_commit_sha": "f722e27ab50f2efcd8b3dac9c35c038d766b81de",
       "source_path": "data/v2/opportunities/tw-047-P03.json",
-      "source_blob_sha": "40c36cfdc0f1cc9a89f10017e8db9bdf7664db5a",
-      "revision": 4
+      "source_blob_sha": "6186af7f383ee395295596566137314a2e4ff4d1",
+      "revision": 5
     },
     "tw-048-P01": {
       "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
@@ -1747,16 +1747,16 @@
       "revision": 3
     },
     "tw-057-P01": {
-      "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
+      "source_commit_sha": "f722e27ab50f2efcd8b3dac9c35c038d766b81de",
       "source_path": "data/v2/opportunities/tw-057-P01.json",
-      "source_blob_sha": "76c0ffc39019db8f1f6d3a739e227ee70e681ab7",
-      "revision": 3
+      "source_blob_sha": "b458c5449f9e975f3c07acfdc3286b65889134c8",
+      "revision": 4
     },
     "tw-057-P02": {
-      "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
+      "source_commit_sha": "f722e27ab50f2efcd8b3dac9c35c038d766b81de",
       "source_path": "data/v2/opportunities/tw-057-P02.json",
-      "source_blob_sha": "66d5e4d2d63e1275918f0afff47d1ffdc380f5da",
-      "revision": 3
+      "source_blob_sha": "8e3aed568dccefb6ecaa1fe93d665a1a9daef3e2",
+      "revision": 4
     },
     "tw-058-P01": {
       "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
@@ -2203,10 +2203,10 @@
       "revision": 1
     },
     "tw-108-P01": {
-      "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
+      "source_commit_sha": "f722e27ab50f2efcd8b3dac9c35c038d766b81de",
       "source_path": "data/v2/opportunities/tw-108-P01.json",
-      "source_blob_sha": "58d58c59b438ffd7bc84e4463db639da9f5c6de7",
-      "revision": 1
+      "source_blob_sha": "1a0dd7a5fbc19485f9377706324d04c5fe4551d2",
+      "revision": 2
     },
     "tw-109-P01": {
       "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
@@ -111977,7 +111977,7 @@
       "schema_version": "2.2.0",
       "opportunity_id": "tw-047-P01",
       "place_id": "tw-047",
-      "revision": 4,
+      "revision": 5,
       "lifecycle_status": "draft",
       "name_i18n": {
         "zh-TW": "喜多麗秋冬雲海",
@@ -111995,20 +111995,20 @@
           "kind": "area",
           "geometry": {
             "kind": "point",
-            "status": "provisional",
+            "status": "verified",
             "geojson": {
               "type": "Point",
               "coordinates": [
-                120.752,
-                22.627
+                120.7385,
+                22.61478
               ]
             },
-            "uncertainty_m": null,
-            "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-37 2026-11-09: geometry no-conflict — no conflicting authoritative coordinate found in this pass; provisional/derived geometry retained as-is (documented, batch3-progress.json)",
+            "uncertainty_m": 100.0,
+            "derivation_method": "CL-DATA-125 camera correction 2026-11-29: 喜多麗斷崖 (光明頂), the 3.8K cliff this cloud sea is shot from — 22.61478,120.73850, ground ~2,150 m. Coordinates and elevation from 農業部林業及自然保育署 北大武山國家步道 檜谷山莊 page https://kgonline.forest.gov.tw/introduction/index.php?parent_id=48 ('直升機吊掛地點：喜多麗斷崖（經緯度座標：北緯22度36分53.2秒，東經120度44分18.6秒，即北大武山登山步道約3.8K，海拔高度約2,150公尺）'), corroborated by OSM tourism=viewpoint node 2299246709 (喜多麗斷崖) and the adjacent OSM information node 9152481517 「眺望雲海夕陽與夜景」. The record's cloud_base_height window follows the viewpoint (2,150 − 200 = 1,950 m). Supersedes the V1 western-slope point 1,938.4 m NE of the cliff at ~2,264 m ground. The summit is a separate record (tw-047-P03) 2,717.7 m away at 60.0 deg. Open-Meteo/SRTM at the cliff 2,054 m (SRTM flattens the rim; the surveyed ~2,150 m is recorded). Verified 2026-11-29.",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
-          "verification_status": "provisional",
+          "verification_status": "verified",
           "evidence_refs": [
             "e-d37-access-beidawushan"
           ],
@@ -112022,7 +112022,7 @@
             "en": "Follow on-site safety guidance.",
             "ja": "現地の安全指示に従ってください。"
           },
-          "altitude_m": null
+          "altitude_m": 2150.0
         }
       ],
       "targets": [
@@ -112036,16 +112036,16 @@
           },
           "geometry": {
             "kind": "point",
-            "status": "provisional",
+            "status": "verified",
             "geojson": {
               "type": "Point",
               "coordinates": [
-                120.752,
-                22.627
+                120.7385,
+                22.61478
               ]
             },
-            "uncertainty_m": null,
-            "derivation_method": "imported_from_v1_viewpoint_reference",
+            "uncertainty_m": 300.0,
+            "derivation_method": "CL-DATA-125 target correction 2026-11-29: the cloud sea is a runtime deck with no fixed point target; the record anchors it on the 喜多麗斷崖 rim (22.61478,120.73850) the camera stands on, so the derived distance is 0 m and the bearing is undefined. Framing direction is west/south-west over the 濁口溪 valley; the summit anchor of the same place is tw-047-P03.",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
@@ -112062,13 +112062,13 @@
           "camera_context_id": "CZ-tw-047-P01-01",
           "target_id": "SG-tw-047-P01-01",
           "type": "foreground_background",
-          "geometry_mode": "unknown",
+          "geometry_mode": "static_derived",
           "azimuth_deg": null,
           "elevation_deg": null,
-          "distance_m": null,
+          "distance_m": 0.0,
           "evidence_refs": [],
-          "derivation_method": null,
-          "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+          "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-125): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+          "uncertainty_note": "Area subject: the cloud sea has no fixed point target, so it is anchored on the cliff rim the camera stands on; framing direction is west/south-west over the 濁口溪 valley."
         }
       ],
       "navigation_targets": [
@@ -112076,12 +112076,12 @@
           "id": "NAV-tw-047-P01-01",
           "status": "needs_review",
           "target_type": "other",
-          "lat": 22.627,
-          "lon": 120.752,
+          "lat": 22.61478,
+          "lon": 120.7385,
           "label_i18n": {
-            "zh-TW": "北大武山",
-            "en": "Beidawu Mountain",
-            "ja": "北大武山"
+            "zh-TW": "喜多麗斷崖（北大武山步道3.8K；登山口待查證）",
+            "en": "Xiduoli Cliff (Beidawu Trail 3.8K; trailhead pending verification)",
+            "ja": "喜多麗断崖（北大武山歩道3.8K；登山口は確認待ち）"
           },
           "evidence_refs": [],
           "confidence": "low"
@@ -112214,7 +112214,7 @@
             "capability": "CONDITIONS",
             "metric": "cloud_base_height",
             "operator": "lt",
-            "threshold": 2892,
+            "threshold": 1950,
             "unit": "m",
             "unknown_policy": "propagate_unknown",
             "claim_refs": [
@@ -112226,14 +112226,14 @@
             "threshold_source": "computed",
             "calibration_status": "provisional",
             "rationale_i18n": {
-              "zh-TW": "雲海/雲瀑/夜光高度窗（CL-DATA-71）：雲底（既有 LCL 代理）須低於視線餘量（觀點海拔 3092 m − 200 m = 2892 m，雲海族 DEM−200 慣例）；晴天無雲時雲底抬升遠超閾值，展望/夜光主體雖銳利但無下方雲層，本題材不成立。",
-              "en": "Cloud-sea/cascade/night-glow base window (CL-DATA-71): the cloud base (existing LCL proxy) must sit below the sight-line margin (viewpoint 3092 m - 200 m = 2892 m, the CL-DATA-12 cloud-sea-family DEM-200 convention); on clear nights the base rises far above the threshold - no deck below, the subject does not hold.",
-              "ja": "雲海/雲瀑/夜光の雲底窓（CL-DATA-71）：雲底（既存LCL代理）は視線マージンより低いこと（視点 3092 m − 200 m = 2892 m、雲海族 DEM−200 慣例）；快晴時は雲底が閾値を大きく超え、下方に雲がなく題材は成立しない。"
+              "zh-TW": "雲海/雲瀑/夜光高度窗（CL-DATA-71）：雲底（既有 LCL 代理）須低於視線餘量（觀點海拔 2150 m − 200 m = 1950 m，雲海族 DEM−200 慣例）；晴天無雲時雲底抬升遠超閾值，展望/夜光主體雖銳利但無下方雲層，本題材不成立。",
+              "en": "Cloud-sea/cascade/night-glow base window (CL-DATA-71): the cloud base (existing LCL proxy) must sit below the sight-line margin (viewpoint 2150 m - 200 m = 1950 m, the CL-DATA-12 cloud-sea-family DEM-200 convention); on clear nights the base rises far above the threshold - no deck below, the subject does not hold.",
+              "ja": "雲海/雲瀑/夜光の雲底窓（CL-DATA-71）：雲底（既存LCL代理）は視線マージンより低いこと（視点 2150 m − 200 m = 1950 m、雲海族 DEM−200 慣例）；快晴時は雲底が閾値を大きく超え、下方に雲がなく題材は成立しない。"
             },
             "notes_i18n": {
-              "zh-TW": "CL-DATA-71：本點 catalog 無雲底帶記載，閾值以派生規則求得：觀點海拔（catalog DEM (V1 spot catalog api_elevation) 3092 m）− 200 m = 2892 m。評估值＝既有 LCL 代理（lcl_height_m_agl：觀點格點 2m 溫度/露點推算，相對觀點格點地面）；觀點海拔缺落時誠實 propagate_unknown。",
-              "en": "CL-DATA-71: no cloud-base band is recorded for this place in the catalog, so the threshold follows the derivation rule: viewpoint elevation (catalog DEM (V1 spot catalog api_elevation) 3092 m) - 200 m = 2892 m. Observed value = the existing LCL proxy (lcl_height_m_agl: 2 m temperature/dew-point parcel estimate at the viewpoint grid, metres above the viewpoint grid ground); a missing viewpoint elevation propagates UNKNOWN honestly.",
-              "ja": "CL-DATA-71：本地点はカタログに雲底帯の記載がないため、閾値は派生規則による：視点高度（catalog DEM (V1 spot catalog api_elevation) 3092 m）− 200 m = 2892 m。評価値＝既存LCL代理（lcl_height_m_agl：視点グリッドの地上2m気温/露点推算）；視点高度が欠落する場合は誠実に unknown 伝播。"
+              "zh-TW": "CL-DATA-71：本點 catalog 無雲底帶記載，閾值以派生規則求得：觀點海拔（catalog DEM (V1 spot catalog api_elevation) 2150 m）− 200 m = 1950 m。評估值＝既有 LCL 代理（lcl_height_m_agl：觀點格點 2m 溫度/露點推算，相對觀點格點地面）；觀點海拔缺落時誠實 propagate_unknown。 CL-DATA-125 2026-11-29：觀點自 V1 的錯誤點（V1 西側山腰點，海拔約2,264 m）改到喜多麗斷崖（林業署座標 22°36′53.2″N 120°44′18.6″E，約2,150 m），依同一派生規則（觀點 − 200 m）重算雲底窗。",
+              "en": "CL-DATA-71: no cloud-base band is recorded for this place in the catalog, so the threshold follows the derivation rule: viewpoint elevation (catalog DEM (V1 spot catalog api_elevation) 2150 m) - 200 m = 1950 m. Observed value = the existing LCL proxy (lcl_height_m_agl: 2 m temperature/dew-point parcel estimate at the viewpoint grid, metres above the viewpoint grid ground); a missing viewpoint elevation propagates UNKNOWN honestly. CL-DATA-125 2026-11-29: the viewpoint moved from the wrong V1 point (the V1 west-slope point, ~2,264 m) to 喜多麗斷崖 (林業署 coordinates 22°36′53.2″N 120°44′18.6″E, ~2,150 m); the same derivation rule (viewpoint - 200 m) recomputes the cloud-base window.",
+              "ja": "CL-DATA-71：本地点はカタログに雲底帯の記載がないため、閾値は派生規則による：視点高度（catalog DEM (V1 spot catalog api_elevation) 2150 m）− 200 m = 1950 m。評価値＝既存LCL代理（lcl_height_m_agl：視点グリッドの地上2m気温/露点推算）；視点高度が欠落する場合は誠実に unknown 伝播。 CL-DATA-125 2026-11-29：視点を誤った V1 点（V1 西側斜面の点、約2,264 m）から喜多麗断崖（林業署座標 22°36′53.2″N 120°44′18.6″E、約2,150 m）へ移動し、同じ派生規則（視点 − 200 m）で雲底窓を再計算。"
             }
           }
         ],
@@ -112267,7 +112267,7 @@
               "id": "C-tw-047-P01-CB1",
               "metric": "cloud_base_height",
               "op": "lt",
-              "value": 2892
+              "value": 1950
             }
           ],
           "quality": []
@@ -112303,7 +112303,7 @@
       "schema_version": "2.2.0",
       "opportunity_id": "tw-047-P02",
       "place_id": "tw-047",
-      "revision": 3,
+      "revision": 4,
       "lifecycle_status": "draft",
       "name_i18n": {
         "zh-TW": "喜多麗夕照雲海",
@@ -112321,20 +112321,20 @@
           "kind": "area",
           "geometry": {
             "kind": "point",
-            "status": "provisional",
+            "status": "verified",
             "geojson": {
               "type": "Point",
               "coordinates": [
-                120.752,
-                22.627
+                120.7385,
+                22.61478
               ]
             },
-            "uncertainty_m": null,
-            "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-37 2026-11-09: geometry no-conflict — no conflicting authoritative coordinate found in this pass; provisional/derived geometry retained as-is (documented, batch3-progress.json)",
+            "uncertainty_m": 100.0,
+            "derivation_method": "CL-DATA-125 camera correction 2026-11-29: 喜多麗斷崖 (光明頂), the 3.8K cliff this cloud sea is shot from — 22.61478,120.73850, ground ~2,150 m. Coordinates and elevation from 農業部林業及自然保育署 北大武山國家步道 檜谷山莊 page https://kgonline.forest.gov.tw/introduction/index.php?parent_id=48 ('直升機吊掛地點：喜多麗斷崖（經緯度座標：北緯22度36分53.2秒，東經120度44分18.6秒，即北大武山登山步道約3.8K，海拔高度約2,150公尺）'), corroborated by OSM tourism=viewpoint node 2299246709 (喜多麗斷崖) and the adjacent OSM information node 9152481517 「眺望雲海夕陽與夜景」. The record's cloud_base_height window follows the viewpoint (2,150 − 200 = 1,950 m). Supersedes the V1 western-slope point 1,938.4 m NE of the cliff at ~2,264 m ground. The summit is a separate record (tw-047-P03) 2,717.7 m away at 60.0 deg. Open-Meteo/SRTM at the cliff 2,054 m (SRTM flattens the rim; the surveyed ~2,150 m is recorded). Verified 2026-11-29.",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
-          "verification_status": "provisional",
+          "verification_status": "verified",
           "evidence_refs": [
             "e-d37-access-beidawushan"
           ],
@@ -112348,7 +112348,7 @@
             "en": "Follow on-site safety guidance.",
             "ja": "現地の安全指示に従ってください。"
           },
-          "altitude_m": null
+          "altitude_m": 2150.0
         }
       ],
       "targets": [
@@ -112362,16 +112362,16 @@
           },
           "geometry": {
             "kind": "point",
-            "status": "provisional",
+            "status": "verified",
             "geojson": {
               "type": "Point",
               "coordinates": [
-                120.752,
-                22.627
+                120.7385,
+                22.61478
               ]
             },
-            "uncertainty_m": null,
-            "derivation_method": "imported_from_v1_viewpoint_reference",
+            "uncertainty_m": 300.0,
+            "derivation_method": "CL-DATA-125 target correction 2026-11-29: the cloud sea is a runtime deck with no fixed point target; the record anchors it on the 喜多麗斷崖 rim (22.61478,120.73850) the camera stands on, so the derived distance is 0 m and the bearing is undefined. Framing direction is west/south-west over the 濁口溪 valley; the summit anchor of the same place is tw-047-P03.",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
@@ -112388,13 +112388,13 @@
           "camera_context_id": "CZ-tw-047-P02-01",
           "target_id": "SG-tw-047-P02-01",
           "type": "foreground_background",
-          "geometry_mode": "unknown",
+          "geometry_mode": "static_derived",
           "azimuth_deg": null,
           "elevation_deg": null,
-          "distance_m": null,
+          "distance_m": 0.0,
           "evidence_refs": [],
-          "derivation_method": null,
-          "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+          "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-125): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+          "uncertainty_note": "Area subject: the cloud sea has no fixed point target, so it is anchored on the cliff rim the camera stands on; framing direction is west/south-west over the 濁口溪 valley."
         }
       ],
       "navigation_targets": [
@@ -112402,12 +112402,12 @@
           "id": "NAV-tw-047-P02-01",
           "status": "needs_review",
           "target_type": "other",
-          "lat": 22.627,
-          "lon": 120.752,
+          "lat": 22.61478,
+          "lon": 120.7385,
           "label_i18n": {
-            "zh-TW": "北大武山",
-            "en": "Beidawu Mountain",
-            "ja": "北大武山"
+            "zh-TW": "喜多麗斷崖（北大武山步道3.8K；登山口待查證）",
+            "en": "Xiduoli Cliff (Beidawu Trail 3.8K; trailhead pending verification)",
+            "ja": "喜多麗断崖（北大武山歩道3.8K；登山口は確認待ち）"
           },
           "evidence_refs": [],
           "confidence": "low"
@@ -112560,7 +112560,7 @@
             "capability": "CONDITIONS",
             "metric": "cloud_base_height",
             "operator": "lt",
-            "threshold": 2892,
+            "threshold": 1950,
             "unit": "m",
             "unknown_policy": "propagate_unknown",
             "claim_refs": [
@@ -112572,14 +112572,14 @@
             "threshold_source": "computed",
             "calibration_status": "provisional",
             "rationale_i18n": {
-              "zh-TW": "雲海/雲瀑/夜光高度窗（CL-DATA-71）：雲底（既有 LCL 代理）須低於視線餘量（觀點海拔 3092 m − 200 m = 2892 m，雲海族 DEM−200 慣例）；晴天無雲時雲底抬升遠超閾值，展望/夜光主體雖銳利但無下方雲層，本題材不成立。",
-              "en": "Cloud-sea/cascade/night-glow base window (CL-DATA-71): the cloud base (existing LCL proxy) must sit below the sight-line margin (viewpoint 3092 m - 200 m = 2892 m, the CL-DATA-12 cloud-sea-family DEM-200 convention); on clear nights the base rises far above the threshold - no deck below, the subject does not hold.",
-              "ja": "雲海/雲瀑/夜光の雲底窓（CL-DATA-71）：雲底（既存LCL代理）は視線マージンより低いこと（視点 3092 m − 200 m = 2892 m、雲海族 DEM−200 慣例）；快晴時は雲底が閾値を大きく超え、下方に雲がなく題材は成立しない。"
+              "zh-TW": "雲海/雲瀑/夜光高度窗（CL-DATA-71）：雲底（既有 LCL 代理）須低於視線餘量（觀點海拔 2150 m − 200 m = 1950 m，雲海族 DEM−200 慣例）；晴天無雲時雲底抬升遠超閾值，展望/夜光主體雖銳利但無下方雲層，本題材不成立。",
+              "en": "Cloud-sea/cascade/night-glow base window (CL-DATA-71): the cloud base (existing LCL proxy) must sit below the sight-line margin (viewpoint 2150 m - 200 m = 1950 m, the CL-DATA-12 cloud-sea-family DEM-200 convention); on clear nights the base rises far above the threshold - no deck below, the subject does not hold.",
+              "ja": "雲海/雲瀑/夜光の雲底窓（CL-DATA-71）：雲底（既存LCL代理）は視線マージンより低いこと（視点 2150 m − 200 m = 1950 m、雲海族 DEM−200 慣例）；快晴時は雲底が閾値を大きく超え、下方に雲がなく題材は成立しない。"
             },
             "notes_i18n": {
-              "zh-TW": "CL-DATA-71：本點 catalog 無雲底帶記載，閾值以派生規則求得：觀點海拔（catalog DEM (V1 spot catalog api_elevation) 3092 m）− 200 m = 2892 m。評估值＝既有 LCL 代理（lcl_height_m_agl：觀點格點 2m 溫度/露點推算，相對觀點格點地面）；觀點海拔缺落時誠實 propagate_unknown。",
-              "en": "CL-DATA-71: no cloud-base band is recorded for this place in the catalog, so the threshold follows the derivation rule: viewpoint elevation (catalog DEM (V1 spot catalog api_elevation) 3092 m) - 200 m = 2892 m. Observed value = the existing LCL proxy (lcl_height_m_agl: 2 m temperature/dew-point parcel estimate at the viewpoint grid, metres above the viewpoint grid ground); a missing viewpoint elevation propagates UNKNOWN honestly.",
-              "ja": "CL-DATA-71：本地点はカタログに雲底帯の記載がないため、閾値は派生規則による：視点高度（catalog DEM (V1 spot catalog api_elevation) 3092 m）− 200 m = 2892 m。評価値＝既存LCL代理（lcl_height_m_agl：視点グリッドの地上2m気温/露点推算）；視点高度が欠落する場合は誠実に unknown 伝播。"
+              "zh-TW": "CL-DATA-71：本點 catalog 無雲底帶記載，閾值以派生規則求得：觀點海拔（catalog DEM (V1 spot catalog api_elevation) 2150 m）− 200 m = 1950 m。評估值＝既有 LCL 代理（lcl_height_m_agl：觀點格點 2m 溫度/露點推算，相對觀點格點地面）；觀點海拔缺落時誠實 propagate_unknown。 CL-DATA-125 2026-11-29：觀點自 V1 的錯誤點（V1 西側山腰點，海拔約2,264 m）改到喜多麗斷崖（林業署座標 22°36′53.2″N 120°44′18.6″E，約2,150 m），依同一派生規則（觀點 − 200 m）重算雲底窗。",
+              "en": "CL-DATA-71: no cloud-base band is recorded for this place in the catalog, so the threshold follows the derivation rule: viewpoint elevation (catalog DEM (V1 spot catalog api_elevation) 2150 m) - 200 m = 1950 m. Observed value = the existing LCL proxy (lcl_height_m_agl: 2 m temperature/dew-point parcel estimate at the viewpoint grid, metres above the viewpoint grid ground); a missing viewpoint elevation propagates UNKNOWN honestly. CL-DATA-125 2026-11-29: the viewpoint moved from the wrong V1 point (the V1 west-slope point, ~2,264 m) to 喜多麗斷崖 (林業署 coordinates 22°36′53.2″N 120°44′18.6″E, ~2,150 m); the same derivation rule (viewpoint - 200 m) recomputes the cloud-base window.",
+              "ja": "CL-DATA-71：本地点はカタログに雲底帯の記載がないため、閾値は派生規則による：視点高度（catalog DEM (V1 spot catalog api_elevation) 2150 m）− 200 m = 1950 m。評価値＝既存LCL代理（lcl_height_m_agl：視点グリッドの地上2m気温/露点推算）；視点高度が欠落する場合は誠実に unknown 伝播。 CL-DATA-125 2026-11-29：視点を誤った V1 点（V1 西側斜面の点、約2,264 m）から喜多麗断崖（林業署座標 22°36′53.2″N 120°44′18.6″E、約2,150 m）へ移動し、同じ派生規則（視点 − 200 m）で雲底窓を再計算。"
             }
           }
         ],
@@ -112613,7 +112613,7 @@
               "id": "C-tw-047-P02-CB1",
               "metric": "cloud_base_height",
               "op": "lt",
-              "value": 2892
+              "value": 1950
             }
           ],
           "quality": [
@@ -112664,7 +112664,7 @@
       "schema_version": "2.2.0",
       "opportunity_id": "tw-047-P03",
       "place_id": "tw-047",
-      "revision": 4,
+      "revision": 5,
       "lifecycle_status": "draft",
       "name_i18n": {
         "zh-TW": "北大武主峰高山全景",
@@ -112682,20 +112682,20 @@
           "kind": "area",
           "geometry": {
             "kind": "point",
-            "status": "provisional",
+            "status": "verified",
             "geojson": {
               "type": "Point",
               "coordinates": [
-                120.752,
-                22.627
+                120.76139,
+                22.627056
               ]
             },
-            "uncertainty_m": null,
-            "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-37 2026-11-09: geometry no-conflict — no conflicting authoritative coordinate found in this pass; provisional/derived geometry retained as-is (documented, batch3-progress.json)",
+            "uncertainty_m": 60.0,
+            "derivation_method": "CL-DATA-125 camera correction 2026-11-29: 北大武山 summit triangulation point (一等三角點), 22.627056,120.76139, 3,092 m — the stance the 主峰高山全景 is taken from. Supersedes the V1 'best-effort summit coordinate', which lies 965.3 m almost due west of the summit and samples ~2,264 m of ground (750 m too low). Verified 2026-11-29 against zh.wikipedia 中央山脈 山岳表 (北大武山 3,092 m, 三角點 一等, 22°37′37.4″N 120°45′41″E) https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%A4%AE%E5%B1%B1%E8%84%88 and 北大武山 https://zh.wikipedia.org/zh-tw/%E5%8C%97%E5%A4%A7%E6%AD%A6%E5%B1%B1 (海拔 3,092 公尺, 22.627056/120.76139); trail mileage from 林業署 北大武山國家步道 檜谷山莊 page https://kgonline.forest.gov.tw/introduction/index.php?parent_id=48. Open-Meteo/SRTM at the node 3,065 m (the 3,092 m official survey value is recorded).",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
-          "verification_status": "provisional",
+          "verification_status": "verified",
           "evidence_refs": [
             "e-d37-access-beidawushan"
           ],
@@ -112709,7 +112709,7 @@
             "en": "Follow on-site safety guidance.",
             "ja": "現地の安全指示に従ってください。"
           },
-          "altitude_m": null
+          "altitude_m": 3092.0
         }
       ],
       "targets": [
@@ -112723,16 +112723,16 @@
           },
           "geometry": {
             "kind": "point",
-            "status": "provisional",
+            "status": "verified",
             "geojson": {
               "type": "Point",
               "coordinates": [
-                120.752,
-                22.627
+                120.76139,
+                22.627056
               ]
             },
-            "uncertainty_m": null,
-            "derivation_method": "imported_from_v1_viewpoint_reference",
+            "uncertainty_m": 150.0,
+            "derivation_method": "CL-DATA-125 target correction 2026-11-29: the subject is the summit ridge panorama, anchored on the same summit triangulation point (22.627056,120.76139); the camera stands there, so the derived ground distance is 0 m and the bearing is undefined. Summit elevation 3,092 m (zh.wikipedia 中央山脈 / 北大武山).",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
@@ -112749,13 +112749,13 @@
           "camera_context_id": "CZ-tw-047-P03-01",
           "target_id": "SG-tw-047-P03-01",
           "type": "foreground_background",
-          "geometry_mode": "unknown",
+          "geometry_mode": "static_derived",
           "azimuth_deg": null,
           "elevation_deg": null,
-          "distance_m": null,
+          "distance_m": 0.0,
           "evidence_refs": [],
-          "derivation_method": null,
-          "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+          "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-125): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+          "uncertainty_note": "Area subject: the summit panorama is anchored on the summit the camera stands on; the two recorded points coincide, so the ground distance is 0 m."
         }
       ],
       "navigation_targets": [
@@ -112763,12 +112763,12 @@
           "id": "NAV-tw-047-P03-01",
           "status": "needs_review",
           "target_type": "other",
-          "lat": 22.627,
-          "lon": 120.752,
+          "lat": 22.627056,
+          "lon": 120.76139,
           "label_i18n": {
-            "zh-TW": "北大武山",
-            "en": "Beidawu Mountain",
-            "ja": "北大武山"
+            "zh-TW": "北大武山三角點（新登山口待查證）",
+            "en": "Beidawu summit triangulation point (new trailhead pending verification)",
+            "ja": "北大武山三角点（新登山口は確認待ち）"
           },
           "evidence_refs": [],
           "confidence": "low"
@@ -118339,7 +118339,7 @@
       "schema_version": "2.2.0",
       "opportunity_id": "tw-057-P01",
       "place_id": "tw-057",
-      "revision": 3,
+      "revision": 4,
       "lifecycle_status": "draft",
       "name_i18n": {
         "zh-TW": "加羅湖高山湖泊＋草原全景",
@@ -118357,20 +118357,20 @@
           "kind": "area",
           "geometry": {
             "kind": "point",
-            "status": "provisional",
+            "status": "verified",
             "geojson": {
               "type": "Point",
               "coordinates": [
-                121.4645,
-                24.5218
+                121.47876,
+                24.47557
               ]
             },
-            "uncertainty_m": null,
-            "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-37 2026-11-09: geometry no-conflict — no conflicting authoritative coordinate found in this pass; provisional/derived geometry retained as-is (documented, batch3-progress.json)",
+            "uncertainty_m": 150.0,
+            "derivation_method": "CL-DATA-125 camera correction 2026-11-29: the camera stands on the 加羅湖 north-bank camp flat where 加羅湖山徑 reaches the water (OSM campsite amenity node 8937230704 / path way 264131246), 152.1 m at 172.0 deg from the lake centre. Supersedes the CL-DATA-37/V1 point on 四季林道 5,320.8 m NNE of the lake with only 1,273 m of ground under it. Lake level 2,242 m per 宜蘭縣政府 宜蘭景點網 https://www.scenic.goilan.tw/datong.php and 原展群博 https://lcm.tacp.gov.tw/index.php?inter=info&category=3&museum=11&menu=tours&did=139 (both '標高 2,242 公尺'); permit/route per 林業及自然保育署宜蘭分署 太加縱走山徑(加羅湖山徑) https://yilan.forest.gov.tw/0000357. Open-Meteo/SRTM DEM at this stance 2,255 m; the surveyed lake level 2,242 m is recorded. Verified 2026-11-29.",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
-          "verification_status": "provisional",
+          "verification_status": "verified",
           "evidence_refs": [
             "e-d37-access-jialuo-lake"
           ],
@@ -118384,7 +118384,7 @@
             "en": "Follow on-site safety guidance.",
             "ja": "現地の安全指示に従ってください。"
           },
-          "altitude_m": null
+          "altitude_m": 2242.0
         }
       ],
       "targets": [
@@ -118398,16 +118398,16 @@
           },
           "geometry": {
             "kind": "point",
-            "status": "provisional",
+            "status": "verified",
             "geojson": {
               "type": "Point",
               "coordinates": [
-                121.4645,
-                24.5218
+                121.47897,
+                24.47421
               ]
             },
-            "uncertainty_m": null,
-            "derivation_method": "imported_from_v1_viewpoint_reference",
+            "uncertainty_m": 200.0,
+            "derivation_method": "CL-DATA-125 target correction 2026-11-29: the subject is the 加羅湖 water surface, mapped at the centroid of OSM water way 197805452 (加羅湖, 24.47421,121.47897). The camera stands on the north-bank camp flat 152.1 m at 172.0 deg from this point (WGS84 Vincenty, recomputed 2026-11-29); lake level 2,242 m (宜蘭景點網 / 原展群博). Supersedes the old 四季林道 point 5,320.8 m away.",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
@@ -118424,13 +118424,13 @@
           "camera_context_id": "CZ-tw-057-P01-01",
           "target_id": "SG-tw-057-P01-01",
           "type": "foreground_background",
-          "geometry_mode": "unknown",
-          "azimuth_deg": null,
+          "geometry_mode": "static_derived",
+          "azimuth_deg": 172.0,
           "elevation_deg": null,
-          "distance_m": null,
+          "distance_m": 152.1,
           "evidence_refs": [],
-          "derivation_method": null,
-          "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+          "derivation_method": "WGS84 Vincenty inverse camera->lake centre, recomputed 2026-11-29 (CL-DATA-125): 152.1 m, initial bearing 172.0 deg.",
+          "uncertainty_note": "Area subject: the lake is a few hundred metres across; the recorded target is its centroid and the camera the north-bank stance used for the wide/reflection frames, so the bearing is the line of sight across the water."
         }
       ],
       "navigation_targets": [
@@ -118438,12 +118438,12 @@
           "id": "NAV-tw-057-P01-01",
           "status": "needs_review",
           "target_type": "other",
-          "lat": 24.5218,
-          "lon": 121.4645,
+          "lat": 24.47557,
+          "lon": 121.47876,
           "label_i18n": {
-            "zh-TW": "加羅湖登山入口待查證",
-            "en": "Jialuo Lake trail access pending verification",
-            "ja": "加羅湖登山口は確認待ち"
+            "zh-TW": "加羅湖湖畔營地（神木登山口待查證）",
+            "en": "Jialuo Lake north-bank camp (trailhead pending verification)",
+            "ja": "加羅湖湖畔の露営地（登山口は確認待ち）"
           },
           "evidence_refs": [],
           "confidence": "low"
@@ -118685,7 +118685,7 @@
       "schema_version": "2.2.0",
       "opportunity_id": "tw-057-P02",
       "place_id": "tw-057",
-      "revision": 3,
+      "revision": 4,
       "lifecycle_status": "draft",
       "name_i18n": {
         "zh-TW": "加羅湖平靜湖面倒影",
@@ -118703,20 +118703,20 @@
           "kind": "area",
           "geometry": {
             "kind": "point",
-            "status": "provisional",
+            "status": "verified",
             "geojson": {
               "type": "Point",
               "coordinates": [
-                121.4645,
-                24.5218
+                121.47876,
+                24.47557
               ]
             },
-            "uncertainty_m": null,
-            "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-37 2026-11-09: geometry no-conflict — no conflicting authoritative coordinate found in this pass; provisional/derived geometry retained as-is (documented, batch3-progress.json)",
+            "uncertainty_m": 150.0,
+            "derivation_method": "CL-DATA-125 camera correction 2026-11-29: the camera stands on the 加羅湖 north-bank camp flat where 加羅湖山徑 reaches the water (OSM campsite amenity node 8937230704 / path way 264131246), 152.1 m at 172.0 deg from the lake centre. Supersedes the CL-DATA-37/V1 point on 四季林道 5,320.8 m NNE of the lake with only 1,273 m of ground under it. Lake level 2,242 m per 宜蘭縣政府 宜蘭景點網 https://www.scenic.goilan.tw/datong.php and 原展群博 https://lcm.tacp.gov.tw/index.php?inter=info&category=3&museum=11&menu=tours&did=139 (both '標高 2,242 公尺'); permit/route per 林業及自然保育署宜蘭分署 太加縱走山徑(加羅湖山徑) https://yilan.forest.gov.tw/0000357. Open-Meteo/SRTM DEM at this stance 2,255 m; the surveyed lake level 2,242 m is recorded. Verified 2026-11-29.",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
-          "verification_status": "provisional",
+          "verification_status": "verified",
           "evidence_refs": [
             "e-d37-access-jialuo-lake"
           ],
@@ -118730,7 +118730,7 @@
             "en": "Follow on-site safety guidance.",
             "ja": "現地の安全指示に従ってください。"
           },
-          "altitude_m": null
+          "altitude_m": 2242.0
         }
       ],
       "targets": [
@@ -118744,16 +118744,16 @@
           },
           "geometry": {
             "kind": "point",
-            "status": "provisional",
+            "status": "verified",
             "geojson": {
               "type": "Point",
               "coordinates": [
-                121.4645,
-                24.5218
+                121.47897,
+                24.47421
               ]
             },
-            "uncertainty_m": null,
-            "derivation_method": "imported_from_v1_viewpoint_reference",
+            "uncertainty_m": 200.0,
+            "derivation_method": "CL-DATA-125 target correction 2026-11-29: the subject is the 加羅湖 water surface, mapped at the centroid of OSM water way 197805452 (加羅湖, 24.47421,121.47897). The camera stands on the north-bank camp flat 152.1 m at 172.0 deg from this point (WGS84 Vincenty, recomputed 2026-11-29); lake level 2,242 m (宜蘭景點網 / 原展群博). Supersedes the old 四季林道 point 5,320.8 m away.",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
@@ -118770,13 +118770,13 @@
           "camera_context_id": "CZ-tw-057-P02-01",
           "target_id": "SG-tw-057-P02-01",
           "type": "foreground_background",
-          "geometry_mode": "unknown",
-          "azimuth_deg": null,
+          "geometry_mode": "static_derived",
+          "azimuth_deg": 172.0,
           "elevation_deg": null,
-          "distance_m": null,
+          "distance_m": 152.1,
           "evidence_refs": [],
-          "derivation_method": null,
-          "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+          "derivation_method": "WGS84 Vincenty inverse camera->lake centre, recomputed 2026-11-29 (CL-DATA-125): 152.1 m, initial bearing 172.0 deg.",
+          "uncertainty_note": "Area subject: the lake is a few hundred metres across; the recorded target is its centroid and the camera the north-bank stance used for the wide/reflection frames, so the bearing is the line of sight across the water."
         }
       ],
       "navigation_targets": [
@@ -118784,12 +118784,12 @@
           "id": "NAV-tw-057-P02-01",
           "status": "needs_review",
           "target_type": "other",
-          "lat": 24.5218,
-          "lon": 121.4645,
+          "lat": 24.47557,
+          "lon": 121.47876,
           "label_i18n": {
-            "zh-TW": "加羅湖登山入口待查證",
-            "en": "Jialuo Lake trail access pending verification",
-            "ja": "加羅湖登山口は確認待ち"
+            "zh-TW": "加羅湖湖畔營地（神木登山口待查證）",
+            "en": "Jialuo Lake north-bank camp (trailhead pending verification)",
+            "ja": "加羅湖湖畔の露営地（登山口は確認待ち）"
           },
           "evidence_refs": [],
           "confidence": "low"
@@ -145829,7 +145829,7 @@
       "schema_version": "2.2.0",
       "opportunity_id": "tw-108-P01",
       "place_id": "tw-108",
-      "revision": 1,
+      "revision": 2,
       "lifecycle_status": "draft",
       "name_i18n": {
         "zh-TW": "龍頭山環流丘曲流",
@@ -145847,20 +145847,20 @@
           "kind": "area",
           "geometry": {
             "kind": "point",
-            "status": "provisional",
+            "status": "verified",
             "geojson": {
               "type": "Point",
               "coordinates": [
-                120.659,
-                22.882
+                120.68617,
+                22.91127
               ]
             },
-            "uncertainty_m": null,
-            "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (茂林國家風景區管理處官方（龍頭山遊憩區，高132線12K附近，約22公頃環流丘地形，三面環山溪流蜿蜒）；座標 medium（高132線12K推定）; source URLs: https://www.maolin-nsa.gov.tw/zh-tw/attraction/62/).",
+            "uncertainty_m": 120.0,
+            "derivation_method": "CL-DATA-125 camera correction 2026-11-29: the camera sits on the 龍頭山 環流丘 ridge itself (OSM peak node 3750474730, 龍頭山, 22.91127,120.68617) — the raised stance 龍頭步道 crosses and the meander loop is framed from. Supersedes the V1/CL-DATA-51 point in 茂林谷 4,275.3 m SW of the feature with 161 m of ground. Ground elevation at the node 253 m (Open-Meteo/SRTM); the 環流丘's >100 m 比高 matches 茂林國家風景區管理處 曲流地質景觀 https://www.maolin-nsa.gov.tw/zh-tw/column/3771/. 交通部觀光署 龍頭山步道 https://media.taiwan.net.tw/zh-tw/portal/travel/details/trail_a15010900h_000400 publishes 380 m for the whole 0.526 km trail loop (高132線10.5K, '沿線有兩處觀景台'), not for this ridge node; 茂林風管處 https://www.maolin-nsa.gov.tw/zh-tw/attraction/62/ places 龍頭山 at 高132線12K, 約22公頃. Verified 2026-11-29.",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
-          "verification_status": "provisional",
+          "verification_status": "verified",
           "evidence_refs": [],
           "access_notes_i18n": {
             "zh-TW": "濁口溪環流丘地形：三面環山的曲流丘與溪谷環抱（茂林風管處官方）；與 tw-027 月世界（惡地）與 tw-108 佳樂水（海蝕）題材錯位——本點為環流丘曲流。（開放/營運狀態以現場公告為準。）",
@@ -145872,7 +145872,7 @@
             "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
             "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
           },
-          "altitude_m": 300.0
+          "altitude_m": 253.0
         }
       ],
       "targets": [
@@ -145886,16 +145886,16 @@
           },
           "geometry": {
             "kind": "point",
-            "status": "provisional",
+            "status": "verified",
             "geojson": {
               "type": "Point",
               "coordinates": [
-                120.659,
-                22.882
+                120.68617,
+                22.91127
               ]
             },
-            "uncertainty_m": null,
-            "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (茂林國家風景區管理處官方（龍頭山遊憩區，高132線12K附近，約22公頃環流丘地形，三面環山溪流蜿蜒）；座標 medium（高132線12K推定）; source URLs: https://www.maolin-nsa.gov.tw/zh-tw/attraction/62/).",
+            "uncertainty_m": 200.0,
+            "derivation_method": "CL-DATA-125 target correction 2026-11-29: the subject is the 龍頭山 環流丘 landform, whose mapped anchor is the same OSM peak node 3750474730 (22.91127,120.68617); the camera stands on that ridge, so the derived ground distance between the two recorded points is 0 m and the bearing is undefined. 茂林風管處 龍頭山遊憩區 https://www.maolin-nsa.gov.tw/zh-tw/attraction/62/ (高132線12K, 22 公頃, 三面環山曲流).",
             "source_geometry_revision": null,
             "reason_if_absent": null
           },
@@ -145910,13 +145910,13 @@
           "camera_context_id": "CZ-tw-108-P01-01",
           "target_id": "SG-tw-108-P01-01",
           "type": "foreground_background",
-          "geometry_mode": "unknown",
+          "geometry_mode": "static_derived",
           "azimuth_deg": null,
           "elevation_deg": null,
-          "distance_m": null,
+          "distance_m": 0.0,
           "evidence_refs": [],
-          "derivation_method": null,
-          "uncertainty_note": "CL-DATA-51 admission reference; angles and distance unknown pending field survey."
+          "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-125): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+          "uncertainty_note": "Area subject: the camera stands on the 環流丘 ridge that is the subject, so the two recorded points coincide; the stance is within the mapped landform (≈22 ha)."
         }
       ],
       "navigation_targets": [
@@ -145924,12 +145924,12 @@
           "id": "NAV-tw-108-P01-01",
           "status": "needs_review",
           "target_type": "other",
-          "lat": 22.882,
-          "lon": 120.659,
+          "lat": 22.91127,
+          "lon": 120.68617,
           "label_i18n": {
-            "zh-TW": "龍頭山",
-            "en": "Longtoushan Incised Meander",
-            "ja": "龍頭山"
+            "zh-TW": "龍頭山（高132線12K遊憩區入口待查證）",
+            "en": "Longtoushan ridge (Highway 132 12K recreation-area entrance pending verification)",
+            "ja": "龍頭山（高132線12Kレクリエーション区入口は確認待ち）"
           },
           "evidence_refs": [],
           "confidence": "low"

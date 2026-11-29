@@ -97,6 +97,19 @@ class ResearchIndexTests(unittest.TestCase):
             # identity per record verified above), so the rename holder joins
             # the set.
             '02cf853fb84e39227bdfc0d8f9028529a1c7e97f',
+            # CL-DATA-122 re-anchor: the 內洞 (tw-151) camera correction
+            # re-pinned its three records to the correction commit (blob+sha256
+            # identity per record verified above); this holder had landed
+            # without re-anchoring this set.
+            '2b81a39468f3f72f201e2232ff987d6b75177b0a',
+            # Auto-sync holder: the [skip ci] owner-tree pin sync re-pinned one
+            # record to a4ecd5ba0 (blob+sha256 identity per record verified
+            # above); landed without re-anchoring this set.
+            'a4ecd5ba0dd3b87bd580b666efa73371ce7306ec',
+            # CL-DATA-125 re-anchor: the 加羅湖 / 龍頭山 / 北大武山 camera
+            # correction re-pinned those six records to the correction commit
+            # (blob+sha256 identity per record verified above).
+            'f722e27ab50f2efcd8b3dac9c35c038d766b81de',
         }, {p['commit_sha'] for p in self.lock['canonical_records']})
         p01=next(p for p in self.lock['canonical_records'] if p['opportunity_id']=='tw-026-P01')
         # CL-DATA-72: tw-026-P01 canonical evolved past the 2026-11-02 owner
