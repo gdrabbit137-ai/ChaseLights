@@ -21,6 +21,7 @@
   var RULES_ENDPOINT = '/api/v1/notify/rules';
   var DEFAULTS_ENDPOINT = '/api/v1/notify/defaults';
   var ME_ENDPOINT = '/api/v1/auth/me';
+  var CUSTOM_PLACES_ENDPOINT = '/api/v1/custom_places'; // CL-UX-05: 我的景點
   var CATALOG_URL = './apps/web-v2/evaluations-latest.json';
   var REGIONS = [
     { id: 'tw', flag: '🇹🇼', name: { 'zh-TW': '台灣', en: 'Taiwan', ja: '台湾' } },
@@ -32,7 +33,10 @@
 
   var I18N = {
     'zh-TW': {
-      page_title: '我的', nav_cards: '卡片', nav_weathermap: '天氣圖', nav_my: '我的', my_rem_tab: '我的提醒', my_subj_tab: '我的題材',
+      // CL-UX-05: ONE vocabulary — 我的景點 / 我的題材 (third tab added).
+      page_title: '我的', nav_cards: '卡片', nav_weathermap: '天氣圖', nav_my: '我的',
+      my_rem_tab: '我的提醒', my_subj_tab: '我的題材', my_places_tab: '我的景點',
+      pick_official: '官方景點', pick_my_places: '我的景點',
       // CL-I18N-12A: accessibility labels (aria-label) live in the dict too.
       // nav_aria / lang_label are the hooks for the shared shell nav; the nav
       // DOM is pinned byte-identical across six pages (CL-UI-28), so wiring them
@@ -120,7 +124,9 @@
       rem_def_rule_reset: '已恢復沿用預設規則。'
     },
     'en': {
-      page_title: 'My Library', nav_cards: 'Cards', nav_weathermap: 'Weather map', nav_my: 'My Library', my_rem_tab: 'My reminders', my_subj_tab: 'My subjects',
+      page_title: 'My Library', nav_cards: 'Cards', nav_weathermap: 'Weather map', nav_my: 'My Library',
+      my_rem_tab: 'My Reminders', my_subj_tab: 'My Subjects', my_places_tab: 'My Places',
+      pick_official: 'Official places', pick_my_places: 'My Places',
       nav_aria: 'Site navigation', lang_label: 'Language', my_tabs_aria: 'My sections',
       rem_list_title: 'My reminders',
       rem_add_title: '+ New reminder',
@@ -204,7 +210,9 @@
       rem_def_rule_reset: 'This rule follows the default again.'
     },
     'ja': {
-      page_title: 'マイライブラリ', nav_cards: 'カード', nav_weathermap: '天気マップ', nav_my: 'マイライブラリ', my_rem_tab: 'マイリマインダー', my_subj_tab: 'マイ題材',
+      page_title: 'マイライブラリ', nav_cards: 'カード', nav_weathermap: '天気マップ', nav_my: 'マイライブラリ',
+      my_rem_tab: 'マイリマインダー', my_subj_tab: 'マイテーマ', my_places_tab: 'マイスポット',
+      pick_official: '公式スポット', pick_my_places: 'マイスポット',
       nav_aria: 'サイト内ナビゲーション', lang_label: '言語', my_tabs_aria: 'マイセクション',
       rem_list_title: 'リマインダー一覧',
       rem_add_title: '＋ リマインド追加',
@@ -289,7 +297,9 @@
     }
   };
 
-  var state = { lang: 'zh-TW', catalog: [], rules: [], signedIn: null, defaults: null };
+  // CL-UX-05: officialCatalog (bundle) + customPlaces (我的景點 API) merge into
+  // ONE `catalog` array — every picker/lookup/rule card reads that single list.
+  var state = { lang: 'zh-TW', catalog: [], officialCatalog: [], customPlaces: [], rules: [], signedIn: null, defaults: null };
 
   // CL-I18N-12A: language resolution mirrors assets/app.js — ?lang= wins (and
   // is persisted to the shared chaselights_lang key, exactly like the
@@ -1098,7 +1108,7 @@
     list.innerHTML = state.rules.map(function (rule) {
       var names = ruleLabel(rule);
       var on = !!rule.enabled;
-      var region = regionName(regionOfPlace(rule.place_id), state.lang);
+      var region = regionLabelFor(rule.place_id);
       var cc = ccOf(rule);
       // CL-UI-99: custom-mode cards carry a one-line condition summary.
       // CL-UX-02: the legacy 「提前 N 小時」 fragment is gone — the schedule
@@ -1219,7 +1229,16 @@
   }
 
   function placesForRegion(regionId) {
-    return state.catalog.filter(function (p) { return regionOfPlace(p.place_id) === regionId; });
+    // CL-UX-05: 我的景點 are not tied to a region — they are rendered in their
+    // own <optgroup> below the region's official places (never mixed in, never
+    // dropped when the region filter changes).
+    return state.catalog.filter(function (p) { return !p.custom && regionOfPlace(p.place_id) === regionId; });
+  }
+  function myPlaces() {
+    return state.catalog.filter(function (p) { return !!p.custom; });
+  }
+  function optHtml(p) {
+    return '<option value="' + esc(p.place_id) + '">' + esc(nameOf(p.name_i18n, state.lang) || p.place_id) + '</option>';
   }
 
   function renderPlaceOptions() {
@@ -1227,8 +1246,15 @@
     var placeSel = document.getElementById('rem-place');
     var prev = placeSel.value;
     var places = placesForRegion(regionId);
-    fillSelect(placeSel, places.map(function (p) { return { value: p.place_id, label: nameOf(p.name_i18n, state.lang) || p.place_id }; }),
-      places.some(function (p) { return p.place_id === prev; }) ? prev : (places[0] && places[0].place_id));
+    var mine = myPlaces();
+    var ids = places.concat(mine).map(function (p) { return p.place_id; });
+    var pick = ids.indexOf(prev) >= 0 ? prev : (places[0] && places[0].place_id) || (mine[0] && mine[0].place_id) || '';
+    // Grouped under 官方景點 / 我的景點 headings — the same two groups the index
+    // filter shows, so a place has ONE name and ONE home on both pages.
+    placeSel.innerHTML =
+      '<optgroup label="' + esc(t('pick_official')) + '">' + places.map(optHtml).join('') + '</optgroup>' +
+      (mine.length ? '<optgroup label="' + esc(t('pick_my_places')) + '" data-rem-my-places="1">' + mine.map(optHtml).join('') + '</optgroup>' : '');
+    placeSel.value = pick;
     renderSubjectOptions();
   }
 
@@ -1547,10 +1573,42 @@
     return fetch(CATALOG_URL, { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (b) {
-        state.catalog = (b && b.places) || [];
+        state.officialCatalog = (b && b.places) || [];
+        mergeCustomCatalog();
         if (state.signedIn) { renderQuickAdd(); }
       })
-      .catch(function () { state.catalog = []; });
+      .catch(function () { state.officialCatalog = []; mergeCustomCatalog(); });
+  }
+
+  // CL-UX-05: 我的景點 ride the SAME catalog array as the official places
+  // (one lookup path for the pickers, the search list, the preview line and
+  // the saved rule cards — never a second, parallel list). Their subjects are
+  // the place's own 題材 groups, so a reminder can be saved against one.
+  function mergeCustomCatalog() {
+    var mine = state.customPlaces || [];
+    state.catalog = (state.officialCatalog || []).concat(mine.map(function (p) {
+      var nm = p.name;
+      return {
+        place_id: p.id,
+        custom: true,
+        name_i18n: { 'zh-TW': nm, en: nm, ja: nm },
+        opportunities: (p.themeGroups || []).map(function (g) {
+          return { opportunity_id: g.id, name_i18n: { 'zh-TW': g.name, en: g.name, ja: g.name } };
+        })
+      };
+    }));
+  }
+  function loadCustomPlaces() {
+    return fetch(CUSTOM_PLACES_ENDPOINT, { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (b) { state.customPlaces = (b && b.places) || []; mergeCustomCatalog(); })
+      .catch(function () { state.customPlaces = []; mergeCustomCatalog(); });
+  }
+  // A 我的景點 has no region prefix — its card reads 我的景點, never a raw id.
+  function regionLabelFor(placeId) {
+    var p = findPlace(state.catalog, placeId);
+    if (p && p.custom) return '📍 ' + t('my_places_tab');
+    return regionName(regionOfPlace(placeId), state.lang);
   }
 
   function boot() {
@@ -1570,7 +1628,12 @@
         return null;
       }
       // Defaults first: every card summary shows rule value or the default.
-      return fetchDefaults().catch(function () { state.defaults = state.defaults || blankDefaults(); })
+      // CL-UX-05: 我的景點 load in the same pass so the pickers are complete on
+      // the first paint (their subjects are the place's own 題材 groups).
+      return Promise.all([
+        fetchDefaults().catch(function () { state.defaults = state.defaults || blankDefaults(); }),
+        loadCustomPlaces().catch(function () {})
+      ])
         .then(function () { renderAll(); return reload(); });
     }).catch(function () {
       // Only a signed-in rules failure reaches here as a sync error; the
@@ -1589,6 +1652,9 @@
     t: t,
     lang: lang,
     regionOfPlace: regionOfPlace,
+    regionLabelFor: regionLabelFor,
+    myPlaces: myPlaces,
+    mergeCustomCatalog: mergeCustomCatalog,
     filterCatalog: filterCatalog,
     findPlace: findPlace,
     findSubject: findSubject,
