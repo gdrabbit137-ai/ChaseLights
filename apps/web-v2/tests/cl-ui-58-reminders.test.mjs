@@ -265,9 +265,9 @@ test('CL-UI-58 (8): page shell — nav item, script tags, stamps, mobile-first C
   assert.match(remHtml, /<nav class="site-nav"/);
   assert.match(remHtml, /data-nav-target="reminders" data-active="page"/);
   assert.match(remHtml, /assets\/site-nav\.css\?v=clui117/);
-  assert.match(remHtml, /assets\/app\.css\?v=clui151/);
+  assert.match(remHtml, /assets\/app\.css\?v=clui152/);
   assert.match(remHtml, /assets\/member-auth\.js\?v=clui117/);
-  assert.match(remHtml, /assets\/reminders-client\.js\?v=clui127/);
+  assert.match(remHtml, /assets\/reminders-client\.js\?v=clui128/);
   assert.match(remHtml, /assets\/reminders-page\.js\?v=clui134/);
   // Login panel + login deep links present (OAuth 302 anchors, per CL-UI-53).
   assert.match(remHtml, /rem-login-panel/);
@@ -277,9 +277,9 @@ test('CL-UI-58 (8): page shell — nav item, script tags, stamps, mobile-first C
   assert.match(remHtml, /max-width: 390px/);
   assert.match(remHtml, /min-height:44px|min-height: 44px/);
   // The homepage loads the card-side client and carries the bumped stamps.
-  assert.match(indexHtml, /assets\/reminders-client\.js\?v=clui127/);
-  assert.match(indexHtml, /assets\/app\.js\?v=clui151/);
-  assert.match(indexHtml, /assets\/app\.css\?v=clui151/);
+  assert.match(indexHtml, /assets\/reminders-client\.js\?v=clui128/);
+  assert.match(indexHtml, /assets\/app\.js\?v=clui152/);
+  assert.match(indexHtml, /assets\/app\.css\?v=clui152/);
 });
 
 test('CL-UI-58 (9): worker PATCH route — enabled toggle is wired and scoped', () => {
