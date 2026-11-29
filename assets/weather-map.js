@@ -158,7 +158,7 @@
       wm_layer_caption:'攝影圖層',wm_opacity_caption:'圖層顯示強度',
       wm_spot_caption:'景點',wm_spot_all:'全部景點',wm_opp_caption:'題材',wm_opp_placeholder:'先選景點',
       wm_basemap_loading:'底圖載入中…',
-      wm_reset_aria:'回到目前資料來源範圍',wm_reset_text:'模型範圍',
+      wm_reset_aria:'回到地區預設視角',wm_reset_text:'重設視角',
       wm_locate_aria:'把地圖畫面中心定位到所選景點',wm_locate_text:'定位景點',
       wm_time_label:'預報時間',wm_time_play:'播放',
       wm_layer_panel:'目前圖層',wm_details:'詳細',wm_qc_pending:'資料品質 · 等待',
@@ -210,7 +210,7 @@
       wm_layer_caption:'Photography layers',wm_opacity_caption:'Layer display strength',
       wm_spot_caption:'Spot',wm_spot_all:'All spots',wm_opp_caption:'Subject',wm_opp_placeholder:'Pick a spot first',
       wm_basemap_loading:'Loading basemap…',
-      wm_reset_aria:'Back to the current data source coverage',wm_reset_text:'Model range',
+      wm_reset_aria:"Reset to the region's opening view",wm_reset_text:'Reset view',
       wm_locate_aria:'Center the map view on the selected spot',wm_locate_text:'Locate spot',
       wm_time_label:'Forecast time',wm_time_play:'Play',
       wm_layer_panel:'Current layer',wm_details:'Details',wm_qc_pending:'Data quality · waiting',
@@ -262,7 +262,7 @@
       wm_layer_caption:'撮影レイヤー',wm_opacity_caption:'レイヤー表示強度',
       wm_spot_caption:'スポット',wm_spot_all:'全スポット',wm_opp_caption:'題材',wm_opp_placeholder:'先にスポットを選択',
       wm_basemap_loading:'背景地図を読み込み中…',
-      wm_reset_aria:'現在のデータソース範囲へ戻る',wm_reset_text:'モデル範囲',
+      wm_reset_aria:'地域の初期表示に戻る',wm_reset_text:'視点をリセット',
       wm_locate_aria:'選択した撮影地を画面中心に移動',wm_locate_text:'撮影地へ移動',
       wm_time_label:'予報時刻',wm_time_play:'再生',
       wm_layer_panel:'現在のレイヤー',wm_details:'詳細',wm_qc_pending:'データ品質 · 待機中',
@@ -1332,18 +1332,128 @@
   layerConfig['nighttime_lights_radiance_nw_cm2_sr']={label:'夜間燈光',...window.WeatherMapPalette.LAYER_RENDER_CONFIG['nighttime_lights_radiance_nw_cm2_sr']};
 
   // CL-UI-126 (owner report): ?region=tw opened the map zoomed out over all of
-  // East Asia. A region entry now lands on its own opening camera — Taiwan at
-  // 23.7N/120.96E zoom 7.5, Japan 36.2N/138.2E z6, US mainland 39N/-98W z3.5,
-  // Alaska 64N/-152W z3.5, Hawaii 20.7N/-156.3W z6.5 — applied ONLY while the
-  // URL carries no explicit camera (no ?focus=, no ?spot=), so deep links keep
-  // owning the camera exactly as before.
+  // East Asia. A region entry now lands on its own opening camera, applied ONLY
+  // while the URL carries no explicit camera (no ?focus=, no ?spot=), so deep
+  // links keep owning the camera exactly as before. Japan 36.2N/138.2E z6, US
+  // mainland 39N/-98W z3.5, Alaska 64N/-152W z3.5, Hawaii 20.7N/-156.3W z6.5
+  // keep their centre+zoom cameras (CL-UI-123 leaves them untouched).
+  //
+  // CL-UI-123 (owner report + refinement): the tw camera is a BOUNDS camera,
+  // not centre+zoom. 23.7N/120.96E z7.5 clipped 富貴角 / 鵝鑾鼻 and left 澎湖 /
+  // 金門 / 馬祖 entirely off-screen, so "Taiwan" was not visible on first
+  // paint. The box is DERIVED from the six coverage points (not hand-typed)
+  // and expanded 8% per side on each axis, so every island sits clear of the
+  // frame edge instead of exactly on it — with the same expansion on all four
+  // sides, so the island stays visually centred and the box is never biased
+  // toward the mainland. The same routine backs the 「重設視角」 button and
+  // layout changes.
+  const TW_COVERAGE_POINTS = [
+    { name: '鵝鑾鼻', lat: 21.90, lon: 120.85 },
+    { name: '富貴角', lat: 25.30, lon: 121.53 },
+    { name: '澎湖', lat: 23.57, lon: 119.58 },
+    { name: '金門', lat: 24.44, lon: 118.37 },
+    { name: '馬祖', lat: 26.16, lon: 119.95 },
+    { name: '蘭嶼', lat: 22.05, lon: 121.55 }
+  ];
+  // 8% of each axis' span added on every side (so +16% of span per axis).
+  const REGION_BOUNDS_MARGIN = 0.08;
+  function coverageBounds(points, marginRatio = REGION_BOUNDS_MARGIN) {
+    if (!Array.isArray(points) || !points.length) return null;
+    let west = Infinity, east = -Infinity, south = Infinity, north = -Infinity;
+    for (const p of points) {
+      const lat = Number(p && p.lat), lon = Number(p && p.lon);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+      west = Math.min(west, lon); east = Math.max(east, lon);
+      south = Math.min(south, lat); north = Math.max(north, lat);
+    }
+    if (!(east > west) || !(north > south)) return null;
+    const ratio = Number.isFinite(marginRatio) ? Math.max(0, marginRatio) : 0;
+    const padLon = (east - west) * ratio;
+    const padLat = (north - south) * ratio;
+    const round = (v) => Math.round(v * 1e4) / 1e4;
+    return [[round(west - padLon), round(south - padLat)], [round(east + padLon), round(north + padLat)]];
+  }
+  const TW_CAMERA_BOUNDS = coverageBounds(TW_COVERAGE_POINTS);
   const REGION_CAMERA_DEFAULTS = {
-    tw: { center: [23.7, 120.96], zoom: 7.5 },
+    tw: { bounds: TW_CAMERA_BOUNDS },
     jp: { center: [36.2, 138.2], zoom: 6 },
     us: { center: [39, -98], zoom: 3.5 },
     ak: { center: [64, -152], zoom: 3.5 },
     hi: { center: [20.7, -156.3], zoom: 6.5 }
   };
+  // Bounds cameras never zoom past this: portrait 393×852 already fits the tw
+  // box around z5.9, so the cap only prevents a degenerate container from
+  // over-zooming into the Taiwan Strait.
+  const REGION_BOUNDS_MAX_ZOOM = 9;
+  // Padding shared by the tw fit: the 28px edge margin matches
+  // applyCameraLimits / setViewBbox, the 80px bottom band reserves the
+  // timeline dock, and the spot-list side panel is measured live.
+  const CAMERA_PADDING = 28;
+  const CAMERA_PADDING_BOTTOM = 80;
+  const SPOT_PANEL_GAP = 12;
+  function desktopShell() {
+    try {
+      return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+        && window.matchMedia('(min-width:769px) and (min-height:769px)').matches;
+    } catch (_) { return false; }
+  }
+  // Live width of the desktop 景點列表 sidebar (#wm-side, .wm-side: 280px on
+  // the right). 0 when the panel is absent, collapsed, hidden or we are on
+  // the mobile shell (where it is a bottom sheet outside the map column).
+  function spotPanelWidth() {
+    try {
+      if (typeof document === 'undefined' || !desktopShell()) return 0;
+      const el = document.getElementById('wm-side');
+      if (!el || el.hidden) return 0;
+      const cs = typeof window !== 'undefined' && window.getComputedStyle
+        ? window.getComputedStyle(el) : null;
+      if (cs && (cs.display === 'none' || cs.visibility === 'hidden')) return 0;
+      const rect = el.getBoundingClientRect();
+      const width = rect && Number.isFinite(rect.width) ? rect.width : 0;
+      return width > 0 ? width : 0;
+    } catch (_) { return 0; }
+  }
+  // Layout-aware padding for the region bounds camera:
+  //   {top:28, left:28, bottom:80,
+  //    right:28 + (#wm-side width ? #wm-side width + 12 : 0)}
+  // The right padding is capped at 45% of the map width so a narrow desktop
+  // column can never squeeze the box into an unreadable sliver.
+  function regionCameraPadding() {
+    let right = CAMERA_PADDING;
+    const panelWidth = spotPanelWidth();
+    if (panelWidth > 0) right += panelWidth + SPOT_PANEL_GAP;
+    let bottom = CAMERA_PADDING_BOTTOM;
+    try {
+      const host = typeof document !== 'undefined' ? document.getElementById('weather-basemap') : null;
+      const mapWidth = host && host.clientWidth ? host.clientWidth : 0;
+      const mapHeight = host && host.clientHeight ? host.clientHeight : 0;
+      if (mapWidth > 0) right = Math.min(right, Math.round(mapWidth * 0.45));
+      // A landscape phone gets a ~120px map column: reserving 80+28px there
+      // would leave a degenerate fit (padding larger than the container), so
+      // the reserved bands are scaled down together while at least 40% of the
+      // height stays for the box. Tall/portrait layouts keep the full 80px.
+      if (mapHeight > 0) {
+        const reserved = CAMERA_PADDING + bottom;
+        const maxReserved = Math.round(mapHeight * 0.6);
+        if (reserved > maxReserved) {
+          const scale = maxReserved / reserved;
+          bottom = Math.max(6, Math.round(bottom * scale));
+        }
+      }
+    } catch (_) { /* no host → keep the measured padding */ }
+    return { top: CAMERA_PADDING, bottom, left: CAMERA_PADDING, right };
+  }
+  // [[west,south],[east,north]] in [lng,lat] → the runtime's {leftlon,...} bbox.
+  function regionBoundsBbox(bounds) {
+    if (!Array.isArray(bounds) || bounds.length !== 2) return null;
+    const sw = bounds[0], ne = bounds[1];
+    if (!Array.isArray(sw) || !Array.isArray(ne)) return null;
+    const view = {
+      leftlon: Number(sw[0]), bottomlat: Number(sw[1]),
+      rightlon: Number(ne[0]), toplat: Number(ne[1])
+    };
+    return window.WeatherMapRegions.normalizeBbox(view);
+  }
   function regionCameraDefault(regionId) {
     return Object.prototype.hasOwnProperty.call(REGION_CAMERA_DEFAULTS, regionId)
       ? REGION_CAMERA_DEFAULTS[regionId] : null;
@@ -1351,16 +1461,65 @@
   function urlHasExplicitCamera() {
     try {
       const sp = new URLSearchParams(window.location.search);
+      // A ?spot= deep link and an explicit ?focus= camera both keep their own
+      // camera; a bare ?region=tw has neither and gets the region bounds fit.
+      // This page has no MapLibre Hash plugin and never reads the URL fragment
+      // for camera state (CL-WG-09), so there is no hash restore path that
+      // could resurrect a stale camera.
       return sp.has('focus') || sp.has('spot');
+    } catch (_) { return false; }
+  }
+  // Remember the camera the region default landed on, so a later layout change
+  // (rotation / resize / panel toggle) can tell "still on the home view" from
+  // "the user picked their own view" without guessing from bounds.
+  function rememberRegionHomeCamera() {
+    state.regionHomeCamera = null;
+    if (!(state.mapReady && state.map)) return;
+    try {
+      const c = state.map.getCenter();
+      state.regionHomeCamera = { lng: c.lng, lat: c.lat, zoom: state.map.getZoom() };
+    } catch (_) { /* best effort */ }
+  }
+  function isAtRegionHomeCamera() {
+    const home = state.regionHomeCamera;
+    if (!home || !(state.mapReady && state.map)) return false;
+    try {
+      const c = state.map.getCenter();
+      return Math.abs(c.lng - home.lng) < 1e-4
+        && Math.abs(c.lat - home.lat) < 1e-4
+        && Math.abs(state.map.getZoom() - home.zoom) < 0.02;
     } catch (_) { return false; }
   }
   // Land the opening camera on the region default (and mirror it into
   // state.view so the canvas fallback draws the same area). No-op when the
-  // URL carries an explicit camera.
-  function applyRegionDefaultCamera() {
-    if (urlHasExplicitCamera()) return false;
+  // URL carries an explicit camera, unless {force:true} (reset button /
+  // layout re-fit). This is the ONE camera routine: the tw fitBounds, the
+  // 「重設視角」 button and the resize/panel handlers all run through it.
+  function applyRegionDefaultCamera({ force = false, animate = false } = {}) {
+    if (!force && urlHasExplicitCamera()) return false;
     const cam = regionCameraDefault(state.region);
     if (!cam) return false;
+    if (cam.bounds) {
+      const view = regionBoundsBbox(cam.bounds);
+      if (view) state.view = view;
+      if (state.mapReady && state.map && typeof state.map.fitBounds === 'function') {
+        state.map.fitBounds(cam.bounds, {
+          padding: regionCameraPadding(),
+          duration: animate ? 450 : 0,
+          maxZoom: REGION_BOUNDS_MAX_ZOOM
+        });
+        // An animated fit has not landed yet — recording the home camera now
+        // would store the animation's starting point and a later rotation would
+        // think the user had moved the map. Record it when the move ends.
+        if (animate) {
+          try { state.map.once('moveend', rememberRegionHomeCamera); }
+          catch (_) { rememberRegionHomeCamera(); }
+          return true;
+        }
+      }
+      rememberRegionHomeCamera();
+      return true;
+    }
     try {
       // REGION_CAMERA_DEFAULTS centres are [lat, lon]; focusBboxFromCamera
       // takes (lat, lon, zoom) — order matters.
@@ -1375,6 +1534,36 @@
       // ?region=tw opened on the whole of East Asia.
       state.map.jumpTo({ center: [cam.center[1], cam.center[0]], zoom: cam.zoom });
     }
+    rememberRegionHomeCamera();
+    return true;
+  }
+  // CL-UI-123: padding is measured from the live layout, so every layout
+  // change must re-fit — but only while the camera is still parked on the
+  // region default. A user camera (pan/zoom) or a ?spot= deep link is never
+  // yanked back by a rotation.
+  function syncRegionViewForLayout() {
+    if (!(state.mapReady && state.map)) return false;
+    if (!isAtRegionHomeCamera()) return false;
+    return applyRegionDefaultCamera({ force: true });
+  }
+  // The spot-list sidebar can be shown/hidden without a viewport resize (the
+  // map column then changes width), so watch its class/style and re-fit.
+  function observeSpotPanelLayout() {
+    if (typeof MutationObserver === 'undefined' || typeof document === 'undefined') return false;
+    const panel = document.getElementById('wm-side');
+    if (!panel) return false;
+    let pending = false;
+    const schedule = () => {
+      if (pending) return;
+      pending = true;
+      const run = () => { pending = false; syncRegionViewForLayout(); };
+      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(run);
+      } else { run(); }
+    };
+    new MutationObserver(schedule).observe(panel, {
+      attributes: true, attributeFilter: ['class', 'style', 'hidden']
+    });
     return true;
   }
 
@@ -1409,6 +1598,9 @@
     spotId:'',
     opportunityId:'',
     view:null,
+    // CL-UI-123: the camera the region default landed on ({lng,lat,zoom}), so
+    // a layout change can re-fit only while the view is still the home view.
+    regionHomeCamera:null,
     weatherOpacity:0.62,
     windVectors:false,
     legendExpanded:false,
@@ -1962,10 +2154,19 @@
     // 瀏覽整個地區，且不致大幅漂出資料範圍。
     const lonPad=(fitted.getEast()-fitted.getWest())*0.25;
     const latPad=(fitted.getNorth()-fitted.getSouth())*0.25;
-    map.setMaxBounds([
-      [fitted.getWest()-lonPad,fitted.getSouth()-latPad],
-      [fitted.getEast()+lonPad,fitted.getNorth()+latPad]
-    ]);
+    // CL-UI-123: at extreme container aspect ratios (a rotated phone's ~120px
+    // map column) the region fit returns bounds wider than the world. MapLibre
+    // wraps such a maxBounds and yanks the camera into the Pacific (zoom 5.7,
+    // centre 125E) — rotating the phone re-clipped Taiwan. Clamp to the legal
+    // Web Mercator range, and drop the constraint entirely when it would cover
+    // the whole world rather than impose a corrupt one.
+    const mbWest=Math.max(-180,fitted.getWest()-lonPad);
+    const mbEast=Math.min(180,fitted.getEast()+lonPad);
+    const mbSouth=Math.max(-85,fitted.getSouth()-latPad);
+    const mbNorth=Math.min(85,fitted.getNorth()+latPad);
+    if(mbEast-mbWest<359.9 && mbNorth-mbSouth<170 && mbEast>mbWest && mbNorth>mbSouth){
+      map.setMaxBounds([[mbWest,mbSouth],[mbEast,mbNorth]]);
+    }
     const minZoom=window.WeatherMapRegions.cameraMinZoom(fitZoom);
     if(Number.isFinite(minZoom)) map.setMinZoom(minZoom);
     map.setMaxZoom(window.WeatherMapRegions.CAMERA_MAX_ZOOM);
@@ -2255,6 +2456,10 @@
         // CL-UI-126: a plain region entry (no ?focus= / ?spot=) now lands on
         // the region's own opening camera instead of the whole regional bbox.
         applyRegionDefaultCamera();
+        // CL-UI-123: the sidebar can be shown/hidden without a viewport
+        // resize; watch it so the fit padding (and therefore the camera)
+        // follows the live layout.
+        observeSpotPanelLayout();
         hideBoundaryLineLayers(map);
         hideBasemapLabelNoise(map);
         clui114ApplyBasemapAB(map);   // CL-UI-117: 方案 C 預設（?wgBasemapLight=1 逃生口）
@@ -2275,6 +2480,11 @@
         syncCanvasSize();
         // CL-WG-10: resize 時使用者相機仍在新地區範圍內，保留原視角。
         applyCameraLimits({preserveCamera:true});
+        // CL-UI-123: the fit padding is measured from the live layout (side
+        // panel width, timeline band), so a rotation/resize must re-run the
+        // region camera fit — otherwise a portrait phone re-clips the box.
+        // Only while the camera is still on the region's home view.
+        syncRegionViewForLayout();
         draw();
       });
       map.on('click',ev=>pickSpotAtPoint(ev.point.x,ev.point.y));
@@ -2835,6 +3045,10 @@
     // and would show sea/other land outside the data range).
     setViewBbox(bbox);
     applyCameraLimits();
+    // CL-UI-123: a region switch lands on that region's opening camera too
+    // (tw = the derived island fit), so ?region=tw and the region dropdown
+    // cannot disagree. No-op when the URL or a selected spot owns the camera.
+    applyRegionDefaultCamera();
     if(initial){
       initControls();
       initBasemap();
@@ -3593,10 +3807,14 @@
     });
 
     $('reset-view').addEventListener('click', () => {
-      // CL-WG-06: reset returns to the region's data bbox, not the (possibly
-      // wider) source bundle bbox, so the view stays inside the data range.
-      setViewBbox(regionBbox(),{animate:true,maxZoom:8});
+      // CL-UI-123: 「重設視角」 runs the SAME region camera routine as the
+      // opening camera (tw = fitBounds over the derived island box with
+      // layout-aware padding), so the button can never drift from first paint.
+      // applyCameraLimits runs FIRST (duration 0) to re-confine
+      // maxBounds/minZoom to the region; the region camera then animates from
+      // there. Fitting after the animation started would snap it back.
       applyCameraLimits();
+      applyRegionDefaultCamera({force:true,animate:true});
       renderAll();
     });
 
