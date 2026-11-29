@@ -49,19 +49,22 @@ test('CL-UI-64 (1): forecast modal opens with a quick-view section fed by the ga
 
 test('CL-UI-64 (2): quick view is 「現在去會怎樣」 — tier chip / band / next moment (CL-UI-95 DESIGN-5)', () => {
   const helperCode = grab('function v2DominantFailMetric', 'function ensureV2Detail');
-  // CL-CI-36: the scheduled refresh slides the 8-day window every run, so
-  // the tier exemplars are DERIVED from the current artifact: one row per
-  // tier verdict (recommend / shootable+tier_reason / not_recommended).
-  const anchorDate = {};
-  for (const [pid, days] of Object.entries(artifact.places)) {
-    for (const [dt, row] of Object.entries(days)) {
-      if (!anchorDate.rec && row.tier === 'recommend') anchorDate.rec = {pid, dt};
-      if (!anchorDate.mid && row.tier === 'shootable' && row.tier_reason) anchorDate.mid = {pid, dt};
-      if (!anchorDate.bad && row.tier === 'not_recommended' && row.dominant_reason) anchorDate.bad = {pid, dt};
-    }
-  }
-  assert.ok(anchorDate.rec && anchorDate.mid && anchorDate.bad,
-    'artifact carries recommend / shootable(+reason) / not_recommended rows');
+  // CL-CI-142: the three row SHAPES are a fixture this file owns. The old form
+  // searched the shipped artifact for a recommend / shootable(+tier_reason) /
+  // not_recommended(+dominant_reason) row and failed on the whole case when the
+  // day's weather produced none of them ('artifact carries … rows'). The chip
+  // semantics are a property of the RENDERER, so they are proven on constructed
+  // rows — every assertion below is unchanged, and all three shapes are now
+  // always measured instead of only the ones that happened to exist.
+  const DAY = '2030-01-01';
+  const FIXTURE = {
+    'fx-rec': {[DAY]: {tier:'recommend', suitable:[
+      {subject_short:{'zh-TW':'山景'}, name:{'zh-TW':'山景'}, window:['16:25']}]}},
+    'fx-mid': {[DAY]: {tier:'shootable', tier_reason:{'zh-TW':'窗已過'}, suitable:[
+      {subject_short:{'zh-TW':'夜景'}, window:[]}]}},
+    'fx-bad': {[DAY]: {tier:'not_recommended', dominant_reason:{'zh-TW':'低雲'}, suitable:[]}},
+  };
+  const anchorDate = {rec:{pid:'fx-rec', dt:DAY}, mid:{pid:'fx-mid', dt:DAY}, bad:{pid:'fx-bad', dt:DAY}};
   const makePrelude = (dayDate, cards) => `
     const V2_EVAL_METRICS={'zh-TW':{precipitation:'降水',visibility:'能見度',cloud_cover_low:'低雲'},en:{precipitation:'Precipitation',visibility:'Visibility',cloud_cover_low:'Low cloud'},ja:{precipitation:'降水',visibility:'視程',cloud_cover_low:'下層雲'}};
     const V2_FAIL_PRIORITY=['precipitation','visibility','cloud_cover_low'];
@@ -99,7 +102,7 @@ test('CL-UI-64 (2): quick view is 「現在去會怎樣」 — tier chip / band 
   // CARD's tier (row.tier + tier_reason) — the old status:'failed'→✗短因
   // read would contradict the card.
   const mid = anchorDate.mid;
-  const midHtml = quickOf(mid.dt, artifact.places, {spot_id: mid.pid, timezone: 'Asia/Taipei'}, null);
+  const midHtml = quickOf(mid.dt, FIXTURE, {spot_id: mid.pid, timezone: 'Asia/Taipei'}, null);
   assert.ok(midHtml.includes('data-tier="mid"'), 'shootable row → mid tier chip: ' + midHtml);
   assert.ok(midHtml.includes('○ 可拍'), 'chip carries the card tier word');
   assert.ok(midHtml.includes('窗已過'), 'chip carries row.tier_reason');
@@ -109,8 +112,8 @@ test('CL-UI-64 (2): quick view is 「現在去會怎樣」 — tier chip / band 
 
   // ✓推薦: chip + the row's own next matching moment (time + subject).
   const rec = anchorDate.rec;
-  const recRow = artifact.places[rec.pid][rec.dt];
-  const recHtml = quickOf(rec.dt, artifact.places, {spot_id: rec.pid, timezone: 'Asia/Taipei'}, null);
+  const recRow = FIXTURE[rec.pid][rec.dt];
+  const recHtml = quickOf(rec.dt, FIXTURE, {spot_id: rec.pid, timezone: 'Asia/Taipei'}, null);
   assert.ok(recHtml.includes('data-tier="ok"') && recHtml.includes('✓ 推薦'), 'recommend row → ok chip');
   const stamps = [...new Set((recRow.suitable || []).flatMap(s => (s && s.window) || []))]
     .filter(w => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(w || '')));
@@ -124,7 +127,7 @@ test('CL-UI-64 (2): quick view is 「現在去會怎樣」 — tier chip / band 
 
   // ✗不宜: chip = ✗不宜·短因 (card tier truth), never a bare invented cause.
   const bad = anchorDate.bad;
-  const badHtml = quickOf(bad.dt, artifact.places, {spot_id: bad.pid, timezone: 'Asia/Taipei'}, null);
+  const badHtml = quickOf(bad.dt, FIXTURE, {spot_id: bad.pid, timezone: 'Asia/Taipei'}, null);
   assert.ok(badHtml.includes('data-tier="bad"') && badHtml.includes('✗ 不宜'), 'not_recommended row → bad chip');
   assert.ok(!/[。！？，]/.test(strip(badHtml).replace('✗', '')),
     'quick view never carries a long sentence: ' + badHtml);
@@ -133,15 +136,74 @@ test('CL-UI-64 (2): quick view is 「現在去會怎樣」 — tier chip / band 
   // never an invented cause. (CL-INT-154: injected synthetically instead of
   // pinning live data; CL-CI-36: the injected day sits outside the refresh
   // window so the anchor can never collide with a real refreshed row.)
-  const synthTree = Object.assign({}, artifact.places, {
+  const synthTree = Object.assign({}, FIXTURE, {
     'xx-000': {'2099-01-01': {status: 'failed', suitable: []}}});
   const failedHtml = quickOf('2099-01-01', synthTree, {spot_id: 'xx-000', timezone: 'UTC'}, null);
   assert.ok(failedHtml.includes('quick-none'), 'a rowless verdict degrades honestly');
 
   // No row at all: honest none-line (never invented copy).
-  const noneHtml = quickOf(anchorDate.mid.dt, artifact.places, {spot_id: 'xx-999', timezone: 'UTC'}, null);
+  const noneHtml = quickOf(anchorDate.mid.dt, FIXTURE, {spot_id: 'xx-999', timezone: 'UTC'}, null);
   assert.ok(noneHtml.includes('quick-none'));
 });
+
+// CL-CI-142 (requirement 2): the SHIPPED-list half of the same contract — every
+// row the generation actually carries must render the chip for ITS tier. It
+// derives one exemplar per tier from the artifact and skips by name when the
+// generation legitimately has no row of that tier.
+const TIERS = [['recommend', 'ok'], ['shootable', 'mid'], ['not_recommended', 'bad']];
+const corpusAnchors = (() => {
+  const a = {};
+  for (const [pid, days] of Object.entries(artifact.places)) {
+    for (const [dt, row] of Object.entries(days)) {
+      if (row && row.tier && !a[row.tier]) a[row.tier] = {pid, dt};
+    }
+  }
+  return a;
+})();
+const missingTiers = TIERS.map(([t]) => t).filter(t => !corpusAnchors[t]);
+test('CL-UI-64 (2-corpus): every shipped row renders the quick-view chip for its own tier',
+  {skip: missingTiers.length
+    ? `no exemplar in this generation: ${missingTiers.map(t => `a ${t}-tier row`).join(', ')}`
+    : false},
+  () => {
+    const helperCode = grab('function v2DominantFailMetric', 'function ensureV2Detail');
+    const prelude = (dayDate, cards) => `
+    const V2_EVAL_METRICS={'zh-TW':{},en:{},ja:{}};
+    const V2_FAIL_PRIORITY=['precipitation','visibility','cloud_cover_low'];
+    let currentLang='zh-TW';
+    let v2SubjectCards=${JSON.stringify(cards)};
+    const v2SubjectCardRow=(id,date)=>(v2SubjectCards[id]&&v2SubjectCards[id][date])||null;
+    const v2SubjectCardShorts=(row,lang)=>((row&&row.suitable)||[]).map(s=>s.subject_short&&(s.subject_short[lang]||s.subject_short['zh-TW'])).filter(Boolean);
+    const v2SubjectCardShortReason=(row,lang)=>row&&row.dominant_reason?(row.dominant_reason[lang]||row.dominant_reason['zh-TW']||''):'';
+    const v2GeneralBaseline=row=>{const gb=row&&row.general_baseline;return (gb&&typeof gb.ok==='boolean')?gb:null;};
+    const localDateString=(tz,off)=>dayDate;
+    let dayDate=${JSON.stringify(dayDate)};
+    const selectedDayOffset=()=>0;
+    const localNowMinutes=()=>0;
+    const v2RemainingHoursList=(times)=>(times||[]);
+    const v2NextWindowLocal=()=>'';
+    const v2LocalNow=()=>null;
+    const nextWindowStamp=s=>s;
+    const clui82PlainWeather=()=>'';
+    const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const d=()=>({'v2_quick_title':'現在去會怎樣','v2_quick_none':'尚無速覽資料','v2_quick_next':'下一個符合時刻：',
+      'v2_tier_recommend':'✓ 推薦','v2_tier_shootable':'○ 可拍','v2_tier_not_recommended':'✗ 不宜',
+      'eval2_hours':'符合時數','eval2_ok':'符合','eval2_bad':'未符','eval2_unk':'資料不足'});
+    const listSep=()=>'、';
+    const formatHourSegments=list=>(list||[]).join('、');
+    const compactHourSegmentsText=text=>String(text||'');
+    const v2EffectiveHours=(day)=>((day&&day.good_hours)||[]);
+    const v2BestForSpot=null;
+    const v2HourSubjectCell=()=>({kind:'na'});
+  `;
+    for (const [tier, chip] of TIERS) {
+      const {pid, dt} = corpusAnchors[tier];
+      const html = new Function(prelude(dt, artifact.places) + helperCode +
+        ';return {v2QuickViewHtml};')().v2QuickViewHtml({spot_id: pid, timezone: 'Asia/Taipei'}, null);
+      assert.ok(html.includes(`data-tier="${chip}"`),
+        `${pid} ${dt} (tier ${tier}): the quick view renders data-tier="${chip}" — got ${html.slice(0, 240)}`);
+    }
+  });
 
 test('CL-UI-68 (3): 8-day strip — info written INSIDE the cell (two lines), no hover/title carrier', () => {
   const helperCode = grab('function v2MetricName', '// CL-COPY-01: handwritten')

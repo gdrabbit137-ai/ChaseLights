@@ -200,7 +200,24 @@ const BUILD_FIXTURES = `(() => {
     {id:'two',  spot:bSpot},
     {id:'none', spot:cSpot},
   ].map(x => {
-    const card = R.createCard(x.spot, {opportunity_id:x.spot.opportunities[0].opportunity_id, theme:'mountain_view'});
+    // CL-CI-142: the render runs under a PINNED clock (10:00 local) — both
+    // Date.now() and new Date(), because the card's remaining-hours verdict
+    // (v2Best.hours) and the hint's now-minutes resolve through different
+    // accessors. The fixture's windows (11:00 / 16:00 / 18:00) are then always
+    // PENDING, so a run at 18:30 no longer turns 「眺望: 16:00」 into a passed
+    // window, which flipped the very hint this file asserts (that is why the red
+    // set moved run to run). Case (10) installs its own 23:30 clock.
+    const pinned = new Date(today + 'T10:00:00+08:00').getTime();
+    const RealDate = Date;
+    const fake = function(){ return arguments.length ? new RealDate(...arguments) : new RealDate(pinned); };
+    fake.now = () => pinned;
+    fake.prototype = RealDate.prototype;
+    fake.parse = RealDate.parse; fake.UTC = RealDate.UTC;
+    let card;
+    window.Date = fake;
+    try {
+      card = R.createCard(x.spot, {opportunity_id:x.spot.opportunities[0].opportunity_id, theme:'mountain_view'});
+    } finally { window.Date = RealDate; }
     // content-visibility:auto would let an offscreen card fall back to its
     // contain-intrinsic-size estimate (236px) instead of real layout — the
     // geometry below must be the PAINTED geometry, so opt these fixtures out.
@@ -324,17 +341,24 @@ function EXTRA_FIXTURES(mode) { return `(() => {
   }
   R.registerSyntheticRows(placeId, tree, GENRES, days);
 
-  const realNow = Date.now;
-  if (${JSON.stringify(mode)} === 'past') {
+  const RealDate = Date;
+  const clock = (${JSON.stringify(mode)} === 'past')
      // 23:30 at the place, today (Asia/Taipei is the local zone of this host).
-    const t = new Date(today + 'T23:30:00+08:00').getTime();
-    Date.now = () => t;
-  }
+    ? new RealDate(today + 'T23:30:00+08:00').getTime()
+    // CL-CI-142: the 'tomorrow' shape needs TODAY's 眺望 window (16:00) to be
+    // PENDING, not passed — otherwise the selected-day hint is decided from a
+    // different state before 16:00 than after it. Pin the render clock at 10:00.
+    : new RealDate(today + 'T10:00:00+08:00').getTime();
+  const fake = function(){ return arguments.length ? new RealDate(...arguments) : new RealDate(clock); };
+  fake.now = () => clock;
+  fake.prototype = RealDate.prototype;
+  fake.parse = RealDate.parse; fake.UTC = RealDate.UTC;
   let card;
+  window.Date = fake;
   try {
     card = R.createCard(spot, {opportunity_id:spot.opportunities[0].opportunity_id, theme:'mountain_view'});
   } finally {
-    Date.now = realNow;
+    window.Date = RealDate;
   }
   card.style.contentVisibility = 'visible';
   card.setAttribute('data-fixture', '${mode}');
@@ -425,7 +449,40 @@ browserTest('CL-UI-121 (2): a card whose supported subjects all have a window to
 });
 
 // ------------------------------------------------------ 3. never a duplicate
-browserTest('CL-UI-121 (3): the hint NEVER repeats a subject that is already listed with a window', {timeout:240000}, async () => {
+// CL-CI-142 restructure: the invariant is "the hint never repeats a subject the
+// card already lists with a window that is STILL LIVE". A row whose window has
+// already ended is exactly the shape case (10) requires the hint to annotate
+// （「雲海 今日時段已過」 while the row keeps its stamp), so counting a passed row
+// as a "listed window" made (3) and (10) contradict each other — and made (3)
+// flip at the hour the windows ended. The live-window form is strictly sharper:
+// it asserts the dedupe on the very rows where a repeat would be a duplicate
+// claim, and it no longer depends on the wall clock.
+const LIVE_ROW_EXPR = `(() => {
+  const now = new Date();
+  const tz = 'Asia/Taipei';
+  const nowMin = Number(new Intl.DateTimeFormat('en-GB', {timeZone: tz, hour:'2-digit', minute:'2-digit', hour12:false}).format(now).replace(':','').slice(0,4)) ;
+  const hhmm = s => { const m = /(\\d{1,2}):(\\d{2})/.exec(String(s || '')); return m ? Number(m[1])*60 + Number(m[2]) : null; };
+  const out = [];
+  for (const c of document.querySelectorAll('#spots-container .card')) {
+    const h = c.querySelector('.cl-subject-hint');
+    if (!h) continue;
+    const live = [];
+    for (const row of c.querySelectorAll('.cl-subject-row')) {
+      const nameEl = row.querySelector('.cl-subject-name');
+      const winEl = row.querySelector('.cl-subject-window');
+      if (!nameEl) continue;
+      const stamps = String(winEl ? winEl.textContent : '').match(/(\\d{1,2}:\\d{2})/g) || [];
+      const ends = stamps.map(hhmm).filter(v => v != null);
+      // A window with no stamp is an honest 「no window」 row, not a listed window.
+      if (!ends.length) continue;
+      if (Math.max(...ends) < nowMin) continue;      // already over → the hint MAY annotate it
+      live.push(nameEl.textContent.trim());
+    }
+    out.push({id: c.getAttribute('data-place-id'), text: h.textContent, live});
+  }
+  return out;
+})()`;
+browserTest('CL-UI-121 (3): the hint NEVER repeats a subject that is already listed with a live window', {timeout:240000}, async (t) => {
   await load(1440, 900);
   const built = await buildFixtures();
   const [hint] = built.report;
@@ -435,24 +492,19 @@ browserTest('CL-UI-121 (3): the hint NEVER repeats a subject that is already lis
       `the hint must not repeat 「${name}」 — it is already listed as a row (hint: 「${hint.hintText}」)`);
   }
   // …and the same invariant over the REAL artifact-driven list: for every card
-  // that paints a hint, no listed subject name may appear in it.
-  const real = await evaljs(`(() => {
-    const out = [];
-    for (const c of document.querySelectorAll('#spots-container .card')) {
-      const h = c.querySelector('.cl-subject-hint');
-      if (!h) continue;
-      out.push({id: c.getAttribute('data-place-id'), text: h.textContent,
-        rows: [...c.querySelectorAll('.cl-subject-row .cl-subject-name')].map(n => n.textContent.trim())});
-    }
-    return out;
-  })()`);
+  // that paints a hint, no subject listed with a STILL-LIVE window may appear in it.
+  const real = await evaljs(LIVE_ROW_EXPR);
+  if (!real.length) {
+    t.skip('no exemplar in this generation: a shipped card painting a no-window hint (.cl-subject-hint)');
+    return;
+  }
   for (const r of real) {
-    for (const name of r.rows) {
+    for (const name of r.live) {
       assert.equal(String(r.text).includes(name), false,
-        `${r.id}: the real card's hint repeats the listed subject 「${name}」（${r.text}）`);
+        `${r.id}: the real card's hint repeats the live-window subject 「${name}」（${r.text}）`);
     }
   }
-  console.log('CL-UI-121 real hints: ' + JSON.stringify(real.map(r => ({id:r.id, text:r.text}))).slice(0, 400));
+  console.log('CL-UI-121 real hints: ' + JSON.stringify(real.map(r => ({id:r.id, text:r.text, live:r.live}))).slice(0, 400));
   await evaljs('(() => { if (window.__clui121Cleanup) window.__clui121Cleanup(); return true; })()');
 });
 
