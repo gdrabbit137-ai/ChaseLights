@@ -40,47 +40,71 @@ const makeHelpers = (tree) => new Function(
   `${helperCode}\nv2SubjectCards=${JSON.stringify(tree)};\n` +
   'return {v2SubjectCardRow,v2GeneralBaseline,v2GeneralLineText,v2SubjectCardShorts,v2SubjectCardShortReason};')();
 
-test('CL-UI-65 (1): every derived row carries tier + general_baseline (corpus-wide)', () => {
-  const counts = {recommend: 0, shootable: 0, not_recommended: 0, null_tier: 0};
-  let rows = 0;
-  for (const days of Object.values(artifact.places)) {
-    for (const row of Object.values(days)) {
-      rows++;
-      const gb = row.general_baseline;
-      assert.ok(gb && typeof gb.ok === 'boolean', 'general_baseline present');
-      if (gb.ok) assert.equal(gb.reason_short, null);
-      // CL-DATA-68: TODAY rows (tier_basis=remaining) judge the remaining
-      // period — the full-day body may disagree with the remaining verdict;
-      // cross-day rows keep the CL-UI-65 rule.
-      if (row.tier_basis === 'remaining') {
-        assert.ok(['recommend', 'shootable', 'not_recommended', null].includes(row.tier));
-      } else if (row.suitable.length) assert.equal(row.tier, 'recommend');
-      else if (gb.ok) assert.equal(row.tier, 'shootable');
-      counts[row.tier ?? 'null_tier']++;
-    }
+// CL-CI-142 (requirement 3): this is a corpus assertion. It stays STRICT over
+// every row the generation carries — a row missing tier/general_baseline still
+// fails — but an empty corpus is a named skip, not a fail, and the "all three
+// tiers occur" / "a real not_recommended corpus" counts are data coincidences
+// that moved to their own derived cases below (a generation with no shootable
+// day is weather, not code).
+const corpusRows = [];
+for (const [pid, days] of Object.entries(artifact.places)) {
+  for (const [dt, row] of Object.entries(days || {})) corpusRows.push({pid, dt, row});
+}
+const tierCount = corpusRows.reduce((a, r) => {
+  const k = r.row && r.row.tier != null ? r.row.tier : 'null_tier';
+  a[k] = (a[k] || 0) + 1; return a;
+}, {});
+const absentTiers = ['recommend', 'shootable', 'not_recommended'].filter(t => !tierCount[t]);
+const badRowsInCorpus = corpusRows.filter(({row}) => row && !(row.suitable || []).length && row.tier === 'not_recommended');
+
+test('CL-UI-65 (1): every derived row carries tier + general_baseline (corpus-wide)', (t) => {
+  if (!corpusRows.length) {
+    t.skip('no corpus in this generation: 0 derived subject-card rows under data/v2/evaluations/' + cardsFile);
+    return;
   }
-  assert.ok(rows > 3000, `real corpus: ${rows}`);
-  assert.ok(counts.recommend > 0 && counts.shootable > 0 && counts.not_recommended > 0,
-    `all three tiers occur: ${JSON.stringify(counts)}`);
-  // tw-005 (大稻埕碼頭) regression, re-stated refresh-robustly (CL-CI-36):
-  // the pinned place/day example drifts every scheduled refresh, but the
-  // DISPLAY contract it guarded does not — a ✗ 不宜 tier line (the
-  // suitable-empty not_recommended shape) never renders bare: every such row
-  // carries a short reason (curated votes or the general baseline fallback).
-  let badRows = 0;
-  for (const [pid, days] of Object.entries(artifact.places)) {
-    for (const [dt, row] of Object.entries(days)) {
-      if ((row.suitable || []).length || row.tier !== 'not_recommended') continue;
-      badRows++;
+  for (const {pid, dt, row} of corpusRows) {
+    const gb = row.general_baseline;
+    assert.ok(gb && typeof gb.ok === 'boolean', `${pid} ${dt}: general_baseline present`);
+    if (gb.ok) assert.equal(gb.reason_short, null, `${pid} ${dt}: an ok baseline carries no reason_short`);
+    // CL-DATA-68: TODAY rows (tier_basis=remaining) judge the remaining
+    // period — the full-day body may disagree with the remaining verdict;
+    // cross-day rows keep the CL-UI-65 rule.
+    if (row.tier_basis === 'remaining') {
+      assert.ok(['recommend', 'shootable', 'not_recommended', null].includes(row.tier),
+        `${pid} ${dt}: a remaining-basis row carries a legal tier (${row.tier})`);
+    } else if ((row.suitable || []).length) assert.equal(row.tier, 'recommend',
+      `${pid} ${dt}: a row with suitable subjects is recommend (${row.tier})`);
+    else if (gb.ok) assert.equal(row.tier, 'shootable', `${pid} ${dt}: an ok baseline with no subject is shootable (${row.tier})`);
+  }
+});
+
+test('CL-UI-65 (1b): all three tier verdicts occur in the derived corpus',
+  {skip: absentTiers.length
+    ? `no exemplar in this generation: ${absentTiers.map(t => `${t}-tier rows`).join(', ')}`
+    : false},
+  () => {
+    const counts = {recommend: tierCount.recommend || 0, shootable: tierCount.shootable || 0,
+      not_recommended: tierCount.not_recommended || 0};
+    assert.ok(counts.recommend > 0 && counts.shootable > 0 && counts.not_recommended > 0,
+      `all three tiers occur: ${JSON.stringify(counts)}`);
+  });
+
+// tw-005 (大稻埕碼頭) regression, re-stated refresh-robustly (CL-CI-36): the pinned
+// place/day example drifts every scheduled refresh, but the DISPLAY contract it
+// guarded does not — a ✗ 不宜 tier line (the suitable-empty not_recommended
+// shape) never renders bare: every such row carries a short reason (curated
+// votes or the general baseline fallback). Absence of that shape is a skip.
+test('CL-UI-65 (1c): a suitable-empty ✗ 不宜 row always carries a short reason',
+  {skip: badRowsInCorpus.length ? false : 'no exemplar in this generation: a not_recommended row with no suitable subject'},
+  () => {
+    for (const {pid, dt, row} of badRowsInCorpus) {
       // CL-DATA-68: a TODAY row's short reason lives in tier_reason (the
       // remaining-period verdict); the day-level words back it up.
       const reason = row.tier_reason || row.dominant_reason ||
         ((row.general_baseline || {}).reason_short || null);
       assert.ok(reason, `${pid} ${dt} ✗ 不宜 row carries a short reason`);
     }
-  }
-  assert.ok(badRows > 100, `expected a real not_recommended corpus, got ${badRows}`);
-});
+  });
 
 test('CL-UI-65 (2): three-tier second line renders per tier', () => {
   const h = makeHelpers(artifact);
@@ -121,7 +145,7 @@ test('CL-UI-65 (4): chips never include the general subject', () => {
   // general_baseline, a separate field
   for (const days of Object.values(artifact.places)) {
     for (const row of Object.values(days)) {
-      for (const s of row.suitable) {
+      for (const s of (row.suitable || [])) {
         assert.ok(!['可拍', '一般'].includes(s.subject_short['zh-TW']),
           `general subject leaked into chips: ${s.subject_short['zh-TW']}`);
       }
