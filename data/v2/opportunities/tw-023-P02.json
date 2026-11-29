@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.701277,
-      23.474492
+      120.70311,
+      23.479216
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-36 2026-11-09: geometry re-checked against official/Wikimedia coordinates for the named feature; no conflicting authoritative coordinate found in this pass (see batch2-progress.json).",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-127 camera correction 2026-11-29: 頂石棹茶園 terrace viewpoint, OSM node 12389541502 tourism=viewpoint (https://www.openstreetmap.org/node/12389541502, retrieved 2026-11-29) 23.479216,120.70311, between 霞之道 (way 881874650) and 茶之道 (way 881874646) on the tea-terrace slope north of the settlement; sibling viewpoint nodes 12389541402 (23.47874,120.70038) and 12389541505 sit on the same terrace block. Supersedes the settlement-edge point 23.474492,120.701277 for this record: the terraces its subject names are 556 m N at 1,556 m (147 m higher than the 1,368 m settlement). Ground 1,556 m (SRTM30m).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [
     "e-d36-access-shizhuo-trails"
    ],
@@ -47,7 +47,7 @@
     "en": "Follow on-site safety guidance.",
     "ja": "現地の安全指示に従ってください。"
    },
-   "altitude_m": null
+   "altitude_m": 1556.0
   }
  ],
  "targets": [
@@ -61,16 +61,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.701277,
-      23.474492
+      120.70311,
+      23.479216
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-127 target correction 2026-11-29: the subject is the tea-terrace slope and the valley below it, so the camera stands on the terraces; camera and subject share OSM node 12389541502.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -87,13 +87,13 @@
    "camera_context_id": "CZ-tw-023-P02-01",
    "target_id": "SG-tw-023-P02-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-127): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Area subject: the camera stands inside the feature the record names, so the two recorded points coincide."
   }
  ],
  "navigation_targets": [
@@ -101,8 +101,8 @@
    "id": "NAV-tw-023-P02-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 23.474492,
-   "lon": 120.701277,
+   "lat": 23.479216,
+   "lon": 120.70311,
    "label_i18n": {
     "zh-TW": "頂石棹",
     "en": "Dingfazhao Trail",

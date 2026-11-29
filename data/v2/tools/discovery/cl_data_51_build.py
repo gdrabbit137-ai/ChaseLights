@@ -213,8 +213,9 @@ PLACES = [
     desc_ja="濁口渓の環流丘、三方を山に囲まれた曲流の丘（茂林風管処公式）。月世界の悪地や佳楽水の海食とは題材が別。")]),
  dict(place_id="tw-110", region="tw", slug="qigu-salt-lagoon", score=4.0,
   names={"zh-TW": "七股鹽山／潟湖", "en": "Qigu Salt Mountain & Lagoon", "ja": "七股塩山・潟湖", "local": "七股鹽山"},
-  lat=23.155276, lon=120.10535, elev_m=5, coord_conf="high",
-  coord_source="zh.wikipedia 七股鹽山（座標 23°09′19″N 120°06′19″E）＋雲嘉南濱海國家風景區管理處官方",
+  # CL-DATA-127 (2026-11-29): was 23.155276,120.10535 — farmland 547 m from 鹽山頂.
+  lat=23.153962, lon=120.104199, elev_m=1, coord_conf="high",
+  coord_source="CL-DATA-127 2026-11-29: 鹽山園區 east forecourt 23.153962,120.104199, 418 m / 274 deg from OSM node 1701335320 natural=peak 鹽山頂 23.154215,120.100122 (https://www.openstreetmap.org/node/1701335320); ground 1 m (SRTM30m)",
   coord_sources=["https://zh.wikipedia.org/wiki/%E4%B8%83%E8%82%A1%E9%B9%BD%E5%B1%B1",
                  "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/59"],
   admin="台南市", category="本島", tags=["coast", "city"],
@@ -237,8 +238,9 @@ PLACES = [
     desc_ja="大衆廟裏の水路、50年以上の原生マングローブが水上の緑のトンネルを作る（雲嘉南風管処公式、遊覧船）。林道の大農大富や湿地の忘憂の森とは題材が別。")]),
  dict(place_id="tw-112", region="tw", slug="lotus-pond-pagodas", score=3.9,
   names={"zh-TW": "蓮池潭龍虎塔", "en": "Lotus Pond Dragon-Tiger Pagodas", "ja": "蓮池潭龍虎塔", "local": "蓮池潭龍虎塔"},
-  lat=22.678695, lon=120.29691, elev_m=5, coord_conf="high",
-  coord_source="交通部觀光署官方（經度/緯度 120.29691/22.678695；高雄市左營區蓮潭路）",
+  # CL-DATA-127 (2026-11-29): was 22.678695,120.29691 — the pond's SE shore 497 m WNW of the pagodas.
+  lat=22.68005, lon=120.29230, elev_m=10, coord_conf="high",
+  coord_source="CL-DATA-127 2026-11-29: 龍虎塔 viewing stance on the 龜山 toe shore 22.68005,120.29230, 51 m S of OSM node 3168108564 tourism=attraction 龍虎塔 (https://www.openstreetmap.org/node/3168108564); ground 10 m (SRTM30m at the pagoda base)",
   coord_sources=["https://www.taiwan.net.tw/m1.aspx?sNo=0001121%E3%80%80&id=2149"],
   admin="高雄市", category="本島", tags=["city", "lake"],
   subjects=[dict(suffix="P01", template="blue_hour_city", seasonal=None,
