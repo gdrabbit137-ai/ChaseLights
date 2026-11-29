@@ -63,9 +63,9 @@ test('CL-UI-114: 應用時機 load + styledata，且 flag 關閉時 no-op 冪等
   assert.ok(MAP_JS.includes('if (CLUI114_FLAGS.light) return;'));
 });
 
-test('CL-UI-114: cache-bust stamp bclwg50（css+vendor；js 已進 bclwg53）', () => {
+test('CL-UI-114: cache-bust stamp bclwg50（css+vendor；js 已進 bclwg54）', () => {
   const stamps = WG_HTML.match(/\?v=bclwg50/g) || [];
   assert.ok(stamps.length >= 2, `expected >=2 bclwg50 stamps in weather-map.html, got ${stamps.length}`);
-  assert.match(WG_HTML, /assets\/weather-map\.js\?v=bclwg53/, 'js stamp must be bclwg53 after CL-APP-09 nav rename');
+  assert.match(WG_HTML, /assets\/weather-map\.js\?v=bclwg54/, 'js stamp must be bclwg54 after CL-APP-09 nav rename');
   assert.ok(!WG_HTML.includes('bclwg46'), 'stale bclwg46 stamp left in weather-map.html');
 });

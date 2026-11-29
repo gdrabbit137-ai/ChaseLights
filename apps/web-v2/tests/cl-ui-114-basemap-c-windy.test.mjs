@@ -69,9 +69,9 @@ test('CL-UI-114 C: 套用時機 — tint 在共用入口內、load/styledata 都
     'clui114ApplyLandTint must not apply a CSS filter');
 });
 
-test('CL-UI-114 C: cache-bust stamp bclwg50（css+vendor；js 已進 bclwg53）', () => {
+test('CL-UI-114 C: cache-bust stamp bclwg50（css+vendor；js 已進 bclwg54）', () => {
   const stamps = WG_HTML.match(/\?v=bclwg50/g) || [];
   assert.ok(stamps.length >= 2, `expected >=2 bclwg50 stamps in weather-map.html, got ${stamps.length}`);
-  assert.match(WG_HTML, /assets\/weather-map\.js\?v=bclwg53/, 'js stamp must be bclwg53 after CL-APP-09 nav rename');
+  assert.match(WG_HTML, /assets\/weather-map\.js\?v=bclwg54/, 'js stamp must be bclwg54 after CL-APP-09 nav rename');
   assert.ok(!WG_HTML.includes('bclwg47'), 'stale bclwg47 stamp left in weather-map.html');
 });

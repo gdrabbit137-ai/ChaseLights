@@ -57,7 +57,7 @@ test('CL-UI-104: weather-map.html puts the control bar and time navigator inside
 });
 
 test('CL-UI-104: cache-bust stamps bumped to bclwg50 in weather-map.html', () => {
-  assert.match(WG_HTML, /assets\/weather-map\.js\?v=bclwg53/);
+  assert.match(WG_HTML, /assets\/weather-map\.js\?v=bclwg54/);
   assert.match(WG_HTML, /assets\/weather-map\.css\?v=bclwg50/);
   assert.ok(!/weather-map\.(js|css)\?v=bclwg41/.test(WG_HTML), 'old stamp must not linger');
 });
