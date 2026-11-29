@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.0167,
-      24.1833
+      121.00826,
+      24.25528
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (CL-DATA-23 dossier approx (林道43K遊客中心一帶, 中海拔雪山山脈東側); elevation 2,450 m dossier/林業署園區資料; precise 43K 樁點座標未取得一手 → approx + medium confidence; source URLs: https://www.forest.gov.tw/news/0070337 ; https://recreation.forest.gov.tw/Forest/RA?typ_id=0300003). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 40,
+    "derivation_method": "CL-DATA-127 camera correction 2026-11-29: 大雪山 43K service area, 24.25528,121.00826, the 第一賓館／雪山小屋／小木屋區 cluster of the recreation area (OSM nodes 7003851788 第一賓館, 6334345689 雪山小屋, 7836849326 information, all within 200 m; https://www.openstreetmap.org/node/7003851788, retrieved 2026-11-29). Supersedes the CL-DATA-25 rounded point 24.1833,121.0167, which sits on the forest road below the 35K toll station 8,019 m SSE at 1,185 m. Ground 2,269 m (SRTM30m; 林業署園區 quotes ~2,275 m).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "林道直達觀景台停車場；雲海/輻射霧季約10月–隔年4月；園區夜間封閉、開放時間內活動。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 2450.0
+   "altitude_m": 2269.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.0167,
-      24.1833
+      121.00826,
+      24.25528
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (CL-DATA-23 dossier approx (林道43K遊客中心一帶, 中海拔雪山山脈東側); elevation 2,450 m dossier/林業署園區資料; precise 43K 樁點座標未取得一手 → approx + medium confidence; source URLs: https://www.forest.gov.tw/news/0070337 ; https://recreation.forest.gov.tw/Forest/RA?typ_id=0300003). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 40,
+    "derivation_method": "CL-DATA-127 target correction 2026-11-29: the subject is the cloud sea below the 43K ridge, so the camera stands on the ridge service area; camera and subject share the point.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-087-P01-01",
    "target_id": "SG-tw-087-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-127): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Area subject: the camera stands inside the feature the record names, so the two recorded points coincide."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-087-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 24.1833,
-   "lon": 121.0167,
+   "lat": 24.25528,
+   "lon": 121.00826,
    "label_i18n": {
     "zh-TW": "大雪山國家森林遊樂區 43K 遊客中心",
     "en": "Daxueshan 43K Cloud-sea Viewpoint",
