@@ -280,3 +280,38 @@ body.cl-cp-lock{overflow:hidden}
 .cl-cp-none-face{padding:10px 2px 4px}
 .cl-cp-none-title{font-size:15px;font-weight:600;color:var(--cl-text-1)}
 .cl-cp-none-sub{margin-top:4px;font-size:12px;line-height:1.5;color:var(--cl-text-2)}
+
+/* ── CL-UX-05: 我的景點 list on the 我的 page (reminders.html) ─────────────
+   Same module, second host: the rows are plain flex rows (no card grid — this
+   page is a management list, the index page keeps the cards). Only the
+   primitives above are reused; nothing here is duplicated from the card CSS. */
+.cl-cp-list-head{display:flex;align-items:center;justify-content:space-between;gap:var(--cl-sp-3);flex-wrap:wrap;margin-bottom:var(--cl-sp-3)}
+.cl-cp-list-count{font-size:var(--cl-fs-13);color:var(--cl-text-3)}
+.cl-cp-list-add{display:inline-flex;align-items:center;gap:6px;height:var(--cl-control-h);padding:0 var(--cl-sp-4);
+  border-radius:var(--cl-r-sm);border:1px solid var(--cl-border-strong);background:var(--cl-bg-2);
+  color:var(--cl-text-1);font-size:var(--cl-fs-13);font-weight:600;cursor:pointer;min-height:44px}
+.cl-cp-list-add:hover{background:var(--cl-bg-1)}
+.cl-cp-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--cl-border)}
+.cl-cp-list-row{display:flex;align-items:center;gap:var(--cl-sp-3);padding:var(--cl-sp-3) 0;border-bottom:1px solid var(--cl-border)}
+.cl-cp-list-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cl-cp-list-name{font-size:var(--cl-fs-14);font-weight:600;color:var(--cl-text-1);overflow:hidden;text-overflow:ellipsis}
+.cl-cp-list-meta{font-size:var(--cl-fs-12);color:var(--cl-text-3);font-family:var(--cl-mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-cp-list-note{font-size:var(--cl-fs-12);color:var(--cl-text-3);margin:0}
+.cl-cp-list-badge{font-size:var(--cl-fs-12);font-weight:500;color:var(--cl-text-3);border:1px solid var(--cl-border);border-radius:999px;padding:1px 8px}
+.cl-cp-list-acts{display:flex;gap:6px;flex-wrap:wrap;flex:none}
+.cl-cp-list-btn{height:36px;min-height:36px;padding:0 10px;border-radius:var(--cl-r-sm);border:1px solid var(--cl-border);
+  background:var(--cl-bg-2);color:var(--cl-text-1);font-size:var(--cl-fs-12);cursor:pointer}
+.cl-cp-list-btn:hover{background:var(--cl-bg-1)}
+.cl-cp-list-btn.danger{color:#f87171;border-color:rgba(248,113,113,.4)}
+.cl-cp-list-empty{text-align:center;padding:var(--cl-sp-6) var(--cl-sp-4);display:flex;flex-direction:column;align-items:center;gap:var(--cl-sp-2)}
+.cl-cp-list-empty .t{margin:0;font-size:var(--cl-fs-15);font-weight:600;color:var(--cl-text-1)}
+.cl-cp-list-empty .d{margin:0;font-size:var(--cl-fs-13);line-height:1.5;color:var(--cl-text-2);max-width:34em}
+.cl-cp-list-empty .cl-cp-list-add{margin-top:var(--cl-sp-2)}
+@media (max-width:768px){.cl-cp-list-row{flex-wrap:wrap}.cl-cp-list-acts{width:100%;justify-content:flex-end}}
+
+/* CL-UX-05: 題材 checkboxes in the add/edit place modal */
+.cl-cp-subj-grid{display:flex;flex-wrap:wrap;gap:8px}
+.cl-cp-subj{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;
+  border:1px solid var(--cl-border);background:var(--cl-bg-2);font-size:var(--cl-fs-13);color:var(--cl-text-1);cursor:pointer;min-height:36px}
+.cl-cp-subj input{accent-color:var(--cl-accent, #4ADE80);margin:0}
+.cl-cp-subj:has(input:checked){border-color:var(--cl-border-strong);font-weight:600}

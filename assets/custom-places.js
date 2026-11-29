@@ -571,22 +571,27 @@
     var lang = currentLang();
     if (els.addBtn) els.addBtn.querySelector('.cl-cp-add-label').textContent = t().add_btn;
     try { document.body.setAttribute('data-cp-view', state.view); } catch (e) { /* no body yet */ }
-    // quota chip
-    if (state.data) {
-      els.quota.hidden = false;
-      var q = state.data.quota || {};
-      var capTxt = (q.cap === null || q.cap === undefined) ? t().quota_owner : (q.used + '/' + q.cap);
-      var tierTxt = state.data.level === 'owner' ? 'Owner' : state.data.level === 'paid' ? 'Premium'
-        : (state.data.level === 'free-expired' ? t().trial_expired : 'Free');
-      els.quota.innerHTML = '📍 <span>' + esc(t().quota_lbl) + '</span> <b>' + esc(capTxt) + '</b> · <span>' + esc(tierTxt) + '</span>';
-      if (state.data.degraded && state.data.degradedMessage) toast(state.data.degradedMessage);
-    } else { els.quota.hidden = true; }
+    // quota chip (only on hosts that carry the discovery row — the 我的 page
+    // mounts this module's LIST only, and must never be assumed to have it)
+    if (els.quota) {
+      if (state.data) {
+        els.quota.hidden = false;
+        var q = state.data.quota || {};
+        var capTxt = (q.cap === null || q.cap === undefined) ? t().quota_owner : (q.used + '/' + q.cap);
+        var tierTxt = state.data.level === 'owner' ? 'Owner' : state.data.level === 'paid' ? 'Premium'
+          : (state.data.level === 'free-expired' ? t().trial_expired : 'Free');
+        els.quota.innerHTML = '📍 <span>' + esc(t().quota_lbl) + '</span> <b>' + esc(capTxt) + '</b> · <span>' + esc(tierTxt) + '</span>';
+        if (state.data.degraded && state.data.degradedMessage) toast(state.data.degradedMessage);
+      } else { els.quota.hidden = true; }
+    }
     // count line — identity: 全部 = 官方 + 私人 (never mis-added)
     var n = officialCardCount(), m = places.length;
-    if (state.member) {
-      els.count.hidden = false;
-      els.count.innerHTML = m ? esc(t().count_fmt.replace('{n}', n).replace('{m}', m)) : esc(t().count_fmt_zero.replace('{n}', n));
-    } else { els.count.hidden = true; }
+    if (els.count) {
+      if (state.member) {
+        els.count.hidden = false;
+        els.count.innerHTML = m ? esc(t().count_fmt.replace('{n}', n).replace('{m}', m)) : esc(t().count_fmt_zero.replace('{n}', n));
+      } else { els.count.hidden = true; }
+    }
     // view tabs
     if (els.viewBar) {
       var counts = { all: n + m, official: n, private: m };
@@ -605,6 +610,8 @@
       }
     }
     renderPrivateCards(places);
+    // CL-UX-05: the 我的景點 tab list re-renders on every data/view/lang pass.
+    renderList();
     // CL-UI-122: a private view whose active tier holds no private point must
     // not render an empty list — fall back to the 全部 tier.
     cpEnsurePrivateTier();
@@ -613,6 +620,73 @@
     // cards re-derive from THIS state.data in one pass (same data version).
     try { document.dispatchEvent(new CustomEvent('chaselights:cp-data')); } catch (e) { console.warn('P6DISPATCH-ERR', e && e.message, e && e.stack); }
   }
+  // ── CL-UX-05: 我的景點 tab list ───────────────────────────────────────────
+  // The SAME module that owns create/edit/delete on the index page renders the
+  // list on 我的 (reminders.html). ONE behaviour source: mountList() only hands
+  // this module a host element — the modals, API calls, quota rules and empty
+  // state below are the index page's own code, never a second implementation.
+  function listRowHtml(p) {
+    var groups = Array.isArray(p.themeGroups) ? p.themeGroups : [];
+    var subj = groups.map(function (g) { return g.name; }).filter(Boolean).join(' · ');
+    var meta = esc(String(p.lat)) + ', ' + esc(String(p.lng)) + (p.elevation != null ? ' · ' + esc(String(p.elevation)) + ' m' : '');
+    if (subj) meta += ' · ' + esc(subj);
+    var expired = p.status === 'trial_expired';
+    return '<li class="cl-cp-list-row" data-cp-id="' + esc(p.id) + '">' +
+      '<div class="cl-cp-list-main">' +
+      '<span class="cl-cp-list-name">' + esc(p.name) + (expired ? ' <span class="cl-cp-list-badge">' + esc(t().trial_expired) + '</span>' : '') + '</span>' +
+      '<span class="cl-cp-list-meta">' + meta + '</span>' +
+      (p.fetchDeferred ? '<span class="cl-cp-list-note">' + esc(t().deferred_note) + '</span>' : '') +
+      '</div>' +
+      '<div class="cl-cp-list-acts">' +
+      '<button type="button" class="cl-cp-list-btn" data-cp-list-edit>' + esc(t().m_edit) + '</button>' +
+      '<button type="button" class="cl-cp-list-btn" data-cp-list-cc>' + esc(t().m_cc) + '</button>' +
+      '<button type="button" class="cl-cp-list-btn danger" data-cp-list-del>' + esc(t().m_del) + '</button>' +
+      '</div></li>';
+  }
+  function renderList() {
+    var host = state.listHost;
+    if (!host) return;
+    if (!state.member) {
+      host.innerHTML = '<p class="cl-cp-list-note">' + esc(t().list_login) + '</p>';
+      return;
+    }
+    var places = privatePlaces();
+    var addBtn = '<button type="button" class="cl-cp-list-add" data-cp-list-add><b>＋</b> ' + esc(t().list_add) + '</button>';
+    if (!places.length) {
+      host.innerHTML = '<div class="cl-cp-list-empty">' +
+        '<p class="t">' + esc(t().list_empty_t) + '</p>' +
+        '<p class="d">' + esc(t().list_empty_d) + '</p>' + addBtn + '</div>';
+      return;
+    }
+    host.innerHTML = '<div class="cl-cp-list-head"><span class="cl-cp-list-count">' +
+      esc(t().list_count.replace('{n}', String(places.length))) + '</span>' + addBtn + '</div>' +
+      '<ul class="cl-cp-list">' + places.map(listRowHtml).join('') + '</ul>';
+  }
+  function mountList(host) {
+    if (!host) return;
+    state.listHost = host;
+    ensureHosts();
+    if (!host._clcpListWired) {
+      host._clcpListWired = true;
+      host.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-cp-list-add],[data-cp-list-edit],[data-cp-list-cc],[data-cp-list-del]') : null;
+        if (!b) return;
+        if (b.hasAttribute('data-cp-list-add')) { startAdd(); return; }
+        var row = b.closest('[data-cp-id]');
+        var id = row && row.getAttribute('data-cp-id');
+        var place = privatePlaces().filter(function (x) { return x.id === id; })[0];
+        if (!place) return;
+        if (b.hasAttribute('data-cp-list-edit')) addModal(place);
+        else if (b.hasAttribute('data-cp-list-cc')) ccModal(place);
+        else delModal(place);
+      });
+    }
+    renderList();
+    // data may already have been fetched on another host — only the first
+    // mount pays for a request (refresh() re-renders the list when it lands)
+    if (state.member && !state.data) refresh();
+  }
+
   function restoreSavedView() {
     try {
       var saved = localStorage.getItem(VIEW_KEY);
@@ -1875,6 +1949,7 @@
       '<span class="cl-cp-geo-note">' + esc(t().geo_note) + '</span></div>' +
       '<div class="cl-cp-geo-status" id="cl-cp-geo-status" role="status" aria-live="polite"></div>' +
       '<div class="cl-cp-ro" id="cl-cp-ro"></div></div>' +
+      subjectPickerHtml(place) +
       '<button type="button" class="cl-cp-submit" id="cl-cp-submit">' + esc(isEdit ? t().update : t().create) + '</button>');
     wireClose();
     // patch-2: the name field is the FIRST field and auto-focuses (owner bug:
@@ -2152,6 +2227,73 @@
         } else { elevEl.textContent = '—'; tzEl.textContent = '—'; }
       }).catch(function () { /* honest dashes stay */ });
   }
+  // ── CL-UX-05: 題材 checkboxes in the add/edit modal ─────────────────────
+  // The place's subjects are its 題材 groups (custom_place_themes). The modal
+  // offers the STARTER subjects (the same CC_GENRE_STARTERS the condition
+  // editor copies from) so a place is usable in one step without opening the
+  // full five-parameter form; the deeper editor still owns anything custom.
+  var CP_QUICK_SUBJECTS = ['sunrise', 'sunset', 'cloud_sea', 'night_sky', 'milky_way', 'city_night', 'fog_mist', 'sky_glow'];
+  function starterCc(key) {
+    var s = CC_GENRE_STARTERS[key];
+    if (!s) return null;
+    var cc = {};
+    if (s.cloud === 'more') cc.cloud_low_min = CC_SEMANTIC.cloud.values.more;
+    else if (s.cloud !== 'any') cc.cloud_low_max = CC_SEMANTIC.cloud.values[s.cloud];
+    if (s.fog !== 'any') cc.visibility_min_km = CC_SEMANTIC.fog.values[s.fog];
+    if (s.rain !== 'any') cc.precip_max_mmh = CC_SEMANTIC.rain.values[s.rain];
+    if (s.window) { cc.window_start = s.window[0]; cc.window_end = s.window[1]; }
+    if (Array.isArray(s.months)) cc.months = s.months.slice();
+    return cc;
+  }
+  function groupStarterKey(g) { return g ? cpStarterKeyFor(g.conditions) : null; }
+  function subjectPickerHtml(place) {
+    var names = genreShortNames();
+    var have = {};
+    ((place && place.themeGroups) || []).forEach(function (g) { var k = groupStarterKey(g); if (k) have[k] = true; });
+    var boxes = CP_QUICK_SUBJECTS.map(function (k) {
+      return '<label class="cl-cp-subj"><input type="checkbox" value="' + k + '"' + (have[k] ? ' checked' : '') + '>' +
+        '<span>' + esc(names[k] || k) + '</span></label>';
+    }).join('');
+    var extra = 0;
+    ((place && place.themeGroups) || []).forEach(function (g) { if (!groupStarterKey(g)) extra += 1; });
+    return '<div class="cl-cp-fld"><label>' + esc(t().subj_pick_label) + '</label>' +
+      '<div class="cl-cp-subj-grid" id="cl-cp-subj">' + boxes + '</div>' +
+      '<div class="hint">' + esc(t().subj_pick_hint) + '</div>' +
+      (extra ? '<div class="hint">' + esc(t().subj_other_note.replace('{n}', String(extra))) + '</div>' : '') +
+      '</div>';
+  }
+  function checkedStarters() {
+    var wrap = els.overlay.querySelector('#cl-cp-subj');
+    if (!wrap) return [];
+    return [].slice.call(wrap.querySelectorAll('input[type="checkbox"]:checked')).map(function (b) { return b.value; });
+  }
+  // Diff the ticked starters against the place's existing groups: a newly
+  // ticked subject creates its group, an unticked one removes THAT group (the
+  // checkbox is the honest control — no orphaned hidden groups). Groups the
+  // user built in the full editor are never touched.
+  function syncStarterGroups(placeId, want, groups) {
+    var names = genreShortNames();
+    var existing = {};
+    (groups || []).forEach(function (g) { var k = groupStarterKey(g); if (k && !existing[k]) existing[k] = g; });
+    var jobs = [];
+    want.forEach(function (k) {
+      if (existing[k]) return;
+      var cc = starterCc(k);
+      if (!cc) return;
+      var label = names[k] || k;
+      jobs.push(api(API + '/' + encodeURIComponent(placeId) + '/themes', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: label, nameI18n: { 'zh-TW': label, en: label, ja: label }, conditions: cc })
+      }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }));
+    });
+    Object.keys(existing).forEach(function (k) {
+      if (want.indexOf(k) >= 0) return;
+      jobs.push(api(API + '/' + encodeURIComponent(placeId) + '/themes/' + encodeURIComponent(existing[k].id), { method: 'DELETE' })
+        .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }));
+    });
+    return Promise.all(jobs);
+  }
+
   function submitAdd() {
     var name = els.overlay.querySelector('#cl-cp-name').value.trim();
     var lat = parseFloat(els.overlay.querySelector('#cl-cp-lat').value), lng = parseFloat(els.overlay.querySelector('#cl-cp-lng').value);
@@ -2160,13 +2302,20 @@
     if (state.pinInfo && state.pinInfo.elevation != null && !state.pinInfo.elevationOutlier) payload.elevation = state.pinInfo.elevation;
     if (state.pinInfo && state.pinInfo.timezone) payload.timezone = state.pinInfo.timezone;
     var url = state.editing ? API + '/' + state.editing.id : API;
+    // CL-UX-05: the ticks apply to the place's 題材 groups — captured before
+    // the POST (the overlay is replaced by the done screen on success).
+    var want = checkedStarters();
+    var hadGroups = (state.editing && state.editing.themeGroups) || [];
     api(url, { method: state.editing ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (res) { return res.json().then(function (body) { return { status: res.status, body: body }; }); })
       .then(function (r) {
         if (r.status === 403 || r.status === 429) { toast(r.body && r.body.message || r.body && r.body.error || '403'); return; }
         if (r.status !== 200) { toast((r.body && r.body.error) || ('HTTP ' + r.status)); return; }
         var b = r.body || {};
-        if (b.reminder) toast(b.reminder);
+        var pid = b.id || (state.editing && state.editing.id) || (b.place && b.place.id) || null;
+        var syncP = pid ? syncStarterGroups(pid, want, hadGroups) : Promise.resolve();
+        return syncP.then(function () {
+          if (b.reminder) toast(b.reminder);
         var done =
           '<div class="cl-cp-m-head"><div><div class="name">' + esc(name) + '</div></div>' +
           '<button type="button" class="close" data-cp-close aria-label="' + esc(t().close) + '">✕</button></div>' +
@@ -2178,6 +2327,7 @@
         wireClose();
         var dn = els.overlay.querySelector('#cl-cp-done-btn'); if (dn) dn.addEventListener('click', closeOverlay);
         refresh();
+        });
       });
   }
 
@@ -2715,6 +2865,9 @@
 
   window.ChaseLightsCustomPlaces = {
     refresh: refresh,
+    // CL-UX-05: the 我的 page (reminders.html) mounts the SAME module here.
+    mountList: mountList,
+    startAdd: startAdd,
     // patch-6: the {spot, metric, cpOpts} rows app.js's filterAndRender
     // merges into rowsAll — one filter pipeline (tier tabs/chip counts/
     // filters) for official AND private places.
@@ -2723,7 +2876,7 @@
       // patch-4: the GL map/marker are DOM objects — copy only data fields
       var s = {};
       for (var k in state) {
-        if (k === 'miniMap' || k === 'miniMapMarker' || k === 'overlay') continue;
+        if (k === 'miniMap' || k === 'miniMapMarker' || k === 'overlay' || k === 'listHost') continue;
         s[k] = state[k];
       }
       return JSON.parse(JSON.stringify(s));

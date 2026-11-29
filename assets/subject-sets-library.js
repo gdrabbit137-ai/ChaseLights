@@ -831,39 +831,99 @@
     });
   }
 
-  // ───────────────────────── 我的 page tabs (追加 3 ③) ─────────────────
-  // Two sections on the renamed 我的 page: 我的提醒 (the original reminder
-  // panels, wrapper-level hidden only — their inner logic untouched) and
-  // 我的題材 (this asset's section). Default = 我的提醒; ?/#subjects deep
-  // link (card panel 管理全部) opens the library directly.
-  function showTab(name) {
+  // ───────────────────────── 我的 page tabs (CL-UX-05) ─────────────────
+  // THREE sections on the 我的 page: 我的提醒 (the original reminder panels,
+  // wrapper-level hidden only — their inner logic untouched), 我的題材 (this
+  // asset's section) and 我的景點 (custom-places.js mounted into #cp-list-root).
+  // Default = 我的提醒; deep links #reminders / #subjects / #my-places select a
+  // tab and SURVIVE a reload (the hash is the state). The legacy #custom-places
+  // hash still lands on 我的景點 and is rewritten to #my-places.
+  var TAB_NAMES = ['reminders', 'subjects', 'places'];
+  var HASH_TO_TAB = { '#reminders': 'reminders', '#subjects': 'subjects', '#my-places': 'places', '#custom-places': 'places' };
+  var TAB_TO_HASH = { reminders: '#reminders', subjects: '#subjects', places: '#my-places' };
+  var curTab = 'reminders';
+
+  function tabFromLocation() {
+    var h = String(location.hash || '').toLocaleLowerCase();
+    if (HASH_TO_TAB[h]) return HASH_TO_TAB[h];
+    var q = new URLSearchParams(location.search).get('tab');
+    if (q && TAB_NAMES.indexOf(q) >= 0) return q;
+    return 'reminders';
+  }
+
+  function showTab(name, opts) {
+    if (TAB_NAMES.indexOf(name) < 0) name = 'reminders';
     var secRem = document.getElementById('sec-reminders');
     var secSub = document.getElementById('sec-subjects');
-    var tabRem = document.getElementById('tab-reminders');
-    var tabSub = document.getElementById('tab-subjects');
+    var secPla = document.getElementById('sec-places');
     if (!secRem || !secSub) return;
-    var subjects = name === 'subjects';
-    secRem.hidden = subjects;
-    secSub.hidden = !subjects;
-    if (tabRem) { tabRem.setAttribute('aria-selected', subjects ? 'false' : 'true'); tabRem.classList.toggle('on', !subjects); }
-    if (tabSub) { tabSub.setAttribute('aria-selected', subjects ? 'true' : 'false'); tabSub.classList.toggle('on', subjects); }
-    if (subjects) render();
-    try {
-      var u = new URL(location.href);
-      if (subjects) { u.hash = 'subjects'; history.replaceState(null, '', u); }
-      else if (location.hash === '#subjects') { u.hash = ''; history.replaceState(null, '', u); }
-    } catch (e) { /* history blocked */ }
+    curTab = name;
+    secRem.hidden = name !== 'reminders';
+    secSub.hidden = name !== 'subjects';
+    if (secPla) secPla.hidden = name !== 'places';
+    TAB_NAMES.forEach(function (n) {
+      var tab = document.getElementById('tab-' + n);
+      if (!tab) return;
+      var on = n === name;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.setAttribute('tabindex', on ? '0' : '-1');
+      tab.classList.toggle('on', on);
+    });
+    if (name === 'subjects') render();
+    if (name === 'places') mountMyPlaces();
+    // Deep link in the URL bar: keep it stable across reloads (the legacy
+    // #custom-places alias is normalised to #my-places).
+    if (!opts || !opts.silent) {
+      try {
+        var want = TAB_TO_HASH[name] || '';
+        var u = new URL(location.href);
+        if (u.hash !== want) { u.hash = want; history.replaceState(null, '', u); }
+      } catch (e) { /* history blocked */ }
+    }
+  }
+  // ONE source of behaviour: the 我的景點 tab mounts the index page's own
+  // custom-places module into its host (never a second list implementation).
+  function mountMyPlaces() {
+    var host = document.getElementById('cp-list-root');
+    var api = window.ChaseLightsCustomPlaces;
+    if (!host || !api || typeof api.mountList !== 'function') return;
+    api.mountList(host);
   }
   function initMyTabs() {
-    document.querySelectorAll('[data-my-tab]').forEach(function (b) {
+    var tabs = [].slice.call(document.querySelectorAll('[data-my-tab]'));
+    tabs.forEach(function (b, i) {
       b.addEventListener('click', function (e) {
         e.preventDefault();
         showTab(b.getAttribute('data-my-tab'));
       });
+      // Same keyboard pattern as a native tablist: ←/→ wrap, Home/End jump.
+      b.addEventListener('keydown', function (e) {
+        var to = null;
+        if (e.key === 'ArrowRight') to = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') to = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') to = 0;
+        else if (e.key === 'End') to = tabs.length - 1;
+        if (to == null) return;
+        e.preventDefault();
+        tabs[to].focus();
+        showTab(tabs[to].getAttribute('data-my-tab'));
+      });
     });
-    var wantSubjects = /(^|&|#)subjects/.test(location.search + '&' + location.hash) || location.hash === '#subjects';
-    showTab(wantSubjects ? 'subjects' : 'reminders');
+    // The initial paint never rewrites the URL (a plain /reminders stays clean);
+    // only the legacy alias is normalised so a reload keeps landing here.
+    showTab(tabFromLocation(), { silent: true });
+    normalizeLegacyHash();
   }
+  function normalizeLegacyHash() {
+    try {
+      if (String(location.hash || '').toLocaleLowerCase() !== '#custom-places') return;
+      var u = new URL(location.href);
+      u.hash = '#my-places';
+      history.replaceState(null, '', u);
+    } catch (e) { /* history blocked */ }
+  }
+  // A hash-only navigation (back/forward, or an in-page link) must re-select.
+  window.addEventListener('hashchange', function () { showTab(tabFromLocation(), { silent: true }); });
 
   // ───────────────────────── boot ─────────────────────────
   function boot() {
@@ -878,6 +938,8 @@
   window.ChaseLightsSubjectSetsLibrary = {
     render: render,
     showTab: showTab,
+    tabFromLocation: tabFromLocation,
+    mountMyPlaces: mountMyPlaces,
     openEditor: openEditor,
     openPicker: openPicker,
     state: function () {
