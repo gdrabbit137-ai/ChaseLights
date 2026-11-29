@@ -65,14 +65,119 @@ const pendingCalls = new Map();
 let nextId = 0;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+// CL-CI-142: the fixture cards need a now sidecar entry too — the now row's
+// metric chip (and therefore the L3 headline measurement) only paints when the
+// sidecar carries the place. These ids are the ones the fixture builder below
+// constructs, so the served sidecar covers them like any catalog place.
+const FX_IDS = [
+  'fx-rem-rec','fx-rem-shoot','fx-rem-no','fx-rem-none',
+  'fx-note-a','fx-note-b','fx-note-c',
+  'fx-n1','fx-n2','fx-n3','fx-c1','fx-c2','fx-c3','fx-r1','fx-r2','fx-r3',
+  'fx-h-rec','fx-h-rec2','fx-h-shoot',
+];
 function sidecarBody() {
   const today = tpeDate(), hour = tpeHour();
   const places = {};
-  for (const id of FIXTURE_IDS) {
+  for (const id of [...FIXTURE_IDS, ...FX_IDS]) {
     places[id] = {local_date: today, hour, wmo: 3, temp_c: 21.5, vis_km: CAP_VIS_KM, is_today: true};
   }
   return JSON.stringify({artifact_version:'now-sidecar@1', generated_at:new Date().toISOString(),
     source_bundle:'evaluations-latest.json', hours:168, places});
+}
+
+// CL-CI-142: this harness no longer asserts whatever today's refresh happened to
+// ship. Two levers make the input the test's OWN:
+//   · the evaluation bundle is SERVED with a fresh `generated_at`, so the page's
+//     CL-UI-132 staleness gate can never turn every badge into
+//     「資料更新延遲中」 — a clock accident, not a layout fact;
+//   · the card SHAPES a case needs (an access note, a 1/2/3 subject-row row, a
+//     clean row, an evaluated card, a 資料不足 card) are constructed in the
+//     fixture through the page's own seams (CLForecastRenderers.
+//     registerSyntheticRows + createCard) inside a REAL `.container` grid, so the
+//     geometry measured is the shipped grid's, at every breakpoint.
+// A case that genuinely has to observe the shipped list (a corpus invariant)
+// derives its exemplar from the artifact and emits ONE named skip when this
+// generation legitimately carries none.
+let bundleBody = null;
+function freshBundleBody() {
+  if (!bundleBody) {
+    const b = JSON.parse(readFileSync(join(APP, 'apps', 'web-v2', 'evaluations-latest.json'), 'utf8'));
+    b.generated_at = new Date().toISOString();
+    bundleBody = JSON.stringify(b);
+  }
+  return bundleBody;
+}
+
+// Page-side fixture builder. Builds `specs.length` cards into one `.container`
+// grid (the list's own class, so max-width / 3 columns / gap / card width are the
+// shipped ones) and pins the render clock at 10:00 local: a run at 23:30 must not
+// turn the same fixture's 11:00 window into a passed one.
+const FX_BUILD = `(specs) => {
+  const R = window.CLForecastRenderers;
+  if (!R || !R.createCard || !R.registerSyntheticRows) return {error:'renderer seams missing'};
+  const tz = 'Asia/Taipei';
+  const today = R.localDate(tz, 0);
+  const short = (zh,en,ja) => ({'zh-TW':zh, en:en||zh, ja:ja||zh});
+  const GENRES = {genre_short_names:{
+    overlook:short('眺望'), city_night:short('夜景'), sunrise:short('日出'),
+    cloud_sea:short('雲海'), star_trail:short('星軌'), sunset:short('日落')}};
+  const GOOD = ['11:00','12:00'];
+  const pinned = new Date(today + 'T10:00:00+08:00').getTime();
+  const RealDate = Date;
+  const fake = function(){ return arguments.length ? new RealDate(...arguments) : new RealDate(pinned); };
+  fake.now = () => pinned;
+  fake.prototype = RealDate.prototype;
+  fake.parse = RealDate.parse; fake.UTC = RealDate.UTC;
+  const host = document.createElement('div');
+  host.className = 'container';
+  host.id = 'clui118-fixture-grid';
+  document.body.appendChild(host);
+  const cards = [];
+  window.Date = fake;
+  try {
+    for (const spec of specs) {
+      const genres = spec.genres || ['overlook'];
+      const spot = {spot_id:spec.id, name:spec.id, elevation:500,
+        name_i18n:short(spec.name || spec.id), timezone:tz, scenes:[],
+        opportunities:genres.map(g => ({opportunity_id:'cp:'+spec.id+'-'+g, genre_template:g}))};
+      if (spec.note) spot.access_note_i18n = short(spec.note);
+      const row = {tier:spec.tier || 'recommend',
+        suitable:genres.slice(0, spec.rows || genres.length).map(g => ({
+          genre:g, subject_short:GENRES.genre_short_names[g],
+          name:GENRES.genre_short_names[g], window:GOOD.slice()}))};
+      if (spec.tier_reason) row.tier_reason = short(spec.tier_reason);
+      const tree = spec.state === 'NOT_EVALUABLE' ? {} : {[today]:row};
+      R.registerSyntheticRows(spec.id, tree, GENRES, [{local_date:today,
+        state:spec.state || 'GUIDANCE_SATISFIED',
+        good_hours:spec.state === 'NOT_EVALUABLE' ? [] : GOOD.slice(), hour_counts:{}}]);
+      const card = R.createCard(spot, {opportunity_id:spot.opportunities[0].opportunity_id,
+        temp:21.5, cloud_base_asl:800, visibility:24.8}, {theme:'mountain_view'});
+      // content-visibility:auto would report the 236px contain-intrinsic-size
+      // estimate instead of the painted geometry (CL-UI-121 pitfall).
+      card.style.contentVisibility = 'visible';
+      card.setAttribute('data-fixture', spec.id);
+      host.appendChild(card);
+      cards.push(card);
+    }
+  } finally { window.Date = RealDate; }
+  window.__clui118FixtureCleanup = () => host.remove();
+  return {ok:true, n:cards.length, hostW:Math.round(host.getBoundingClientRect().width),
+          cards:cards.map(c => ({id:c.getAttribute('data-place-id'),
+            rows:c.querySelectorAll('.cl-subject-row').length,
+            badge:(c.querySelector('.card-header-actions .tier') || {}).textContent || ''}))};
+}`;
+
+const NOTE = '一般開園 08:00–17:00，夏季通常至 18:00；特殊活動可能調整，拍攝前請查官方公告';
+
+async function buildFixtureGrid(specs) {
+  await evaljs(`(() => { const h = document.getElementById('clui118-fixture-grid'); if (h) h.remove(); return true; })()`);
+  const built = await evaljs(`(${FX_BUILD})(${JSON.stringify(specs)})`);
+  assert.ok(built && built.ok, `the page's card seams are reachable (${built && built.error})`);
+  await sleep(250);
+  return built;
+}
+async function dropFixtureGrid() {
+  await evaljs('(() => { if (window.__clui118FixtureCleanup) window.__clui118FixtureCleanup(); return true; })()');
 }
 
 // Lazy boot (never a root test.before — see CL-UI-90).
@@ -82,6 +187,11 @@ async function boot() {
     server = createServer((req, res) => {
       res.on('error', () => {});
       const raw = req.url.split('?')[0];
+      if (raw === '/apps/web-v2/evaluations-latest.json') {
+        const body = freshBundleBody();
+        res.writeHead(200, {...NO_STORE, 'content-type':'application/json', 'content-length':Buffer.byteLength(body)});
+        res.end(body); return;
+      }
       if (raw === '/apps/web-v2/now-latest.json') {
         const body = sidecarBody();
         res.writeHead(200, {...NO_STORE, 'content-type':'application/json', 'content-length':Buffer.byteLength(body)});
@@ -279,20 +389,65 @@ browserTest('CL-UI-118 A (2): exactly ONE bell per card, and it still lists ever
 
 browserTest('CL-UI-118 A (2a): every evaluated card really offers the opportunity-scoped reminder', {timeout:240000}, async () => {
   await load(1440, 900);
-  const cards = await evaljs(`(() => [...document.querySelectorAll('#spots-container .card')].map(c => ({
+  // CL-CI-142: the card SHAPES are built in the fixture (one card per tier plus a
+  // card with no evaluation at all), so this case always sees an evaluated card —
+  // the old version asserted "evaluated cards rendered >= 10" over whatever the
+  // refresh happened to ship and measured nothing on a quiet day.
+  const built = await buildFixtureGrid([
+    {id:'fx-rem-rec', name:'測試景點甲', genres:['overlook','cloud_sea'], tier:'recommend'},
+    {id:'fx-rem-shoot', name:'測試景點乙', genres:['city_night'], tier:'shootable'},
+    {id:'fx-rem-no', name:'測試景點丙', genres:['sunrise'], tier:'not_recommended'},
+    {id:'fx-rem-none', name:'測試景點丁', genres:['overlook'], state:'NOT_EVALUABLE'},
+  ]);
+  assert.equal(built.n, 4, `the fixture built its four cards (${JSON.stringify(built.cards)})`);
+  const cards = await evaljs(`(() => [...document.querySelectorAll('#clui118-fixture-grid .card')].map(c => ({
     id: c.getAttribute('data-place-id'),
     badge: (c.querySelector('.card-header-actions .tier') || {}).className || '',
     mounts: [...c.querySelectorAll('[data-rem-menu] [data-rem-place]')].map(b => ({
       place: b.getAttribute('data-rem-place'), cc: b.getAttribute('data-rem-cc'),
       opp: b.getAttribute('data-rem-opp'), label: (b.parentElement.querySelector('.cl-bell-opt-name') || {}).textContent || ''})),
   })))()`);
+  assert.equal(cards.length, 4, 'four fixture cards were measured');
   const evaluated = cards.filter(c => /tier-(rec|shoot|no)\b/.test(c.badge));
-  assert.ok(evaluated.length >= 10, `evaluated cards rendered (${evaluated.length})`);
+  assert.equal(evaluated.length, 3,
+    `all three evaluated fixture cards carry a real tier badge: ${JSON.stringify(cards.map(c => c.badge))}`);
   const missing = evaluated.filter(c => !c.mounts.some(m => m.opp)).map(c => c.id);
   assert.deepEqual(missing, [], 'every card with a best opportunity mounts data-rem-opp in its bell menu');
   // …and the opportunity option is labelled, never a bare bell.
   const labelled = evaluated.filter(c => c.mounts.filter(m => m.opp).every(m => !m.label)).map(c => c.id);
   assert.deepEqual(labelled, [], 'the opportunity option carries a readable label');
+  // …and a card whose day is NOT_EVALUABLE offers no SUBJECT-scoped mount (it has
+  // no subject row today), but its menu is never empty: the honest scoped choice
+  // is the place/opportunity one, never a fabricated subject.
+  const none = cards.find(c => c.id === 'fx-rem-none');
+  assert.ok(none, 'the unevaluated fixture card exists');
+  assert.ok(none.mounts.length >= 1, 'an unevaluated card still offers a reminder mount');
+  assert.deepEqual(none.mounts.filter(m => m.cc).map(m => m.cc), [],
+    `an unevaluated card claims no subject-scoped mount (${JSON.stringify(none.mounts)})`);
+  assert.ok(none.mounts.every(m => m.place === 'fx-rem-none'),
+    `every mount targets its own place (${JSON.stringify(none.mounts)})`);
+  await dropFixtureGrid();
+});
+
+// CL-CI-142 (requirement 2): the SHIPPED-list half of the same invariant is kept,
+// but it derives its own exemplars and skips by name when this generation carries
+// none — an absent tier in today's weather is not a code defect.
+browserTest('CL-UI-118 A (2a-corpus): a shipped evaluated card mounts its opportunity reminder', {timeout:240000}, async (t) => {
+  await load(1440, 900);
+  const cards = await evaljs(`(() => [...document.querySelectorAll('#spots-container .card')].map(c => ({
+    id: c.getAttribute('data-place-id'),
+    badge: (c.querySelector('.card-header-actions .tier') || {}).className || '',
+    mounts: [...c.querySelectorAll('[data-rem-menu] [data-rem-opp]')].map(b => (b.parentElement.querySelector('.cl-bell-opt-name') || {}).textContent || ''),
+  })))()`);
+  const evaluated = cards.filter(c => /tier-(rec|shoot|no)\b/.test(c.badge));
+  if (!evaluated.length) {
+    t.skip('no exemplar in this generation: a shipped card carrying a tier-badge class (tier-rec|tier-shoot|tier-no)');
+    return;
+  }
+  const missing = evaluated.filter(c => !c.mounts.length).map(c => c.id);
+  assert.deepEqual(missing, [], 'every SHIPPED evaluated card mounts data-rem-opp in its bell menu');
+  const bare = evaluated.filter(c => c.mounts.every(v => !v)).map(c => c.id);
+  assert.deepEqual(bare, [], 'the shipped opportunity option is labelled');
 });
 
 // ------------------------------------------- 2b. reminder-mount parity (node)
@@ -500,7 +655,7 @@ browserTest('CL-UI-118 A (4): elevation + astronomy never share an element with 
 // upward (a 34 px terrain-top spread on every row holding a note). It is now a
 // FOOTNOTE STRIP after the action row, outside the layer grid entirely, and it
 // still wraps to its full length at both widths.
-async function measureNotes() {
+async function measureNotes(root = '#spots-container') {
   return evaljs(`(() => {
     const out = [];
     // CL-UI-118 A-fix (reviewer condition 1): the strip assertion compares the
@@ -508,7 +663,7 @@ async function measureNotes() {
     // viewport band — not against the note's own height (min-height + auto-grow
     // made \`stripH >= note.h\` unfalsifiable: it measured 123.22 >= 123.22).
     const reserve = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cl-card-r-note')) || 0;
-    for (const c of document.querySelectorAll('#spots-container .card')) {
+    for (const c of document.querySelectorAll('${root} .card')) {
       const note = c.querySelector('.access-note');
       if (!note) continue;
       const strip = c.querySelector('.card-access-note');
@@ -587,8 +742,17 @@ function assertNotesReadable(notes, where) {
   }
 }
 browserTest('CL-UI-118 A (4b): the access note is fully readable at 393 px and at 1440 px', {timeout:240000}, async () => {
+  // CL-CI-142: the note cards are the fixture's own (a place carrying
+  // access_note_i18n, rendered by the shipped createCard), so the case no longer
+  // depends on a place that happens to ship an access note.
+  const specs = [
+    {id:'fx-note-a', name:'測試景點一', genres:['overlook'], note:NOTE},
+    {id:'fx-note-b', name:'測試景點二', genres:['overlook','cloud_sea'], note:NOTE},
+    {id:'fx-note-c', name:'測試景點三', genres:['overlook','cloud_sea','city_night'], note:NOTE},
+  ];
   await load(393, 852);
-  const phone = await measureNotes();
+  await buildFixtureGrid(specs);
+  const phone = await measureNotes('#clui118-fixture-grid');
   assertNotesReadable(phone, '393×852');
   // The original defect: this text was ellipsis-clipped inside a 192 px box on a
   // 393 px phone. Now the longest note must WRAP (≥2 painted lines) and still fit
@@ -600,10 +764,13 @@ browserTest('CL-UI-118 A (4b): the access note is fully readable at 393 px and a
   assert.ok(longest.scrollW <= longest.clientW + 1,
     `393×852: and it still fits its ${longest.clientW}px box (needs ${longest.scrollW}px)`);
   console.log('CL-UI-118 access notes @393: ' + JSON.stringify(phone.map(n => ({id:n.id, chars:n.chars, box:n.clientW, needs:n.scrollW, h:n.h}))));
+  await dropFixtureGrid();
   await load(1440, 900);
-  const desk = await measureNotes();
+  await buildFixtureGrid(specs);
+  const desk = await measureNotes('#clui118-fixture-grid');
   assertNotesReadable(desk, '1440×900');
   console.log('CL-UI-118 access notes @1440: ' + JSON.stringify(desk.map(n => ({id:n.id, chars:n.chars, box:n.clientW, needs:n.scrollW, h:n.h}))));
+  await dropFixtureGrid();
 });
 
 // --------------------------------------------------------- 5. cross-card alignment
@@ -612,10 +779,26 @@ browserTest('CL-UI-118 A (4b): the access note is fully readable at 393 px and a
 // and the old test sampled the first row of the list, which has none, so it
 // passed on a clean row while note rows were 34 px out. A list with no note at
 // all now fails loudly instead of silently sampling a clean row.
+// CL-CI-142: the row measured here is the fixture's own — two real grid rows of
+// three cards (one row carrying access notes with 1/2/3 subject rows, one clean
+// row), built through createCard inside a `.container`. The old version swept the
+// shipped list and needed today's artifact to contain both a note-bearing row and
+// a clean row, which it sometimes does not.
 browserTest('CL-UI-118 A (5): a row that CARRIES an access note aligns every layer within 1 px (1440×900)', {timeout:240000}, async () => {
   await load(1440, 900);
+  const built = await buildFixtureGrid([
+    {id:'fx-n1', name:'測試景點一', genres:['overlook'], rows:1, note:NOTE},
+    {id:'fx-n2', name:'測試景點二', genres:['overlook','cloud_sea'], rows:2, note:NOTE},
+    {id:'fx-n3', name:'測試景點三', genres:['overlook','cloud_sea','city_night'], rows:3, note:NOTE},
+    {id:'fx-c1', name:'測試景點四', genres:['overlook'], rows:1},
+    {id:'fx-c2', name:'測試景點五', genres:['overlook','cloud_sea'], rows:2},
+    {id:'fx-c3', name:'測試景點六', genres:['overlook','cloud_sea','city_night'], rows:3},
+  ]);
+  assert.equal(built.n, 6, `the fixture built its six cards (${JSON.stringify(built.cards)})`);
+  assert.deepEqual(built.cards.slice(0, 3).map(c => c.rows), [1, 2, 3],
+    `the note cards really carry 1 / 2 / 3 subject rows (${JSON.stringify(built.cards.map(c => c.rows))})`);
   const geo = await evaljs(`(() => {
-    const cards = [...document.querySelectorAll('#spots-container .card')];
+    const cards = [...document.querySelectorAll('#clui118-fixture-grid .card')];
     const rows = cards.map(c => {
       const t = {};
       for (const el of c.querySelectorAll('[data-layer]')) {
@@ -658,7 +841,7 @@ browserTest('CL-UI-118 A (5): a row that CARRIES an access note aligns every lay
   const noteRows = allRows.filter(g => g.some(c => c.note > 0));
   const noteCardIds = geo.rows.filter(c => c.note > 0).map(c => c.id);
   assert.ok(noteRows.length >= 1,
-    `the artifact must contain grid rows with an access-note card — the alignment regression only shows up there ` +
+    `the fixture must place grid rows with an access-note card — the alignment regression only shows up there ` +
     `(rows with notes: ${noteRows.length}; note cards: ${noteCardIds.join(',') || 'none'})`);
   assert.ok(noteRows.some(g => g.length >= 3),
     `at least one note-bearing row is a FULL grid row (row sizes: ${JSON.stringify(noteRows.map(g => g.length))}; ids: ${noteRows.map(ids).join(' | ')})`);
@@ -736,6 +919,7 @@ browserTest('CL-UI-118 A (5): a row that CARRIES an access note aligns every lay
   // The placeholder band is asserted on a SYNTHESISED card model below (5c):
   // today's bundle happens to have 0 cards without subject rows, so finding one
   // in the artifact is not guaranteed and a conditional skip would be a hole.
+  await dropFixtureGrid();
 });
 
 // ---------------------------------------------- 6. the reserve vs the band edges
@@ -753,14 +937,23 @@ const RESERVE_PROBES = [
   {w: 769,  band: '769–1279 (last px of the band)'},
   {w: 768,  band: '≤768 (single column)'},
 ];
+// CL-CI-142: the note cards are the fixture's own at every probe width, so the
+// reserve contract is measured against a note this file controls instead of
+// whatever note the refresh happened to ship (which is often none at all).
 browserTest('CL-UI-118 A (6): the note reserve covers the longest note with ≥6 px headroom at every band edge', {timeout:300000}, async () => {
   const measured = [];
+  const specs = [
+    {id:'fx-r1', name:'測試景點一', genres:['overlook'], note:NOTE},
+    {id:'fx-r2', name:'測試景點二', genres:['overlook','cloud_sea'], note:NOTE},
+    {id:'fx-r3', name:'測試景點三', genres:['overlook','cloud_sea','city_night'], note:NOTE},
+  ];
   for (const {w, band} of RESERVE_PROBES) {
     await load(w, 900);
+    await buildFixtureGrid(specs);
     const m = await evaljs(`(() => {
       const reserve = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cl-card-r-note')) || 0;
       const notes = [];
-      for (const c of document.querySelectorAll('#spots-container .card')) {
+      for (const c of document.querySelectorAll('#clui118-fixture-grid .card')) {
         const n = c.querySelector('.access-note'); if (!n) continue;
         const s = c.querySelector('.card-access-note');
         notes.push({id:c.dataset.placeId, chars:(n.textContent||'').trim().length,
@@ -770,7 +963,7 @@ browserTest('CL-UI-118 A (6): the note reserve covers the longest note with ≥6
       }
       return {reserve, cw: document.documentElement.clientWidth, notes};
     })()`);
-    assert.ok(m.notes.length >= 1, `${band} @${w}: the bundle still paints its access note (${m.notes.length})`);
+    assert.equal(m.notes.length, 3, `${band} @${w}: the fixture paints its three access notes (${m.notes.length})`);
     const longest = m.notes.slice().sort((a, b) => b.h - a.h)[0];
     measured.push({w, band, reserve: m.reserve, longest: longest.h, chars: longest.chars, cardW: longest.cardW});
     if (m.reserve > 0) {
@@ -935,7 +1128,7 @@ async function switchTier(tier) {
   await sleep(1400);
   return true;
 }
-const MEASURE_HEADLINE = `(() => {
+const measureHeadline = (root = '#spots-container .card, #spot-region-grid .card, .deferred-grid .card') => evaljs(`(() => {
     const probe = (() => {
       const el = document.createElement('span');
       document.body.appendChild(el);
@@ -951,7 +1144,7 @@ const MEASURE_HEADLINE = `(() => {
     const colour = {ok:probe(tok('--cl-green')), chance:probe(tok('--cl-amber')), no:probe(tok('--cl-grey'))};
     const tint = {ok:bgProbe(tok('--cl-green-bg')), chance:bgProbe(tok('--cl-amber-bg')), no:bgProbe(tok('--cl-grey-bg'))};
     const out = [];
-    for (const c of document.querySelectorAll('#spots-container .card, #spot-region-grid .card, .deferred-grid .card')) {
+    for (const c of document.querySelectorAll(${JSON.stringify(root)})) {
       const now = c.querySelector('[data-layer="now"] .metric-chip');
       const head = c.querySelector('[data-layer="subject"] [data-headline]');
       if (!now || !head) continue;
@@ -975,7 +1168,7 @@ const MEASURE_HEADLINE = `(() => {
       });
     }
     return out;
-  })()`;
+  })()`);
 
 function assertHeadline(cards, where) {
   assert.ok(cards.length >= 3, `${where}: cards with a headline line (${cards.length})`);
@@ -1012,30 +1205,38 @@ function assertHeadline(cards, where) {
     assert.equal(new Set(g.map(c => c.bandTop)).size, 1, `${where} row ${top}: one band top (${JSON.stringify(g.map(c => c.bandTop))})`);
   }
 }
+// CL-CI-142: the two states are built in the fixture (a recommend card and a
+// shootable card, each with subject rows), so the case never depends on the
+// refresh shipping both ✓推薦 and ○可拍 cards at 1440. The old form switched the
+// tier tab and measured whatever that generation contained — on a quiet day only
+// one state existed and the case failed with "more than one state is exercised".
 browserTest('CL-UI-118 B (1): the headline subject line is larger than the now row, tinted and barred by state', {timeout:240000}, async () => {
   await load(1440, 900);
-  const rec = await evaljs(MEASURE_HEADLINE);
-  assertHeadline(rec, '1440/rec');
+  const built = await buildFixtureGrid([
+    {id:'fx-h-rec', name:'測試景點一', genres:['overlook','cloud_sea'], tier:'recommend'},
+    {id:'fx-h-rec2', name:'測試景點二', genres:['city_night'], tier:'recommend'},
+    {id:'fx-h-shoot', name:'測試景點三', genres:['overlook','cloud_sea'], tier:'shootable'},
+  ]);
+  assert.equal(built.n, 3, `the fixture built its three cards (${JSON.stringify(built.cards)})`);
+  const diag = await evaljs(`(() => [...document.querySelectorAll('#clui118-fixture-grid .card')].map(c => ({
+    id:c.dataset.placeId, now:!!c.querySelector('[data-layer="now"] .metric-chip'),
+    head:!!c.querySelector('[data-layer="subject"] [data-headline]'),
+    rows:c.querySelectorAll('.cl-subject-row').length,
+    badge:(c.querySelector('.card-header-actions .tier')||{}).textContent||''
+  })))()`);
+  console.log('CL-UI-118 B(1) diag: ' + JSON.stringify(diag));
+  const rec = await measureHeadline('#clui118-fixture-grid .card');
+  assertHeadline(rec, `1440/rec ${JSON.stringify(diag)}`);
   const states = new Set(rec.map(c => c.state));
-  // The other two states live on the 全部 tab — switch to it for real so the
-  // amber ○可拍 and grey ✗不宜 bars are exercised against live cards, not just
-  // pinned in CSS. (Tier keys are recommend / shootable / not_recommended / all;
-  // 全部 re-groups the list into region grids, hence the broadened selector.)
-  if (await switchTier('all')) {
-    const set = await evaljs(MEASURE_HEADLINE);
-    assert.ok(set.length >= 10, `the 全部 tab renders cards (${set.length})`);
-    assertHeadline(set, '1440/all');
-    for (const c of set) states.add(c.state);
-    console.log('CL-UI-118 L3 全部: ' + JSON.stringify([...new Set(set.map(c => c.state))]));
-  }
-  assert.ok(states.size >= 2, `more than one state is exercised (${[...states].join(',')})`);
-  console.log('CL-UI-118 L3 @1440: ' + JSON.stringify(rec.slice(0, 4).map(c => ({id:c.id, state:c.state, font:c.headFont + '/' + c.nowFont, band:c.bandH, text:c.text.slice(0, 18)}))));
+  assert.ok(states.size >= 2,
+    `more than one state is exercised (${[...states].join(',')}; badges ${JSON.stringify(built.cards.map(c => c.badge))})`);
+  console.log('CL-UI-118 L3 @1440: ' + JSON.stringify(rec.map(c => ({id:c.id, state:c.state, font:c.headFont + '/' + c.nowFont, band:c.bandH, text:c.text.slice(0, 18)}))));
   console.log('CL-UI-118 L3 states: ' + JSON.stringify([...states]));
   // B (1b): the tint + bar are PAINT ONLY — toggling the class on the same card
   // must leave the band (and the whole card) exactly as tall as before.
   const toggled = await evaljs(`(() => {
     const out = [];
-    for (const c of [...document.querySelectorAll('#spots-container .card, #spot-region-grid .card')].slice(0, 40)) {
+    for (const c of [...document.querySelectorAll('#clui118-fixture-grid .card')]) {
       const band = c.querySelector('[data-layer="subject"]');
       const head = band && band.querySelector('[data-headline]');
       if (!head) continue;
@@ -1049,14 +1250,14 @@ browserTest('CL-UI-118 B (1): the headline subject line is larger than the now r
     }
     return out;
   })()`);
-  assert.ok(toggled.length >= 10, `cards measured with and without the headline class (${toggled.length})`);
+  assert.equal(toggled.length, 3, `every fixture card measured with and without the headline class (${toggled.length})`);
   for (const t of toggled) {
     assert.equal(t.withCls, t.without,
       `${t.id}: the tint + left bar add NO height to the subject band (${t.without}px without the class, ${t.withCls}px with)`);
     assert.equal(t.cardWith, t.cardWithout, `${t.id}: and no height to the card (${t.cardWithout} → ${t.cardWith})`);
   }
-  console.log('CL-UI-118 L3 toggle: ' + JSON.stringify(toggled.slice(0, 4)));
-  await switchTier('recommend');
+  console.log('CL-UI-118 L3 toggle: ' + JSON.stringify(toggled));
+  await dropFixtureGrid();
 });
 // The styling introduces NO copy: it is classes only — no new i18n key, no
 // verdict word and no text node added to the headline line.
