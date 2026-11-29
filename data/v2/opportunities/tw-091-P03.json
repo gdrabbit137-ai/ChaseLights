@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.3246,
-      24.5976
+      121.33237,
+      24.579507
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "inherited_from_place_opportunity_geometry",
+    "uncertainty_m": 25,
+    "derivation_method": "CL-DATA-127 camera correction 2026-11-29: 司馬庫斯部落觀景台, OSM way 1043645172 tourism=attraction name=部落觀景台 (https://www.openstreetmap.org/way/1043645172, retrieved 2026-11-29), centroid 24.579507,121.332370, on the ridge 120 m NW of the 司馬庫斯 hamlet node 1868276290 (24.578743,121.334255) and 30 m above the 產業道路. Supersedes the CL-DATA-25 point 24.5976,121.3246, which sits on the 司馬庫斯產業道路 at a stream crossing (way 913677103) 2,153 m SSE of the hamlet, ground 1,256 m. Ground 1,591 m (OpenTopoData SRTM30m); the hamlet itself sits near 1,500 m.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "存取資訊沿用該遊樂區／步道既有入口記錄；清晨拍霧請先確認入園與道路開放時間。",
@@ -45,7 +45,7 @@
     "en": "Visibility inside fog is low: hike in company, wear bright clothing, carry a light; beware slippery trail sections.",
     "ja": "霧中は視界が悪い。同行者を連れ、目立つ服装とライトを携行し、滑りやすい遊歩道に注意すること。"
    },
-   "altitude_m": null
+   "altitude_m": 1591.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.3246,
-      24.5976
+      121.33237,
+      24.579507
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "inherited_from_place_opportunity_geometry",
+    "uncertainty_m": 25,
+    "derivation_method": "CL-DATA-127 target correction 2026-11-29: the subject is the tribe and its valley cloud sea / night sky, so the camera stands on it; camera and subject share OSM way 1043645172 部落觀景台.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-091-P03-01",
    "target_id": "SG-tw-091-P03-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Inherited from the place's existing canonical opportunity geometry (provisional)."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-127): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Area subject: the camera stands inside the feature the record names, so the two recorded points coincide."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-091-P03-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 24.5976,
-   "lon": 121.3246,
+   "lat": 24.579507,
+   "lon": 121.33237,
    "label_i18n": {
     "zh-TW": "司馬庫斯部落觀景點",
     "en": "Smangus, Jianshi",
