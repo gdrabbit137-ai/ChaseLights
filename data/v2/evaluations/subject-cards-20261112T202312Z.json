@@ -13,19 +13,19 @@
    "same_run": "generated only from the bundle run the evaluations-details carry (asserted fail-fast, CHALLENGER-14/A)"
   },
   "rule_version": "1.2",
-  "source_bundle": "bundle-20261129T112331Z.json",
-  "source_bundle_sha256": "c87cbf8a85c691e11000a9ed09e5837bf07553913ac366f7f9e164e80e233ac2",
+  "source_bundle": "bundle-20261129T120437Z.json",
+  "source_bundle_sha256": "5f7913d0c46a2a6dd664d75f425816b7f7f1a486d0578cb227bc6e1374da434c",
   "tier_semantics": {
    "civil_light": {
     "rule": "CL-DATA-68 minute-level window boundaries (civil -6 deg et al.) computed from the place coordinate + NOAA/Meeus altitude chain, cached once per place-day; civil-light judgments use the interval intersection, the hourly grid instant stays the honest fallback when the geometry yields no boundary",
     "source": "packages/models-v2/civil_twilight.py solar_day_windows"
    },
-   "evaluated_at": "2026-11-29T11:23:31Z",
+   "evaluated_at": "2026-11-29T12:04:37Z",
    "rule": "CL-DATA-68 time-aware tier (owner-approved): today rows judge the REMAINING period after tier_evaluated_at — recommend when a curated subject window still has qualifying minutes ahead (window end = minute-level sun-elevation window interval, capped by the last qualified hour bucket); shootable (「窗已過·今日仍可拍」) when every curated window passed or never matched but the remaining-period general baseline passes; not_recommended (short remaining reason) when the remaining baseline also fails; no known remaining hour stays honest-null. Cross-day rows keep the full-day rules (tier_basis=full_day).",
    "rule_version": "1.0"
   },
   "weather_snapshot": "subject-cards-weather-input.json",
-  "weather_snapshot_sha256": "39842e51d267dd98ff45439d429e6c81e36cdb78f2988fe2c702bfde99012e91"
+  "weather_snapshot_sha256": "1b1453beac6d0c7e7d2b8d4c5f74f32286daa54da1af8889f010f8a47336e58c"
  },
  "dictionaries": {
   "fail_reason_short": {
@@ -1947,9 +1947,6 @@
     },
     "hours": {
      "fit": {
-      "20:00": [
-       "city_night"
-      ],
       "21:00": [
        "city_night"
       ],
@@ -1969,7 +1966,8 @@
       "05:00",
       "17:00",
       "18:00",
-      "19:00"
+      "19:00",
+      "20:00"
      ],
      "no": {
       "10:00": "visibility",
@@ -2006,7 +2004,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "20:00",
        "21:00",
        "22:00",
        "23:00"
@@ -5991,9 +5988,6 @@
     },
     "hours": {
      "fit": {
-      "20:00": [
-       "city_night"
-      ],
       "21:00": [
        "city_night"
       ],
@@ -6013,7 +6007,8 @@
       "05:00",
       "17:00",
       "18:00",
-      "19:00"
+      "19:00",
+      "20:00"
      ],
      "no": {},
      "ok": [
@@ -6049,7 +6044,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "20:00",
        "21:00",
        "22:00",
        "23:00"
@@ -11036,9 +11030,6 @@
     },
     "hours": {
      "fit": {
-      "20:00": [
-       "city_night"
-      ],
       "21:00": [
        "city_night"
       ],
@@ -11056,7 +11047,8 @@
       "03:00",
       "04:00",
       "18:00",
-      "19:00"
+      "19:00",
+      "20:00"
      ],
      "no": {
       "05:00": "precipitation"
@@ -11095,7 +11087,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "20:00",
        "21:00",
        "22:00",
        "23:00"
@@ -12278,9 +12269,6 @@
     },
     "hours": {
      "fit": {
-      "20:00": [
-       "city_night"
-      ],
       "21:00": [
        "city_night"
       ],
@@ -12299,7 +12287,8 @@
       "05:00",
       "17:00",
       "18:00",
-      "19:00"
+      "19:00",
+      "20:00"
      ],
      "no": {
       "04:00": "precipitation",
@@ -12337,7 +12326,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "20:00",
        "21:00",
        "22:00",
        "23:00"
@@ -14882,9 +14870,6 @@
     },
     "hours": {
      "fit": {
-      "20:00": [
-       "city_night"
-      ],
       "21:00": [
        "city_night"
       ],
@@ -14903,7 +14888,8 @@
       "04:00",
       "05:00",
       "18:00",
-      "19:00"
+      "19:00",
+      "20:00"
      ],
      "no": {},
      "ok": [
@@ -14940,7 +14926,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "20:00",
        "21:00",
        "22:00",
        "23:00"
@@ -16826,9 +16811,6 @@
     },
     "hours": {
      "fit": {
-      "20:00": [
-       "city_night"
-      ],
       "21:00": [
        "city_night"
       ],
@@ -16847,7 +16829,8 @@
       "04:00",
       "05:00",
       "18:00",
-      "19:00"
+      "19:00",
+      "20:00"
      ],
      "no": {},
      "ok": [
@@ -16884,7 +16867,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "20:00",
        "21:00",
        "22:00",
        "23:00"
@@ -17631,9 +17613,9 @@
     "remaining_baseline": {
      "ok": false,
      "reason_short": {
-      "en": "humidity not in range",
-      "ja": "湿度が適域外",
-      "zh-TW": "濕度不合"
+      "en": "outside daylight hours",
+      "ja": "日照時間帯外",
+      "zh-TW": "非日照時段"
      }
     },
     "status": "failed",
@@ -17641,9 +17623,9 @@
     "tier": "not_recommended",
     "tier_basis": "remaining",
     "tier_reason": {
-     "en": "humidity not in range",
-     "ja": "湿度が適域外",
-     "zh-TW": "濕度不合"
+     "en": "outside daylight hours",
+     "ja": "日照時間帯外",
+     "zh-TW": "非日照時段"
     }
    },
    "2026-11-30": {
@@ -18091,9 +18073,9 @@
     "remaining_baseline": {
      "ok": false,
      "reason_short": {
-      "en": "humidity not in range",
-      "ja": "湿度が適域外",
-      "zh-TW": "濕度不合"
+      "en": "outside daylight hours",
+      "ja": "日照時間帯外",
+      "zh-TW": "非日照時段"
      }
     },
     "status": "failed",
@@ -18101,9 +18083,9 @@
     "tier": "not_recommended",
     "tier_basis": "remaining",
     "tier_reason": {
-     "en": "humidity not in range",
-     "ja": "湿度が適域外",
-     "zh-TW": "濕度不合"
+     "en": "outside daylight hours",
+     "ja": "日照時間帯外",
+     "zh-TW": "非日照時段"
     }
    },
    "2026-11-30": {
@@ -18994,9 +18976,6 @@
     },
     "hours": {
      "fit": {
-      "20:00": [
-       "city_night"
-      ],
       "21:00": [
        "city_night"
       ],
@@ -19015,7 +18994,8 @@
       "04:00",
       "05:00",
       "18:00",
-      "19:00"
+      "19:00",
+      "20:00"
      ],
      "no": {},
      "ok": [
@@ -19052,7 +19032,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "20:00",
        "21:00",
        "22:00",
        "23:00"
@@ -21177,9 +21156,6 @@
     },
     "hours": {
      "fit": {
-      "20:00": [
-       "city_night"
-      ],
       "21:00": [
        "city_night"
       ],
@@ -21197,7 +21173,8 @@
       "04:00",
       "05:00",
       "18:00",
-      "19:00"
+      "19:00",
+      "20:00"
      ],
      "no": {
       "00:00": "precipitation"
@@ -21236,7 +21213,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "20:00",
        "21:00",
        "22:00",
        "23:00"
@@ -22532,11 +22508,11 @@
      "dawn": "06:06",
      "dusk": "16:28"
     },
-    "dominant_metric": "cloud_cover_low",
+    "dominant_metric": "in_cloud_fog",
     "dominant_reason": {
-     "en": "low cloud",
-     "ja": "低い雲",
-     "zh-TW": "低雲"
+     "en": "enveloped in cloud/fog",
+     "ja": "雲霧に包まれる",
+     "zh-TW": "雲霧籠罩"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -24427,9 +24403,9 @@
     "remaining_baseline": {
      "ok": false,
      "reason_short": {
-      "en": "fog",
-      "ja": "霧",
-      "zh-TW": "霧"
+      "en": "outside daylight hours",
+      "ja": "日照時間帯外",
+      "zh-TW": "非日照時段"
      }
     },
     "status": "failed",
@@ -24437,9 +24413,9 @@
     "tier": "not_recommended",
     "tier_basis": "remaining",
     "tier_reason": {
-     "en": "fog",
-     "ja": "霧",
-     "zh-TW": "霧"
+     "en": "outside daylight hours",
+     "ja": "日照時間帯外",
+     "zh-TW": "非日照時段"
     }
    },
    "2026-11-30": {
@@ -24788,11 +24764,11 @@
      "dawn": "06:06",
      "dusk": "16:14"
     },
-    "dominant_metric": "cloud_cover_low",
+    "dominant_metric": "in_cloud_fog",
     "dominant_reason": {
-     "en": "low cloud",
-     "ja": "低い雲",
-     "zh-TW": "低雲"
+     "en": "enveloped in cloud/fog",
+     "ja": "雲霧に包まれる",
+     "zh-TW": "雲霧籠罩"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -27337,9 +27313,9 @@
     "remaining_baseline": {
      "ok": false,
      "reason_short": {
-      "en": "rain",
-      "ja": "雨",
-      "zh-TW": "雨"
+      "en": "outside daylight hours",
+      "ja": "日照時間帯外",
+      "zh-TW": "非日照時段"
      }
     },
     "status": "failed",
@@ -27347,9 +27323,9 @@
     "tier": "not_recommended",
     "tier_basis": "remaining",
     "tier_reason": {
-     "en": "rain",
-     "ja": "雨",
-     "zh-TW": "雨"
+     "en": "outside daylight hours",
+     "ja": "日照時間帯外",
+     "zh-TW": "非日照時段"
     }
    },
    "2026-11-30": {
@@ -31949,19 +31925,19 @@
      "dawn": "06:35",
      "dusk": "17:41"
     },
-    "dominant_metric": null,
-    "dominant_reason": null,
-    "dominant_source": null,
+    "dominant_metric": "venue_open_window",
+    "dominant_reason": {
+     "en": "closed",
+     "ja": "営業時間外",
+     "zh-TW": "未開放"
+    },
+    "dominant_source": "curated_votes",
     "general_baseline": {
      "ok": true,
      "reason_short": null
     },
     "hours": {
-     "fit": {
-      "20:00": [
-       "city_night"
-      ]
-     },
+     "fit": {},
      "na": [
       "00:00",
       "01:00",
@@ -31971,6 +31947,7 @@
       "05:00",
       "18:00",
       "19:00",
+      "20:00",
       "21:00",
       "22:00",
       "23:00"
@@ -32000,26 +31977,15 @@
       "zh-TW": "非日照時段"
      }
     },
-    "status": "clear",
-    "suitable": [
-     {
-      "genre": "city_night",
-      "subject_short": {
-       "en": "City night",
-       "ja": "夜景",
-       "zh-TW": "夜景"
-      },
-      "window": [
-       "20:00"
-      ],
-      "window_metrics": [
-       "city_night_window"
-      ]
-     }
-    ],
-    "tier": "recommend",
+    "status": "failed",
+    "suitable": [],
+    "tier": "not_recommended",
     "tier_basis": "remaining",
-    "tier_reason": null
+    "tier_reason": {
+     "en": "outside daylight hours",
+     "ja": "日照時間帯外",
+     "zh-TW": "非日照時段"
+    }
    },
    "2026-11-30": {
     "civil_light": {
@@ -32999,11 +32965,11 @@
      "dawn": "06:36",
      "dusk": "17:40"
     },
-    "dominant_metric": "cloud_cover_mid",
+    "dominant_metric": "aod_550nm",
     "dominant_reason": {
-     "en": "thick cloud",
-     "ja": "厚い雲",
-     "zh-TW": "厚雲"
+     "en": "haze",
+     "ja": "霞",
+     "zh-TW": "霾"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -39190,9 +39156,9 @@
     "remaining_baseline": {
      "ok": false,
      "reason_short": {
-      "en": "rain",
-      "ja": "雨",
-      "zh-TW": "雨"
+      "en": "outside daylight hours",
+      "ja": "日照時間帯外",
+      "zh-TW": "非日照時段"
      }
     },
     "status": "failed",
@@ -39200,9 +39166,9 @@
     "tier": "not_recommended",
     "tier_basis": "remaining",
     "tier_reason": {
-     "en": "rain",
-     "ja": "雨",
-     "zh-TW": "雨"
+     "en": "outside daylight hours",
+     "ja": "日照時間帯外",
+     "zh-TW": "非日照時段"
     }
    },
    "2026-11-30": {
@@ -54670,9 +54636,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -54692,7 +54655,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -54730,7 +54694,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -55402,9 +55365,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -55424,7 +55384,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -55462,7 +55423,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -56035,6 +55995,9 @@
      "fit": {
       "18:00": [
        "city_night"
+      ],
+      "19:00": [
+       "city_night"
       ]
      },
      "na": [
@@ -56069,7 +56032,8 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "18:00"
+       "18:00",
+       "19:00"
       ],
       "window_metrics": [
        "city_night_window"
@@ -58041,9 +58005,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -58063,7 +58024,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -58101,7 +58063,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -62934,8 +62895,8 @@
        "mountain_view"
       ],
       "16:00": [
-       "mountain_view",
-       "sunset"
+       "sunset",
+       "mountain_view"
       ],
       "17:00": [
        "sunset"
@@ -62976,6 +62937,21 @@
     "status": "clear",
     "suitable": [
      {
+      "genre": "sunset",
+      "subject_short": {
+       "en": "Sunset",
+       "ja": "夕景",
+       "zh-TW": "夕陽"
+      },
+      "window": [
+       "16:25",
+       "17:00"
+      ],
+      "window_metrics": [
+       "sunset_window"
+      ]
+     },
+     {
       "genre": "mountain_view",
       "subject_short": {
        "en": "Mountain view",
@@ -62996,21 +62972,6 @@
        "light_window",
        "sunset_window"
       ]
-     },
-     {
-      "genre": "sunset",
-      "subject_short": {
-       "en": "Sunset",
-       "ja": "夕景",
-       "zh-TW": "夕陽"
-      },
-      "window": [
-       "16:25",
-       "17:00"
-      ],
-      "window_metrics": [
-       "sunset_window"
-      ]
      }
     ],
     "tier": "recommend",
@@ -63019,7 +62980,7 @@
    },
    "2026-12-01": {
     "civil_light": {
-     "dawn": "05:59",
+     "dawn": "05:58",
      "dusk": "17:32"
     },
     "dominant_metric": null,
@@ -63062,8 +63023,8 @@
        "mountain_view"
       ],
       "16:00": [
-       "mountain_view",
-       "sunset"
+       "sunset",
+       "mountain_view"
       ],
       "17:00": [
        "sunset"
@@ -63104,6 +63065,21 @@
     "status": "clear",
     "suitable": [
      {
+      "genre": "sunset",
+      "subject_short": {
+       "en": "Sunset",
+       "ja": "夕景",
+       "zh-TW": "夕陽"
+      },
+      "window": [
+       "16:25",
+       "17:00"
+      ],
+      "window_metrics": [
+       "sunset_window"
+      ]
+     },
+     {
       "genre": "mountain_view",
       "subject_short": {
        "en": "Mountain view",
@@ -63125,21 +63101,6 @@
       ],
       "window_metrics": [
        "light_window",
-       "sunset_window"
-      ]
-     },
-     {
-      "genre": "sunset",
-      "subject_short": {
-       "en": "Sunset",
-       "ja": "夕景",
-       "zh-TW": "夕陽"
-      },
-      "window": [
-       "16:25",
-       "17:00"
-      ],
-      "window_metrics": [
        "sunset_window"
       ]
      }
@@ -63151,7 +63112,7 @@
    "2026-12-02": {
     "civil_light": {
      "dawn": "05:59",
-     "dusk": "17:32"
+     "dusk": "17:33"
     },
     "dominant_metric": null,
     "dominant_reason": null,
@@ -63193,8 +63154,8 @@
        "mountain_view"
       ],
       "16:00": [
-       "mountain_view",
-       "sunset"
+       "sunset",
+       "mountain_view"
       ],
       "17:00": [
        "sunset"
@@ -63235,6 +63196,21 @@
     "status": "clear",
     "suitable": [
      {
+      "genre": "sunset",
+      "subject_short": {
+       "en": "Sunset",
+       "ja": "夕景",
+       "zh-TW": "夕陽"
+      },
+      "window": [
+       "16:25",
+       "17:00"
+      ],
+      "window_metrics": [
+       "sunset_window"
+      ]
+     },
+     {
       "genre": "mountain_view",
       "subject_short": {
        "en": "Mountain view",
@@ -63256,21 +63232,6 @@
       ],
       "window_metrics": [
        "light_window",
-       "sunset_window"
-      ]
-     },
-     {
-      "genre": "sunset",
-      "subject_short": {
-       "en": "Sunset",
-       "ja": "夕景",
-       "zh-TW": "夕陽"
-      },
-      "window": [
-       "16:25",
-       "17:00"
-      ],
-      "window_metrics": [
        "sunset_window"
       ]
      }
@@ -63362,6 +63323,21 @@
     "status": "clear",
     "suitable": [
      {
+      "genre": "sunset",
+      "subject_short": {
+       "en": "Sunset",
+       "ja": "夕景",
+       "zh-TW": "夕陽"
+      },
+      "window": [
+       "16:25",
+       "17:00"
+      ],
+      "window_metrics": [
+       "sunset_window"
+      ]
+     },
+     {
       "genre": "mountain_view",
       "subject_short": {
        "en": "Mountain view",
@@ -63383,21 +63359,6 @@
        "light_window",
        "sunset_window"
       ]
-     },
-     {
-      "genre": "sunset",
-      "subject_short": {
-       "en": "Sunset",
-       "ja": "夕景",
-       "zh-TW": "夕陽"
-      },
-      "window": [
-       "16:25",
-       "17:00"
-      ],
-      "window_metrics": [
-       "sunset_window"
-      ]
      }
     ],
     "tier": "recommend",
@@ -63406,7 +63367,7 @@
    },
    "2026-12-04": {
     "civil_light": {
-     "dawn": "06:01",
+     "dawn": "06:00",
      "dusk": "17:33"
     },
     "dominant_metric": "aod_550nm",
@@ -74275,9 +74236,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -74297,7 +74255,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -74335,7 +74294,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -75230,6 +75188,9 @@
       ],
       "18:00": [
        "city_night"
+      ],
+      "19:00": [
+       "city_night"
       ]
      },
      "na": [],
@@ -75263,7 +75224,8 @@
        "03:00",
        "04:00",
        "05:00",
-       "18:00"
+       "18:00",
+       "19:00"
       ],
       "window_metrics": [
        "city_night_window"
@@ -101882,7 +101844,7 @@
    "2026-12-02": {
     "civil_light": {
      "dawn": "06:05",
-     "dusk": "17:32"
+     "dusk": "17:33"
     },
     "dominant_metric": null,
     "dominant_reason": null,
@@ -101957,7 +101919,7 @@
    "2026-12-03": {
     "civil_light": {
      "dawn": "06:06",
-     "dusk": "17:32"
+     "dusk": "17:33"
     },
     "dominant_metric": "visibility",
     "dominant_reason": {
@@ -102069,7 +102031,7 @@
    },
    "2026-12-05": {
     "civil_light": {
-     "dawn": "06:07",
+     "dawn": "06:08",
      "dusk": "17:33"
     },
     "dominant_metric": "aod_550nm",
@@ -102128,11 +102090,11 @@
      "dawn": "06:08",
      "dusk": "17:33"
     },
-    "dominant_metric": "cloud_cover_mid_and_high",
+    "dominant_metric": "aod_550nm",
     "dominant_reason": {
-     "en": "thick cloud",
-     "ja": "厚い雲",
-     "zh-TW": "厚雲"
+     "en": "haze",
+     "ja": "霞",
+     "zh-TW": "霾"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -109768,19 +109730,21 @@
      "dawn": "05:54",
      "dusk": "17:33"
     },
-    "dominant_metric": "galactic_core_altitude",
-    "dominant_reason": {
-     "en": "galactic core too low",
-     "ja": "銀河中心が低い",
-     "zh-TW": "銀河偏低"
-    },
-    "dominant_source": "curated_votes",
+    "dominant_metric": null,
+    "dominant_reason": null,
+    "dominant_source": null,
     "general_baseline": {
      "ok": true,
      "reason_short": null
     },
     "hours": {
      "fit": {
+      "03:00": [
+       "night_sky"
+      ],
+      "04:00": [
+       "night_sky"
+      ],
       "05:00": [
        "sunrise"
       ],
@@ -109795,8 +109759,6 @@
       "00:00",
       "01:00",
       "02:00",
-      "03:00",
-      "04:00",
       "18:00",
       "19:00",
       "20:00",
@@ -109823,7 +109785,7 @@
      "unk": []
     },
     "remaining_baseline": null,
-    "status": "failed",
+    "status": "clear",
     "suitable": [
      {
       "genre": "sunrise",
@@ -109839,6 +109801,21 @@
       ],
       "window_metrics": [
        "sunrise_time_window"
+      ]
+     },
+     {
+      "genre": "night_sky",
+      "subject_short": {
+       "en": "Night sky",
+       "ja": "星空",
+       "zh-TW": "星空"
+      },
+      "window": [
+       "03:00",
+       "04:00"
+      ],
+      "window_metrics": [
+       "astronomical_darkness"
       ]
      }
     ],
@@ -115726,11 +115703,11 @@
      "dawn": "05:55",
      "dusk": "17:30"
     },
-    "dominant_metric": "daylight_subject_window",
+    "dominant_metric": "visibility",
     "dominant_reason": {
-     "en": "dark",
-     "ja": "日没後",
-     "zh-TW": "天黑"
+     "en": "fog",
+     "ja": "霧",
+     "zh-TW": "霧"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -115790,7 +115767,7 @@
    },
    "2026-11-30": {
     "civil_light": {
-     "dawn": "05:55",
+     "dawn": "05:56",
      "dusk": "17:30"
     },
     "dominant_metric": "cloud_cover_low",
@@ -115892,10 +115869,10 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
+      "18:00": [
        "night_sky"
       ],
-      "20:00": [
+      "19:00": [
        "night_sky"
       ],
       "21:00": [
@@ -115914,7 +115891,7 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "20:00"
      ],
      "no": {},
      "ok": [
@@ -115945,8 +115922,8 @@
        "zh-TW": "星空"
       },
       "window": [
+       "18:30",
        "19:00",
-       "20:00",
        "21:00",
        "22:00",
        "23:00"
@@ -115963,7 +115940,7 @@
    "2026-12-02": {
     "civil_light": {
      "dawn": "05:57",
-     "dusk": "17:30"
+     "dusk": "17:31"
     },
     "dominant_metric": "cloud_cover_low",
     "dominant_reason": {
@@ -116018,8 +115995,8 @@
    },
    "2026-12-03": {
     "civil_light": {
-     "dawn": "05:57",
-     "dusk": "17:30"
+     "dawn": "05:58",
+     "dusk": "17:31"
     },
     "dominant_metric": "cloud_cover_low",
     "dominant_reason": {
@@ -116110,11 +116087,11 @@
      "dawn": "05:58",
      "dusk": "17:31"
     },
-    "dominant_metric": "cloud_cover_low",
+    "dominant_metric": "cloud_cover_total",
     "dominant_reason": {
-     "en": "low cloud",
-     "ja": "低い雲",
-     "zh-TW": "低雲"
+     "en": "overcast",
+     "ja": "曇り",
+     "zh-TW": "陰"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -116122,12 +116099,9 @@
      "reason_short": null
     },
     "hours": {
-     "fit": {
-      "00:00": [
-       "night_sky"
-      ]
-     },
+     "fit": {},
      "na": [
+      "00:00",
       "01:00",
       "02:00",
       "03:00",
@@ -116159,23 +116133,8 @@
     },
     "remaining_baseline": null,
     "status": "failed",
-    "suitable": [
-     {
-      "genre": "night_sky",
-      "subject_short": {
-       "en": "Night sky",
-       "ja": "星空",
-       "zh-TW": "星空"
-      },
-      "window": [
-       "00:00"
-      ],
-      "window_metrics": [
-       "astronomical_darkness"
-      ]
-     }
-    ],
-    "tier": "recommend",
+    "suitable": [],
+    "tier": "shootable",
     "tier_basis": "full_day",
     "tier_reason": null
    },
@@ -116184,11 +116143,11 @@
      "dawn": "05:59",
      "dusk": "17:31"
     },
-    "dominant_metric": "aod_550nm",
+    "dominant_metric": "cloud_cover_total",
     "dominant_reason": {
-     "en": "haze",
-     "ja": "霞",
-     "zh-TW": "霾"
+     "en": "overcast",
+     "ja": "曇り",
+     "zh-TW": "陰"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -116237,7 +116196,7 @@
    },
    "2026-12-06": {
     "civil_light": {
-     "dawn": "05:59",
+     "dawn": "06:00",
      "dusk": "17:31"
     },
     "dominant_metric": "aod_550nm",
@@ -116258,11 +116217,11 @@
       "01:00",
       "02:00",
       "03:00",
-      "04:00"
+      "04:00",
+      "05:00"
      ],
      "no": {},
      "ok": [
-      "05:00",
       "06:00",
       "07:00",
       "08:00",
@@ -117445,9 +117404,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -117467,7 +117423,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -117505,7 +117462,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -118664,7 +118620,7 @@
   "tw-100": {
    "2026-11-29": {
     "civil_light": {
-     "dawn": "05:54",
+     "dawn": "05:55",
      "dusk": "17:28"
     },
     "dominant_metric": "cloud_cover_low",
@@ -118843,7 +118799,7 @@
    },
    "2026-12-02": {
     "civil_light": {
-     "dawn": "05:56",
+     "dawn": "05:57",
      "dusk": "17:28"
     },
     "dominant_metric": "relative_humidity_850hpa",
@@ -119013,7 +118969,7 @@
    },
    "2026-12-05": {
     "civil_light": {
-     "dawn": "05:58",
+     "dawn": "05:59",
      "dusk": "17:28"
     },
     "dominant_metric": "temperature_delta_850_925_c",
@@ -123734,9 +123690,6 @@
       "06:00": [
        "geological_landform"
       ],
-      "07:00": [
-       "geological_landform"
-      ],
       "15:00": [
        "geological_landform"
       ],
@@ -123777,7 +123730,6 @@
       },
       "window": [
        "06:00",
-       "07:00",
        "15:00",
        "16:45"
       ],
@@ -127779,7 +127731,7 @@
    },
    "2026-12-06": {
     "civil_light": {
-     "dawn": "05:58",
+     "dawn": "05:59",
      "dusk": "17:30"
     },
     "dominant_metric": null,
@@ -127875,11 +127827,11 @@
      "dawn": "05:53",
      "dusk": "17:31"
     },
-    "dominant_metric": "in_cloud_fog",
+    "dominant_metric": "daylight_subject_window",
     "dominant_reason": {
-     "en": "enveloped in cloud/fog",
-     "ja": "雲霧に包まれる",
-     "zh-TW": "雲霧籠罩"
+     "en": "dark",
+     "ja": "日没後",
+     "zh-TW": "天黑"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -127939,7 +127891,7 @@
    },
    "2026-11-30": {
     "civil_light": {
-     "dawn": "05:53",
+     "dawn": "05:54",
      "dusk": "17:31"
     },
     "dominant_metric": "daylight_subject_window",
@@ -128108,7 +128060,7 @@
    "2026-12-03": {
     "civil_light": {
      "dawn": "05:55",
-     "dusk": "17:31"
+     "dusk": "17:32"
     },
     "dominant_metric": "daylight_subject_window",
     "dominant_reason": {
@@ -128164,7 +128116,7 @@
    "2026-12-04": {
     "civil_light": {
      "dawn": "05:56",
-     "dusk": "17:31"
+     "dusk": "17:32"
     },
     "dominant_metric": "daylight_subject_window",
     "dominant_reason": {
@@ -128777,11 +128729,11 @@
      "dawn": "05:53",
      "dusk": "17:34"
     },
-    "dominant_metric": "daylight_subject_window",
+    "dominant_metric": "in_cloud_fog",
     "dominant_reason": {
-     "en": "dark",
-     "ja": "日没後",
-     "zh-TW": "天黑"
+     "en": "enveloped in cloud/fog",
+     "ja": "雲霧に包まれる",
+     "zh-TW": "雲霧籠罩"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -128845,11 +128797,11 @@
      "dawn": "05:54",
      "dusk": "17:34"
     },
-    "dominant_metric": "daylight_subject_window",
+    "dominant_metric": "fog_visibility",
     "dominant_reason": {
-     "en": "dark",
-     "ja": "日没後",
-     "zh-TW": "天黑"
+     "en": "fog",
+     "ja": "濃霧",
+     "zh-TW": "濃霧"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -128899,7 +128851,7 @@
    },
    "2026-12-01": {
     "civil_light": {
-     "dawn": "05:54",
+     "dawn": "05:55",
      "dusk": "17:34"
     },
     "dominant_metric": "fog_visibility",
@@ -129013,7 +128965,7 @@
    "2026-12-03": {
     "civil_light": {
      "dawn": "05:56",
-     "dusk": "17:34"
+     "dusk": "17:35"
     },
     "dominant_metric": "daylight_subject_window",
     "dominant_reason": {
@@ -129069,14 +129021,14 @@
    },
    "2026-12-04": {
     "civil_light": {
-     "dawn": "05:56",
+     "dawn": "05:57",
      "dusk": "17:35"
     },
-    "dominant_metric": "fog_visibility",
+    "dominant_metric": "in_cloud_fog",
     "dominant_reason": {
-     "en": "fog",
-     "ja": "濃霧",
-     "zh-TW": "濃霧"
+     "en": "enveloped in cloud/fog",
+     "ja": "雲霧に包まれる",
+     "zh-TW": "雲霧籠罩"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -129184,11 +129136,11 @@
      "dawn": "05:58",
      "dusk": "17:35"
     },
-    "dominant_metric": "in_cloud_fog",
+    "dominant_metric": "daylight_subject_window",
     "dominant_reason": {
-     "en": "enveloped in cloud/fog",
-     "ja": "雲霧に包まれる",
-     "zh-TW": "雲霧籠罩"
+     "en": "dark",
+     "ja": "日没後",
+     "zh-TW": "天黑"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -130838,11 +130790,11 @@
      "dawn": "05:56",
      "dusk": "17:31"
     },
-    "dominant_metric": "cloud_sea_inversion",
+    "dominant_metric": "cloud_cover_low",
     "dominant_reason": {
-     "en": "weak inversion moisture",
-     "ja": "逆転層の湿り不足",
-     "zh-TW": "逆溫濕層不足"
+     "en": "low cloud",
+     "ja": "低い雲",
+     "zh-TW": "低雲"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -130905,11 +130857,11 @@
      "dawn": "05:57",
      "dusk": "17:31"
     },
-    "dominant_metric": "cloud_sea_inversion",
+    "dominant_metric": "temperature_delta_850_925_c",
     "dominant_reason": {
-     "en": "weak inversion moisture",
-     "ja": "逆転層の湿り不足",
-     "zh-TW": "逆溫濕層不足"
+     "en": "atmosphere not in range",
+     "ja": "大気条件外",
+     "zh-TW": "大氣不合"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -131129,11 +131081,11 @@
      "dawn": "06:00",
      "dusk": "17:31"
     },
-    "dominant_metric": "cloud_cover_low",
+    "dominant_metric": "temperature_delta_850_925_c",
     "dominant_reason": {
-     "en": "low cloud",
-     "ja": "低い雲",
-     "zh-TW": "低雲"
+     "en": "atmosphere not in range",
+     "ja": "大気条件外",
+     "zh-TW": "大氣不合"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -131185,11 +131137,11 @@
      "dawn": "06:00",
      "dusk": "17:31"
     },
-    "dominant_metric": "cloud_sea_inversion",
+    "dominant_metric": "cloud_cover_low",
     "dominant_reason": {
-     "en": "weak inversion moisture",
-     "ja": "逆転層の湿り不足",
-     "zh-TW": "逆溫濕層不足"
+     "en": "low cloud",
+     "ja": "低い雲",
+     "zh-TW": "低雲"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -134175,9 +134127,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -134197,7 +134146,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -134235,7 +134185,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -134707,11 +134656,11 @@
      "dawn": "05:59",
      "dusk": "17:28"
     },
-    "dominant_metric": "cloud_cover_low",
+    "dominant_metric": "cloud_cover_total",
     "dominant_reason": {
-     "en": "low cloud",
-     "ja": "低い雲",
-     "zh-TW": "低雲"
+     "en": "overcast",
+     "ja": "曇り",
+     "zh-TW": "陰"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -135710,9 +135659,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -135732,7 +135678,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -135770,7 +135717,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -136463,9 +136409,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -136485,7 +136428,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -136523,7 +136467,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -137792,9 +137735,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -137814,7 +137754,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -137852,7 +137793,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -138388,9 +138328,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -138410,7 +138347,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -138448,7 +138386,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -139032,9 +138969,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -139054,7 +138988,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -139092,7 +139027,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -139709,9 +139643,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -139731,7 +139662,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -139769,7 +139701,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -140379,9 +140310,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -140401,7 +140329,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -140439,7 +140368,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -140971,9 +140899,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -140993,7 +140918,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -141031,7 +140957,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -141682,9 +141607,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ]
@@ -141696,6 +141618,7 @@
       "03:00",
       "04:00",
       "18:00",
+      "19:00",
       "21:00",
       "22:00",
       "23:00"
@@ -141736,7 +141659,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00"
       ],
       "window_metrics": [
@@ -143778,9 +143700,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -143800,7 +143719,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -143838,7 +143758,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -149048,9 +148967,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -149070,7 +148986,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -149108,7 +149025,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -151415,9 +151331,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ]
@@ -151429,6 +151342,7 @@
       "03:00",
       "04:00",
       "18:00",
+      "19:00",
       "21:00",
       "22:00",
       "23:00"
@@ -151470,7 +151384,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00"
       ],
       "window_metrics": [
@@ -152582,11 +152495,11 @@
      "dawn": "05:53",
      "dusk": "17:35"
     },
-    "dominant_metric": "daylight_subject_window",
+    "dominant_metric": "visibility",
     "dominant_reason": {
-     "en": "dark",
-     "ja": "日没後",
-     "zh-TW": "天黑"
+     "en": "fog",
+     "ja": "霧",
+     "zh-TW": "霧"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -157087,9 +157000,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -157109,7 +157019,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -157147,7 +157058,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -166880,9 +166790,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -166902,7 +166809,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -166940,7 +166848,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -175144,9 +175051,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -175166,7 +175070,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -175204,7 +175109,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -176631,9 +176535,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -176653,7 +176554,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -176691,7 +176593,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -177876,9 +177777,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -177898,7 +177796,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -177936,7 +177835,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -179105,9 +179003,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -179127,7 +179022,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -179165,7 +179061,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -187471,9 +187366,6 @@
     },
     "hours": {
      "fit": {
-      "19:00": [
-       "city_night"
-      ],
       "20:00": [
        "city_night"
       ],
@@ -187493,7 +187385,8 @@
       "02:00",
       "03:00",
       "04:00",
-      "18:00"
+      "18:00",
+      "19:00"
      ],
      "no": {},
      "ok": [
@@ -187531,7 +187424,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "19:00",
        "20:00",
        "21:00",
        "22:00",
@@ -201776,7 +201668,8 @@
        "golden_hour"
       ],
       "07:00": [
-       "geological_landform"
+       "geological_landform",
+       "golden_hour"
       ],
       "08:00": [
        "geological_landform"
@@ -201875,7 +201768,8 @@
        "zh-TW": "金光"
       },
       "window": [
-       "06:50"
+       "06:50",
+       "07:00"
       ],
       "window_metrics": [
        "golden_hour_window"
@@ -203273,13 +203167,9 @@
      "dawn": "06:46",
      "dusk": "17:26"
     },
-    "dominant_metric": "cloud_cover_total",
-    "dominant_reason": {
-     "en": "overcast",
-     "ja": "曇り",
-     "zh-TW": "陰"
-    },
-    "dominant_source": "curated_votes",
+    "dominant_metric": null,
+    "dominant_reason": null,
+    "dominant_source": null,
     "general_baseline": {
      "ok": true,
      "reason_short": null
@@ -203291,6 +203181,9 @@
       ],
       "17:00": [
        "sunset"
+      ],
+      "18:00": [
+       "night_sky"
       ]
      },
      "na": [
@@ -203300,7 +203193,6 @@
       "03:00",
       "04:00",
       "05:00",
-      "18:00",
       "19:00",
       "20:00",
       "21:00",
@@ -203328,8 +203220,22 @@
      "ok": true,
      "reason_short": null
     },
-    "status": "failed",
+    "status": "clear",
     "suitable": [
+     {
+      "genre": "night_sky",
+      "subject_short": {
+       "en": "Night sky",
+       "ja": "星空",
+       "zh-TW": "星空"
+      },
+      "window": [
+       "18:35"
+      ],
+      "window_metrics": [
+       "astronomical_darkness"
+      ]
+     },
      {
       "genre": "sunset",
       "subject_short": {
@@ -204774,11 +204680,11 @@
      "dawn": "07:02",
      "dusk": "17:43"
     },
-    "dominant_metric": "visibility",
+    "dominant_metric": "daylight_subject_window",
     "dominant_reason": {
-     "en": "fog",
-     "ja": "霧",
-     "zh-TW": "霧"
+     "en": "dark",
+     "ja": "日没後",
+     "zh-TW": "天黑"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -205705,11 +205611,11 @@
      "dawn": "06:30",
      "dusk": "17:08"
     },
-    "dominant_metric": "visibility",
+    "dominant_metric": "daylight_subject_window",
     "dominant_reason": {
-     "en": "fog",
-     "ja": "霧",
-     "zh-TW": "霧"
+     "en": "dark",
+     "ja": "日没後",
+     "zh-TW": "天黑"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -206084,11 +205990,11 @@
      "dawn": "07:11",
      "dusk": "17:16"
     },
-    "dominant_metric": "aod_550nm",
+    "dominant_metric": "visibility",
     "dominant_reason": {
-     "en": "haze",
-     "ja": "霞",
-     "zh-TW": "霾"
+     "en": "fog",
+     "ja": "霧",
+     "zh-TW": "霧"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -206498,11 +206404,11 @@
      "dawn": "07:07",
      "dusk": "17:18"
     },
-    "dominant_metric": "visibility",
+    "dominant_metric": "aod_550nm",
     "dominant_reason": {
-     "en": "fog",
-     "ja": "霧",
-     "zh-TW": "霧"
+     "en": "haze",
+     "ja": "霞",
+     "zh-TW": "霾"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -206557,11 +206463,11 @@
      "dawn": "07:08",
      "dusk": "17:17"
     },
-    "dominant_metric": "aod_550nm",
+    "dominant_metric": "visibility",
     "dominant_reason": {
-     "en": "haze",
-     "ja": "霞",
-     "zh-TW": "霾"
+     "en": "fog",
+     "ja": "霧",
+     "zh-TW": "霧"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -206882,11 +206788,11 @@
      "dawn": "06:59",
      "dusk": "16:54"
     },
-    "dominant_metric": "in_cloud_fog",
+    "dominant_metric": "precipitation",
     "dominant_reason": {
-     "en": "enveloped in cloud/fog",
-     "ja": "雲霧に包まれる",
-     "zh-TW": "雲霧籠罩"
+     "en": "rain",
+     "ja": "雨",
+     "zh-TW": "雨"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -208281,6 +208187,9 @@
     },
     "hours": {
      "fit": {
+      "20:00": [
+       "city_night"
+      ],
       "22:00": [
        "city_night"
       ],
@@ -208293,7 +208202,6 @@
       "04:00",
       "05:00",
       "19:00",
-      "20:00",
       "21:00"
      ],
      "no": {
@@ -208332,6 +208240,7 @@
        "zh-TW": "夜景"
       },
       "window": [
+       "20:00",
        "22:00",
        "23:00"
       ],
@@ -208872,11 +208781,11 @@
      "dawn": "06:42",
      "dusk": "17:19"
     },
-    "dominant_metric": "cloud_cover_low",
+    "dominant_metric": "cloud_cover_mid",
     "dominant_reason": {
-     "en": "low cloud",
-     "ja": "低い雲",
-     "zh-TW": "低雲"
+     "en": "thick cloud",
+     "ja": "厚い雲",
+     "zh-TW": "厚雲"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -208913,9 +208822,6 @@
     },
     "hours": {
      "fit": {
-      "03:00": [
-       "city_night"
-      ],
       "04:00": [
        "city_night"
       ],
@@ -208947,7 +208853,8 @@
      "na": [
       "00:00",
       "01:00",
-      "02:00"
+      "02:00",
+      "03:00"
      ],
      "no": {},
      "ok": [
@@ -208979,7 +208886,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "03:00",
        "04:00",
        "05:00",
        "17:00",
@@ -209002,7 +208908,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "03:00",
        "04:00",
        "05:00",
        "17:00",
@@ -209603,9 +209508,6 @@
     },
     "hours": {
      "fit": {
-      "07:00": [
-       "mountain_view"
-      ],
       "09:00": [
        "mountain_view"
       ]
@@ -209655,7 +209557,6 @@
        "zh-TW": "山景"
       },
       "window": [
-       "07:00",
        "09:00"
       ],
       "window_metrics": [
@@ -210406,11 +210307,11 @@
      "dawn": "07:34",
      "dusk": "17:17"
     },
-    "dominant_metric": "cloud_cover_low",
+    "dominant_metric": "in_cloud_fog",
     "dominant_reason": {
-     "en": "low cloud",
-     "ja": "低い雲",
-     "zh-TW": "低雲"
+     "en": "enveloped in cloud/fog",
+     "ja": "雲霧に包まれる",
+     "zh-TW": "雲霧籠罩"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -210563,7 +210464,7 @@
     },
     "hours": {
      "fit": {
-      "08:00": [
+      "14:00": [
        "geological_landform"
       ],
       "15:00": [
@@ -210616,7 +210517,7 @@
        "zh-TW": "地景"
       },
       "window": [
-       "08:00",
+       "14:00",
        "15:40"
       ],
       "window_metrics": [
@@ -211257,11 +211158,7 @@
      "reason_short": null
     },
     "hours": {
-     "fit": {
-      "11:00": [
-       "overcast_soft"
-      ]
-     },
+     "fit": {},
      "na": [
       "00:00",
       "01:00",
@@ -211299,25 +211196,14 @@
      "reason_short": null
     },
     "status": "failed",
-    "suitable": [
-     {
-      "genre": "overcast_soft",
-      "subject_short": {
-       "en": "Soft overcast",
-       "ja": "柔光",
-       "zh-TW": "陰柔光"
-      },
-      "window": [
-       "11:00"
-      ],
-      "window_metrics": [
-       "light_window"
-      ]
-     }
-    ],
-    "tier": "recommend",
+    "suitable": [],
+    "tier": "shootable",
     "tier_basis": "remaining",
-    "tier_reason": null
+    "tier_reason": {
+     "en": "windows passed · still shootable today",
+     "ja": "撮影窓は終了・本日は撮影可",
+     "zh-TW": "窗已過·今日仍可拍"
+    }
    },
    "2026-11-30": {
     "civil_light": {
@@ -211804,11 +211690,11 @@
      "dawn": "06:56",
      "dusk": "17:17"
     },
-    "dominant_metric": "daylight_subject_window",
+    "dominant_metric": "in_cloud_fog",
     "dominant_reason": {
-     "en": "dark",
-     "ja": "日没後",
-     "zh-TW": "天黑"
+     "en": "enveloped in cloud/fog",
+     "ja": "雲霧に包まれる",
+     "zh-TW": "雲霧籠罩"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -212838,9 +212724,6 @@
     },
     "hours": {
      "fit": {
-      "03:00": [
-       "city_night"
-      ],
       "04:00": [
        "city_night"
       ],
@@ -212859,13 +212742,10 @@
       "09:00": [
        "overcast_soft"
       ],
-      "11:00": [
+      "10:00": [
        "overcast_soft"
       ],
-      "12:00": [
-       "overcast_soft"
-      ],
-      "16:00": [
+      "15:00": [
        "overcast_soft"
       ]
      },
@@ -212873,6 +212753,7 @@
       "00:00",
       "01:00",
       "02:00",
+      "03:00",
       "17:00",
       "18:00",
       "21:00",
@@ -212915,9 +212796,8 @@
        "07:00",
        "08:00",
        "09:00",
-       "11:00",
-       "12:00",
-       "16:00"
+       "10:00",
+       "15:35"
       ],
       "window_metrics": [
        "golden_hour_window",
@@ -212932,7 +212812,6 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "03:00",
        "04:00",
        "05:00",
        "06:00"
@@ -213513,9 +213392,6 @@
     },
     "hours": {
      "fit": {
-      "03:00": [
-       "city_night"
-      ],
       "04:00": [
        "city_night"
       ],
@@ -213527,15 +213403,14 @@
       ],
       "17:00": [
        "sunset"
-      ],
-      "18:00": [
-       "city_night"
       ]
      },
      "na": [
       "00:00",
       "01:00",
       "02:00",
+      "03:00",
+      "18:00",
       "19:00",
       "20:00",
       "21:00",
@@ -213588,10 +213463,8 @@
        "zh-TW": "夜景"
       },
       "window": [
-       "03:00",
        "04:00",
-       "05:00",
-       "18:00"
+       "05:00"
       ],
       "window_metrics": [
        "city_night_window"
@@ -214221,13 +214094,10 @@
       "09:00": [
        "overcast_soft"
       ],
-      "11:00": [
+      "10:00": [
        "overcast_soft"
       ],
-      "12:00": [
-       "overcast_soft"
-      ],
-      "16:00": [
+      "15:00": [
        "overcast_soft"
       ]
      },
@@ -214280,9 +214150,8 @@
        "07:00",
        "08:00",
        "09:00",
-       "11:00",
-       "12:00",
-       "16:00"
+       "10:00",
+       "15:35"
       ],
       "window_metrics": [
        "golden_hour_window",
@@ -214783,11 +214652,11 @@
      "dawn": "06:20",
      "dusk": "16:35"
     },
-    "dominant_metric": "water_reflection_state",
+    "dominant_metric": "cloud_cover_mid",
     "dominant_reason": {
-     "en": "water surface disturbed",
-     "ja": "水面がざわつき",
-     "zh-TW": "水面不平靜"
+     "en": "thick cloud",
+     "ja": "厚い雲",
+     "zh-TW": "厚雲"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -215185,11 +215054,11 @@
      "dawn": "06:27",
      "dusk": "16:34"
     },
-    "dominant_metric": "daylight_subject_window",
+    "dominant_metric": "in_cloud_fog",
     "dominant_reason": {
-     "en": "dark",
-     "ja": "日没後",
-     "zh-TW": "天黑"
+     "en": "enveloped in cloud/fog",
+     "ja": "雲霧に包まれる",
+     "zh-TW": "雲霧籠罩"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -215671,11 +215540,11 @@
      "dawn": "06:17",
      "dusk": "17:11"
     },
-    "dominant_metric": "blue_hour_window",
+    "dominant_metric": "aod_550nm",
     "dominant_reason": {
-     "en": "outside shooting window",
-     "ja": "撮影時間帯外",
-     "zh-TW": "非拍攝時段"
+     "en": "haze",
+     "ja": "霞",
+     "zh-TW": "霾"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -216226,11 +216095,11 @@
      "dawn": "07:25",
      "dusk": "17:51"
     },
-    "dominant_metric": "cloud_cover_low",
+    "dominant_metric": "cloud_cover_total",
     "dominant_reason": {
-     "en": "low cloud",
-     "ja": "低い雲",
-     "zh-TW": "低雲"
+     "en": "overcast",
+     "ja": "曇り",
+     "zh-TW": "陰"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -218166,9 +218035,6 @@
     },
     "hours": {
      "fit": {
-      "06:00": [
-       "blue_hour_city"
-      ],
       "16:00": [
        "blue_hour_city"
       ],
@@ -218220,7 +218086,6 @@
        "zh-TW": "藍調"
       },
       "window": [
-       "06:20",
        "16:50",
        "17:00"
       ],
@@ -218661,11 +218526,11 @@
      "dawn": "06:34",
      "dusk": "16:58"
     },
-    "dominant_metric": "blue_hour_window",
+    "dominant_metric": "aod_550nm",
     "dominant_reason": {
-     "en": "outside shooting window",
-     "ja": "撮影時間帯外",
-     "zh-TW": "非拍攝時段"
+     "en": "haze",
+     "ja": "霞",
+     "zh-TW": "霾"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -219347,6 +219212,9 @@
       ],
       "05:00": [
        "city_night"
+      ],
+      "06:00": [
+       "city_night"
       ]
      },
      "na": [],
@@ -219370,7 +219238,8 @@
        "02:00",
        "03:00",
        "04:00",
-       "05:00"
+       "05:00",
+       "06:00"
       ],
       "window_metrics": [
        "city_night_window"
@@ -219844,7 +219713,14 @@
      "reason_short": null
     },
     "hours": {
-     "fit": {},
+     "fit": {
+      "17:00": [
+       "blue_hour_city"
+      ],
+      "18:00": [
+       "blue_hour_city"
+      ]
+     },
      "na": [
       "00:00",
       "01:00",
@@ -219852,7 +219728,6 @@
       "03:00",
       "04:00",
       "05:00",
-      "18:00",
       "19:00",
       "20:00",
       "21:00",
@@ -219881,14 +219756,26 @@
      "reason_short": null
     },
     "status": "failed",
-    "suitable": [],
-    "tier": "shootable",
+    "suitable": [
+     {
+      "genre": "blue_hour_city",
+      "subject_short": {
+       "en": "Blue hour",
+       "ja": "ブルーアワー",
+       "zh-TW": "藍調"
+      },
+      "window": [
+       "17:45",
+       "18:00"
+      ],
+      "window_metrics": [
+       "blue_hour_window"
+      ]
+     }
+    ],
+    "tier": "recommend",
     "tier_basis": "remaining",
-    "tier_reason": {
-     "en": "windows passed · still shootable today",
-     "ja": "撮影窓は終了・本日は撮影可",
-     "zh-TW": "窗已過·今日仍可拍"
-    }
+    "tier_reason": null
    },
    "2026-11-30": {
     "civil_light": {
@@ -220416,11 +220303,11 @@
      "dawn": "06:28",
      "dusk": "17:54"
     },
-    "dominant_metric": "cloud_cover_mid_and_high",
+    "dominant_metric": "aod_550nm",
     "dominant_reason": {
-     "en": "thick cloud",
-     "ja": "厚い雲",
-     "zh-TW": "厚雲"
+     "en": "haze",
+     "ja": "霞",
+     "zh-TW": "霾"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -220432,7 +220319,11 @@
      }
     },
     "hours": {
-     "fit": {},
+     "fit": {
+      "06:00": [
+       "sunrise"
+      ]
+     },
      "na": [
       "00:00"
      ],
@@ -220442,8 +220333,23 @@
     },
     "remaining_baseline": null,
     "status": "failed",
-    "suitable": [],
-    "tier": "not_recommended",
+    "suitable": [
+     {
+      "genre": "sunrise",
+      "subject_short": {
+       "en": "Sunrise",
+       "ja": "日の出",
+       "zh-TW": "日出"
+      },
+      "window": [
+       "06:20"
+      ],
+      "window_metrics": [
+       "sunrise_time_window"
+      ]
+     }
+    ],
+    "tier": "recommend",
     "tier_basis": "full_day",
     "tier_reason": null
    }
@@ -220463,9 +220369,6 @@
     },
     "hours": {
      "fit": {
-      "06:00": [
-       "blue_hour_city"
-      ],
       "16:00": [
        "blue_hour_city"
       ]
@@ -220515,7 +220418,6 @@
        "zh-TW": "藍調"
       },
       "window": [
-       "06:10",
        "16:35"
       ],
       "window_metrics": [
@@ -220927,11 +220829,11 @@
      "dawn": "06:27",
      "dusk": "16:43"
     },
-    "dominant_metric": "blue_hour_window",
+    "dominant_metric": "aod_550nm",
     "dominant_reason": {
-     "en": "outside shooting window",
-     "ja": "撮影時間帯外",
-     "zh-TW": "非拍攝時段"
+     "en": "haze",
+     "ja": "霞",
+     "zh-TW": "霾"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -231380,6 +231282,7 @@
     "suitable": [
      {
       "genre": "blue_hour_city",
+      "marginal": true,
       "subject_short": {
        "en": "Blue hour",
        "ja": "ブルーアワー",
@@ -231394,9 +231297,13 @@
       ]
      }
     ],
-    "tier": "recommend",
+    "tier": "shootable",
     "tier_basis": "remaining",
-    "tier_reason": null
+    "tier_reason": {
+     "en": "marginal conditions · shootable",
+     "ja": "境界条件・撮影可",
+     "zh-TW": "邊緣條件·可拍"
+    }
    },
    "2026-11-30": {
     "civil_light": {
@@ -232840,6 +232747,7 @@
     "suitable": [
      {
       "genre": "blue_hour_city",
+      "marginal": true,
       "subject_short": {
        "en": "Blue hour",
        "ja": "ブルーアワー",
@@ -232855,6 +232763,7 @@
      },
      {
       "genre": "blue_hour_city",
+      "marginal": true,
       "subject_short": {
        "en": "Blue hour",
        "ja": "ブルーアワー",
@@ -232869,9 +232778,13 @@
       ]
      }
     ],
-    "tier": "recommend",
+    "tier": "shootable",
     "tier_basis": "remaining",
-    "tier_reason": null
+    "tier_reason": {
+     "en": "marginal conditions · shootable",
+     "ja": "境界条件・撮影可",
+     "zh-TW": "邊緣條件·可拍"
+    }
    },
    "2026-11-30": {
     "civil_light": {
@@ -233786,9 +233699,6 @@
       ],
       "08:00": [
        "overcast_soft"
-      ],
-      "09:00": [
-       "overcast_soft"
       ]
      },
      "na": [
@@ -233838,8 +233748,7 @@
       },
       "window": [
        "07:00",
-       "08:00",
-       "09:00"
+       "08:00"
       ],
       "window_metrics": [
        "light_window"
@@ -233947,11 +233856,11 @@
      "dawn": "06:59",
      "dusk": "16:53"
     },
-    "dominant_metric": "fog_visibility",
+    "dominant_metric": "daylight_subject_window",
     "dominant_reason": {
-     "en": "fog",
-     "ja": "濃霧",
-     "zh-TW": "濃霧"
+     "en": "dark",
+     "ja": "日没後",
+     "zh-TW": "天黑"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -234323,7 +234232,7 @@
     },
     "hours": {
      "fit": {
-      "11:00": [
+      "12:00": [
        "overlook"
       ]
      },
@@ -234372,7 +234281,7 @@
        "zh-TW": "眺望"
       },
       "window": [
-       "11:00"
+       "12:00"
       ],
       "window_metrics": [
        "light_window"
@@ -234829,7 +234738,11 @@
      "reason_short": null
     },
     "hours": {
-     "fit": {},
+     "fit": {
+      "11:00": [
+       "mountain_view"
+      ]
+     },
      "na": [
       "00:00",
       "01:00",
@@ -234846,7 +234759,6 @@
      ],
      "no": {
       "08:00": "precipitation",
-      "11:00": "precipitation",
       "12:00": "precipitation",
       "14:00": "precipitation",
       "15:00": "precipitation",
@@ -234867,14 +234779,26 @@
      "reason_short": null
     },
     "status": "failed",
-    "suitable": [],
-    "tier": "shootable",
+    "suitable": [
+     {
+      "genre": "mountain_view",
+      "subject_short": {
+       "en": "Mountain view",
+       "ja": "山景",
+       "zh-TW": "山景"
+      },
+      "window": [
+       "11:00"
+      ],
+      "window_metrics": [
+       "light_window",
+       "sunset_window"
+      ]
+     }
+    ],
+    "tier": "recommend",
     "tier_basis": "remaining",
-    "tier_reason": {
-     "en": "windows passed · still shootable today",
-     "ja": "撮影窓は終了・本日は撮影可",
-     "zh-TW": "窗已過·今日仍可拍"
-    }
+    "tier_reason": null
    },
    "2026-11-30": {
     "civil_light": {
@@ -236000,11 +235924,11 @@
      "dawn": "06:59",
      "dusk": "16:53"
     },
-    "dominant_metric": "visibility",
+    "dominant_metric": "cloud_cover_low",
     "dominant_reason": {
-     "en": "fog",
-     "ja": "霧",
-     "zh-TW": "霧"
+     "en": "low cloud",
+     "ja": "低い雲",
+     "zh-TW": "低雲"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -236172,11 +236096,11 @@
      "dawn": "07:02",
      "dusk": "16:53"
     },
-    "dominant_metric": "visibility",
+    "dominant_metric": "daylight_subject_window",
     "dominant_reason": {
-     "en": "fog",
-     "ja": "霧",
-     "zh-TW": "霧"
+     "en": "dark",
+     "ja": "日没後",
+     "zh-TW": "天黑"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -236215,12 +236139,6 @@
      "fit": {
       "06:00": [
        "sunrise"
-      ],
-      "07:00": [
-       "sunrise"
-      ],
-      "08:00": [
-       "sunrise"
       ]
      },
      "na": [
@@ -236235,6 +236153,8 @@
       "21:00"
      ],
      "no": {
+      "07:00": "precipitation",
+      "08:00": "precipitation",
       "11:00": "relative_humidity_925hpa",
       "12:00": "precipitation",
       "13:00": "precipitation",
@@ -236267,9 +236187,7 @@
        "zh-TW": "日出"
       },
       "window": [
-       "06:55",
-       "07:00",
-       "08:00"
+       "06:55"
       ],
       "window_metrics": [
        "sunrise_time_window"
@@ -236597,6 +236515,9 @@
      "fit": {
       "07:00": [
        "sunrise"
+      ],
+      "08:00": [
+       "sunrise"
       ]
      },
      "na": [
@@ -236609,7 +236530,6 @@
      ],
      "no": {
       "06:00": "relative_humidity_925hpa",
-      "08:00": "visibility",
       "09:00": "visibility",
       "10:00": "visibility",
       "11:00": "relative_humidity_925hpa",
@@ -236639,7 +236559,8 @@
        "zh-TW": "日出"
       },
       "window": [
-       "07:05"
+       "07:05",
+       "08:00"
       ],
       "window_metrics": [
        "sunrise_time_window"
@@ -237164,6 +237085,9 @@
      "fit": {
       "08:00": [
        "geological_landform"
+      ],
+      "16:00": [
+       "geological_landform"
       ]
      },
      "na": [
@@ -237212,7 +237136,8 @@
        "zh-TW": "地景"
       },
       "window": [
-       "08:00"
+       "08:00",
+       "16:00"
       ],
       "window_metrics": [
        "golden_hour_window",
@@ -237760,22 +237685,19 @@
      "dawn": "07:05",
      "dusk": "16:59"
     },
-    "dominant_metric": null,
-    "dominant_reason": null,
-    "dominant_source": null,
+    "dominant_metric": "cloud_cover_mid",
+    "dominant_reason": {
+     "en": "thick cloud",
+     "ja": "厚い雲",
+     "zh-TW": "厚雲"
+    },
+    "dominant_source": "curated_votes",
     "general_baseline": {
      "ok": true,
      "reason_short": null
     },
     "hours": {
-     "fit": {
-      "08:00": [
-       "mountain_view"
-      ],
-      "09:00": [
-       "mountain_view"
-      ]
-     },
+     "fit": {},
      "na": [
       "00:00",
       "01:00",
@@ -237812,28 +237734,15 @@
      "ok": true,
      "reason_short": null
     },
-    "status": "clear",
-    "suitable": [
-     {
-      "genre": "mountain_view",
-      "subject_short": {
-       "en": "Mountain view",
-       "ja": "山景",
-       "zh-TW": "山景"
-      },
-      "window": [
-       "08:00",
-       "09:00"
-      ],
-      "window_metrics": [
-       "light_window",
-       "sunset_window"
-      ]
-     }
-    ],
-    "tier": "recommend",
+    "status": "failed",
+    "suitable": [],
+    "tier": "shootable",
     "tier_basis": "remaining",
-    "tier_reason": null
+    "tier_reason": {
+     "en": "windows passed · still shootable today",
+     "ja": "撮影窓は終了・本日は撮影可",
+     "zh-TW": "窗已過·今日仍可拍"
+    }
    },
    "2026-11-30": {
     "civil_light": {
@@ -238290,7 +238199,13 @@
       "08:00": [
        "overcast_soft"
       ],
-      "09:00": [
+      "13:00": [
+       "overcast_soft"
+      ],
+      "15:00": [
+       "overcast_soft"
+      ],
+      "16:00": [
        "overcast_soft"
       ]
      },
@@ -238341,7 +238256,9 @@
       },
       "window": [
        "08:00",
-       "09:00"
+       "13:00",
+       "15:00",
+       "16:00"
       ],
       "window_metrics": [
        "light_window"
@@ -238818,10 +238735,7 @@
       "07:00": [
        "geological_landform"
       ],
-      "08:00": [
-       "geological_landform"
-      ],
-      "14:00": [
+      "15:00": [
        "geological_landform"
       ]
      },
@@ -238872,8 +238786,7 @@
       },
       "window": [
        "07:00",
-       "08:00",
-       "14:00"
+       "15:20"
       ],
       "window_metrics": [
        "golden_hour_window",
@@ -240351,11 +240264,11 @@
      "dawn": "07:03",
      "dusk": "16:44"
     },
-    "dominant_metric": "visibility",
+    "dominant_metric": "daylight_subject_window",
     "dominant_reason": {
-     "en": "fog",
-     "ja": "霧",
-     "zh-TW": "霧"
+     "en": "dark",
+     "ja": "日没後",
+     "zh-TW": "天黑"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -240383,19 +240296,19 @@
      "dawn": "07:00",
      "dusk": "16:49"
     },
-    "dominant_metric": null,
-    "dominant_reason": null,
-    "dominant_source": null,
+    "dominant_metric": "cloud_cover_mid",
+    "dominant_reason": {
+     "en": "thick cloud",
+     "ja": "厚い雲",
+     "zh-TW": "厚雲"
+    },
+    "dominant_source": "curated_votes",
     "general_baseline": {
      "ok": true,
      "reason_short": null
     },
     "hours": {
-     "fit": {
-      "12:00": [
-       "mountain_view"
-      ]
-     },
+     "fit": {},
      "na": [
       "00:00",
       "01:00",
@@ -240432,27 +240345,15 @@
      "ok": true,
      "reason_short": null
     },
-    "status": "clear",
-    "suitable": [
-     {
-      "genre": "mountain_view",
-      "subject_short": {
-       "en": "Mountain view",
-       "ja": "山景",
-       "zh-TW": "山景"
-      },
-      "window": [
-       "12:00"
-      ],
-      "window_metrics": [
-       "light_window",
-       "sunset_window"
-      ]
-     }
-    ],
-    "tier": "recommend",
+    "status": "failed",
+    "suitable": [],
+    "tier": "shootable",
     "tier_basis": "remaining",
-    "tier_reason": null
+    "tier_reason": {
+     "en": "windows passed · still shootable today",
+     "ja": "撮影窓は終了・本日は撮影可",
+     "zh-TW": "窗已過·今日仍可拍"
+    }
    },
    "2026-11-30": {
     "civil_light": {
@@ -240679,11 +240580,11 @@
      "dawn": "07:05",
      "dusk": "16:48"
     },
-    "dominant_metric": "visibility",
+    "dominant_metric": "cloud_cover_low",
     "dominant_reason": {
-     "en": "fog",
-     "ja": "霧",
-     "zh-TW": "霧"
+     "en": "low cloud",
+     "ja": "低い雲",
+     "zh-TW": "低雲"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -240881,11 +240782,11 @@
      "dawn": "07:00",
      "dusk": "16:49"
     },
-    "dominant_metric": "cloud_cover_total",
+    "dominant_metric": "cloud_cover_mid",
     "dominant_reason": {
-     "en": "overcast",
-     "ja": "曇り",
-     "zh-TW": "陰"
+     "en": "thick cloud",
+     "ja": "厚い雲",
+     "zh-TW": "厚雲"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -242873,7 +242774,13 @@
       "07:00": [
        "sunrise"
       ],
+      "18:00": [
+       "night_sky"
+      ],
       "19:00": [
+       "night_sky"
+      ],
+      "20:00": [
        "night_sky"
       ]
      },
@@ -242885,8 +242792,6 @@
       "04:00",
       "05:00",
       "17:00",
-      "18:00",
-      "20:00",
       "21:00",
       "22:00",
       "23:00"
@@ -242936,7 +242841,9 @@
        "zh-TW": "星空"
       },
       "window": [
-       "19:00"
+       "18:00",
+       "19:00",
+       "20:00"
       ],
       "window_metrics": [
        "astronomical_darkness"
@@ -243532,14 +243439,7 @@
      "reason_short": null
     },
     "hours": {
-     "fit": {
-      "06:00": [
-       "sunrise"
-      ],
-      "07:00": [
-       "sunrise"
-      ]
-     },
+     "fit": {},
      "na": [
       "00:00",
       "01:00",
@@ -243576,26 +243476,14 @@
      "reason_short": null
     },
     "status": "failed",
-    "suitable": [
-     {
-      "genre": "sunrise",
-      "subject_short": {
-       "en": "Sunrise",
-       "ja": "日の出",
-       "zh-TW": "日出"
-      },
-      "window": [
-       "06:15",
-       "07:00"
-      ],
-      "window_metrics": [
-       "sunrise_time_window"
-      ]
-     }
-    ],
-    "tier": "recommend",
+    "suitable": [],
+    "tier": "shootable",
     "tier_basis": "remaining",
-    "tier_reason": null
+    "tier_reason": {
+     "en": "windows passed · still shootable today",
+     "ja": "撮影窓は終了・本日は撮影可",
+     "zh-TW": "窗已過·今日仍可拍"
+    }
    },
    "2026-11-30": {
     "civil_light": {
@@ -244048,7 +243936,11 @@
      }
     },
     "hours": {
-     "fit": {},
+     "fit": {
+      "06:00": [
+       "sunrise"
+      ]
+     },
      "na": [
       "00:00"
      ],
@@ -244058,8 +243950,23 @@
     },
     "remaining_baseline": null,
     "status": "failed",
-    "suitable": [],
-    "tier": "not_recommended",
+    "suitable": [
+     {
+      "genre": "sunrise",
+      "subject_short": {
+       "en": "Sunrise",
+       "ja": "日の出",
+       "zh-TW": "日出"
+      },
+      "window": [
+       "06:20"
+      ],
+      "window_metrics": [
+       "sunrise_time_window"
+      ]
+     }
+    ],
+    "tier": "recommend",
     "tier_basis": "full_day",
     "tier_reason": null
    }
@@ -244571,11 +244478,11 @@
      "dawn": "06:22",
      "dusk": "17:06"
     },
-    "dominant_metric": "wind_speed_10m",
+    "dominant_metric": "cloud_cover_total",
     "dominant_reason": {
-     "en": "strong wind",
-     "ja": "強風",
-     "zh-TW": "風強"
+     "en": "overcast",
+     "ja": "曇り",
+     "zh-TW": "陰"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -245733,11 +245640,11 @@
      "dawn": "06:52",
      "dusk": "17:00"
     },
-    "dominant_metric": "cloud_cover_total",
+    "dominant_metric": "cloud_cover_mid",
     "dominant_reason": {
-     "en": "overcast",
-     "ja": "曇り",
-     "zh-TW": "陰"
+     "en": "thick cloud",
+     "ja": "厚い雲",
+     "zh-TW": "厚雲"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -247040,11 +246947,11 @@
      "dawn": "06:34",
      "dusk": "16:41"
     },
-    "dominant_metric": "visibility",
+    "dominant_metric": "daylight_subject_window",
     "dominant_reason": {
-     "en": "fog",
-     "ja": "霧",
-     "zh-TW": "霧"
+     "en": "dark",
+     "ja": "日没後",
+     "zh-TW": "天黑"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -247596,6 +247503,9 @@
       ],
       "21:00": [
        "night_sky"
+      ],
+      "22:00": [
+       "night_sky"
       ]
      },
      "na": [
@@ -247606,7 +247516,6 @@
       "04:00",
       "05:00",
       "06:00",
-      "22:00",
       "23:00"
      ],
      "no": {},
@@ -247666,7 +247575,8 @@
       "window": [
        "19:20",
        "20:00",
-       "21:00"
+       "21:00",
+       "22:00"
       ],
       "window_metrics": [
        "astronomical_darkness"
@@ -254085,11 +253995,11 @@
      "dawn": "06:59",
      "dusk": "17:41"
     },
-    "dominant_metric": "in_cloud_fog",
+    "dominant_metric": "daylight_subject_window",
     "dominant_reason": {
-     "en": "enveloped in cloud/fog",
-     "ja": "雲霧に包まれる",
-     "zh-TW": "雲霧籠罩"
+     "en": "dark",
+     "ja": "日没後",
+     "zh-TW": "天黑"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -254642,11 +254552,11 @@
      "dawn": "06:30",
      "dusk": "17:21"
     },
-    "dominant_metric": "cloud_cover_low",
+    "dominant_metric": "cloud_cover_mid_and_high",
     "dominant_reason": {
-     "en": "low cloud",
-     "ja": "低い雲",
-     "zh-TW": "低雲"
+     "en": "thick cloud",
+     "ja": "厚い雲",
+     "zh-TW": "厚雲"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -255121,19 +255031,19 @@
      "dawn": "06:30",
      "dusk": "17:21"
     },
-    "dominant_metric": null,
-    "dominant_reason": null,
-    "dominant_source": null,
+    "dominant_metric": "cloud_cover_low",
+    "dominant_reason": {
+     "en": "low cloud",
+     "ja": "低い雲",
+     "zh-TW": "低雲"
+    },
+    "dominant_source": "curated_votes",
     "general_baseline": {
      "ok": true,
      "reason_short": null
     },
     "hours": {
-     "fit": {
-      "07:00": [
-       "overlook"
-      ]
-     },
+     "fit": {},
      "na": [
       "00:00",
       "01:00",
@@ -255170,26 +255080,15 @@
      "ok": true,
      "reason_short": null
     },
-    "status": "clear",
-    "suitable": [
-     {
-      "genre": "overlook",
-      "subject_short": {
-       "en": "Overlook",
-       "ja": "眺望",
-       "zh-TW": "眺望"
-      },
-      "window": [
-       "07:00"
-      ],
-      "window_metrics": [
-       "light_window"
-      ]
-     }
-    ],
-    "tier": "recommend",
+    "status": "failed",
+    "suitable": [],
+    "tier": "shootable",
     "tier_basis": "remaining",
-    "tier_reason": null
+    "tier_reason": {
+     "en": "windows passed · still shootable today",
+     "ja": "撮影窓は終了・本日は撮影可",
+     "zh-TW": "窗已過·今日仍可拍"
+    }
    },
    "2026-11-30": {
     "civil_light": {
@@ -256996,11 +256895,11 @@
      "dawn": "06:31",
      "dusk": "16:40"
     },
-    "dominant_metric": "in_cloud_fog",
+    "dominant_metric": "precipitation",
     "dominant_reason": {
-     "en": "enveloped in cloud/fog",
-     "ja": "雲霧に包まれる",
-     "zh-TW": "雲霧籠罩"
+     "en": "rain",
+     "ja": "雨",
+     "zh-TW": "雨"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -257091,11 +256990,11 @@
      "dawn": "06:49",
      "dusk": "17:41"
     },
-    "dominant_metric": "daylight_subject_window",
+    "dominant_metric": "cloud_cover_low",
     "dominant_reason": {
-     "en": "dark",
-     "ja": "日没後",
-     "zh-TW": "天黑"
+     "en": "low cloud",
+     "ja": "低い雲",
+     "zh-TW": "低雲"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -258192,9 +258091,6 @@
       "11:00": [
        "geological_landform"
       ],
-      "15:00": [
-       "geological_landform"
-      ],
       "16:00": [
        "geological_landform"
       ]
@@ -258246,7 +258142,6 @@
        "09:00",
        "10:00",
        "11:00",
-       "15:00",
        "16:35"
       ],
       "window_metrics": [
@@ -261447,19 +261342,40 @@
      "dawn": "06:33",
      "dusk": "17:07"
     },
-    "dominant_metric": "cloud_cover_total",
-    "dominant_reason": {
-     "en": "overcast",
-     "ja": "曇り",
-     "zh-TW": "陰"
-    },
-    "dominant_source": "curated_votes",
+    "dominant_metric": null,
+    "dominant_reason": null,
+    "dominant_source": null,
     "general_baseline": {
      "ok": true,
      "reason_short": null
     },
     "hours": {
-     "fit": {},
+     "fit": {
+      "07:00": [
+       "reflection"
+      ],
+      "08:00": [
+       "reflection"
+      ],
+      "09:00": [
+       "reflection"
+      ],
+      "10:00": [
+       "reflection"
+      ],
+      "11:00": [
+       "reflection"
+      ],
+      "12:00": [
+       "reflection"
+      ],
+      "13:00": [
+       "reflection"
+      ],
+      "14:00": [
+       "reflection"
+      ]
+     },
      "na": [
       "00:00",
       "01:00",
@@ -261469,14 +261385,6 @@
       "05:00"
      ],
      "no": {
-      "07:00": "visibility",
-      "08:00": "visibility",
-      "09:00": "visibility",
-      "10:00": "visibility",
-      "11:00": "visibility",
-      "12:00": "visibility",
-      "13:00": "visibility",
-      "14:00": "visibility",
       "15:00": "visibility",
       "16:00": "visibility",
       "17:00": "visibility",
@@ -261493,9 +261401,31 @@
      "unk": []
     },
     "remaining_baseline": null,
-    "status": "failed",
-    "suitable": [],
-    "tier": "shootable",
+    "status": "clear",
+    "suitable": [
+     {
+      "genre": "reflection",
+      "subject_short": {
+       "en": "Reflection",
+       "ja": "水面反射",
+       "zh-TW": "倒影"
+      },
+      "window": [
+       "07:00",
+       "08:00",
+       "09:00",
+       "10:00",
+       "11:00",
+       "12:00",
+       "13:00",
+       "14:00"
+      ],
+      "window_metrics": [
+       "light_window"
+      ]
+     }
+    ],
+    "tier": "recommend",
     "tier_basis": "full_day",
     "tier_reason": null
    },
@@ -264390,6 +264320,9 @@
     },
     "hours": {
      "fit": {
+      "07:00": [
+       "waterfall"
+      ],
       "08:00": [
        "waterfall"
       ],
@@ -264430,7 +264363,6 @@
       "20:00"
      ],
      "no": {
-      "07:00": "relative_humidity_925hpa",
       "21:00": "relative_humidity_925hpa",
       "22:00": "relative_humidity_925hpa",
       "23:00": "relative_humidity_925hpa"
@@ -264462,6 +264394,7 @@
        "zh-TW": "瀑布"
       },
       "window": [
+       "07:00",
        "08:00",
        "09:00",
        "10:00",
@@ -264490,11 +264423,11 @@
      "dawn": "06:49",
      "dusk": "17:06"
     },
-    "dominant_metric": "daylight_subject_window",
+    "dominant_metric": "data_contradiction",
     "dominant_reason": {
-     "en": "dark",
-     "ja": "日没後",
-     "zh-TW": "天黑"
+     "en": "conflicting data",
+     "ja": "データ矛盾",
+     "zh-TW": "資料矛盾"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -264594,9 +264527,6 @@
     },
     "hours": {
      "fit": {
-      "06:00": [
-       "sunrise"
-      ],
       "07:00": [
        "sunrise"
       ],
@@ -264650,7 +264580,6 @@
        "zh-TW": "日出"
       },
       "window": [
-       "06:50",
        "07:00",
        "08:00"
       ],
@@ -266989,9 +266918,6 @@
       ],
       "10:00": [
        "geological_landform"
-      ],
-      "14:00": [
-       "geological_landform"
       ]
      },
      "na": [
@@ -267040,8 +266966,7 @@
        "07:00",
        "08:00",
        "09:00",
-       "10:00",
-       "14:00"
+       "10:00"
       ],
       "window_metrics": [
        "golden_hour_window",
@@ -267067,12 +266992,6 @@
     },
     "hours": {
      "fit": {
-      "08:00": [
-       "geological_landform"
-      ],
-      "09:00": [
-       "geological_landform"
-      ],
       "10:00": [
        "geological_landform"
       ],
@@ -267123,8 +267042,6 @@
        "zh-TW": "地景"
       },
       "window": [
-       "08:00",
-       "09:00",
        "10:00",
        "11:00"
       ],
@@ -267890,16 +267807,13 @@
     },
     "hours": {
      "fit": {
-      "07:00": [
-       "waterfall"
-      ],
-      "08:00": [
-       "waterfall"
-      ],
       "09:00": [
        "waterfall"
       ],
       "10:00": [
+       "waterfall"
+      ],
+      "11:00": [
        "waterfall"
       ]
      },
@@ -267914,7 +267828,6 @@
       "23:00"
      ],
      "no": {
-      "11:00": "precipitation",
       "12:00": "precipitation",
       "15:00": "precipitation",
       "16:00": "precipitation",
@@ -267948,10 +267861,9 @@
        "zh-TW": "瀑布"
       },
       "window": [
-       "07:00",
-       "08:00",
        "09:00",
-       "10:00"
+       "10:00",
+       "11:00"
       ],
       "window_metrics": [
        "golden_hour_window",
@@ -268554,6 +268466,9 @@
       ],
       "10:00": [
        "waterfall"
+      ],
+      "13:00": [
+       "waterfall"
       ]
      },
      "na": [
@@ -268605,7 +268520,8 @@
        "07:00",
        "08:00",
        "09:00",
-       "10:00"
+       "10:00",
+       "13:00"
       ],
       "window_metrics": [
        "golden_hour_window",
@@ -268870,6 +268786,15 @@
       ],
       "11:00": [
        "waterfall"
+      ],
+      "12:00": [
+       "waterfall"
+      ],
+      "15:00": [
+       "waterfall"
+      ],
+      "16:00": [
+       "waterfall"
       ]
      },
      "na": [
@@ -268885,8 +268810,6 @@
      "no": {
       "13:00": "relative_humidity_925hpa",
       "14:00": "precipitation",
-      "15:00": "precipitation",
-      "16:00": "precipitation",
       "17:00": "visibility",
       "18:00": "visibility",
       "19:00": "visibility",
@@ -268919,7 +268842,10 @@
        "08:00",
        "09:00",
        "10:00",
-       "11:00"
+       "11:00",
+       "12:00",
+       "15:45",
+       "16:00"
       ],
       "window_metrics": [
        "golden_hour_window",
@@ -270489,9 +270415,6 @@
       "10:00": [
        "geological_landform"
       ],
-      "11:00": [
-       "geological_landform"
-      ],
       "12:00": [
        "geological_landform"
       ]
@@ -270542,7 +270465,6 @@
        "08:00",
        "09:00",
        "10:00",
-       "11:00",
        "12:00"
       ],
       "window_metrics": [
@@ -270837,9 +270759,6 @@
       ],
       "13:00": [
        "geological_landform"
-      ],
-      "15:00": [
-       "geological_landform"
       ]
      },
      "na": [
@@ -270890,8 +270809,7 @@
        "09:00",
        "10:00",
        "12:00",
-       "13:00",
-       "15:00"
+       "13:00"
       ],
       "window_metrics": [
        "golden_hour_window",
@@ -271214,9 +271132,6 @@
       "13:00": [
        "geological_landform"
       ],
-      "14:00": [
-       "geological_landform"
-      ],
       "15:00": [
        "geological_landform"
       ],
@@ -271272,7 +271187,6 @@
        "11:00",
        "12:00",
        "13:00",
-       "14:00",
        "15:00",
        "16:25"
       ],
@@ -272748,9 +272662,6 @@
     },
     "hours": {
      "fit": {
-      "07:00": [
-       "overlook"
-      ],
       "08:00": [
        "overlook"
       ],
@@ -272782,6 +272693,7 @@
       "04:00": "relative_humidity_925hpa",
       "05:00": "relative_humidity_925hpa",
       "06:00": "relative_humidity_925hpa",
+      "07:00": "relative_humidity_925hpa",
       "15:00": "visibility",
       "16:00": "visibility",
       "17:00": "visibility",
@@ -272809,7 +272721,6 @@
        "zh-TW": "眺望"
       },
       "window": [
-       "07:00",
        "08:00",
        "09:00",
        "10:00",
@@ -272855,6 +272766,12 @@
       ],
       "11:00": [
        "overlook"
+      ],
+      "12:00": [
+       "overlook"
+      ],
+      "13:00": [
+       "overlook"
       ]
      },
      "na": [
@@ -272866,8 +272783,6 @@
       "00:00": "visibility",
       "01:00": "visibility",
       "02:00": "relative_humidity_925hpa",
-      "12:00": "visibility",
-      "13:00": "visibility",
       "14:00": "visibility",
       "15:00": "visibility",
       "16:00": "visibility",
@@ -272902,7 +272817,9 @@
        "08:00",
        "09:00",
        "10:00",
-       "11:00"
+       "11:00",
+       "12:00",
+       "13:00"
       ],
       "window_metrics": [
        "light_window"
@@ -272974,11 +272891,11 @@
      "dawn": "06:42",
      "dusk": "17:08"
     },
-    "dominant_metric": "cloud_cover_low",
+    "dominant_metric": "in_cloud_fog",
     "dominant_reason": {
-     "en": "low cloud",
-     "ja": "低い雲",
-     "zh-TW": "低雲"
+     "en": "enveloped in cloud/fog",
+     "ja": "雲霧に包まれる",
+     "zh-TW": "雲霧籠罩"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -273466,11 +273383,11 @@
      "dawn": "06:27",
      "dusk": "16:34"
     },
-    "dominant_metric": "daylight_subject_window",
+    "dominant_metric": "in_cloud_fog",
     "dominant_reason": {
-     "en": "dark",
-     "ja": "日没後",
-     "zh-TW": "天黑"
+     "en": "enveloped in cloud/fog",
+     "ja": "雲霧に包まれる",
+     "zh-TW": "雲霧籠罩"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -273939,11 +273856,11 @@
      "dawn": "07:19",
      "dusk": "17:30"
     },
-    "dominant_metric": "precipitation",
+    "dominant_metric": "in_cloud_fog",
     "dominant_reason": {
-     "en": "rain",
-     "ja": "雨",
-     "zh-TW": "雨"
+     "en": "enveloped in cloud/fog",
+     "ja": "雲霧に包まれる",
+     "zh-TW": "雲霧籠罩"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -274470,6 +274387,18 @@
     },
     "hours": {
      "fit": {
+      "07:00": [
+       "waterfall"
+      ],
+      "08:00": [
+       "waterfall"
+      ],
+      "09:00": [
+       "waterfall"
+      ],
+      "10:00": [
+       "waterfall"
+      ],
       "11:00": [
        "waterfall"
       ],
@@ -274501,11 +274430,7 @@
       "22:00",
       "23:00"
      ],
-     "no": {
-      "08:00": "visibility",
-      "09:00": "visibility",
-      "10:00": "visibility"
-     },
+     "no": {},
      "ok": [
       "06:00",
       "07:00",
@@ -274529,6 +274454,10 @@
        "zh-TW": "瀑布"
       },
       "window": [
+       "07:00",
+       "08:00",
+       "09:00",
+       "10:00",
        "11:00",
        "12:00",
        "13:00",
@@ -274554,11 +274483,11 @@
      "dawn": "06:20",
      "dusk": "16:35"
     },
-    "dominant_metric": "river_flow_state",
+    "dominant_metric": "fog_visibility",
     "dominant_reason": {
-     "en": "river conditions wrong",
-     "ja": "川の状態が悪い",
-     "zh-TW": "溪水不佳"
+     "en": "fog",
+     "ja": "濃霧",
+     "zh-TW": "濃霧"
     },
     "dominant_source": "curated_votes",
     "general_baseline": {
@@ -274641,19 +274570,19 @@
      "dawn": "06:32",
      "dusk": "18:06"
     },
-    "dominant_metric": null,
-    "dominant_reason": null,
-    "dominant_source": null,
+    "dominant_metric": "cloud_cover_mid_and_high",
+    "dominant_reason": {
+     "en": "thick cloud",
+     "ja": "厚い雲",
+     "zh-TW": "厚雲"
+    },
+    "dominant_source": "curated_votes",
     "general_baseline": {
      "ok": true,
      "reason_short": null
     },
     "hours": {
-     "fit": {
-      "17:00": [
-       "sunset"
-      ]
-     },
+     "fit": {},
      "na": [
       "00:00",
       "01:00",
@@ -274690,26 +274619,15 @@
      "ok": true,
      "reason_short": null
     },
-    "status": "clear",
-    "suitable": [
-     {
-      "genre": "sunset",
-      "subject_short": {
-       "en": "Sunset",
-       "ja": "夕景",
-       "zh-TW": "夕陽"
-      },
-      "window": [
-       "17:00"
-      ],
-      "window_metrics": [
-       "sunset_window"
-      ]
-     }
-    ],
-    "tier": "recommend",
+    "status": "failed",
+    "suitable": [],
+    "tier": "shootable",
     "tier_basis": "remaining",
-    "tier_reason": null
+    "tier_reason": {
+     "en": "windows passed · still shootable today",
+     "ja": "撮影窓は終了・本日は撮影可",
+     "zh-TW": "窗已過·今日仍可拍"
+    }
    },
    "2026-11-30": {
     "civil_light": {
@@ -275698,22 +275616,19 @@
      "dawn": "06:27",
      "dusk": "17:11"
     },
-    "dominant_metric": null,
-    "dominant_reason": null,
-    "dominant_source": null,
+    "dominant_metric": "cloud_cover_mid_and_high",
+    "dominant_reason": {
+     "en": "thick cloud",
+     "ja": "厚い雲",
+     "zh-TW": "厚雲"
+    },
+    "dominant_source": "curated_votes",
     "general_baseline": {
      "ok": true,
      "reason_short": null
     },
     "hours": {
-     "fit": {
-      "06:00": [
-       "sunrise"
-      ],
-      "07:00": [
-       "sunrise"
-      ]
-     },
+     "fit": {},
      "na": [
       "00:00",
       "01:00",
@@ -275749,27 +275664,15 @@
      "ok": true,
      "reason_short": null
     },
-    "status": "clear",
-    "suitable": [
-     {
-      "genre": "sunrise",
-      "subject_short": {
-       "en": "Sunrise",
-       "ja": "日の出",
-       "zh-TW": "日出"
-      },
-      "window": [
-       "06:25",
-       "07:00"
-      ],
-      "window_metrics": [
-       "sunrise_time_window"
-      ]
-     }
-    ],
-    "tier": "recommend",
+    "status": "failed",
+    "suitable": [],
+    "tier": "shootable",
     "tier_basis": "remaining",
-    "tier_reason": null
+    "tier_reason": {
+     "en": "windows passed · still shootable today",
+     "ja": "撮影窓は終了・本日は撮影可",
+     "zh-TW": "窗已過·今日仍可拍"
+    }
    },
    "2026-11-30": {
     "civil_light": {
@@ -277081,13 +276984,9 @@
      "dawn": "07:10",
      "dusk": "17:17"
     },
-    "dominant_metric": "fog_visibility",
-    "dominant_reason": {
-     "en": "fog",
-     "ja": "濃霧",
-     "zh-TW": "濃霧"
-    },
-    "dominant_source": "curated_votes",
+    "dominant_metric": null,
+    "dominant_reason": null,
+    "dominant_source": null,
     "general_baseline": {
      "ok": false,
      "reason_short": {
@@ -277097,7 +276996,26 @@
      }
     },
     "hours": {
-     "fit": {},
+     "fit": {
+      "08:00": [
+       "geological_landform"
+      ],
+      "09:00": [
+       "geological_landform"
+      ],
+      "10:00": [
+       "geological_landform"
+      ],
+      "11:00": [
+       "geological_landform"
+      ],
+      "12:00": [
+       "geological_landform"
+      ],
+      "13:00": [
+       "geological_landform"
+      ]
+     },
      "na": [],
      "no": {
       "00:00": "relative_humidity_925hpa",
@@ -277108,12 +277026,6 @@
       "05:00": "visibility",
       "06:00": "visibility",
       "07:00": "visibility",
-      "08:00": "visibility",
-      "09:00": "visibility",
-      "10:00": "visibility",
-      "11:00": "visibility",
-      "12:00": "visibility",
-      "13:00": "visibility",
       "14:00": "visibility",
       "15:00": "visibility",
       "16:00": "visibility",
@@ -277129,9 +277041,30 @@
      "unk": []
     },
     "remaining_baseline": null,
-    "status": "failed",
-    "suitable": [],
-    "tier": "not_recommended",
+    "status": "clear",
+    "suitable": [
+     {
+      "genre": "geological_landform",
+      "subject_short": {
+       "en": "Landform",
+       "ja": "地形",
+       "zh-TW": "地景"
+      },
+      "window": [
+       "08:00",
+       "09:00",
+       "10:00",
+       "11:00",
+       "12:00",
+       "13:00"
+      ],
+      "window_metrics": [
+       "golden_hour_window",
+       "light_window"
+      ]
+     }
+    ],
+    "tier": "recommend",
     "tier_basis": "full_day",
     "tier_reason": null
    },
@@ -277140,25 +277073,19 @@
      "dawn": "07:11",
      "dusk": "17:16"
     },
-    "dominant_metric": null,
-    "dominant_reason": null,
-    "dominant_source": null,
+    "dominant_metric": "fog_visibility",
+    "dominant_reason": {
+     "en": "fog",
+     "ja": "濃霧",
+     "zh-TW": "濃霧"
+    },
+    "dominant_source": "curated_votes",
     "general_baseline": {
      "ok": true,
      "reason_short": null
     },
     "hours": {
-     "fit": {
-      "10:00": [
-       "geological_landform"
-      ],
-      "11:00": [
-       "geological_landform"
-      ],
-      "12:00": [
-       "geological_landform"
-      ]
-     },
+     "fit": {},
      "na": [],
      "no": {
       "00:00": "visibility",
@@ -277190,27 +277117,9 @@
      "unk": []
     },
     "remaining_baseline": null,
-    "status": "clear",
-    "suitable": [
-     {
-      "genre": "geological_landform",
-      "subject_short": {
-       "en": "Landform",
-       "ja": "地形",
-       "zh-TW": "地景"
-      },
-      "window": [
-       "10:00",
-       "11:00",
-       "12:00"
-      ],
-      "window_metrics": [
-       "golden_hour_window",
-       "light_window"
-      ]
-     }
-    ],
-    "tier": "recommend",
+    "status": "failed",
+    "suitable": [],
+    "tier": "shootable",
     "tier_basis": "full_day",
     "tier_reason": null
    },
@@ -277623,13 +277532,9 @@
      "dawn": "07:10",
      "dusk": "17:17"
     },
-    "dominant_metric": "fog_visibility",
-    "dominant_reason": {
-     "en": "fog",
-     "ja": "濃霧",
-     "zh-TW": "濃霧"
-    },
-    "dominant_source": "curated_votes",
+    "dominant_metric": null,
+    "dominant_reason": null,
+    "dominant_source": null,
     "general_baseline": {
      "ok": false,
      "reason_short": {
@@ -277639,7 +277544,26 @@
      }
     },
     "hours": {
-     "fit": {},
+     "fit": {
+      "08:00": [
+       "geological_landform"
+      ],
+      "09:00": [
+       "geological_landform"
+      ],
+      "10:00": [
+       "geological_landform"
+      ],
+      "11:00": [
+       "geological_landform"
+      ],
+      "12:00": [
+       "geological_landform"
+      ],
+      "13:00": [
+       "geological_landform"
+      ]
+     },
      "na": [],
      "no": {
       "00:00": "relative_humidity_925hpa",
@@ -277650,12 +277574,6 @@
       "05:00": "visibility",
       "06:00": "visibility",
       "07:00": "visibility",
-      "08:00": "visibility",
-      "09:00": "visibility",
-      "10:00": "visibility",
-      "11:00": "visibility",
-      "12:00": "visibility",
-      "13:00": "visibility",
       "14:00": "visibility",
       "15:00": "visibility",
       "16:00": "visibility",
@@ -277671,9 +277589,30 @@
      "unk": []
     },
     "remaining_baseline": null,
-    "status": "failed",
-    "suitable": [],
-    "tier": "not_recommended",
+    "status": "clear",
+    "suitable": [
+     {
+      "genre": "geological_landform",
+      "subject_short": {
+       "en": "Landform",
+       "ja": "地形",
+       "zh-TW": "地景"
+      },
+      "window": [
+       "08:00",
+       "09:00",
+       "10:00",
+       "11:00",
+       "12:00",
+       "13:00"
+      ],
+      "window_metrics": [
+       "golden_hour_window",
+       "light_window"
+      ]
+     }
+    ],
+    "tier": "recommend",
     "tier_basis": "full_day",
     "tier_reason": null
    },
@@ -277682,25 +277621,19 @@
      "dawn": "07:11",
      "dusk": "17:16"
     },
-    "dominant_metric": null,
-    "dominant_reason": null,
-    "dominant_source": null,
+    "dominant_metric": "fog_visibility",
+    "dominant_reason": {
+     "en": "fog",
+     "ja": "濃霧",
+     "zh-TW": "濃霧"
+    },
+    "dominant_source": "curated_votes",
     "general_baseline": {
      "ok": true,
      "reason_short": null
     },
     "hours": {
-     "fit": {
-      "10:00": [
-       "geological_landform"
-      ],
-      "11:00": [
-       "geological_landform"
-      ],
-      "12:00": [
-       "geological_landform"
-      ]
-     },
+     "fit": {},
      "na": [],
      "no": {
       "00:00": "visibility",
@@ -277732,27 +277665,9 @@
      "unk": []
     },
     "remaining_baseline": null,
-    "status": "clear",
-    "suitable": [
-     {
-      "genre": "geological_landform",
-      "subject_short": {
-       "en": "Landform",
-       "ja": "地形",
-       "zh-TW": "地景"
-      },
-      "window": [
-       "10:00",
-       "11:00",
-       "12:00"
-      ],
-      "window_metrics": [
-       "golden_hour_window",
-       "light_window"
-      ]
-     }
-    ],
-    "tier": "recommend",
+    "status": "failed",
+    "suitable": [],
+    "tier": "shootable",
     "tier_basis": "full_day",
     "tier_reason": null
    },
@@ -279453,5 +279368,5 @@
  },
  "schema_version": "1.4",
  "ticket": "CL-UI-62",
- "tier_evaluated_at": "2026-11-29T11:23:31Z"
+ "tier_evaluated_at": "2026-11-29T12:04:37Z"
 }
