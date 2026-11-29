@@ -100,5 +100,72 @@ class RepairSelectionTest(unittest.TestCase):
         self.assertIn("dry run", proc.stdout)
 
 
+class LegacyPlaceLevelTest(unittest.TestCase):
+    """CL-UX-04: the pre-CL-UX-03 place-level rule on a spot WITH subjects."""
+
+    def setUp(self):
+        self.tool = load_tool()
+        self.rules = json.loads(FIXTURE.read_text(encoding="utf-8"))["rules"]
+        # tw-006 has subject opportunities; a synthetic place has none.
+        self.places = {"tw-006", "tw-086"}
+
+    def test_default_mode_still_never_touches_place_level(self):
+        self.assertEqual(self.tool.select_legacy_place_level(self.rules, None), [])
+        result = self.tool.repair(self.rules, "https://example.test", "cl_at=x", apply=False)
+        self.assertEqual(result["legacy_place_level"], [])
+        self.assertEqual(sorted(result["orphans"]), ["r_orphan_1", "r_orphan_2"])
+
+    def test_legacy_class_is_the_place_level_rule_of_a_spot_with_subjects(self):
+        doomed = self.tool.select_legacy_place_level(self.rules, self.places)
+        self.assertEqual([r["id"] for r in doomed], ["r_place_level_keep"])
+        # a subject rule, a custom-conditions rule and an orphan are never legacy
+        self.assertFalse(self.tool.is_legacy_place_level(
+            {"place_id": "tw-006", "opportunity_id": "tw-006-P02"}, self.places))
+        self.assertFalse(self.tool.is_legacy_place_level(
+            {"place_id": "tw-006", "opportunity_id": None, "custom_conditions": {"windows": []}}, self.places))
+        self.assertFalse(self.tool.is_legacy_place_level(
+            {"place_id": None, "opportunity_id": None}, self.places))
+        # a place-level rule for a spot WITHOUT subjects stays legitimate
+        self.assertFalse(self.tool.is_legacy_place_level(
+            {"place_id": "cp_no_subjects", "opportunity_id": None}, self.places))
+
+    def test_legacy_apply_deletes_orphans_and_legacy_only(self):
+        alive = {r["id"] for r in self.rules}
+        calls = []
+
+        def fake_http(method, url):
+            calls.append((method, url))
+            if method == "GET":
+                return 200, {"rules": [r for r in self.rules if r["id"] in alive]}
+            rid = url.rsplit("/", 1)[-1]
+            if rid in alive:
+                alive.discard(rid)
+                return 200, {"ok": True, "deleted": rid}
+            return 404, {"error": "rule not found"}
+
+        result = self.tool.repair(self.rules, "https://example.test", "cl_at=x",
+                                  apply=True, http=fake_http, legacy_places=self.places)
+        self.assertEqual(sorted(result["deleted"]),
+                         ["r_orphan_1", "r_orphan_2", "r_place_level_keep"])
+        self.assertEqual(alive, {"r_subject_keep", "r_custom_keep"})
+        deletes = sorted(u for m, u in calls if m == "DELETE")
+        self.assertIn("https://example.test/api/v1/notify/rules/r_place_level_keep", deletes)
+
+    def test_cli_flag_picks_up_the_real_catalog(self):
+        places = self.tool.places_with_subjects()
+        self.assertIn("tw-086", places)  # 八里左岸公園 has subjects in the catalog
+        proc = subprocess.run([sys.executable, str(SCRIPT), "--payload", str(FIXTURE),
+                               "--legacy-place-level"],
+                              capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("legacy-place-level: 1 rule(s)", proc.stdout)
+        self.assertIn("r_place_level_keep", proc.stdout)
+        self.assertIn("dry run", proc.stdout)
+        # without the flag the line is absent
+        proc2 = subprocess.run([sys.executable, str(SCRIPT), "--payload", str(FIXTURE)],
+                               capture_output=True, text=True, encoding="utf-8")
+        self.assertNotIn("legacy-place-level:", proc2.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -12,11 +12,23 @@ This tool lists them and (with --apply) deletes them THROUGH THE PUBLIC API
 (DELETE /api/v1/notify/rules/<id>, the same route the member UI uses), so
 nothing else on the account is touched.
 
-What is NEVER deleted:
+What is NEVER deleted by the default mode:
   * a legitimate place-level rule  (place_id set, opportunity_id null)
   * a subject rule                 (place_id + opportunity_id set)
   * a custom-conditions rule       (custom_conditions set — the private-point
                                     mode stores opportunity_id NULL by contract)
+
+CL-UX-04 — the OWNER's remaining pollution is exactly such a "legitimate"
+place-level rule: it was written before CL-UX-03 on a spot that HAS subjects
+(八里左岸公園), so it no longer lights a subject row but still lights the spot
+bell and reads as 「全部題材」. The default mode must never touch it blindly, so
+it is a SEPARATE, opt-in class:
+
+  --legacy-place-level   also select place-level rules whose place HAS subject
+                         opportunities in apps/web-v2/catalog.v2.json (override
+                         the catalog with --catalog). Without the flag nothing
+                         extra is selected; the client never deletes these
+                         itself — it only prints the command.
 
 Usage
 -----
@@ -26,6 +38,10 @@ Usage
   # 2) the real repair: list, then delete
   python ops/notify_rules_repair.py --base https://chaselights.app \
       --cookie "cl_at=<your access cookie>" --apply
+
+  # 3) the owner's CL-UX-04 legacy place-level purges
+  python ops/notify_rules_repair.py --base https://chaselights.app \
+      --cookie "cl_at=<your access cookie>" --legacy-place-level --apply
 
 The cookie is the `cl_at` HttpOnly session cookie your browser already holds;
 copy its value from devtools (Application → Cookies → chaselights.app) while
@@ -42,6 +58,7 @@ import json
 import sys
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 RULES_PATH = "/api/v1/notify/rules"
 
@@ -67,6 +84,45 @@ def is_orphan(rule: dict) -> bool:
 
 def select_orphans(rules) -> list:
     return [r for r in (rules or []) if is_orphan(r)]
+
+
+# ---- CL-UX-04: legacy place-level rules on spots that HAVE subject rows ----
+DEFAULT_CATALOG = "apps/web-v2/catalog.v2.json"
+
+
+def places_with_subjects(catalog_path=None) -> set:
+    """Place ids that carry at least one opportunity in the V2 catalog.
+
+    A place-level rule (opportunity_id null) on one of these places is the
+    pre-CL-UX-03 pollution: the card has subject rows, so the rule can only
+    light the spot bell / 全部題材 and can never match a subject row again.
+    """
+    path = Path(catalog_path or (Path(__file__).resolve().parent.parent / DEFAULT_CATALOG))
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    return {o.get("place_id") for o in (data.get("opportunities") or [])
+            if isinstance(o, dict) and o.get("place_id")}
+
+
+def is_legacy_place_level(rule, places=None) -> bool:
+    if not isinstance(rule, dict):
+        return False
+    if is_orphan(rule):
+        return False  # that one is the default mode's job
+    if not _blank(rule.get("custom_conditions")):
+        return False
+    if not _blank(rule.get("opportunity_id")):
+        return False
+    place = rule.get("place_id")
+    if _blank(place):
+        return False
+    return str(place) in (places if places is not None else set())
+
+
+def select_legacy_place_level(rules, places=None) -> list:
+    return [r for r in (rules or []) if is_legacy_place_level(r, places)]
 
 
 def classify(rules) -> dict:
@@ -119,15 +175,24 @@ def delete_rule(base: str, cookie: str, rule_id: str, http=None) -> bool:
     return status == 200 and isinstance(body, dict) and body.get("ok") is True
 
 
-def repair(rules, base: str, cookie: str, apply: bool, http=None, out=None) -> dict:
+def repair(rules, base: str, cookie: str, apply: bool, http=None, out=None,
+           legacy_places=None) -> dict:
     out = out or (lambda *_: None)
     summary = classify(rules)
     doomed = select_orphans(rules)
+    legacy = select_legacy_place_level(rules, legacy_places) if legacy_places is not None else []
+    # never list a rule twice: the legacy class excludes orphans by construction
+    doomed = doomed + legacy
     out(f"notify_rules: {summary['total']} total | orphan={summary['orphan']} "
         f"place_level={summary['place_level']} subject={summary['subject']} custom={summary['custom']}")
-    for r in doomed:
+    for r in select_orphans(rules):
         out(f"  orphan: id={r.get('id')!r} place_id={r.get('place_id')!r} "
             f"opportunity_id={r.get('opportunity_id')!r} created_at={r.get('created_at')!r}")
+    for r in legacy:
+        out(f"  legacy-place-level: id={r.get('id')!r} place_id={r.get('place_id')!r} "
+            f"opportunity_id={r.get('opportunity_id')!r} created_at={r.get('created_at')!r}")
+    if legacy_places is not None:
+        out(f"legacy-place-level: {len(legacy)} rule(s) on places that have subject rows")
     deleted, failed = [], []
     if apply:
         for r in doomed:
@@ -143,7 +208,8 @@ def repair(rules, base: str, cookie: str, apply: bool, http=None, out=None) -> d
     out(f"repair: {len(deleted)} deleted, {len(failed)} failed, "
         f"{len(doomed) - len(deleted) - len(failed)} pending"
         + ("" if apply else " (dry run — pass --apply to delete)"))
-    return {"summary": summary, "orphans": [r.get("id") for r in doomed],
+    return {"summary": summary, "orphans": [r.get("id") for r in select_orphans(rules)],
+            "legacy_place_level": [r.get("id") for r in legacy],
             "deleted": deleted, "failed": failed}
 
 
@@ -154,6 +220,9 @@ def main(argv=None) -> int:
     ap.add_argument("--base", default="https://chaselights.app", help="site origin")
     ap.add_argument("--cookie", default="", help='session cookie, e.g. "cl_at=..."')
     ap.add_argument("--apply", action="store_true", help="actually DELETE the orphans")
+    ap.add_argument("--legacy-place-level", action="store_true", dest="legacy_place_level",
+                    help="also select place-level rules (opportunity_id null) on places that HAVE subject rows")
+    ap.add_argument("--catalog", default=None, help="V2 catalog used to know which places have subjects")
     ap.add_argument("--json", action="store_true", help="print the result as JSON")
     args = ap.parse_args(argv)
 
@@ -171,7 +240,9 @@ def main(argv=None) -> int:
         rules = fetch_rules(args.base, args.cookie)
 
     sink = (lambda *_a, **_k: None) if args.json else (lambda msg: print(msg))
-    result = repair(rules, args.base, args.cookie, apply=args.apply, out=sink)
+    legacy_places = places_with_subjects(args.catalog) if args.legacy_place_level else None
+    result = repair(rules, args.base, args.cookie, apply=args.apply, out=sink,
+                    legacy_places=legacy_places)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     return 1 if result["failed"] else 0

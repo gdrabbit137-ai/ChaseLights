@@ -41,7 +41,10 @@
       // CL-UX-01 Part B: one-tap bell → default rule + dismissible bottom bar
       rem_bar_applied: '已套用預設提醒規則',
       rem_edit_rule: '修改此點規則',
-      rem_bar_ok: '知道了'
+      rem_bar_ok: '知道了',
+      // CL-UX-04: legacy place-level rule (opportunity_id null) found on a spot
+      // that HAS subject rows — surface it, never delete it client-side.
+      rem_legacy_rule: '偵測到舊版「整個景點」提醒規則，可能誤亮多個題材。如需清除，請執行 ops/notify_rules_repair.py --legacy-place-level --apply。'
     },
     'en': {
       rem_add: '🔔 Add reminder',
@@ -56,7 +59,9 @@
       // CL-UX-01 Part B: one-tap bell → default rule + dismissible bottom bar
       rem_bar_applied: 'Default reminder rule applied',
       rem_edit_rule: 'Edit this rule',
-      rem_bar_ok: 'Got it'
+      rem_bar_ok: 'Got it',
+      // CL-UX-04: legacy place-level rule surfaced, never deleted client-side.
+      rem_legacy_rule: 'A legacy whole-spot reminder rule was found and may light several subjects. Purge it with ops/notify_rules_repair.py --legacy-place-level --apply.'
     },
     'ja': {
       rem_add: '🔔 リマインダー追加',
@@ -71,7 +76,9 @@
       // CL-UX-01 Part B: one-tap bell → default rule + dismissible bottom bar
       rem_bar_applied: '既定のリマインダールールを適用しました',
       rem_edit_rule: 'このルールを変更',
-      rem_bar_ok: '了解'
+      rem_bar_ok: '了解',
+      // CL-UX-04: legacy place-level rule surfaced, never deleted client-side.
+      rem_legacy_rule: '旧バージョンの「スポット全体」リマインダーが見つかりました（複数の題材が点灯する場合があります）。ops/notify_rules_repair.py --legacy-place-level --apply で削除できます。'
     }
   };
 
@@ -207,7 +214,7 @@
       rulesRetryAttempt = 0;
       return r.json();
     }).then(function (body) {
-      if (body) { state.rules = reindex(body.rules); state.loaded = true; }
+      if (body) { state.rules = reindex(body.rules); state.loaded = true; legacyChecked = false; }
       return state.rules;
     });
   }
@@ -296,11 +303,47 @@
   }
 
   // 'off' | 'partial' | 'on' | 'none' (no subject mounts on this spot's card).
+  // CL-UX-04: a place-level rule (opportunity_id null) covers EVERY subject of
+  // the spot by construction, so it counts as all-subjects — 全部題材 reads on.
+  // It never lights a subject ROW (those match their own key only); it is only
+  // the bulk aggregate that has to account for it.
   function bulkState(place) {
     var subs = subjectMountsOf(place), on = 0;
     if (!subs.length) return 'none';
+    if (state.rules[ruleKey(place, '')]) return 'on';
     for (var i = 0; i < subs.length; i++) if (state.rules[ruleKey(place, subs[i])]) on++;
     return on === 0 ? 'off' : (on === subs.length ? 'on' : 'partial');
+  }
+
+  // CL-UX-04: legacy place-level rules (created before CL-UX-03 on a spot that
+  // HAS subject rows) are the pollution the owner keeps hitting. They are NOT
+  // deleted here — the account owns that data — but they are surfaced once,
+  // with the ops repair path, so the owner can purge them deliberately.
+  var legacyNoticed = false;
+  function legacyPlaceRules() {
+    var out = [];
+    for (var k in state.rules) {
+      if (!Object.prototype.hasOwnProperty.call(state.rules, k)) continue;
+      var bar = k.indexOf('|');
+      if (bar < 0) continue;
+      var place = k.slice(0, bar);
+      if (k.slice(bar + 1)) continue;            // a subject rule — legitimate
+      if (!place) continue;                      // orphan, parked by reindex()
+      if (!subjectMountsOf(place).length) continue; // a real spot-wide card
+      out.push(state.rules[k]);
+    }
+    return out;
+  }
+  function flagLegacyPlaceRules() {
+    var bad = legacyPlaceRules();
+    if (!bad.length) return bad;
+    var ids = bad.map(function (r) { return r && r.id; }).join(',');
+    try {
+      console.warn('[chaselights] legacy place-level notify rule(s) on spots with subject rows: ' + ids +
+        ' — they can only light the spot bell now; purge with: python ops/notify_rules_repair.py --base <site> --cookie "cl_at=<session>" --legacy-place-level --apply');
+    } catch (e) { /* console unavailable — the notice below still fires */ }
+    if (!legacyNoticed) { legacyNoticed = true; showNotice('rem_legacy_rule'); }
+    return bad;
   }
 
   // The rule that owns ONE button. Per-subject rows match their own
@@ -382,6 +425,24 @@
     var btns = document.querySelectorAll('.cl-rem-btn');
     for (var i = 0; i < btns.length; i++) applyToButton(btns[i]);
     syncTriggers();
+    checkLegacy();
+  }
+
+  // CL-UX-04: the legacy-rule scan needs BOTH the rule payload and the rendered
+  // mounts; whichever arrives last triggers it (re-armed on every rules load).
+  var legacyChecked = false;
+  function checkLegacy() {
+    if (legacyChecked || !state.loaded) return;
+    // The unit harnesses stub `document` minimally — never let the scan throw
+    // (a stray rejection would take the whole shared suite down with it).
+    var hasMounts = false;
+    try {
+      hasMounts = typeof document.querySelector === 'function' &&
+        !!document.querySelector('.cl-rem-btn[data-rem-opp]');
+    } catch (e) { hasMounts = false; }
+    if (!hasMounts) return;
+    legacyChecked = true;
+    try { flagLegacyPlaceRules(); } catch (e) { /* surfacing is best-effort */ }
   }
 
   // CL-UX-03: 「全部題材」 — the ONLY bulk control: every subject of THIS spot on,
@@ -399,6 +460,11 @@
     if (st === 'on') {
       var doomed = [];
       subs.forEach(function (o) { var r = state.rules[ruleKey(place, o)]; if (r) doomed.push(r); });
+      // CL-UX-04: a legacy place-level rule makes 全部題材 read "on", so turning
+      // bulk off has to remove it too or the spot would stay subscribed. This is
+      // the user's own toggle, never a silent purge of their data.
+      var legacy = state.rules[ruleKey(place, '')];
+      if (legacy) doomed.push(legacy);
       work = doomed.reduce(function (p, r) {
         return p.then(function (out) {
           if (out && out.status >= 400) return out;
@@ -510,6 +576,8 @@
     reindex: reindex,
     subjectMountsOf: subjectMountsOf,
     bulkState: bulkState,
+    legacyPlaceRules: legacyPlaceRules,
+    flagLegacyPlaceRules: flagLegacyPlaceRules,
     toggleBulk: toggleBulk,
     syncTriggers: syncTriggers,
     t: t,
