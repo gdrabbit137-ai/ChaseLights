@@ -395,14 +395,19 @@ test('CL-UX-05 (3b): create a place in the tab — name, coords, auto elevation,
 
 test('CL-UX-05 (3c): the same place is a card on the index page and lists under 我的景點', async () => {
   await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
-  await goto('index.html', `document.querySelector('#spots-container .cl-cp-card')`);
+  await goto('index.html',
+    `document.querySelectorAll('#spots-container .card').length > 50 && document.querySelector('#spots-container .cl-cp-card')`);
   const probe = await evaljs(`(() => {
     const cards = [...document.querySelectorAll('#spots-container .cl-cp-card')];
     return {
       names: cards.map(c => (c.querySelector('.cl-cp-card-name, .spot-name') || {}).textContent || ''),
+      officials: document.querySelectorAll('#spots-container .card:not(.cl-cp-card)').length,
       views: [...document.querySelectorAll('.cl-cp-view-tab')].map(b => b.textContent.trim()),
     };
   })()`);
+  // the index catalog must have really loaded — otherwise "filtered.officials 0"
+  // below would pass on an empty shell
+  assert.ok(probe.officials > 50, 'the index page rendered its official cards');
   assert.ok(probe.names.some((n) => /礁溪陽台測試點/.test(n)), 'index page renders the card');
   assert.ok(probe.views.some((v) => /我的景點/.test(v)), 'the filter reads 我的景點');
   await evaljs(`(() => { document.querySelector('.cl-cp-view-tab[data-cp-view="private"]').click(); return true; })()`);

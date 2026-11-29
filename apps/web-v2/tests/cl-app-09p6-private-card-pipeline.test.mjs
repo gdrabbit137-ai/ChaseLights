@@ -82,7 +82,7 @@ test('CL-APP-09p6 (1b): custom-places.js — cards render via the bridge; patch-
   assert.match(cpSource, /cpActiveTier/);
   // stamps
   assert.match(htmlSource, /assets\/custom-places\.js\?v=clapp09q/);
-  assert.match(htmlSource, /assets\/custom-places\.css\?v=clapp09r/);
+  assert.match(htmlSource, /assets\/custom-places\.css\?v=clapp09s/);
 });
 
 // --------------------------------------------------- (2) headless behavior

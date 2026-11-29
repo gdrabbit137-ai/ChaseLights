@@ -309,9 +309,13 @@ body.cl-cp-lock{overflow:hidden}
 .cl-cp-list-empty .cl-cp-list-add{margin-top:var(--cl-sp-2)}
 @media (max-width:768px){.cl-cp-list-row{flex-wrap:wrap}.cl-cp-list-acts{width:100%;justify-content:flex-end}}
 
-/* CL-UX-05: 題材 checkboxes in the add/edit place modal */
+/* CL-UX-05: 題材 checkboxes in the add/edit place modal — the chip IS the
+   control (the native box is kept for semantics/keyboard, visually hidden so
+   the row reads as chips, not as a form dump). */
 .cl-cp-subj-grid{display:flex;flex-wrap:wrap;gap:8px}
-.cl-cp-subj{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;
-  border:1px solid var(--cl-border);background:var(--cl-bg-2);font-size:var(--cl-fs-13);color:var(--cl-text-1);cursor:pointer;min-height:36px}
-.cl-cp-subj input{accent-color:var(--cl-accent, #4ADE80);margin:0}
-.cl-cp-subj:has(input:checked){border-color:var(--cl-border-strong);font-weight:600}
+.cl-cp-subj{position:relative;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--cl-border);background:var(--cl-bg-2);font-size:var(--cl-fs-13);color:var(--cl-text-2);cursor:pointer;min-height:36px}
+.cl-cp-subj input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.cl-cp-subj:has(input:checked){border-color:var(--cl-green);color:var(--cl-text-1);font-weight:600;background:var(--cl-bg-1)}
+.cl-cp-subj:has(input:checked)::before{content:'✓';font-size:var(--cl-fs-12);color:var(--cl-green);line-height:1}
+.cl-cp-subj:has(input:focus-visible){outline:2px solid var(--cl-green);outline-offset:2px}

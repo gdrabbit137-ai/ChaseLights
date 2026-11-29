@@ -25,7 +25,7 @@ test("patch-2: cache-bust stamps bumped for every touched asset (per-file rule)"
   assert.match(html, /assets\/subject-sets\.js\?v=clapp09q/);
   assert.doesNotMatch(html, /assets\/custom-places\.js\?v=clapp08b/);
   assert.doesNotMatch(html, /assets\/subject-sets\.js\?v=clapp09c/);
-  assert.match(html, /assets\/custom-places\.css\?v=clapp09r/);
+  assert.match(html, /assets\/custom-places\.css\?v=clapp09s/);
   assert.doesNotMatch(html, /custom-places\.(css|js)\?v=clapp08b/);
   assert.match(remindersHtml, /assets\/subject-sets-library\.js\?v=clapp09q/);
   assert.match(subjectList, /追加2/);

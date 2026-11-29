@@ -29,7 +29,7 @@ test('CL-APP-06 (1a): index.html carries the asset tags with their own cache-bus
   // clapp08b on the merged tree; CL-APP-09-p3 (popup anatomy) -> clapp09e;
   // CL-APP-09 patch-4 (popup rides the official renderers) -> clapp09g
   // (per-file cache-bust rule, monotonic)
-  assert.match(htmlSource, /assets\/custom-places\.css\?v=clapp09r/);
+  assert.match(htmlSource, /assets\/custom-places\.css\?v=clapp09s/);
   assert.match(htmlSource, /assets\/custom-places\.js\?v=clapp09q/); // CL-APP-09 patch-5/6 stamp advance (CL-INT-212 re-anchor)
   assert.doesNotMatch(htmlSource, /custom-places\.(css|js)\?v=clapp08b/);
   assert.match(htmlSource, /assets\/vendor\/maplibre-gl\.css\?v=clapp06f/);
