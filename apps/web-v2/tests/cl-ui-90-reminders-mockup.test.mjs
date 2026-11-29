@@ -76,9 +76,11 @@ test('CL-UI-90 (4) visual layer only — API contract untouched', () => {
   // no new API surface: no fetch() outside the four known endpoints
   const urls = [...pageJs.matchAll(/['"](\/api\/[^'"]+)['"]/g)].map(m => m[1]);
   // CL-UX-01 Part B: one reviewed endpoint added (the member schedule defaults).
+  // CL-UX-05 Part 3: the 我的景點 tab/place pickers read the existing custom-places
+  // endpoint (the same one index.html's module already uses — no new surface).
   assert.deepEqual([...new Set(urls)].sort(),
     ['/api/v1/auth/google/start', '/api/v1/auth/line/start', '/api/v1/auth/me',
-     '/api/v1/notify/defaults', '/api/v1/notify/rules']);
+     '/api/v1/custom_places', '/api/v1/notify/defaults', '/api/v1/notify/rules']);
   assert.doesNotMatch(clientJs, /CL-UI-90/); // client byte-untouched by this ticket
 });
 
@@ -185,7 +187,7 @@ test('CL-UI-90 (7) token discipline — zero hardcoded colors in the page styles
     assert.ok(style.includes(`var(${tok})`), `page styles use ${tok}`);
   }
   // cache-bust bump is scoped to the reminders page
-  assert.match(remHtml, /assets\/reminders-page\.js\?v=clui134/);
+  assert.match(remHtml, /assets\/reminders-page\.js\?v=clui152/);
   assert.doesNotMatch(remHtml, /reminders-page\.js\?v=clui75/);
   assert.match(remHtml, /assets\/site-nav\.css\?v=clui117/);
   assert.match(remHtml, /assets\/app\.css\?v=clui152/);

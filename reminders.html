@@ -9,6 +9,8 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png">
   <link rel="stylesheet" href="./assets/site-nav.css?v=clui117">
   <link rel="stylesheet" href="./assets/app.css?v=clui152">
+  <!-- CL-UX-05: 我的景點 reuses the index page's own custom-places stylesheet. -->
+  <link rel="stylesheet" href="./assets/custom-places.css?v=clapp09s">
   <style>
     /* CL-UI-90: reminders page — mockup-first rebuild (Stage 3a).
        Spec source (逐字實作): origin/task/DESIGN-3 head 3d455f121
@@ -171,8 +173,9 @@
       .rem-results button{min-height:44px}
     }
     /* ── CL-APP-09 追加3：我的分頁（我的提醒／我的題材）＋我的題材管理區 ── */
-    .rem-tabs{display:flex;gap:var(--cl-sp-2);margin-top:var(--cl-sp-3)}
-    .rem-tab{height:var(--cl-control-h);min-height:44px;padding:0 var(--cl-sp-4);border:1px solid var(--cl-border);
+    /* CL-UX-05: three tabs — wrap instead of overflowing at 390px. */
+    .rem-tabs{display:flex;gap:var(--cl-sp-2);margin-top:var(--cl-sp-3);flex-wrap:wrap}
+    .rem-tab{height:var(--cl-control-h);min-height:44px;padding:0 var(--cl-sp-4);white-space:nowrap;border:1px solid var(--cl-border);
       border-radius:999px;background:transparent;color:var(--cl-text-3);font-weight:500;cursor:pointer}
     .rem-tab.on{border:1.5px solid var(--cl-border-strong);color:var(--cl-text-1);font-weight:600;background:var(--cl-bg-1)}
     .rem-count-row{max-width:760px;margin:var(--cl-sp-3) auto 0;padding:0 var(--cl-sp-4);color:var(--cl-text-3);font-size:var(--cl-fs-13)}
@@ -386,14 +389,17 @@
     <div class="rem-title-row">
       <h1>👤 <span id="page-title"></span></h1>
     </div>
-    <!-- CL-APP-09 追加3: the 提醒 page is now the 我的 page — two sections:
-         我的提醒 (the original reminder list, untouched) + 我的題材 (new
-         management area rendered by subject-sets-library.js). -->
+    <!-- CL-UX-05: three sections on the 我的 page — 我的提醒 (the original
+         reminder list, untouched) + 我的題材 (rendered by subject-sets-library.js)
+         + 我的景點 (custom-places.js mounted into #cp-list-root — ONE module,
+         the same one the index page uses; nothing is forked). -->
     <div class="rem-tabs" role="tablist" data-i18n-aria="my_tabs_aria">
       <button type="button" class="rem-tab" id="tab-reminders" data-my-tab="reminders" role="tab"
               aria-selected="true" data-i18n="my_rem_tab">我的提醒</button>
       <button type="button" class="rem-tab" id="tab-subjects" data-my-tab="subjects" role="tab"
               aria-selected="false" data-i18n="my_subj_tab">我的題材</button>
+      <button type="button" class="rem-tab" id="tab-places" data-my-tab="places" role="tab"
+              aria-selected="false" data-i18n="my_places_tab">我的景點</button>
     </div>
   </header>
 
@@ -584,6 +590,12 @@
     <div class="rem-wrap sslib-wrap" id="ss-lib-root"></div>
   </div>
 
+  <!-- CL-UX-05: 我的景點 section — the SAME custom-places module the index page
+       runs; this host receives it via ChaseLightsCustomPlaces.mountList(). -->
+  <div id="sec-places" hidden>
+    <div class="rem-wrap" id="cp-list-root"></div>
+  </div>
+
   <!-- CL-I18N-12A: resolve the language BEFORE the shell scripts boot.
        site-nav.js / member-auth.js read #lang-select at start-up, so a select
        still showing the zh-TW markup default painted Chinese nav and login
@@ -605,8 +617,10 @@
   <script src="./assets/site-nav.js"></script>
   <script src="./assets/member-auth.js?v=clui117"></script>
   <script src="./assets/reminders-client.js?v=clui128"></script>
-  <script src="./assets/reminders-page.js?v=clui134"></script>
-  <script src="./assets/subject-sets-library.js?v=clapp09e"></script>
+  <script src="./assets/reminders-page.js?v=clui152"></script>
+  <!-- CL-UX-05: the index page's custom-places module (single behaviour source). -->
+  <script src="./assets/custom-places.js?v=clapp09q"></script>
+  <script src="./assets/subject-sets-library.js?v=clapp09q"></script>
   <!-- CL-UI-101: site-wide footer — sources & licenses link + safety disclaimer. -->
   <footer class="site-footer">
     <a class="site-footer-link" href="./sources.html" data-sf-i18n="sf_sources">資料來源與授權</a>

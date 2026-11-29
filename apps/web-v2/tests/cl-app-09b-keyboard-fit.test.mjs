@@ -75,7 +75,7 @@ test('CL-APP-09b (1d): create/reset/sync/delete force an immediate panel list re
 
 test('CL-APP-09b (1e): cache-bust stamp - css keeps clapp09c, js re-stamped clapp09e (anchor-window patch), list-loader unchanged', () => {
   assert.match(htmlSrc, /assets\/subject-sets\.css\?v=clapp09c/);
-  assert.match(htmlSrc, /<script src="\.\/assets\/subject-sets\.js\?v=clapp09e"><\/script>/);
+  assert.match(htmlSrc, /<script src="\.\/assets\/subject-sets\.js\?v=clapp09q"><\/script>/);
   assert.doesNotMatch(htmlSrc, /assets\/subject-sets\.(js|css)\?v=clapp09b/);
 });
 
@@ -470,7 +470,7 @@ test('CL-APP-09b (2): 390 keyboard band — full create flow (點＋→名稱→
   })()`);
   assert.deepEqual(after.posted, [{name: '晨光反高潮位測試', months: [3, 4],
     cc: {cloud_low_max: 15, precip_max_mmh: 0, visibility_min_km: 8}}], 'POST payload must carry name + months + mapped thresholds');
-  assert.match(after.toast, /✓ 自訂題材已建立/);
+  assert.match(after.toast, /✓ 我的題材已建立/);
   assert.equal(after.closed, true, 'editor must close after success');
   assert.equal(after.rows, 1, 'the list must show the new set IMMEDIATELY (0→1), not after a panel reopen');
   assert.match(after.firstRow, /晨光反高潮位測試/);

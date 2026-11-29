@@ -431,7 +431,7 @@ test('CL-UI-45 (7): every touched asset is re-stamped on every page that serves 
     if (/app\.css\?v=/.test(src)) assert.match(src, /app\.css\?v=clui152/, `${page}: app.css stamp`);
   }
   assert.match(indexSource, /app\.js\?v=clui152/);
-  assert.match(indexSource, /custom-places\.js\?v=clapp09n/);
+  assert.match(indexSource, /custom-places\.js\?v=clapp09q/);
 });
 
 // --------------------------------------------------------------- browser race

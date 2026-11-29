@@ -32,15 +32,22 @@
 
   var T = {
     'zh-TW': {
-      priv_badge: '私人', v_all: '不限來源', v_official: '官方', v_private: '私人',
+      priv_badge: '我的', v_all: '全部景點', v_official: '官方景點', v_private: '我的景點',
       wx_no_subject: '尚未設定題材', wx_no_subject_note: '這個點還沒掛題材，所以不給拍攝判定。以下是當地天氣。',
       wx_vis: '能見度', wx_temp: '氣溫', wx_wx: '天氣',
       wmo_clear: '晴', wmo_mostly_clear: '晴時多雲', wmo_partly: '多雲', wmo_overcast: '陰',
       wmo_fog: '霧', wmo_drizzle: '毛毛雨', wmo_rain: '雨', wmo_snow: '雪', wmo_showers: '陣雨',
       wmo_snow_showers: '陣雪', wmo_thunder: '雷雨',
-      add_btn: '新增私人景點', quota_lbl: '私人點', quota_owner: '無限',
-      count_fmt: '共 {n} 個官方景點＋你的 {m} 個私人點',
-      count_fmt_zero: '共 {n} 個官方景點（尚未建立私人點）',
+      add_btn: '新增景點', quota_lbl: '我的景點', quota_owner: '無限',
+      list_empty_t: '尚未建立我的景點',
+      list_empty_d: '新增景點後會出現在首頁的「我的景點」，也會出現在提醒與題材的景點選單。',
+      list_add: '新增景點', list_count: '{n} 個我的景點',
+      list_login: '登入後即可管理我的景點',
+      subj_pick_label: '題材（可多選）',
+      subj_pick_hint: '勾選的題材會用這個景點的氣象資料判定；不勾選＝只用一般基準。',
+      subj_other_note: '另有 {n} 組題材由「掛題材·條件」管理。',
+      count_fmt: '共 {n} 個官方景點＋我的 {m} 個景點',
+      count_fmt_zero: '共 {n} 個官方景點（尚未建立我的景點）',
       tier_rec: '✓ 推薦', tier_shoot: '○ 可拍', tier_no: '✗ 不宜', tier_pending: '⏳ 排隊中',
       trial_expired: '試用期滿', trial_note: '評估已停止（資料保留）', trial_cta: '升級 Premium 恢復使用',
       deferred_note: '已建立·氣象資料明日更新',
@@ -48,15 +55,15 @@
       m_refetch: '🔄 獨立重新抓取',
       share_one: '與 {n} 共用資料', share_many: '與 {n} 等 {c} 處共用資料',
       refetch_done: '已脫離共組，獨立重新抓取排隊中（計 1 點配額）。',
-      add_title: '新增私人景點', add_edit_title: '編輯私人景點', add_sub: '名稱 → 地圖釘點 → 自動海拔／時區',
+      add_title: '新增景點', add_edit_title: '編輯景點', add_sub: '名稱 → 地圖釘點 → 自動海拔／時區',
       qd_name: '名稱', qd_name_ph: '例如：礁溪自家陽台展望', qd_pin: '地圖釘點（點圖落釘，或直接鍵入經緯度）',
       qd_pin_hint: '全球任意經緯度皆可（海洋／極區亦可）；拖曳地圖釘或點圖落釘，與 lat/lng 雙向同步',
       pin_map_loading: '底圖載入中…（載入失敗會退回格線模式）',
       ro_elev: '海拔（DEM 自動）', ro_tz: '時區自動', ro_pending: '落釘後自動帶入',
       ro_elev_outlier: '海拔異常（超出 −450～8,849 m）——請確認座標',
-      create: '建立私人點', update: '更新私人點',
+      create: '建立景點', update: '更新景點',
       reason_name: '請先輸入景點名稱', reason_pin: '請先落釘或輸入經緯度',
-      done1: '✓ 私人點已建立', done1_edit: '✓ 已更新', done_deferred: '已建立·氣象資料明日更新（每日抓取額度誠實排隊）',
+      done1: '✓ 景點已建立', done1_edit: '✓ 已更新', done_deferred: '已建立·氣象資料明日更新（每日抓取額度誠實排隊）',
       cc_title: '掛題材·自訂條件', cc_sub: '自訂條件',
       p_low: '低雲門檻（%）', p_mid: '中雲門檻（%）', p_high: '高雲門檻（%）', p_precip: '降水上限（mm/h）',
       p_vis: '能見度下限（km）', p_wind: '風速上限（m/s）', p_window: '時間窗', p_lead: '提前量（分鐘）',
@@ -79,9 +86,9 @@
       th_create: '新增題材', th_save: '儲存題材', th_done1: '✓ 題材已儲存', th_deleted: '✓ 題材已刪除',
       th_row_shoot: '○ 可拍',
       qv_month_note: '非適用月份',
-      del_title: '刪除此私人點？', del_warn: '資料保留 30 天：30 日內在同一座標重新新增會直接復活（不重抓）。',
-      del_confirm: '🗑 刪除私人點', del_cancel: '取消',
-      nl1: '登入後才能使用私人點', nl2: '新增／編輯私人景點是會員功能；私人點只出現在你的帳號。',
+      del_title: '刪除這個景點？', del_warn: '資料保留 30 天：30 日內在同一座標重新新增會直接復活（不重抓）。',
+      del_confirm: '🗑 刪除景點', del_cancel: '取消',
+      nl1: '登入後才能使用我的景點', nl2: '新增／編輯我的景點是會員功能；我的景點只出現在你的帳號。',
       login_cta: '登入以繼續', close: '關閉',
       sem_cloud: '雲量', sem_fog: '霧', sem_rain: '雨',
       ai_hint: '用一句話描述你要的拍攝條件（AI 只翻譯成條件，不判斷好壞）', ai_ph: '例如：清晨六點前要有雲海，不要下雨，風要小，能見度要好', ai_btn: '解析', ai_working: '解析中…', ai_done: '✓ AI 建議（信賴度 {c}%）——請確認後再送出', ai_conflict: '⚠ AI 未套用任何值：{m}', ai_fail: '解析失敗，請手動設定。',
@@ -94,15 +101,22 @@
       lat_lng: 'lat/lng', elev_m: 'm',
     },
     'en': {
-      priv_badge: 'Private', v_all: 'All sources', v_official: 'Official', v_private: 'Private',
+      priv_badge: 'Mine', v_all: 'All places', v_official: 'Official places', v_private: 'My Places',
       wx_no_subject: 'No subject set', wx_no_subject_note: 'No subject is attached to this place, so there is no shooting verdict. Local weather below.',
       wx_vis: 'Visibility', wx_temp: 'Temp', wx_wx: 'Weather',
       wmo_clear: 'Clear', wmo_mostly_clear: 'Mostly clear', wmo_partly: 'Partly cloudy', wmo_overcast: 'Overcast',
       wmo_fog: 'Fog', wmo_drizzle: 'Drizzle', wmo_rain: 'Rain', wmo_snow: 'Snow', wmo_showers: 'Showers',
       wmo_snow_showers: 'Snow showers', wmo_thunder: 'Thunderstorm',
-      add_btn: 'Add custom place', quota_lbl: 'Custom places', quota_owner: 'Unlimited',
-      count_fmt: '{n} official places + your {m} custom places',
-      count_fmt_zero: '{n} official places (no custom places yet)',
+      add_btn: 'Add place', quota_lbl: 'My Places', quota_owner: 'Unlimited',
+      list_empty_t: 'No My Places yet',
+      list_empty_d: 'Add a place and it shows up in My Places on the home page and in every place picker.',
+      list_add: 'Add place', list_count: '{n} My Places',
+      list_login: 'Sign in to manage My Places',
+      subj_pick_label: 'Subjects (multi-select)',
+      subj_pick_hint: 'Ticked subjects are judged from this place’s weather; nothing ticked = general baseline only.',
+      subj_other_note: '{n} more subject groups are managed in “Subject & conditions”.',
+      count_fmt: '{n} official places + my {m} places',
+      count_fmt_zero: '{n} official places (no My Places yet)',
       tier_rec: '✓ Recommended', tier_shoot: '○ Shootable', tier_no: '✗ Not recommended', tier_pending: '⏳ Queued',
       trial_expired: 'Trial ended', trial_note: 'Evaluation stopped (data kept)', trial_cta: 'Upgrade to Premium to resume',
       deferred_note: 'Created · weather data updates tomorrow',
@@ -110,7 +124,7 @@
       m_refetch: '🔄 Refetch independently',
       share_one: 'Shares data with {n}', share_many: 'Shares data with {n} +{c} more',
       refetch_done: 'Detached from the shared group — solo refetch queued (counts as 1 quota point).',
-      add_title: 'Add a custom place', add_edit_title: 'Edit custom place', add_sub: 'Name → pin on map → auto elevation/timezone',
+      add_title: 'Add place', add_edit_title: 'Edit place', add_sub: 'Name → pin on map → auto elevation/timezone',
       qd_name: 'Name', qd_name_ph: 'e.g. My rooftop terrace, Jiaoxi', qd_pin: 'Pin on map (click to drop, or type lat/lng)',
       qd_pin_hint: 'Any lat/lng worldwide (oceans/poles included); drag the pin or click the map — two-way sync with lat/lng',
       pin_map_loading: 'Loading basemap… (falls back to the grid mode if it fails)',
@@ -140,9 +154,9 @@
       th_create: 'Add group', th_save: 'Save group', th_done1: '✓ Group saved', th_deleted: '✓ Group deleted',
       th_row_shoot: '○ Shootable',
       qv_month_note: 'Not an applicable month',
-      del_title: 'Delete this custom place?', del_warn: 'Data is kept 30 days: re-adding the same coordinates within 30 days revives it (no new fetch).',
+      del_title: 'Delete this place?', del_warn: 'Data is kept 30 days: re-adding the same coordinates within 30 days revives it (no new fetch).',
       del_confirm: '🗑 Delete place', del_cancel: 'Cancel',
-      nl1: 'Log in to use custom places', nl2: 'Adding / editing is member-only; places appear only on your account.',
+      nl1: 'Log in to use My Places', nl2: 'Adding / editing places is member-only; they appear only on your account.',
       login_cta: 'Log in to continue', close: 'Close',
       sem_cloud: 'Cloud', sem_fog: 'Fog', sem_rain: 'Rain',
       ai_hint: 'Describe the shot you want in one sentence (the AI only translates it into conditions — it never judges)', ai_ph: 'e.g. cloud sea before 06:00, no rain, light wind, good visibility', ai_btn: 'Parse', ai_working: 'Parsing…', ai_done: '✓ AI suggestion (confidence {c}%) — review, then submit', ai_conflict: '⚠ The AI applied nothing: {m}', ai_fail: 'Parsing failed — please set the conditions manually.',
@@ -155,15 +169,22 @@
       lat_lng: 'lat/lng', elev_m: 'm',
     },
     'ja': {
-      priv_badge: '自作', v_all: 'すべて', v_official: '公式', v_private: '自作',
+      priv_badge: 'マイ', v_all: 'すべてのスポット', v_official: '公式スポット', v_private: 'マイスポット',
       wx_no_subject: '題材が未設定', wx_no_subject_note: 'このスポットには題材がないため、撮影判定は行いません。以下は現地の天気です。',
       wx_vis: '視程', wx_temp: '気温', wx_wx: '天気',
       wmo_clear: '晴れ', wmo_mostly_clear: '晴れ時々曇り', wmo_partly: '曇り', wmo_overcast: '本曇り',
       wmo_fog: '霧', wmo_drizzle: '霧雨', wmo_rain: '雨', wmo_snow: '雪', wmo_showers: 'にわか雨',
       wmo_snow_showers: 'にわか雪', wmo_thunder: '雷雨',
-      add_btn: '自作スポットを追加', quota_lbl: '自作スポット', quota_owner: '無制限',
-      count_fmt: '公式 {n} スポット＋あなたの自作 {m} スポット',
-      count_fmt_zero: '公式 {n} スポット（自作スポットはまだありません）',
+      add_btn: 'スポットを追加', quota_lbl: 'マイスポット', quota_owner: '無制限',
+      list_empty_t: 'マイスポットはまだありません',
+      list_empty_d: 'スポットを追加すると、ホームの「マイスポット」と各スポット選択に表示されます。',
+      list_add: 'スポットを追加', list_count: 'マイ {n} スポット',
+      list_login: 'ログインするとマイスポットを管理できます',
+      subj_pick_label: '題材（複数選択可）',
+      subj_pick_hint: 'チェックした題材はこのスポットの気象データで判定します。未選択＝一般基準のみ。',
+      subj_other_note: '別に {n} 件の題材グループを「題材・条件」で管理しています。',
+      count_fmt: '公式 {n} スポット＋マイ {m} スポット',
+      count_fmt_zero: '公式 {n} スポット（マイスポットはまだありません）',
       tier_rec: '✓ 推薦', tier_shoot: '○ 撮影可', tier_no: '✗ 非推奨', tier_pending: '⏳ 待機中',
       trial_expired: 'トライアル期限切れ', trial_note: '評価停止中（データは保持）', trial_cta: 'Premiumへアップグレードで再開',
       deferred_note: '作成済み・気象データは明日更新',
@@ -171,7 +192,7 @@
       m_refetch: '🔄 個別に再取得',
       share_one: '{n} とデータ共有', share_many: '{n} ほか{c}件とデータ共有',
       refetch_done: '共有グループを解除し、単独再取得を待ち列に入れました（1ポイント消費）。',
-      add_title: '自作スポットを追加', add_edit_title: '自作スポットを編集', add_sub: '名称 → ピン配置 → 標高／タイムゾーン自動',
+      add_title: 'スポットを追加', add_edit_title: 'スポットを編集', add_sub: '名称 → ピン配置 → 標高／タイムゾーン自動',
       qd_name: '名称', qd_name_ph: '例：自宅ベランダの展望（礁渓）', qd_pin: '地図でピン配置（クリック、または緯度経度を直接入力）',
       qd_pin_hint: '全球任意の緯度経度（海洋・極域も可）；ピンをドラッグまたは地図クリック、緯度経度と双方向同期',
       pin_map_loading: 'ベースマップ読み込み中…（失敗時はグリッドに切替）',
@@ -201,9 +222,9 @@
       th_create: '題材を追加', th_save: '保存', th_done1: '✓ 保存しました', th_deleted: '✓ 削除しました',
       th_row_shoot: '○ 撮影可',
       qv_month_note: '適用月外',
-      del_title: 'この自作スポットを削除？', del_warn: 'データは 30 日保持：30 日以内に同じ座標を再追加すると復活します（再取得なし）。',
+      del_title: 'このスポットを削除？', del_warn: 'データは 30 日保持：30 日以内に同じ座標を再追加すると復活します（再取得なし）。',
       del_confirm: '🗑 削除する', del_cancel: 'キャンセル',
-      nl1: '自作スポットにはログインが必要', nl2: '追加／編集は会員機能；自作スポットは自分のアカウントにのみ表示されます。',
+      nl1: 'マイスポットにはログインが必要', nl2: '追加／編集は会員機能；マイスポットは自分のアカウントにのみ表示されます。',
       login_cta: 'ログインして続行', close: '閉じる',
       sem_cloud: '雲量', sem_fog: '霧', sem_rain: '雨',
       ai_hint: '撮りたい条件を一文で説明（AIは条件への翻訳のみ・良し悪しは判断しない）', ai_ph: '例：6時までに雲海。雨は嫌。風は弱め。視程は良い', ai_btn: '解析', ai_working: '解析中…', ai_done: '✓ AI提案（信頼度 {c}%）— 確認してから送信してください', ai_conflict: '⚠ AIは未適用：{m}', ai_fail: '解析に失敗しました。手動で設定してください。',
@@ -218,7 +239,7 @@
   };
 
   var state = { member: null, data: null, view: 'all', loading: false, overlay: null, pin: null, editing: null, menuPlace: null, menuTrigger: null,
-    pinMapToken: 0, miniMap: null, miniMapReady: false, miniMapMarker: null, pinSource: null };
+    listHost: null, pinMapToken: 0, miniMap: null, miniMapReady: false, miniMapMarker: null, pinSource: null };
   var els = {};
 
   function t() { return T[currentLang()] || T['zh-TW']; }
@@ -550,22 +571,27 @@
     var lang = currentLang();
     if (els.addBtn) els.addBtn.querySelector('.cl-cp-add-label').textContent = t().add_btn;
     try { document.body.setAttribute('data-cp-view', state.view); } catch (e) { /* no body yet */ }
-    // quota chip
-    if (state.data) {
-      els.quota.hidden = false;
-      var q = state.data.quota || {};
-      var capTxt = (q.cap === null || q.cap === undefined) ? t().quota_owner : (q.used + '/' + q.cap);
-      var tierTxt = state.data.level === 'owner' ? 'Owner' : state.data.level === 'paid' ? 'Premium'
-        : (state.data.level === 'free-expired' ? t().trial_expired : 'Free');
-      els.quota.innerHTML = '📍 <span>' + esc(t().quota_lbl) + '</span> <b>' + esc(capTxt) + '</b> · <span>' + esc(tierTxt) + '</span>';
-      if (state.data.degraded && state.data.degradedMessage) toast(state.data.degradedMessage);
-    } else { els.quota.hidden = true; }
+    // quota chip (only on hosts that carry the discovery row — the 我的 page
+    // mounts this module's LIST only, and must never be assumed to have it)
+    if (els.quota) {
+      if (state.data) {
+        els.quota.hidden = false;
+        var q = state.data.quota || {};
+        var capTxt = (q.cap === null || q.cap === undefined) ? t().quota_owner : (q.used + '/' + q.cap);
+        var tierTxt = state.data.level === 'owner' ? 'Owner' : state.data.level === 'paid' ? 'Premium'
+          : (state.data.level === 'free-expired' ? t().trial_expired : 'Free');
+        els.quota.innerHTML = '📍 <span>' + esc(t().quota_lbl) + '</span> <b>' + esc(capTxt) + '</b> · <span>' + esc(tierTxt) + '</span>';
+        if (state.data.degraded && state.data.degradedMessage) toast(state.data.degradedMessage);
+      } else { els.quota.hidden = true; }
+    }
     // count line — identity: 全部 = 官方 + 私人 (never mis-added)
     var n = officialCardCount(), m = places.length;
-    if (state.member) {
-      els.count.hidden = false;
-      els.count.innerHTML = m ? esc(t().count_fmt.replace('{n}', n).replace('{m}', m)) : esc(t().count_fmt_zero.replace('{n}', n));
-    } else { els.count.hidden = true; }
+    if (els.count) {
+      if (state.member) {
+        els.count.hidden = false;
+        els.count.innerHTML = m ? esc(t().count_fmt.replace('{n}', n).replace('{m}', m)) : esc(t().count_fmt_zero.replace('{n}', n));
+      } else { els.count.hidden = true; }
+    }
     // view tabs
     if (els.viewBar) {
       var counts = { all: n + m, official: n, private: m };
@@ -584,6 +610,8 @@
       }
     }
     renderPrivateCards(places);
+    // CL-UX-05: the 我的景點 tab list re-renders on every data/view/lang pass.
+    renderList();
     // CL-UI-122: a private view whose active tier holds no private point must
     // not render an empty list — fall back to the 全部 tier.
     cpEnsurePrivateTier();
@@ -592,6 +620,73 @@
     // cards re-derive from THIS state.data in one pass (same data version).
     try { document.dispatchEvent(new CustomEvent('chaselights:cp-data')); } catch (e) { console.warn('P6DISPATCH-ERR', e && e.message, e && e.stack); }
   }
+  // ── CL-UX-05: 我的景點 tab list ───────────────────────────────────────────
+  // The SAME module that owns create/edit/delete on the index page renders the
+  // list on 我的 (reminders.html). ONE behaviour source: mountList() only hands
+  // this module a host element — the modals, API calls, quota rules and empty
+  // state below are the index page's own code, never a second implementation.
+  function listRowHtml(p) {
+    var groups = Array.isArray(p.themeGroups) ? p.themeGroups : [];
+    var subj = groups.map(function (g) { return g.name; }).filter(Boolean).join(' · ');
+    var meta = esc(String(p.lat)) + ', ' + esc(String(p.lng)) + (p.elevation != null ? ' · ' + esc(String(p.elevation)) + ' m' : '');
+    if (subj) meta += ' · ' + esc(subj);
+    var expired = p.status === 'trial_expired';
+    return '<li class="cl-cp-list-row" data-cp-id="' + esc(p.id) + '">' +
+      '<div class="cl-cp-list-main">' +
+      '<span class="cl-cp-list-name">' + esc(p.name) + (expired ? ' <span class="cl-cp-list-badge">' + esc(t().trial_expired) + '</span>' : '') + '</span>' +
+      '<span class="cl-cp-list-meta">' + meta + '</span>' +
+      (p.fetchDeferred ? '<span class="cl-cp-list-note">' + esc(t().deferred_note) + '</span>' : '') +
+      '</div>' +
+      '<div class="cl-cp-list-acts">' +
+      '<button type="button" class="cl-cp-list-btn" data-cp-list-edit>' + esc(t().m_edit) + '</button>' +
+      '<button type="button" class="cl-cp-list-btn" data-cp-list-cc>' + esc(t().m_cc) + '</button>' +
+      '<button type="button" class="cl-cp-list-btn danger" data-cp-list-del>' + esc(t().m_del) + '</button>' +
+      '</div></li>';
+  }
+  function renderList() {
+    var host = state.listHost;
+    if (!host) return;
+    if (!state.member) {
+      host.innerHTML = '<p class="cl-cp-list-note">' + esc(t().list_login) + '</p>';
+      return;
+    }
+    var places = privatePlaces();
+    var addBtn = '<button type="button" class="cl-cp-list-add" data-cp-list-add><b>＋</b> ' + esc(t().list_add) + '</button>';
+    if (!places.length) {
+      host.innerHTML = '<div class="cl-cp-list-empty">' +
+        '<p class="t">' + esc(t().list_empty_t) + '</p>' +
+        '<p class="d">' + esc(t().list_empty_d) + '</p>' + addBtn + '</div>';
+      return;
+    }
+    host.innerHTML = '<div class="cl-cp-list-head"><span class="cl-cp-list-count">' +
+      esc(t().list_count.replace('{n}', String(places.length))) + '</span>' + addBtn + '</div>' +
+      '<ul class="cl-cp-list">' + places.map(listRowHtml).join('') + '</ul>';
+  }
+  function mountList(host) {
+    if (!host) return;
+    state.listHost = host;
+    ensureHosts();
+    if (!host._clcpListWired) {
+      host._clcpListWired = true;
+      host.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-cp-list-add],[data-cp-list-edit],[data-cp-list-cc],[data-cp-list-del]') : null;
+        if (!b) return;
+        if (b.hasAttribute('data-cp-list-add')) { startAdd(); return; }
+        var row = b.closest('[data-cp-id]');
+        var id = row && row.getAttribute('data-cp-id');
+        var place = privatePlaces().filter(function (x) { return x.id === id; })[0];
+        if (!place) return;
+        if (b.hasAttribute('data-cp-list-edit')) addModal(place);
+        else if (b.hasAttribute('data-cp-list-cc')) ccModal(place);
+        else delModal(place);
+      });
+    }
+    renderList();
+    // data may already have been fetched on another host — only the first
+    // mount pays for a request (refresh() re-renders the list when it lands)
+    if (state.member && !state.data) refresh();
+  }
+
   function restoreSavedView() {
     try {
       var saved = localStorage.getItem(VIEW_KEY);
@@ -1854,6 +1949,7 @@
       '<span class="cl-cp-geo-note">' + esc(t().geo_note) + '</span></div>' +
       '<div class="cl-cp-geo-status" id="cl-cp-geo-status" role="status" aria-live="polite"></div>' +
       '<div class="cl-cp-ro" id="cl-cp-ro"></div></div>' +
+      subjectPickerHtml(place) +
       '<button type="button" class="cl-cp-submit" id="cl-cp-submit">' + esc(isEdit ? t().update : t().create) + '</button>');
     wireClose();
     // patch-2: the name field is the FIRST field and auto-focuses (owner bug:
@@ -2131,6 +2227,73 @@
         } else { elevEl.textContent = '—'; tzEl.textContent = '—'; }
       }).catch(function () { /* honest dashes stay */ });
   }
+  // ── CL-UX-05: 題材 checkboxes in the add/edit modal ─────────────────────
+  // The place's subjects are its 題材 groups (custom_place_themes). The modal
+  // offers the STARTER subjects (the same CC_GENRE_STARTERS the condition
+  // editor copies from) so a place is usable in one step without opening the
+  // full five-parameter form; the deeper editor still owns anything custom.
+  var CP_QUICK_SUBJECTS = ['sunrise', 'sunset', 'cloud_sea', 'night_sky', 'milky_way', 'city_night', 'fog_mist', 'sky_glow'];
+  function starterCc(key) {
+    var s = CC_GENRE_STARTERS[key];
+    if (!s) return null;
+    var cc = {};
+    if (s.cloud === 'more') cc.cloud_low_min = CC_SEMANTIC.cloud.values.more;
+    else if (s.cloud !== 'any') cc.cloud_low_max = CC_SEMANTIC.cloud.values[s.cloud];
+    if (s.fog !== 'any') cc.visibility_min_km = CC_SEMANTIC.fog.values[s.fog];
+    if (s.rain !== 'any') cc.precip_max_mmh = CC_SEMANTIC.rain.values[s.rain];
+    if (s.window) { cc.window_start = s.window[0]; cc.window_end = s.window[1]; }
+    if (Array.isArray(s.months)) cc.months = s.months.slice();
+    return cc;
+  }
+  function groupStarterKey(g) { return g ? cpStarterKeyFor(g.conditions) : null; }
+  function subjectPickerHtml(place) {
+    var names = genreShortNames();
+    var have = {};
+    ((place && place.themeGroups) || []).forEach(function (g) { var k = groupStarterKey(g); if (k) have[k] = true; });
+    var boxes = CP_QUICK_SUBJECTS.map(function (k) {
+      return '<label class="cl-cp-subj"><input type="checkbox" value="' + k + '"' + (have[k] ? ' checked' : '') + '>' +
+        '<span>' + esc(names[k] || k) + '</span></label>';
+    }).join('');
+    var extra = 0;
+    ((place && place.themeGroups) || []).forEach(function (g) { if (!groupStarterKey(g)) extra += 1; });
+    return '<div class="cl-cp-fld"><label>' + esc(t().subj_pick_label) + '</label>' +
+      '<div class="cl-cp-subj-grid" id="cl-cp-subj">' + boxes + '</div>' +
+      '<div class="hint">' + esc(t().subj_pick_hint) + '</div>' +
+      (extra ? '<div class="hint">' + esc(t().subj_other_note.replace('{n}', String(extra))) + '</div>' : '') +
+      '</div>';
+  }
+  function checkedStarters() {
+    var wrap = els.overlay.querySelector('#cl-cp-subj');
+    if (!wrap) return [];
+    return [].slice.call(wrap.querySelectorAll('input[type="checkbox"]:checked')).map(function (b) { return b.value; });
+  }
+  // Diff the ticked starters against the place's existing groups: a newly
+  // ticked subject creates its group, an unticked one removes THAT group (the
+  // checkbox is the honest control — no orphaned hidden groups). Groups the
+  // user built in the full editor are never touched.
+  function syncStarterGroups(placeId, want, groups) {
+    var names = genreShortNames();
+    var existing = {};
+    (groups || []).forEach(function (g) { var k = groupStarterKey(g); if (k && !existing[k]) existing[k] = g; });
+    var jobs = [];
+    want.forEach(function (k) {
+      if (existing[k]) return;
+      var cc = starterCc(k);
+      if (!cc) return;
+      var label = names[k] || k;
+      jobs.push(api(API + '/' + encodeURIComponent(placeId) + '/themes', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: label, nameI18n: { 'zh-TW': label, en: label, ja: label }, conditions: cc })
+      }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }));
+    });
+    Object.keys(existing).forEach(function (k) {
+      if (want.indexOf(k) >= 0) return;
+      jobs.push(api(API + '/' + encodeURIComponent(placeId) + '/themes/' + encodeURIComponent(existing[k].id), { method: 'DELETE' })
+        .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }));
+    });
+    return Promise.all(jobs);
+  }
+
   function submitAdd() {
     var name = els.overlay.querySelector('#cl-cp-name').value.trim();
     var lat = parseFloat(els.overlay.querySelector('#cl-cp-lat').value), lng = parseFloat(els.overlay.querySelector('#cl-cp-lng').value);
@@ -2139,13 +2302,20 @@
     if (state.pinInfo && state.pinInfo.elevation != null && !state.pinInfo.elevationOutlier) payload.elevation = state.pinInfo.elevation;
     if (state.pinInfo && state.pinInfo.timezone) payload.timezone = state.pinInfo.timezone;
     var url = state.editing ? API + '/' + state.editing.id : API;
+    // CL-UX-05: the ticks apply to the place's 題材 groups — captured before
+    // the POST (the overlay is replaced by the done screen on success).
+    var want = checkedStarters();
+    var hadGroups = (state.editing && state.editing.themeGroups) || [];
     api(url, { method: state.editing ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (res) { return res.json().then(function (body) { return { status: res.status, body: body }; }); })
       .then(function (r) {
         if (r.status === 403 || r.status === 429) { toast(r.body && r.body.message || r.body && r.body.error || '403'); return; }
         if (r.status !== 200) { toast((r.body && r.body.error) || ('HTTP ' + r.status)); return; }
         var b = r.body || {};
-        if (b.reminder) toast(b.reminder);
+        var pid = b.id || (state.editing && state.editing.id) || (b.place && b.place.id) || null;
+        var syncP = pid ? syncStarterGroups(pid, want, hadGroups) : Promise.resolve();
+        return syncP.then(function () {
+          if (b.reminder) toast(b.reminder);
         var done =
           '<div class="cl-cp-m-head"><div><div class="name">' + esc(name) + '</div></div>' +
           '<button type="button" class="close" data-cp-close aria-label="' + esc(t().close) + '">✕</button></div>' +
@@ -2157,6 +2327,7 @@
         wireClose();
         var dn = els.overlay.querySelector('#cl-cp-done-btn'); if (dn) dn.addEventListener('click', closeOverlay);
         refresh();
+        });
       });
   }
 
@@ -2694,6 +2865,9 @@
 
   window.ChaseLightsCustomPlaces = {
     refresh: refresh,
+    // CL-UX-05: the 我的 page (reminders.html) mounts the SAME module here.
+    mountList: mountList,
+    startAdd: startAdd,
     // patch-6: the {spot, metric, cpOpts} rows app.js's filterAndRender
     // merges into rowsAll — one filter pipeline (tier tabs/chip counts/
     // filters) for official AND private places.
@@ -2702,7 +2876,7 @@
       // patch-4: the GL map/marker are DOM objects — copy only data fields
       var s = {};
       for (var k in state) {
-        if (k === 'miniMap' || k === 'miniMapMarker' || k === 'overlay') continue;
+        if (k === 'miniMap' || k === 'miniMapMarker' || k === 'overlay' || k === 'listHost') continue;
         s[k] = state[k];
       }
       return JSON.parse(JSON.stringify(s));

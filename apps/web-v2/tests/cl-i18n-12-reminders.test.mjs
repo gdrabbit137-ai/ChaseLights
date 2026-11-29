@@ -167,8 +167,8 @@ test('CL-I18N-12A (2): the keys this ticket added exist in all three languages',
     }
   }
   assert.equal(dict['en'].page_title, 'My Library');
-  assert.equal(dict['en'].my_rem_tab, 'My reminders');
-  assert.equal(dict['en'].my_subj_tab, 'My subjects');
+  assert.equal(dict['en'].my_rem_tab, 'My Reminders');
+  assert.equal(dict['en'].my_subj_tab, 'My Subjects');
   assert.equal(dict['en'].rem_login_line, 'Sign in with LINE');
 });
 
@@ -328,6 +328,6 @@ test('CL-I18N-12A (7): every rendered surface reads the dict (no literal copy in
 });
 
 test('CL-I18N-12A (8): cache-bust stamp bumped on the edited script', () => {
-  assert.match(HTML, /assets\/reminders-page\.js\?v=clui134/);
+  assert.match(HTML, /assets\/reminders-page\.js\?v=clui152/);
   assert.ok(!HTML.includes('reminders-page.js?v=clui129'), 'old stamp is gone');
 });

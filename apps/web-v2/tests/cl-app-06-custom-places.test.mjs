@@ -29,8 +29,8 @@ test('CL-APP-06 (1a): index.html carries the asset tags with their own cache-bus
   // clapp08b on the merged tree; CL-APP-09-p3 (popup anatomy) -> clapp09e;
   // CL-APP-09 patch-4 (popup rides the official renderers) -> clapp09g
   // (per-file cache-bust rule, monotonic)
-  assert.match(htmlSource, /assets\/custom-places\.css\?v=clapp09g/);
-  assert.match(htmlSource, /assets\/custom-places\.js\?v=clapp09n/); // CL-APP-09 patch-5/6 stamp advance (CL-INT-212 re-anchor)
+  assert.match(htmlSource, /assets\/custom-places\.css\?v=clapp09s/);
+  assert.match(htmlSource, /assets\/custom-places\.js\?v=clapp09q/); // CL-APP-09 patch-5/6 stamp advance (CL-INT-212 re-anchor)
   assert.doesNotMatch(htmlSource, /custom-places\.(css|js)\?v=clapp08b/);
   assert.match(htmlSource, /assets\/vendor\/maplibre-gl\.css\?v=clapp06f/);
   // untouched neighbors keep their stamps (per-file cache-bust rule)
@@ -549,7 +549,7 @@ test('CL-APP-06 (2b): private card anatomy — gray badge + PER-GROUP subject ro
       menuPos: getComputedStyle(menu).position,
     };
   })()`);
-  assert.match(probe.badgeText, /私人/);
+  assert.match(probe.badgeText, /我的/);
   // gray identity: the badge color must be the neutral --cl-grey family
   // (#98A4B3 = 152,164,179), NEVER the green/amber/red semantic tokens
   assert.equal(probe.color, 'rgb(152, 164, 179)', `badge color must be --cl-grey-text, got ${probe.color}`);
@@ -711,7 +711,7 @@ test('CL-APP-06 (2e): add modal — pin map + lat/lng + READ-ONLY auto elevation
   assert.equal(probe.readyBefore, false, 'no name yet — button not ready');
   assert.match(probe.btnBefore, /請先輸入景點名稱/, 'patch-2: the disabled button shows the reason on itself, not just gray');
   assert.equal(probe.readyAfter, true, 'typing the name makes the button ready');
-  assert.match(probe.btnAfter, /建立私人點/, 'ready button carries its real label again');
+  assert.match(probe.btnAfter, /建立景點/, 'ready button carries its real label again');
 });
 
 test('CL-APP-06 (2f): headless screenshots at 1280/390 for the mockup comparison', async () => {
@@ -1037,7 +1037,7 @@ test('CL-APP-06 (2n, patch-2): 390×768 small window — same fix on the mobile 
   assert.ok(probe.btnReachable, 'submit button reachable on the 390px sheet');
   assert.match(probe.btnNameOnly, /請先落釘或輸入經緯度/, 'after the name, the button explains the NEXT missing step');
   assert.equal(probe.readyAfter, true);
-  assert.match(probe.btnAfter, /建立私人點/);
+  assert.match(probe.btnAfter, /建立景點/);
 });
 
 test('CL-APP-06 (2r, patch-5): 1280×768 EDIT modal after a scrolled tall modal — top fields not clipped, body locked, no horizontal overflow, menu = 3 items (patch-6)', async () => {

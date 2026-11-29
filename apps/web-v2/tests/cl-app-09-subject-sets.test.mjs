@@ -35,7 +35,7 @@ function grab(src, start, end) {
 // ---------------------------------------------------------------- registration
 test("index.html registers subject-sets css+js+list-loader (css keeps clapp09c, js re-stamped clapp09e for the anchor-window patch, list stays clapp09b)", () => {
   assert.match(html, /assets\/subject-sets\.css\?v=clapp09c/);
-  assert.match(html, /<script src="\.\/assets\/subject-sets\.js\?v=clapp09e"><\/script>/);
+  assert.match(html, /<script src="\.\/assets\/subject-sets\.js\?v=clapp09q"><\/script>/);
   assert.doesNotMatch(html, /assets\/subject-sets\.(js|css)\?v=clapp09b/); // the old stamps must be gone
   // 追加2②: the card-list lazy loader rides the same page
   assert.match(html, /<script src="\.\/assets\/subject-sets-list\.js\?v=clapp09b"><\/script>/);
@@ -116,9 +116,10 @@ test("quota line renders the real counts (concrete numbers, not vague)", () => {
 
 // ---------------------------------------------------------------- fork semantics
 test("自訂 badge + tri-lingual badge pack", () => {
-  assert.match(jsSrc, /badge: '自訂', stale_badge: '官方已更新可同步'/);
-  assert.match(jsSrc, /badge: 'Custom', stale_badge: 'Official template updated — sync available'/);
-  assert.match(jsSrc, /badge: '自作', stale_badge: '公式テンプレ更新あり・同期可能'/);
+  // CL-UX-05: one vocabulary in all three languages — 我的 / Mine / マイ
+  assert.match(jsSrc, /badge: '我的', stale_badge: '官方已更新可同步'/);
+  assert.match(jsSrc, /badge: 'Mine', stale_badge: 'Official template updated — sync available'/);
+  assert.match(jsSrc, /badge: 'マイ', stale_badge: '公式テンプレ更新あり・同期可能'/);
   assert.match(cssSrc, /\.cl-ss-badge\{/);
 });
 
@@ -193,14 +194,14 @@ test("official cards gain a ⋯ portal menu with 加自訂題材 (44px targets, 
   assert.match(jsSrc, /className = 'cl-ss-more'/);
   assert.match(cssSrc, /\.cl-ss-menu\{position:fixed/);
   assert.match(jsSrc, /data-ss-menu-item="add"/);
-  assert.match(jsSrc, /add_btn: '＋ 加自訂題材'/);
+  assert.match(jsSrc, /add_btn: '＋ 新增題材'/);
   // portal to body, never inside the card (overflow clipping)
   assert.match(jsSrc, /document\.body\.appendChild\(m\)/);
 });
 
 // ---------------------------------------------------------------- auth / fail-closed
 test("signed-out state is honest; 403 surfaces the worker's concrete message", () => {
-  assert.match(jsSrc, /login_note: '登入後可在此建立自訂題材'/);
+  assert.match(jsSrc, /login_note: '登入後可在此建立我的題材'/);
   assert.match(jsSrc, /memberMsg\(r\.body && r\.body\.message\)/);
   assert.match(jsSrc, /auth\/refresh/); // silent refresh before signing out
 });
