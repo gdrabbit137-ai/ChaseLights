@@ -12,8 +12,8 @@ const index=JSON.parse(rawIndex),source=JSON.parse(rawCatalog),catalog=importV21
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 const blob=bytes=>createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
 test('W2 index and canonical sources remain source pinned (CL-INT-212 merged regen: 459 places / 721 opportunities)',()=>{
-  assert.equal(sha256(rawIndex),'990c4f13f79ac4047bf5c0db658162281acc92ab5c832a520f347dcea9014fc0'); // re-measured CL-DATA-121 (canonical rename of five 夜景 records)
-  assert.equal(sha256(rawCatalog),'e99a1bc106f6d1f10e660a9a52b1f048940314936d020ed4d4d30a017cff2f53'); // re-measured CL-DATA-121 (bundle 459 places / 721 opportunities)
+  assert.equal(sha256(rawIndex),'314c8aaff481a16a5f70d079ea987171fce525c26bb89d3da33e561be51df9ab'); // re-measured CL-DATA-125 (加羅湖/龍頭山/北大武山 camera corrections)
+  assert.equal(sha256(rawCatalog),'f673be65df91f857df4fbd2a9eb5de2e290001b5b5888fbd8a5cf43f48bf111f'); // re-measured CL-DATA-125 (bundle 459 places / 721 opportunities)
   assert.equal(validateBrowseIndex(index,catalog),index);
   assert.equal(source.opportunities.length,721);assert.equal(source.places.length,459); // re-anchored CL-INT-212 (us-111 retired, jp-030-P01 evaluates with CL-DATA-77 geometry)
   const pinnedOriginal=['tw-016-P01','tw-026-P01','tw-026-P02'];
