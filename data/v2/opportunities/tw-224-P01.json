@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.569833,
-      24.9561706
+      121.583325,
+      24.95869
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-7 admission web verification 2026-11-12 (OSM Nominatim 銀河洞（新北新店區北宜路二段，bus_stop 節點對位步道口、瀑布主體沿楣子寮溪上游待現場校準）；海拔牆面沿革 220m 附近但查無權威單值誠實留空; source URLs: https://www.openstreetmap.org/search?query=%E9%8A%80%E6%B2%B3%E6%B4%9E ; https://etour.cwa.gov.tw/scenery_inpage.php?stn_id=3&scn_id=103). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 25,
+    "derivation_method": "CL-DATA-128 camera correction 2026-11-30: OSM node 5755582394 tourism=viewpoint (https://www.openstreetmap.org/node/5755582394, retrieved 2026-11-30) 24.958690,121.583325 — the trail stance in front of 銀河洞, 12 m W of 銀河瀑布 node 5231919938 and 21 m S of the 呂仙祖 shrine node 5517618175. Supersedes the CL-DATA-66 point 24.9561706,121.5698330, 1391 m ENE — the 銀河洞 bus stop on 北宜路二段 at the trailhead, 1.4 km from the cave. Ground 220 m (廟牆沿革/維基 銀河洞 海拔 220 m).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "銀河洞（氣象署數位導覽列名，新店青潭溪支流楣子寮溪上游；分上下兩段的飛瀑自山腰斷崖直下如銀河、洞內建呂洞賓/觀音小廟、銀河洞越嶺步道穿瀑而過）瀑布主體（OSM bus_stop 節點對位步道口、待現場校準；海拔誠實留空）；與既有 tw-187 貓空樟樹步道（1.94km）題材錯位——樟樹步道為茶園步道主體，本點為斷崖瀑布主體。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": null
+   "altitude_m": 220.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.569833,
-      24.9561706
+      121.583325,
+      24.95869
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-7 admission web verification 2026-11-12 (OSM Nominatim 銀河洞（新北新店區北宜路二段，bus_stop 節點對位步道口、瀑布主體沿楣子寮溪上游待現場校準）；海拔牆面沿革 220m 附近但查無權威單值誠實留空; source URLs: https://www.openstreetmap.org/search?query=%E9%8A%80%E6%B2%B3%E6%B4%9E ; https://etour.cwa.gov.tw/scenery_inpage.php?stn_id=3&scn_id=103). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 25,
+    "derivation_method": "CL-DATA-128 target correction 2026-11-30: the subject is the place's own landscape/feature, so the camera stands on it; camera and subject share the same verified anchor 24.958690,121.583325.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-224-P01-01",
    "target_id": "SG-tw-224-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-66 wave-7 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-128): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-224-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 24.9561706,
-   "lon": 121.569833,
+   "lat": 24.95869,
+   "lon": 121.583325,
    "label_i18n": {
     "zh-TW": "銀河洞",
     "en": "Yinhe Cave waterfall (Xindian)",

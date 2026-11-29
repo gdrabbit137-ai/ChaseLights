@@ -20,16 +20,16 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.42433,
-      25.128356
+      121.426722,
+      25.13595
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference; CL-DATA-16 elevation 616 m verified 2026-11-06; source: https://www.northguan-nsa.gov.tw/user/article.aspx?Lang=1&SNo=04002861（硬漢嶺 616 m，北觀處官方） CL-DATA-35 2026-11-08: geometry re-checked against official/Wikimedia coordinates for the named feature; no conflicting authoritative coordinate found in this pass (see batch1-progress.json).",
+    "uncertainty_m": 20,
+    "derivation_method": "CL-DATA-128 camera correction 2026-11-30: OSM way 406128361 硬漢嶺 tourism=viewpoint (https://www.openstreetmap.org/way/406128361, retrieved 2026-11-30) 25.1359426,121.4267022, with 觀音山 natural=peak ele 610.8 node 2268440742 and 二等三角點 內補012 ele 615 node 5582288318 within 5 m — the 硬漢嶺 summit deck. Supersedes the CL-DATA-66 point 25.1283560,121.4243300, 875 m NNE — the 硬漢嶺步道 0 m marker beside 凌雲禪寺 at 324 m, i.e. the trailhead 850 m below the summit. Ground 616 m (北觀處 硬漢嶺 616 m; OSM peak ele 610.8 / 二等三角點 615).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -61,16 +61,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.42433,
-      25.128356
+      121.426722,
+      25.13595
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference",
+    "uncertainty_m": 20,
+    "derivation_method": "CL-DATA-128 target correction 2026-11-30: the subject is the place's own landscape/feature, so the camera stands on it; camera and subject share the same verified anchor 25.135950,121.426722.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -87,13 +87,13 @@
    "camera_context_id": "CZ-tw-008-P03-01",
    "target_id": "SG-tw-008-P03-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-128): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -101,8 +101,8 @@
    "id": "NAV-tw-008-P03-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 25.128356,
-   "lon": 121.42433,
+   "lat": 25.13595,
+   "lon": 121.426722,
    "label_i18n": {
     "zh-TW": "觀音山硬漢嶺",
     "en": "Guanyin Mountain Yinghan Peak",

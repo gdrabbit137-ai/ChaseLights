@@ -564,7 +564,7 @@ REGIONS = {
             (25.0508, 121.5050, "大稻埕碼頭", "Dadaocheng Wharf", "大稻埕埠頭", "大稻埕碼頭", "本島", ["coast", "city"]),
             (25.1270, 121.4600, "關渡大橋", "Guandu Bridge", "関渡大橋", "關渡大橋", "本島", ["coast", "city"]),
             (24.9590, 121.5340, "碧潭", "Bitan Scenic Area", "碧潭", "碧潭", "本島", ["lake", "city"]),
-            (25.1410, 121.4210, "觀音山硬漢嶺", "Guanyin Mountain Yinghan Peak", "観音山硬漢嶺", "觀音山硬漢嶺", "本島", ["mountain", "cloud_sea", "city"]),
+            (25.13595, 121.426722, "觀音山硬漢嶺", "Guanyin Mountain Yinghan Peak", "観音山硬漢嶺", "觀音山硬漢嶺", "本島", ["mountain", "cloud_sea", "city"]),
             (25.1550, 121.7830, "望幽谷", "Wangyou Valley", "望幽谷", "望幽谷", "本島", ["coast", "mountain"]),
             (25.1620, 121.7690, "和平島", "Heping Island Park", "和平島", "和平島", "本島", ["coast"]),
             (24.9850, 121.0190, "永安漁港", "Yongan Fishing Port", "永安漁港", "永安漁港", "本島", ["coast"]),
@@ -695,7 +695,7 @@ REGIONS = {
             (23.964167, 120.989944, "埔里虎頭山虎嘯山莊", "Huxiao Farm, Hutoushan (Puli)", "虎嘯山荘（埔里虎頭山）", "虎嘯山莊", "本島", ["mountain", "starlight", "city"]),  # CL-DATA-66
             (25.1136611, 121.8596306, "報時山觀景台", "Baoshishan viewing platform (Jinguashi)", "報時山の展望台", "報時山", "本島", ["coast", "starlight", "city"]),  # CL-DATA-66
             (25.003363, 121.403214, "大同山/青龍嶺", "Datongshan / Qinglongling (Shulin)", "大同山・青龍嶺", "大同山/青龍嶺", "本島", ["city", "starlight"]),  # CL-DATA-66
-            (25.1568, 121.7056, "大武崙白沙灘/外木山", "Waimushan coastal belt (Dawulun)", "外木山海濱（大武崙）", "大武崙白沙灘/外木山", "本島", ["coast", "starlight"]),  # CL-DATA-66
+            (25.16471, 121.70733, "大武崙白沙灘/外木山", "Waimushan coastal belt (Dawulun)", "外木山海濱（大武崙）", "大武崙白沙灘/外木山", "本島", ["coast", "starlight"]),  # CL-DATA-66
             (24.492299, 121.53653, "太平山森林遊樂區", "Taipingshan National Forest Recreation Area", "太平山国家森林遊楽区", "太平山", "本島", ["forest", "mountain", "starlight"]),  # CL-DATA-66
             (23.9489652, 121.1875001, "奧萬大楓林步道", "Aowanda maple trail", "奥万大の楓林古道", "奧萬大楓林步道", "本島", ["forest", "mountain"]),  # CL-DATA-66
             (22.9965428, 120.16379, "安平漁人碼頭/大魚的祝福", "Anping Fisherman's Wharf / The Blessing of the Big Fish", "安平漁人碼頭／大魚的祝福", "安平漁人碼頭", "本島", ["coast", "city"]),  # CL-DATA-66
@@ -762,7 +762,7 @@ REGIONS = {
             (23.6980106, 121.5519903, "大石鼻山步道", "Dashibishan cape trail (Jiqi, Fengbin)", "大石鼻山歩道", "大石鼻山", "本島", ["coast", "mountain"]),  # CL-DATA-66
             (23.5880964, 121.3429456, "富源國家森林遊樂區／蝴蝶谷", "Fuyuan National Forest Recreation Area (Butterfly Valley)", "富源国家森林遊楽区／蝶の谷", "富源森林遊樂區", "本島", ["forest"]),  # CL-DATA-66
             (22.3454455, 120.3872636, "小琉球龍蝦洞海蝕溝", "Lobster Cave sea-cut channels (Liuqiu)", "小琉球・龍蝦洞の海蝕溝", "龍蝦洞", "離島", ["coast", "geology"]),  # CL-DATA-66
-            (23.9258629, 121.6075662, "嶺頂岬海蝕平台", "Lingding cape wave-cut shore (Shoufeng)", "嶺頂岬の海蝕平台", "嶺頂", "本島", ["coast", "geology"]),  # CL-DATA-66
+            (23.935833, 121.608333, "嶺頂岬海蝕平台", "Lingding cape wave-cut shore (Shoufeng)", "嶺頂岬の海蝕平台", "嶺頂", "本島", ["coast", "geology"]),  # CL-DATA-66
             (24.081829, 121.0246615, "惠蓀林場", "Huisun Forest Station (NCHU experimental forest)", "恵蓀林場", "惠蓀林場", "本島", ["forest"]),  # CL-DATA-66
             (23.9617648, 120.6298199, "挑水古道", "Tiaoshui (water-carrying) historic trail (Fenyuan)", "挑水古道", "挑水古道", "本島", ["forest"]),  # CL-DATA-66
             (22.6142256, 120.2671891, "旗後燈塔／旗津星空隧道", "Cihou Lighthouse and Qijin Star Tunnel", "旗後燈塔／星空トンネル", "旗後燈塔", "本島", ["coast", "city"]),  # CL-DATA-66
@@ -780,7 +780,7 @@ REGIONS = {
             (25.1554686, 121.7431337, "白米甕砲台", "Baimiwong Fort (Keelung)", "白米甕砲台", "白米甕砲台", "本島", ["coast", "city"]),  # CL-DATA-66
             (25.2958668, 121.568381, "石門洞海蝕拱門", "Shimen Cave sea arch (Shimen)", "石門洞", "石門洞", "本島", ["coast", "geology"]),  # CL-DATA-66
             (25.2269157, 121.651398, "金山神秘海岸一線天", "Jinshan Mystery Coast sea-cut shore", "金山の神秘海岸", "神秘海岸", "本島", ["coast", "geology"]),  # CL-DATA-66
-            (24.9561706, 121.569833, "銀河洞瀑布", "Yinhe Cave waterfall (Xindian)", "銀河洞瀑布", "銀河洞", "本島", ["forest", "city"]),  # CL-DATA-66
+            (24.95869, 121.583325, "銀河洞瀑布", "Yinhe Cave waterfall (Xindian)", "銀河洞瀑布", "銀河洞", "本島", ["forest", "city"]),  # CL-DATA-66
             (23.5370055, 120.6077341, "獨立山古道螺旋三迴旋", "Dulishan railway-spiral historic trail (Zhuqi)", "独立山古道の螺旋部", "獨立山步道", "本島", ["mountain", "forest"]),  # CL-DATA-66
             (25.0004256, 121.9933249, "萊萊海蝕平台魔鬼洗衣板", "Lailai wave-cut platform and volcanic dikes", "萊萊の海食台地", "萊萊海蝕平台", "本島", ["coast", "geology"]),  # CL-DATA-66
             (24.5450793, 120.9109545, "鳴鳳古道", "Mingfeng historic trail (Shitan)", "鳴鳳古道", "鳴鳳古道", "本島", ["mountain", "forest"]),  # CL-DATA-66
@@ -1073,6 +1073,8 @@ REGIONS = {
 # elevation helps Open-Meteo select/downscale to a terrain height closer to
 # the photographer instead of relying only on the grid-cell DEM.
 ELEVATION_OVERRIDES = {
+    "嶺頂岬海蝕平台": 14,  # CL-DATA-128 camera correction
+    "銀河洞瀑布": 220,  # CL-DATA-128 camera correction
     "太平山森林遊樂區": 1950,  # CL-DATA-128 camera correction
     "郡大林道32K望洋點": 2865,  # CL-DATA-128 camera correction
     "蓮華池研究中心": 665,  # CL-DATA-128 camera correction
@@ -1217,7 +1219,7 @@ ELEVATION_OVERRIDES = {
     "虎嘯山莊": 650,  # CL-DATA-66
     "報時山": 295,  # CL-DATA-66
     "大同山/青龍嶺": 256,  # CL-DATA-66
-    "大武崙白沙灘/外木山": 231,  # CL-DATA-66
+    "大武崙白沙灘/外木山": 6,  # CL-DATA-66
     "太平山": 1950,  # CL-DATA-66
     "奧萬大楓林步道": 1100,  # CL-DATA-66
     "東眼山": 1212,  # CL-DATA-66
@@ -1730,11 +1732,11 @@ SPOT_OVERRIDES = {
            "map_query": "神秘海岸",
            "coordinate_source": "CL-DATA-66 wave-7 admission web verification 2026-11-12: OSM Nominatim 神祕海岸（新北金山區豐漁里水尾漁港旁，viewpoint 節點）；海拔查無權威單值誠實留空",
            "coordinate_confidence": "high"},
- "銀河洞瀑布": {"lat": 24.9561706,
-           "lon": 121.569833,
+ "銀河洞瀑布": {"lat": 24.95869,
+           "lon": 121.583325,
            "map_query": "銀河洞",
-           "coordinate_source": "CL-DATA-66 wave-7 admission web verification 2026-11-12: OSM Nominatim 銀河洞（新北新店區北宜路二段，bus_stop 節點對位步道口、瀑布主體沿楣子寮溪上游待現場校準）；海拔牆面沿革 220m 附近但查無權威單值誠實留空",
-           "coordinate_confidence": "medium"},
+           "coordinate_source": "CL-DATA-128 camera correction 2026-11-30: 24.958690,121.583325 = OSM node 5755582394 tourism=viewpoint in front of 銀河洞, 12 m W of 銀河瀑布 node 5231919938 (https://www.openstreetmap.org/node/5755582394, retrieved 2026-11-30); 220 m; supersedes the 北宜路 bus stop 1,393 m WSW",
+           "coordinate_confidence": "high"},
  "獨立山古道螺旋三迴旋": {"lat": 23.5370055,
            "lon": 120.6077341,
            "map_query": "獨立山步道",
@@ -1776,11 +1778,11 @@ SPOT_OVERRIDES = {
            "map_query": "龍蝦洞",
            "coordinate_source": "CL-DATA-66 wave-6 admission web verification 2026-11-12: OSM Nominatim 龍蝦洞（屏東琉球鄉漁福村三民路，bus_stop 節點對位東北岸礁區、待現場校準）；海拔查無權威源誠實留空",
            "coordinate_confidence": "medium"},
- "嶺頂岬海蝕平台": {"lat": 23.9258629,
-           "lon": 121.6075662,
+ "嶺頂岬海蝕平台": {"lat": 23.935833,
+           "lon": 121.608333,
            "map_query": "嶺頂",
-           "coordinate_source": "CL-DATA-66 wave-6 admission web verification 2026-11-12: OSM Nominatim 花蓮溪口自然保護區嶺頂（花蓮壽豐鹽寮村，nature_reserve 節點）；海拔查無權威源誠實留空",
-           "coordinate_confidence": "high"},
+           "coordinate_source": "CL-DATA-128 camera correction 2026-11-30: 23.935833,121.608333 = 2016-11-06 花蓮溪口田野調查 嶺頂 record 北緯23°56'9\"、東經121°36'30\" (http://whps2013.blogspot.com/2016/11/20161106.html, retrieved 2026-11-30) + 林業保育署地景保育網 嶺頂 (海岸山脈最北端、花蓮溪出海口南岸); supersedes the 鹽寮 shore 1,107 m S",
+           "coordinate_confidence": "medium"},
  "惠蓀林場": {"lat": 24.081829,
            "lon": 121.0246615,
            "map_query": "惠蓀林場",
@@ -2176,10 +2178,10 @@ SPOT_OVERRIDES = {
            "map_query": "大同山/青龍嶺",
            "coordinate_source": "CL-DATA-66 wave-1 admission web verification 2026-11-11: 台灣66 全景資料（座標 25.003363, 121.403214；青龍嶺海拔約256m）＋新北觀光局（大同山237m）",
            "coordinate_confidence": "high"},
- "大武崙白沙灘/外木山": {"lat": 25.1568,
-           "lon": 121.7056,
+ "大武崙白沙灘/外木山": {"lat": 25.16471,
+           "lon": 121.70733,
            "map_query": "大武崙白沙灘/外木山",
-           "coordinate_source": "CL-DATA-66 wave-1 admission web verification 2026-11-11: 1968 開放資料 大武崙砲台（經度121.7056 緯度25.1568）＋基隆市文化局（大武崙山標高231m）；本點主題為外木山濱海大道日落海岸帶（非戲水）",
+           "coordinate_source": "CL-DATA-128 camera correction 2026-11-30: 大武崙白沙灘 bay 25.164710,121.707330, 69 m N of OSM 大武崙沙灘 bus stop node 3733259588 (https://www.openstreetmap.org/node/3733259588, retrieved 2026-11-30); 6 m; supersedes the 大武崙砲台 point (1968 開放資料) 897 m S — the fort is a different feature on the ridge",
            "coordinate_confidence": "high"},
  "太平山森林遊樂區": {"lat": 24.492299,
            "lon": 121.53653,
@@ -3067,10 +3069,10 @@ SPOT_OVERRIDES = {
         'map_query': '碧潭風景區 新店',
         'coordinate_source': 'Taiwan tourism POI',
         'coordinate_confidence': 'high'},
- '觀音山硬漢嶺': {'lat': 25.128356,
-            'lon': 121.42433,
+ '觀音山硬漢嶺': {'lat': 25.13595,
+            'lon': 121.426722,
             'map_query': '硬漢嶺 觀音山',
-            'coordinate_source': 'Taiwan tourism POI',
+            'coordinate_source': 'CL-DATA-128 camera correction 2026-11-30: 硬漢嶺 summit deck 25.135950,121.426722 = OSM way 406128361 硬漢嶺 tourism=viewpoint (https://www.openstreetmap.org/way/406128361, retrieved 2026-11-30) with 觀音山 natural=peak ele 610.8 node 2268440742 within 5 m; 616 m (北觀處); supersedes the 步道0公尺 marker by 凌雲禪寺 878 m S at 324 m',
             'coordinate_confidence': 'high'},
  '望幽谷': {'lat': 25.146003,
          'lon': 121.797514,

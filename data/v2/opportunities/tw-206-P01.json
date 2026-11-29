@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.6075662,
-      23.9258629
+      121.608333,
+      23.935833
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-6 admission web verification 2026-11-12 (OSM Nominatim 花蓮溪口自然保護區嶺頂（花蓮壽豐鹽寮村，nature_reserve 節點）；海拔查無權威源誠實留空; source URLs: https://www.openstreetmap.org/search?query=%E5%B6%BA%E9%A0%82%20%E8%8A%B1%E8%93%AE ; https://landscape.forest.gov.tw/Front/LandscapeNews/communication/Periodicals.aspx?id=7KShBTi6PLM=&Cn=27&Sn=207). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 60,
+    "derivation_method": "CL-DATA-128 camera correction 2026-11-30: 2016-11-06 花蓮溪口田野調查 record for 嶺頂 (http://whps2013.blogspot.com/2016/11/20161106.html, retrieved 2026-11-30): 海岸山脈尾閭 北緯23°56'9\"、東經121°36'30\" = 23.935833,121.608333, 海拔 0 m; 林業保育署 地景保育網 https://landscape.forest.gov.tw/Front/land_search/Landscape.aspx?id=kVsq7hIIvoI=&Sn=281 places 嶺頂 at the northern tip of the 海岸山脈 on the south bank of the 花蓮溪 mouth, the OSM 花蓮山/七七高地 ridge end (23.932799,121.607705) 340 m SSW. Supersedes the CL-DATA-66 point 23.9258629,121.6075662, 1107 m N — the 鹽寮 shore 1.1 km S by the 嶺頂 hamlet node, not the cape itself. Ground 14 m (SRTM30m on the 嶺頂 shore platform; the field record gives 海拔 0 m at the water line).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "嶺頂（嶺頂岬，海岸山脈北端起點、花蓮溪注太平洋處；林業保育署地景保育通訊列名的火山角礫岩/凝灰岩礫石海濱與沙嘴地形）地質主體（OSM nature_reserve 節點；海拔誠實留空）；與既有 tw-153 楓林步道（7.67km）題材錯位。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": null
+   "altitude_m": 14.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.6075662,
-      23.9258629
+      121.608333,
+      23.935833
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-6 admission web verification 2026-11-12 (OSM Nominatim 花蓮溪口自然保護區嶺頂（花蓮壽豐鹽寮村，nature_reserve 節點）；海拔查無權威源誠實留空; source URLs: https://www.openstreetmap.org/search?query=%E5%B6%BA%E9%A0%82%20%E8%8A%B1%E8%93%AE ; https://landscape.forest.gov.tw/Front/LandscapeNews/communication/Periodicals.aspx?id=7KShBTi6PLM=&Cn=27&Sn=207). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 60,
+    "derivation_method": "CL-DATA-128 target correction 2026-11-30: the subject is the place's own landscape/feature, so the camera stands on it; camera and subject share the same verified anchor 23.935833,121.608333.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-206-P01-01",
    "target_id": "SG-tw-206-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-66 wave-6 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-128): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-206-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 23.9258629,
-   "lon": 121.6075662,
+   "lat": 23.935833,
+   "lon": 121.608333,
    "label_i18n": {
     "zh-TW": "嶺頂",
     "en": "Lingding cape wave-cut shore (Shoufeng)",
