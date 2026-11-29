@@ -969,6 +969,18 @@ def _cell_value(values, name):
     return None
 
 
+def _cell_raw_value(values, name):
+    """The raw AVAILABLE cell value — numbers, but also categorical strings.
+
+    CL-PHYS-06: level metrics (river_flow_state) publish their level as a
+    string, so the numeric-only `_cell_value` cannot read them.
+    """
+    cell = (values or {}).get(name)
+    if not isinstance(cell, dict) or cell.get("state") != "AVAILABLE":
+        return None
+    return cell.get("value")
+
+
 # ---------------------------------------------------------------------------
 # CL-PHYS-02 stage 1 — datum (AGL → ASL), In-Cloud Fog hard block, data
 # contradiction downgrade, and the 雲海 criteria transition.
@@ -2192,11 +2204,70 @@ MARGINAL_BANDS = {
 }
 
 
+# ---------------------------------------------------------------------------
+# CL-PHYS-06 — WATERFALL: FLOW IS A CATEGORY (NEVER A VETO), GOLDEN HOUR IS
+# ADVISORY.
+#
+# Defect (tw-151 內洞國家森林遊樂區, real 459-place run): the waterfall contract
+# vetoed EVERY evaluated hour of a 19-hour window on
+#   * river_flow_state = low  (REQUIRED, FAIL every hour) — derived from a <5 mm
+#     trailing-72h precipitation sum, and
+#   * golden_hour_window = unsatisfied (REQUIRED, FAIL except 16:35–17:00).
+# 內洞 is a spring-fed stream that runs all year; a dry November thins the
+# water, it does not stop the fall. Gating flow on rainfall is the same class
+# of error as gating a city night on cirrus (CL-PHYS-05).
+#
+# Owner ruling (CL-PHYS-06), implemented through the EXISTING CL-PHYS-05
+# marginal machinery — no second state machine:
+#   * river_flow_state `low`  -> ○ 可拍 (marginal: thin water, the fall runs);
+#     `mid` / `high` -> ✓ 推薦 (unchanged: they already PASS);
+#     only an explicit dry/closed level, if one ever exists, may exclude.
+#   * golden_hour_window stops being REQUIRED for waterfall: waterfalls prefer
+#     soft diffuse light, and the hard golden gate left 內洞 only 16:35–17:00.
+#     It is DEMOTED to QUALITY (advisory bonus), not dropped: the clause still
+#     says something true and useful about the hour, and keeping the metric
+#     keeps the CL-DATA-31 precise sub-hour stamp and the CL-DATA-56
+#     pass_hours row honest.
+#   * the REQUIRED gates stay daylight_subject_window (sun >= -6 deg, deep
+#     night hard-blocked) and venue_hours_policy.
+#
+# river_flow_state is CATEGORICAL (`value` is a level string, operator "none",
+# threshold None), so the numeric (genre, metric, operator, threshold) band key
+# cannot express it; CATEGORICAL_MARGINAL_BANDS is the explicit categorical
+# extension of the same ONE band table, and a band there is only honoured when
+# the clause itself carries the categorical shape.
+WATERFALL_GENRE = "waterfall"
+WATERFALL_FLOW_METRIC = "river_flow_state"
+WATERFALL_GOLDEN_HOUR_METRIC = "golden_hour_window"
+# The only flow level a waterfall may call ○ 可拍 instead of 不宜.
+WATERFALL_FLOW_MARGINAL_LEVELS = ("low",)
+
+# Categorical bands, keyed by (genre, metric): the clause must be an
+# operator-"none"/threshold-None categorical requirement, and ONLY the listed
+# levels are banded. A clause that excludes `mid`/`high` for some other reason
+# (e.g. `eq`/`neq` against a level) has a different shape and gets no band.
+CATEGORICAL_MARGINAL_BANDS = {
+    (WATERFALL_GENRE, WATERFALL_FLOW_METRIC): {
+        "operator": "none",
+        "threshold": None,
+        "values": WATERFALL_FLOW_MARGINAL_LEVELS,
+    },
+}
+
+
 def _band_number(value):
     """A comparable float for a threshold/limit, or None when not numeric."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
     return float(value)
+
+
+def _band_level_values(band):
+    """The categorical level list of a band, or None for a numeric band."""
+    values = (band or {}).get("values")
+    if isinstance(values, (list, tuple)) and values:
+        return tuple(v for v in values if isinstance(v, str))
+    return None
 
 
 def marginal_band_for(genre, metric, operator, threshold, condition=None):
@@ -2212,20 +2283,38 @@ def marginal_band_for(genre, metric, operator, threshold, condition=None):
     clause it was not written for.
     """
     declared = (condition or {}).get("marginal_band")
-    if (isinstance(declared, dict)
-            and _band_number(declared.get("limit")) is not None):
-        declared_operator = declared.get("operator")
-        declared_threshold = declared.get("threshold")
-        operator_matches = (declared_operator is None
-                            or declared_operator == operator)
-        threshold_matches = (
-            declared_threshold is None
-            or _band_number(declared_threshold) == _band_number(threshold))
-        return declared if operator_matches and threshold_matches else None
-    key_threshold = _band_number(threshold)
-    if key_threshold is None:
+    if isinstance(declared, dict):
+        if _band_number(declared.get("limit")) is not None:
+            declared_operator = declared.get("operator")
+            declared_threshold = declared.get("threshold")
+            operator_matches = (declared_operator is None
+                                or declared_operator == operator)
+            threshold_matches = (
+                declared_threshold is None
+                or _band_number(declared_threshold) == _band_number(threshold))
+            return declared if operator_matches and threshold_matches else None
+        # CL-PHYS-06: a CATEGORICAL declaration ({"operator": "none",
+        # "values": [...]}) is only honoured on a clause that is itself
+        # categorical — operator "none" and no threshold — so a declared band
+        # can never land on a numeric or level-equality clause.
+        levels = _band_level_values(declared)
+        if levels is not None:
+            if (operator in (None, "none") and threshold is None
+                    and declared.get("threshold") is None):
+                return {"operator": "none", "threshold": None,
+                        "values": levels}
+            return None
         return None
-    return MARGINAL_BANDS.get((genre, metric, operator, key_threshold))
+    key_threshold = _band_number(threshold)
+    if key_threshold is not None:
+        return MARGINAL_BANDS.get((genre, metric, operator, key_threshold))
+    # CL-PHYS-06: no numeric threshold (categorical level metric) — the
+    # categorical table is the explicit extension of this ONE band lookup.
+    # A clause whose operator/threshold is not the categorical shape gets
+    # nothing, so no band can land on a clause it was not written for.
+    if operator not in (None, "none") or threshold is not None:
+        return None
+    return CATEGORICAL_MARGINAL_BANDS.get((genre, metric))
 
 
 def _ground_urban_condition(cond_id, metric, operator, threshold, role, notes):
@@ -2313,6 +2402,36 @@ def regate_ground_urban_cloud(conditions, contract):
     return out
 
 
+def regate_waterfall_flow(conditions, contract):
+    """CL-PHYS-06 §2: golden hour is advisory for a waterfall, never a gate.
+
+    The pinned waterfall contracts (and any legacy copy of the template) may
+    carry `golden_hour_window` as REQUIRED; a REQUIRED solar window vetoed
+    every hour outside it — for 內洞 that was 16:35–17:00 and nothing else.
+    The owner's physics: waterfalls prefer soft diffuse light, and a hard
+    golden gate is the wrong requirement for them. Every REQUIRED
+    golden_hour_window clause becomes QUALITY (BONUS) for this genre only.
+
+    `river_flow_state` keeps its REQUIRED role on purpose: it is still the
+    subject's main criterion, it is merely banded (○ 可拍 at `low`) by the
+    categorical marginal band — a demotion would lose that distinction.
+
+    Evaluation-layer only: the owner contract (and its sha) is untouched.
+    """
+    genre = contract.get("genre_template")
+    if genre != WATERFALL_GENRE:
+        return conditions
+    out = []
+    for condition in conditions:
+        if (condition.get("metric") == WATERFALL_GOLDEN_HOUR_METRIC
+                and condition.get("role") == "REQUIRED"):
+            condition = dict(
+                condition, role="QUALITY", condition_tier="BONUS",
+                cl_phys_06="golden_hour_is_advisory_for_waterfalls")
+        out.append(condition)
+    return out
+
+
 def marginal_condition_ids(conditions, verdicts, values, genre):
     """CL-PHYS-05 §2: REQUIRED FAILs that sit inside their marginal band.
 
@@ -2337,6 +2456,16 @@ def marginal_condition_ids(conditions, verdicts, values, genre):
         band = marginal_band_for(genre, condition.get("metric"), operator,
                                  condition.get("threshold"), condition)
         if not band:
+            continue
+        band_levels = _band_level_values(band)
+        if band_levels is not None:
+            # CL-PHYS-06: categorical band — the raw level string must be one
+            # of the listed near-miss levels (waterfall flow `low`). `mid`,
+            # `high` and any future explicit dry/closed level are NOT banded:
+            # they keep their own verdict (PASS or FAIL).
+            raw = _cell_raw_value(values, condition.get("metric"))
+            if isinstance(raw, str) and raw in band_levels:
+                inside.add(cid)
             continue
         value = _cell_value(values, condition.get("metric"))
         if value is None:
@@ -3011,6 +3140,10 @@ def main():
             # hidden by LOW cloud, not by cirrus — the total-cloud clause
             # becomes advisory and a low-cloud clause takes its place.
             conditions_eval = regate_ground_urban_cloud(conditions_eval, contract)
+            # CL-PHYS-06: a waterfall's golden-hour window is advisory — the
+            # subject prefers soft diffuse light, and a REQUIRED solar window
+            # left 內洞 only 16:35–17:00. Scoped to genre_template=waterfall.
+            conditions_eval = regate_waterfall_flow(conditions_eval, contract)
             # CL-PHYS-02 §2/§3: the evaluation-layer gates (In-Cloud Fog hard
             # block, data-contradiction downgrade, cloud-sea inversion) join
             # the condition set for this opportunity. They are NEVER written

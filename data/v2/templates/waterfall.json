@@ -31,9 +31,9 @@
       "threshold_source": "formula_derived",
       "calibration_status": "provisional",
       "rationale_i18n": {
-        "zh-TW": "水量狀態＝過去 72h 累積雨量映射（provisional：<5mm low、5–40mm mid、>40mm high）。mid/high 為水量可拍窗；過多（>40mm）僅作注意提示而非排除。",
-        "en": "Flow state = trailing 72h accumulated precipitation mapped (provisional: <5mm low, 5-40mm mid, >40mm high). mid/high are the shootable window; very high is a caution note, not an exclusion.",
-        "ja": "水量状態＝直前72h累積雨量の暫定マッピング（<5mm低、5–40mm中、>40mm高）。中/高が撮影可窓。高は注意表示のみで排除しない。"
+        "zh-TW": "水量狀態＝過去 72h 累積雨量映射（provisional：<5mm low、5–40mm mid、>40mm high）。mid/high 為 ✓ 推薦；low（乾季薄水）為 ○ 可拍——泉水型溪流全年有水，少雨只讓水勢變細、瀑布照樣流（CL-PHYS-06 owner 裁決）。只有明確的乾涸/封閉狀態（若日後存在）才排除。",
+        "en": "Flow state = trailing 72h accumulated precipitation mapped (provisional: <5mm low, 5-40mm mid, >40mm high). mid/high are ✓ recommended; low (thin dry-season water) is ○ shootable — a spring-fed stream runs all year, and a dry spell only thins the fall, it never stops it (CL-PHYS-06 owner ruling). Only an explicit dry/closed level, if one ever exists, may exclude.",
+        "ja": "水量状態＝直前72h累積雨量の暫定マッピング（<5mm低、5–40mm中、>40mm高）。中/高は✓推奨、低（乾季の薄水）は○撮影可——湧水型の渓流は通年流れ、少雨は水量を細らせるだけで滝は流れ続ける（CL-PHYS-06 オーナー裁定）。明示的な枯渇/閉鎖状態（将来存在する場合）のみ除外する。"
       },
       "binding": {
         "dataset": "gfs_0p25",
@@ -81,9 +81,9 @@
       "threshold_source": "computed",
       "calibration_status": "provisional",
       "rationale_i18n": {
-        "zh-TW": "金色時刻窗為加分項：低角度直射光在瀑布水霧上會形成彩虹/光斑，非必要條件。",
-        "en": "Golden-hour window is a bonus: low-angle direct light can make rainbows and glints on the spray, but is not required.",
-        "ja": "ゴールデンアワー帯は加点項目：低角度直射光は水煙に虹や光斑を作るが必須ではない。"
+        "zh-TW": "金色時刻窗為加分項（CL-PHYS-06：QUALITY/BONUS，永不為門檻）：瀑布偏好柔和漫射光，硬性金色時刻門檻會讓內洞只剩 16:35–17:00；低角度直射光在水霧上形成的彩虹/光斑是加分，不是必要條件。日照由 daylight_subject_window（太陽≥−6°）與場地開放時間把關。",
+        "en": "Golden-hour window is a bonus (CL-PHYS-06: QUALITY/BONUS, never a gate): waterfalls prefer soft diffuse light, and a hard golden gate left 內洞 only 16:35–17:00. Low-angle direct light making rainbows and glints on the spray scores, but is not required. Daylight is guarded by daylight_subject_window (sun >= -6 deg) and the venue hours.",
+        "ja": "ゴールデンアワー帯は加点項目（CL-PHYS-06：QUALITY/BONUS、ゲートにはしない）：滝は柔らかな拡散光を好み、硬いゴールデンアワーゲートでは内洞が16:35–17:00しか残らない。低角度の直射光が水煙に虹や光斑を作るのは加点であり必須ではない。日照は daylight_subject_window（太陽≥−6°）と開館時間で担保する。"
       },
       "binding": null,
       "threshold": null
