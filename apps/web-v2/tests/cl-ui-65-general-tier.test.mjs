@@ -72,8 +72,18 @@ test('CL-UI-65 (1): every derived row carries tier + general_baseline (corpus-wi
     if (row.tier_basis === 'remaining') {
       assert.ok(['recommend', 'shootable', 'not_recommended', null].includes(row.tier),
         `${pid} ${dt}: a remaining-basis row carries a legal tier (${row.tier})`);
-    } else if ((row.suitable || []).length) assert.equal(row.tier, 'recommend',
-      `${pid} ${dt}: a row with suitable subjects is recommend (${row.tier})`);
+    } else if ((row.suitable || []).length) {
+      // CL-PHYS-05 §2: a day whose every qualifying subject qualified only
+      // through its marginal band (○ 可拍) is deliberately capped to
+      // `shootable` by the builder and carries the 邊緣條件·可拍 note. Assert
+      // that ceiling explicitly instead of demanding `recommend` for it —
+      // this is stricter than the old rule, which only knew one direction.
+      const allMarginal = (row.suitable || []).every(s => s && s.marginal);
+      if (allMarginal) assert.equal(row.tier, 'shootable',
+        `${pid} ${dt}: a marginal-only day is shootable, never recommend (${row.tier})`);
+      else assert.equal(row.tier, 'recommend',
+        `${pid} ${dt}: a row with suitable subjects is recommend (${row.tier})`);
+    }
     else if (gb.ok) assert.equal(row.tier, 'shootable', `${pid} ${dt}: an ok baseline with no subject is shootable (${row.tier})`);
   }
 });
