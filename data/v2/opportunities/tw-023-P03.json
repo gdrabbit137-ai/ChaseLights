@@ -20,7 +20,7 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
@@ -28,12 +28,12 @@
       23.474492
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-36 2026-11-09: geometry re-checked against official/Wikimedia coordinates for the named feature; no conflicting authoritative coordinate found in this pass (see batch2-progress.json).",
+    "uncertainty_m": 40,
+    "derivation_method": "CL-DATA-127 verification 2026-11-29 (point kept): 石棹 settlement viewpoint — OSM node 12797855303 tourism=viewpoint is 44 m away (https://www.openstreetmap.org/node/12797855303, retrieved 2026-11-29) and the 石棹 village node 3832656682 (23.474676,120.700213) is 118 m SW, so this point does stand in 頂石棹聚落, which is exactly what this record's subject names. Ground 1,368 m (SRTM30m; 阿里山風管處 publishes 1,360 m for the settlement).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [
     "e-d36-access-shizhuo-trails"
    ],
@@ -47,7 +47,7 @@
     "en": "Follow on-site safety guidance.",
     "ja": "現地の安全指示に従ってください。"
    },
-   "altitude_m": null
+   "altitude_m": 1368.0
   }
  ],
  "targets": [
@@ -61,7 +61,7 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
@@ -69,8 +69,8 @@
       23.474492
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference",
+    "uncertainty_m": 40,
+    "derivation_method": "CL-DATA-127 target correction 2026-11-29: the subject is the settlement and the 琉璃光 glow over it, so the camera stands in it; camera and subject share the settlement viewpoint point.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -87,13 +87,13 @@
    "camera_context_id": "CZ-tw-023-P03-01",
    "target_id": "SG-tw-023-P03-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-127): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Area subject: the camera stands inside the feature the record names, so the two recorded points coincide."
   }
  ],
  "navigation_targets": [

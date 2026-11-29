@@ -110,6 +110,15 @@ class ResearchIndexTests(unittest.TestCase):
             # correction re-pinned those six records to the correction commit
             # (blob+sha256 identity per record verified above).
             'f722e27ab50f2efcd8b3dac9c35c038d766b81de',
+            # CL-DATA-126 re-anchor: the batch-3 camera correction re-pinned its
+            # sixteen records to 7a1cb3ece (blob+sha256 identity per record
+            # verified above). That commit landed on main without re-anchoring
+            # this set, so this test was already red there.
+            '7a1cb3ece2c52da883bcc88ce09a732a0464e5da',
+            # CL-DATA-127 re-anchor: the batch-4 camera correction + tw-023
+            # subject split re-pinned twenty records to 1448b2c65 (blob+sha256
+            # identity per record verified above).
+            '1448b2c6594e98c463c11225c5e303ac7a1525c3',
         }, {p['commit_sha'] for p in self.lock['canonical_records']})
         p01=next(p for p in self.lock['canonical_records'] if p['opportunity_id']=='tw-026-P01')
         # CL-DATA-72: tw-026-P01 canonical evolved past the 2026-11-02 owner

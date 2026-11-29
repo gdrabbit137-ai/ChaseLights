@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.887539,
-      25.1201398
+      121.881665,
+      25.120923
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-38 2026-11-09: geometry no-conflict — no conflicting authoritative coordinate found in this pass; provisional/derived geometry retained as-is (documented, batch4-progress.json)",
+    "uncertainty_m": 20,
+    "derivation_method": "CL-DATA-127 camera correction 2026-11-29: 南子吝山 summit, OSM node 2482632056 natural=peak name=南子吝山 ele=197.1 (https://www.openstreetmap.org/node/2482632056, retrieved 2026-11-29) 25.120923,121.881665, with summit board node 12468293772 (ele 196.29) 7 m away; the 南子吝步道 climbs to it. Supersedes the V1 point 25.1201398,121.887539, which is on the 南雅 fishing-harbour shore 599 m WNW at 7 m. Altitude 196 m (summit board 196.29 m; 東北角風管處 publishes 196 m; SRTM30m reads 178 m on the 30 m cell).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [
     "e-d38-access-nanzijin-trail"
    ],
@@ -47,7 +47,7 @@
     "en": "Follow on-site safety guidance.",
     "ja": "現地の安全指示に従ってください。"
    },
-   "altitude_m": null
+   "altitude_m": 196.0
   }
  ],
  "targets": [
@@ -61,16 +61,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.887539,
-      25.1201398
+      121.881665,
+      25.120923
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference",
+    "uncertainty_m": 20,
+    "derivation_method": "CL-DATA-127 target correction 2026-11-29: the subjects are the 360-degree sea-and-mountain panorama / grass slope at the summit, so the camera stands on it; camera and subject share OSM node 2482632056.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -87,13 +87,13 @@
    "camera_context_id": "CZ-tw-085-P02-01",
    "target_id": "SG-tw-085-P02-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-127): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Area subject: the camera stands inside the feature the record names, so the two recorded points coincide."
   }
  ],
  "navigation_targets": [

@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.10535,
-      23.155276
+      120.104199,
+      23.153962
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (zh.wikipedia 七股鹽山（座標 23°09′19″N 120°06′19″E）＋雲嘉南濱海國家風景區管理處官方; source URLs: https://zh.wikipedia.org/wiki/%E4%B8%83%E8%82%A1%E9%B9%BD%E5%B1%B1 ; https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/59).",
+    "uncertainty_m": 60,
+    "derivation_method": "CL-DATA-127 camera correction 2026-11-29: 七股鹽山園區 east forecourt (the open ground between 七股遊客中心 bus stop 3106799842 and 臺灣鹽博物館), 23.153962,120.104199 — the standing area the 鹽山 is photographed from. The mound itself is OSM node 1701335320 natural=peak name=鹽山頂 (https://www.openstreetmap.org/node/1701335320, retrieved 2026-11-29) 23.154215,120.100122, an artificial 20 m salt heap. Supersedes the CL-DATA-51 point 23.155276,120.10535, which is farmland 180 m N of 十棟寮 hamlet and 547 m from 鹽山頂; the batch survey's '七股區 relation centroid' label is wrong — the point is simply off the feature. Ground 1 m (SRTM30m); 鹽山 crown ~20 m.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "潟湖蚵架水面映夕陽、皚皚鹽山為前景（雲嘉南風管處官方）；與 tw-026 井仔腳瓦盤鹽田（13.4km，鹽田格池）題材近緣但本點為鹽山體量＋潟湖水面。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 5.0
+   "altitude_m": 1.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.10535,
-      23.155276
+      120.100122,
+      23.154215
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (zh.wikipedia 七股鹽山（座標 23°09′19″N 120°06′19″E）＋雲嘉南濱海國家風景區管理處官方; source URLs: https://zh.wikipedia.org/wiki/%E4%B8%83%E8%82%A1%E9%B9%BD%E5%B1%B1 ; https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/59).",
+    "uncertainty_m": 25,
+    "derivation_method": "CL-DATA-127 target correction 2026-11-29: subject is the salt mound; target = OSM node 1701335320 鹽山頂 (natural=peak), the artificial 20 m summit.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-109-P01-01",
    "target_id": "SG-tw-109-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 273.8,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 418.4,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-127): 418.4 m, initial bearing 273.8 deg.",
+   "uncertainty_note": "Distant subject: the camera stands on the park forecourt 418 m east of the mound, so the weather sample follows the observer's own air mass rather than the mound crown."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-109-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 23.155276,
-   "lon": 120.10535,
+   "lat": 23.153962,
+   "lon": 120.104199,
    "label_i18n": {
     "zh-TW": "七股鹽山",
     "en": "Qigu Salt Mountain & Lagoon",

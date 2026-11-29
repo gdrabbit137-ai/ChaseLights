@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.29691,
-      22.678695
+      120.2923,
+      22.68005
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (交通部觀光署官方（經度/緯度 120.29691/22.678695；高雄市左營區蓮潭路）; source URLs: https://www.taiwan.net.tw/m1.aspx?sNo=0001121%E3%80%80&id=2149).",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-127 camera correction 2026-11-29: 龍虎塔 viewing stance on the 龜山 toe shore at the north end of the 九曲橋 approach, 22.68005,120.29230, 51 m S of OSM node 3168108564 tourism=attraction name=龍虎塔 (https://www.openstreetmap.org/node/3168108564, retrieved 2026-11-29) 22.680507,120.292376 — the shore the blue-hour frame is taken from, on the lower north slope of 龜山 (63 m, node 2674694514). Supersedes the CL-DATA-51 point 22.678695,120.29691, 497 m WNW on the pond's south-east shore by 孔廟. Ground 10 m (SRTM30m at the pagoda base; the 30 m cell at the stance straddles the pond bank and reads 17 m).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "龍虎雙塔入潭與春秋閣倒影於暮色湖面（觀光署官方）；與 tw-028 駁二（6.9km，港區貨櫃夜景）與 tw-003 漁人碼頭（淡水）藍調題材地理錯位。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 5.0
+   "altitude_m": 10.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.29691,
-      22.678695
+      120.292376,
+      22.680507
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (交通部觀光署官方（經度/緯度 120.29691/22.678695；高雄市左營區蓮潭路）; source URLs: https://www.taiwan.net.tw/m1.aspx?sNo=0001121%E3%80%80&id=2149).",
+    "uncertainty_m": 15,
+    "derivation_method": "CL-DATA-127 target correction 2026-11-29: subject is the pagoda pair; target = OSM node 3168108564 龍虎塔 (tourism=attraction).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-111-P01-01",
    "target_id": "SG-tw-111-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 8.8,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 51.2,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-51 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-127): 51.2 m, initial bearing 8.8 deg.",
+   "uncertainty_note": "Foreground subject: the pagodas stand on their islet 51 m north across the water from the stance, well inside one weather cell."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-111-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 22.678695,
-   "lon": 120.29691,
+   "lat": 22.68005,
+   "lon": 120.2923,
    "label_i18n": {
     "zh-TW": "蓮池潭龍虎塔",
     "en": "Lotus Pond Dragon-Tiger Pagodas",
