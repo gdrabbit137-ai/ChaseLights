@@ -223,11 +223,33 @@ jobs:
           # checkout and push. Before each push: fetch origin main and rebase
           # onto it if it advanced, then push; retried up to 3 times with
           # exponential backoff instead of a bare one-shot `git push`.
+          # CL-CI-42: this run JUST generated these snapshots, so they are the
+          # newest truth. A concurrent publisher regenerating the same files made
+          # the bare `git rebase` stop with a conflict (run #85, 2026-11-29T19:11Z)
+          # and the job exited 1 without publishing. On a conflict confined to the
+          # generated snapshot paths, keep OUR generation (inside a rebase
+          # `--theirs` is the commit being replayed) and carry on. Any conflict
+          # outside those paths is a real code conflict and must still fail.
+          GEN_PATHS="data/v2/evaluations apps/web-v2/evaluations-latest.json apps/web-v2/evaluations-details"
           pushed=false
           for i in 1 2 3; do
-            if git fetch origin main --no-tags \
-              && git rebase origin/main \
-              && git push origin HEAD:main; then
+            git fetch origin main --no-tags || true
+            if ! git rebase origin/main; then
+              echo "::warning::bundle rebase conflict - keeping this run's generated snapshots"
+              git checkout --theirs -- $GEN_PATHS 2>/dev/null || true
+              git add $GEN_PATHS
+              GIT_EDITOR=true git rebase --continue || true
+              if [[ -d .git/rebase-merge || -d .git/rebase-apply ]]; then
+                git rebase --abort || true
+                sleep $((2 ** (i - 1) * 5))
+                continue
+              fi
+              if [[ -n "$(git diff --name-only --diff-filter=U)" ]]; then
+                echo "::error::non-generated conflict while publishing the bundle"
+                exit 1
+              fi
+            fi
+            if git push origin HEAD:main; then
               pushed=true
               break
             fi
@@ -303,11 +325,27 @@ jobs:
           git diff --cached --quiet || git commit -m "data(v2): compact now sidecar refresh ($(date -u +%FT%TZ))"
           # Same fetch-first retry protocol as the bundle commit above (CL-CI-09):
           # a concurrent publisher must never cost this run its sidecar.
+          # CL-CI-42: same generated-snapshot conflict rule as the bundle step.
+          GEN_PATHS="apps/web-v2/now-latest.json apps/web-v2/evaluations-latest.json"
           pushed=false
           for i in 1 2 3; do
-            if git fetch origin main --no-tags \
-              && git rebase origin/main \
-              && git push origin HEAD:main; then
+            git fetch origin main --no-tags || true
+            if ! git rebase origin/main; then
+              echo "::warning::sidecar rebase conflict - keeping this run's sidecar"
+              git checkout --theirs -- $GEN_PATHS 2>/dev/null || true
+              git add $GEN_PATHS
+              GIT_EDITOR=true git rebase --continue || true
+              if [[ -d .git/rebase-merge || -d .git/rebase-apply ]]; then
+                git rebase --abort || true
+                sleep $((2 ** (i - 1) * 5))
+                continue
+              fi
+              if [[ -n "$(git diff --name-only --diff-filter=U)" ]]; then
+                echo "::error::non-generated conflict while publishing the now sidecar"
+                exit 1
+              fi
+            fi
+            if git push origin HEAD:main; then
               pushed=true
               break
             fi
