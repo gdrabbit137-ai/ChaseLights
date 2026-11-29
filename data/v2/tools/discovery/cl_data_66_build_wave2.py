@@ -89,8 +89,8 @@ PLACES = [
  dict(place_id="tw-150", region="tw", slug="jiutian-sunset-tree", score=None,
   names={"zh-TW": "九天夕陽之樹/大肚山台地", "en": "Jiutian sunset tree (Dadu Plateau)",
          "ja": "九天夕陽之樹（大肚山台地）", "local": "九天夕陽之樹"},
-  lat=24.1447185, lon=120.5785534, elev_m=None, coord_conf="medium",
-  coord_source="OSM Nominatim 望高寮（台中南屯春社里，大肚山台地高點一帶）＋自由時報/墨刻報導（九天夕陽之樹位於大肚山台地高點、俯瞰台中盆地）；海拔查無獨立權威值誠實留空",
+  lat=24.226368, lon=120.602938, elev_m=300, coord_conf="medium",
+  coord_source="CL-DATA-128 camera correction 2026-11-30: 24.226368,120.602938 = OSM node 7262902263 台中 九天玄女廟 amenity=place_of_worship (https://www.openstreetmap.org/node/7262902263, retrieved 2026-11-30), the temple the 夕陽之樹 stands behind on the 大肚山 plateau crest (臺中觀光旅遊網 taichung.travel/zh-tw/diary/detail/2555); tree position ±200 m; supersedes the 南屯 望高寮 bus stop 9,377 m SSW",
   coord_sources=["https://playing.ltn.com.tw/article/23989", "https://www.mook.com.tw/article/23799"],
   admin="台中市", category="本島", tags=["city", "starlight"],
   subjects=[

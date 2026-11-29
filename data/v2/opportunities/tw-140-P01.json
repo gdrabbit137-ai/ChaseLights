@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.6228895,
-      24.5242406
+      121.53653,
+      24.492299
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-1 admission web verification 2026-11-11 (OSM Nominatim 太平山國家森林遊樂區；太平山帶海拔1,950-2,000m（林業保育署太平山官方頁/TPS）; source URLs: https://yilan.forest.gov.tw/Forest/area ; https://tps.forest.gov.tw/TPSWeb/wSite/ct?xItem=3740&ctNode=309). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 40,
+    "derivation_method": "CL-DATA-128 camera correction 2026-11-30: OSM node 7363015998 太平山遊客服務中心 tourism=information (https://www.openstreetmap.org/node/7363015998, retrieved 2026-11-30) 24.492384,121.536545, 10 m N, with 太平山莊 tourism=hotel node 1874144367 8 m N — the 太平山莊/遊客中心 terrace at the 1,950 m park village that the 雲海/星空/迷霧森林 subjects are shot from. Supersedes the CL-DATA-66 point 24.5242406,121.6228895, 9440 m WSW — deep forest on the 太平山 main ridge E of 翠峰湖, no mapped feature within 600 m. Ground 1,950 m (林業保育署 太平山國家森林遊樂區 太平山莊 1,950 m).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "海拔2000m 林場雲海（林業保育署官方：海拔2000公尺的太平山；1915 年伐木起家、1983 年轉型遊樂區）；與既有 tw-088 翠峰湖環山步道（湖景，1.9km 外）題材錯位——本點為林場雲海主體。（開放/營運狀態以現場公告為準。）",
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.6228895,
-      24.5242406
+      121.53653,
+      24.492299
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-1 admission web verification 2026-11-11 (OSM Nominatim 太平山國家森林遊樂區；太平山帶海拔1,950-2,000m（林業保育署太平山官方頁/TPS）; source URLs: https://yilan.forest.gov.tw/Forest/area ; https://tps.forest.gov.tw/TPSWeb/wSite/ct?xItem=3740&ctNode=309). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 40,
+    "derivation_method": "CL-DATA-128 target correction 2026-11-30: the subject is the place's own landscape/feature, so the camera stands on it; camera and subject share the same verified anchor 24.492299,121.536530.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-140-P01-01",
    "target_id": "SG-tw-140-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-66 wave-1 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-128): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-140-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 24.5242406,
-   "lon": 121.6228895,
+   "lat": 24.492299,
+   "lon": 121.53653,
    "label_i18n": {
     "zh-TW": "太平山",
     "en": "Taipingshan National Forest Recreation Area",

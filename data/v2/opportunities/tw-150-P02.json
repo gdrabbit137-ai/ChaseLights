@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.5785534,
-      24.1447185
+      120.602938,
+      24.226368
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-2 admission web verification 2026-11-11 (OSM Nominatim 望高寮（台中南屯春社里，大肚山台地高點一帶）＋自由時報/墨刻報導（九天夕陽之樹位於大肚山台地高點、俯瞰台中盆地）；海拔查無獨立權威值誠實留空; source URLs: https://playing.ltn.com.tw/article/23989 ; https://www.mook.com.tw/article/23799). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 200,
+    "derivation_method": "CL-DATA-128 camera correction 2026-11-30: OSM node 7262902263 台中 九天玄女廟（九天民俗技藝團）amenity=place_of_worship (https://www.openstreetmap.org/node/7262902263, retrieved 2026-11-30) 24.226368,120.602938 — the 夕陽之樹 stands on the 大肚山 plateau crest immediately behind the temple (臺中觀光旅遊網 https://taichung.travel/zh-tw/diary/detail/2555 describes it as 沙鹿 九天玄女廟 附近、大肚山台地高點); tree position ±200 m. Supersedes the CL-DATA-66 point 24.1447185,120.5785534, 9377 m NNE — the 望高寮 bus stop at the SOUTH end of 大肚山 in 南屯, a different place 9 km away. Ground 300 m (三等三角點 41 ele 300.553 on the same 大肚山 plateau crest, 500 m SW).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "夜幕後俯瞰台中盆地萬家燈火（媒體口徑「百萬夜景」；與同點 P01 夕照契約分列）。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": null
+   "altitude_m": 300.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.5785534,
-      24.1447185
+      120.602938,
+      24.226368
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-2 admission web verification 2026-11-11 (OSM Nominatim 望高寮（台中南屯春社里，大肚山台地高點一帶）＋自由時報/墨刻報導（九天夕陽之樹位於大肚山台地高點、俯瞰台中盆地）；海拔查無獨立權威值誠實留空; source URLs: https://playing.ltn.com.tw/article/23989 ; https://www.mook.com.tw/article/23799). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 200,
+    "derivation_method": "CL-DATA-128 target correction 2026-11-30: the subject is the place's own landscape/feature, so the camera stands on it; camera and subject share the same verified anchor 24.226368,120.602938.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-150-P02-01",
    "target_id": "SG-tw-150-P02-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-66 wave-2 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-128): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-150-P02-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 24.1447185,
-   "lon": 120.5785534,
+   "lat": 24.226368,
+   "lon": 120.602938,
    "label_i18n": {
     "zh-TW": "九天夕陽之樹",
     "en": "Jiutian sunset tree (Dadu Plateau)",

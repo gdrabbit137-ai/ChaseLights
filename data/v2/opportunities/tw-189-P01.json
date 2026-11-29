@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.9712389,
-      23.5954151
+      120.946728,
+      23.596055
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-5 admission web verification 2026-11-11 (OSM Nominatim 郡大林道（南投信義豐丘村，track 節點；32K望洋點實址沿林道再上，座標以林道節點對位、待現場校準）；清單海拔 3265m 為郡大山三角點之值、非本望洋點，誠實不取、altitude_m 留空; source URLs: https://www.openstreetmap.org/search?query=%E9%83%A1%E5%A4%A7%E6%9E%97%E9%81%93 ; https://www.samejantravel.tw/place/24fb67b2-847a-4f4d-a767-e0958bfc1c85). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 60,
+    "derivation_method": "CL-DATA-128 camera correction 2026-11-30: OSM node 2653841559 郡大山登山口 highway=trailhead (https://www.openstreetmap.org/node/2653841559, retrieved 2026-11-30) 23.596055,120.946728 — the 郡大林道 32K road end / 郡大山 trailhead at 2,865 m that the 望洋點 overlook sits at. Supersedes the CL-DATA-66 point 23.5954151,120.9712389, 2503 m W — forest at roughly 27K on the 郡大林道, 2.5 km E of the 32K road end, no mapped feature within 250 m. Ground 2,865 m (郡大林道 32K 登山口 2,865 m).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "郡大林道高處望洋點的雲海與玉山群峰/西巒大山方向展望（行記列名；OSM 林道 track 節點對位、實址沿林道再上待現場校準；海拔誠實留空）；與既有 tw-182 望高寮瞭望台（8.8km）題材錯位——本點為林道高點雲海主體。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": null
+   "altitude_m": 2865.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.9712389,
-      23.5954151
+      120.946728,
+      23.596055
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-5 admission web verification 2026-11-11 (OSM Nominatim 郡大林道（南投信義豐丘村，track 節點；32K望洋點實址沿林道再上，座標以林道節點對位、待現場校準）；清單海拔 3265m 為郡大山三角點之值、非本望洋點，誠實不取、altitude_m 留空; source URLs: https://www.openstreetmap.org/search?query=%E9%83%A1%E5%A4%A7%E6%9E%97%E9%81%93 ; https://www.samejantravel.tw/place/24fb67b2-847a-4f4d-a767-e0958bfc1c85). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 60,
+    "derivation_method": "CL-DATA-128 target correction 2026-11-30: the subject is the place's own landscape/feature, so the camera stands on it; camera and subject share the same verified anchor 23.596055,120.946728.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-189-P01-01",
    "target_id": "SG-tw-189-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-66 wave-5 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-128): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-189-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 23.5954151,
-   "lon": 120.9712389,
+   "lat": 23.596055,
+   "lon": 120.946728,
    "label_i18n": {
     "zh-TW": "郡大林道32K望洋點",
     "en": "Junda forest-road 32K overlook (Xinyi)",

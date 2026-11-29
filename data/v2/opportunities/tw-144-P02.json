@@ -20,20 +20,20 @@
       "kind": "area",
       "geometry": {
         "kind": "point",
-        "status": "provisional",
+        "status": "verified",
         "geojson": {
           "type": "Point",
           "coordinates": [
-            121.4161228,
-            24.818749
+            121.417492,
+            24.825135
           ]
         },
-        "uncertainty_m": null,
-        "derivation_method": "CL-DATA-66 wave-1 admission web verification 2026-11-11 (OSM Nominatim 東眼山國家森林遊樂區；東眼山海拔1,212m（林業保育署官方）; source URLs: https://www.forest.gov.tw/0000180). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+        "uncertainty_m": 15,
+        "derivation_method": "CL-DATA-128 camera correction 2026-11-30: OSM node 5588811615 三等三角點 6261 ele 1213.165 (https://www.openstreetmap.org/node/5588811615, retrieved 2026-11-30) 24.825135,121.417492, with 東眼山 summit board node 12468291911 (3 m) and 東眼山瞭望台 tourism=viewpoint node 1474247330 (26 m) — the 東眼山 summit the place is named for (林業保育署 1,212 m). Supersedes the CL-DATA-66 point 24.8187490,121.4161228, 721 m N — the 東滿步道 traverse 720 m SSE below the summit, 1,200 m-ish contour, no summit feature nearby. Ground 1,212 m (林業保育署 東眼山 1,212 m; 三等三角點 6261 ele 1213.165).",
         "source_geometry_revision": null,
         "reason_if_absent": null
       },
-      "verification_status": "provisional",
+      "verification_status": "verified",
       "evidence_refs": [],
       "access_notes_i18n": {
         "zh-TW": "森林遊樂區高點星空（攝影社群列名；天文曆條件照 ASTRONOMY_EPHEMERIS_PROFILES 註冊）；與同點雲霧契約分列。（開放/營運狀態以現場公告為準。）",
@@ -59,16 +59,16 @@
       },
       "geometry": {
         "kind": "point",
-        "status": "provisional",
+        "status": "verified",
         "geojson": {
           "type": "Point",
           "coordinates": [
-            121.4161228,
-            24.818749
+            121.417492,
+            24.825135
           ]
         },
-        "uncertainty_m": null,
-        "derivation_method": "CL-DATA-66 wave-1 admission web verification 2026-11-11 (OSM Nominatim 東眼山國家森林遊樂區；東眼山海拔1,212m（林業保育署官方）; source URLs: https://www.forest.gov.tw/0000180). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+        "uncertainty_m": 15,
+        "derivation_method": "CL-DATA-128 target correction 2026-11-30: the subject is the place's own landscape/feature, so the camera stands on it; camera and subject share the same verified anchor 24.825135,121.417492.",
         "source_geometry_revision": null,
         "reason_if_absent": null
       },
@@ -83,13 +83,13 @@
       "camera_context_id": "CZ-tw-144-P02-01",
       "target_id": "SG-tw-144-P02-01",
       "type": "foreground_background",
-      "geometry_mode": "unknown",
+      "geometry_mode": "static_derived",
       "azimuth_deg": null,
       "elevation_deg": null,
-      "distance_m": null,
+      "distance_m": 0.0,
       "evidence_refs": [],
-      "derivation_method": null,
-      "uncertainty_note": "CL-DATA-66 wave-1 admission reference; angles and distance unknown pending field survey."
+      "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-128): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+      "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
     }
   ],
   "navigation_targets": [
@@ -97,8 +97,8 @@
       "id": "NAV-tw-144-P02-01",
       "status": "needs_review",
       "target_type": "other",
-      "lat": 24.818749,
-      "lon": 121.4161228,
+      "lat": 24.825135,
+      "lon": 121.417492,
       "label_i18n": {
         "zh-TW": "東眼山",
         "en": "Dongyanshan tri-point (Fuxing)",

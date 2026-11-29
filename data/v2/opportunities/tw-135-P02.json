@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.77278,
-      25.07278
+      121.781285,
+      25.071838
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-1 admission web verification 2026-11-11 (中央氣象署官方站況頁（東經121.77305 北緯25.07305 海拔740m）＋zh.wikipedia 五分山氣象雷達站; source URLs: https://www.cwa.gov.tw/V8/C/A/organ/46685.html ; https://zh.wikipedia.org/wiki/%E4%BA%94%E5%88%86%E5%B1%B1%E6%B0%A3%E8%B1%A1%E9%9B%B7%E9%81%94%E7%AB%99). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 20,
+    "derivation_method": "CL-DATA-128 camera correction 2026-11-30: OSM node 5000819854 氣象雷達 man_made=mast (https://www.openstreetmap.org/node/5000819854, retrieved 2026-11-30) 25.071838,121.781285, with 氣象雷達 communications_tower node 13715351379 18 m S and 微波天線 node 5000819848 46 m SSW — the radar compound 117 m N of the 五分山 summit (ele 757.7); the CWA's own GNSS station 一等衛星點(GNSS連續站) FIVE ele 754.4 (node 5662370349) stands 89 m away. The station page's published 121.77305/25.07305 (retrieved 2026-11-30) is a rounded listing ~860 m W on the 五分山西峰 ridge, where OSM has no structure. Supersedes the CL-DATA-66 point 25.0727800,121.7727800, 864 m E — the ridge below 五分山西峰 (738 m), where OSM maps no building or mast. Ground 740 m (中央氣象署 五分山氣象雷達站 海拔 740 m).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "山頂步道日出展望（五分山為平溪最高點；與同點夜景契約分列）。（開放/營運狀態以現場公告為準。）（中央氣象署雷達站站區為管制區——僅步道及外圍合法拍攝。）",
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.77278,
-      25.07278
+      121.781285,
+      25.071838
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-1 admission web verification 2026-11-11 (中央氣象署官方站況頁（東經121.77305 北緯25.07305 海拔740m）＋zh.wikipedia 五分山氣象雷達站; source URLs: https://www.cwa.gov.tw/V8/C/A/organ/46685.html ; https://zh.wikipedia.org/wiki/%E4%BA%94%E5%88%86%E5%B1%B1%E6%B0%A3%E8%B1%A1%E9%9B%B7%E9%81%94%E7%AB%99). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 20,
+    "derivation_method": "CL-DATA-128 target correction 2026-11-30: the subject is the place's own landscape/feature, so the camera stands on it; camera and subject share the same verified anchor 25.071838,121.781285.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-135-P02-01",
    "target_id": "SG-tw-135-P02-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-66 wave-1 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-128): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-135-P02-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 25.07278,
-   "lon": 121.77278,
+   "lat": 25.071838,
+   "lon": 121.781285,
    "label_i18n": {
     "zh-TW": "五分山雷達站",
     "en": "Wufenshan Weather Radar Station",

@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.118965,
-      24.7665291
+      121.112232,
+      24.765667
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-5 admission web verification 2026-11-11 (OSM Nominatim 中坑山（新竹芎林，peak 節點；飛鳳山步道最高點/觀日亭所在）；海拔查無權威源誠實留空; source URLs: https://www.openstreetmap.org/search?query=%E4%B8%AD%E5%9D%91%E5%B1%B1%20%E8%8A%8E%E6%9E%97 ; https://isports.sa.gov.tw/apps/TIS/TIS05/TIS0550M_02V1.aspx?PKNO=27). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 25,
+    "derivation_method": "CL-DATA-128 camera correction 2026-11-30: OSM node 2293771773 飛鳳山 natural=peak ele 423.9 (https://www.openstreetmap.org/node/2293771773, retrieved 2026-11-30) 24.765667,121.112232, with 飛鳳山 summit board node 12468295183 28 m NNE and 三等衛星點 S151 ele 423 20 m N. Supersedes the CL-DATA-66 point 24.7665291,121.1189650, 688 m W — 中坑山 (ele 460.9, node 2308379555) 690 m E, the higher trail summit but a different named mountain. Ground 423 m (OSM 飛鳳山 peak ele 423.9 / summit board 423).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "飛鳳山/中坑山觀日亭俯瞰頭前溪谷與新竹市區夜燈（小百岳官方 iSports 頁；OSM peak 節點；海拔誠實留空）；與既有 tw-160/tw-170（12.6km 外）題材錯位——本點為新竹市區夜景主體。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": null
+   "altitude_m": 423.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.118965,
-      24.7665291
+      121.112232,
+      24.765667
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-5 admission web verification 2026-11-11 (OSM Nominatim 中坑山（新竹芎林，peak 節點；飛鳳山步道最高點/觀日亭所在）；海拔查無權威源誠實留空; source URLs: https://www.openstreetmap.org/search?query=%E4%B8%AD%E5%9D%91%E5%B1%B1%20%E8%8A%8E%E6%9E%97 ; https://isports.sa.gov.tw/apps/TIS/TIS05/TIS0550M_02V1.aspx?PKNO=27). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 25,
+    "derivation_method": "CL-DATA-128 target correction 2026-11-30: the subject is the place's own landscape/feature, so the camera stands on it; camera and subject share the same verified anchor 24.765667,121.112232.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-195-P01-01",
    "target_id": "SG-tw-195-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-66 wave-5 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-128): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-195-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 24.7665291,
-   "lon": 121.118965,
+   "lat": 24.765667,
+   "lon": 121.112232,
    "label_i18n": {
     "zh-TW": "飛鳳山觀日亭",
     "en": "Feifengshan sun-watching pavilion (Qionglin)",

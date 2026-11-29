@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.7056,
-      25.1568
+      121.70733,
+      25.16471
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-1 admission web verification 2026-11-11 (1968 開放資料 大武崙砲台（經度121.7056 緯度25.1568）＋基隆市文化局（大武崙山標高231m）；本點主題為外木山濱海大道日落海岸帶（非戲水）; source URLs: https://www.1968services.tw/travel/C1_A15011000H_000152 ; https://camera.klcg.gov.tw/node/727). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 40,
+    "derivation_method": "CL-DATA-128 camera correction 2026-11-30: OSM 大武崙沙灘 bus stops 3733259588/3733259589 (https://www.openstreetmap.org/node/3733259588, retrieved 2026-11-30) 25.164405,121.707871 and 25.164261,121.708005, 69/84 m SSE — the 大武崙白沙灘 bay that the place is named for, on 湖海路 the 外木山 sunset road. Supersedes the CL-DATA-66 point 25.1568000,121.7056000, 893 m NNE — the 外木山漁港 service area by the CT271 locomotive (231 m) on the armed-forces memorial ground. Ground 6 m (SRTM30m on the 大武崙白沙灘 bay).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "基隆最長天然海岸線（約5km）濱海大道西向日落，礁岩海岸與基隆嶼海景（基隆市文化局/NMMST 官方帶狀描述）；戲水沙灘非本點主題——本點為日落海岸帶。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 231.0
+   "altitude_m": 6.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.7056,
-      25.1568
+      121.70733,
+      25.16471
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-66 wave-1 admission web verification 2026-11-11 (1968 開放資料 大武崙砲台（經度121.7056 緯度25.1568）＋基隆市文化局（大武崙山標高231m）；本點主題為外木山濱海大道日落海岸帶（非戲水）; source URLs: https://www.1968services.tw/travel/C1_A15011000H_000152 ; https://camera.klcg.gov.tw/node/727). Scoreless intake (owner ruling 2026-11-11): admission = verification + 5km subject-disjoint dedupe; score fields empty.",
+    "uncertainty_m": 40,
+    "derivation_method": "CL-DATA-128 target correction 2026-11-30: the subject is the place's own landscape/feature, so the camera stands on it; camera and subject share the same verified anchor 25.164710,121.707330.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-139-P01-01",
    "target_id": "SG-tw-139-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-66 wave-1 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-128): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-139-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 25.1568,
-   "lon": 121.7056,
+   "lat": 25.16471,
+   "lon": 121.70733,
    "label_i18n": {
     "zh-TW": "大武崙白沙灘/外木山",
     "en": "Waimushan coastal belt (Dawulun)",

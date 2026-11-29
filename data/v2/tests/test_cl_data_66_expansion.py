@@ -63,8 +63,10 @@ WAVE2_CONTRACTS = _contracts(range(147, 162))
 WAVE3_CONTRACTS = _contracts(range(162, 174))
 WAVE4_CONTRACTS = _contracts(range(174, 184))
 NIGHT_SKY_IDS = {"tw-140-P02", "tw-144-P02"}
-WAVE2_NULL_ELEV = {"tw-147", "tw-148", "tw-150", "tw-152", "tw-153", "tw-154",
+WAVE2_NULL_ELEV = {"tw-147", "tw-148", "tw-152", "tw-153", "tw-154",
                    "tw-155", "tw-156", "tw-157", "tw-158", "tw-159", "tw-160", "tw-161"}
+# CL-DATA-128 moved tw-150 from the honest-null list onto the 大肚山 crest behind
+# 九天玄女廟, whose 300 m comes from the neighbouring 三等三角點 41 (ele 300.553).
 WAVE2_SUNRISE_SUNSET = {
     "tw-149-P01", "tw-152-P02", "tw-154-P01",
     "tw-147-P02", "tw-148-P02", "tw-150-P01", "tw-153-P02",
@@ -194,7 +196,11 @@ class TestRegions(unittest.TestCase):
     def test_coordinate_overrides_web_verified(self):
         for spot in regions.get_spots("tw"):
             if spot["spot_id"] in NEW_IDS:
-                self.assertIn("CL-DATA-66", spot.get("coordinate_source", ""), spot["spot_id"])
+                src = spot.get("coordinate_source", "")
+                # CL-DATA-126/127/128 corrections supersede the admission citation
+                # whenever the admission point was off the feature.
+                self.assertTrue("CL-DATA-66" in src or "CL-DATA-12" in src,
+                                f"{spot['spot_id']}: {src}")
 
 
 class TestDedupe(unittest.TestCase):
@@ -339,6 +345,8 @@ class TestContracts(unittest.TestCase):
             doc = load(f"data/v2/opportunities/{pid}-P01.json")
             self.assertIsNone(doc["camera_contexts"][0]["altitude_m"], pid)
         self.assertEqual(load("data/v2/opportunities/tw-149-P01.json")["camera_contexts"][0]["altitude_m"], 1173.0)
+        # CL-DATA-128: tw-150 now stands on the 大肚山 crest behind 九天玄女廟 (300 m).
+        self.assertEqual(load("data/v2/opportunities/tw-150-P01.json")["camera_contexts"][0]["altitude_m"], 300.0)
         # CL-DATA-122: the camera moved from the 230 m valley-mouth guess to the
         # 觀瀑台 platform (24.8276994,121.5268794), whose ground elevation is
         # 289 m on SRTM30m; the record carries the rounded 290 m.

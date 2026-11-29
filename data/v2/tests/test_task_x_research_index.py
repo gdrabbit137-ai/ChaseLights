@@ -119,6 +119,10 @@ class ResearchIndexTests(unittest.TestCase):
             # subject split re-pinned twenty records to 1448b2c65 (blob+sha256
             # identity per record verified above).
             '1448b2c6594e98c463c11225c5e303ac7a1525c3',
+            # CL-DATA-128 re-anchor: the batch-5 camera correction re-pinned 30
+            # records to a69290178 (blob+sha256 identity per record verified
+            # above).
+            'a6929017864e5101e135a59e592006e49507cd56',
         }, {p['commit_sha'] for p in self.lock['canonical_records']})
         p01=next(p for p in self.lock['canonical_records'] if p['opportunity_id']=='tw-026-P01')
         # CL-DATA-72: tw-026-P01 canonical evolved past the 2026-11-02 owner
