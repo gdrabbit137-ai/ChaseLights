@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.9907,
-      24.5375
+      121.012426,
+      24.510806
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (zh.wikipedia 加里山（標高2,220m，台灣小百岳，苗栗縣山）＋林務局步道官方（recreation.forest.gov.tw）＋萌芽三角點庫（一等三角點 2220m）；座標 medium（一等三角點山頂推定）; source URLs: https://zh.wikipedia.org/zh-tw/%E5%8A%A0%E9%87%8C%E5%B1%B1 ; https://recreation.forest.gov.tw/Trail/RT?tr_id=043).",
+    "uncertainty_m": 60,
+    "derivation_method": "CL-DATA-126 camera correction 2026-11-29: the 加里山 summit itself, OSM peak node 1513705302 (24.510806,121.012426, ele 2220.1) coincident with the 一等三角點 summit board node 12468291841 (https://www.openstreetmap.org/node/1513705302, https://www.openstreetmap.org/node/12468291841, retrieved 2026-11-29). Supersedes the CL-DATA-51 point, which sits 3,686 m NW in 鹿場部落 at 875 m ground (a 1,345 m elevation error). Summit 2,220 m per 林業及自然保育署 加里山 步道 (recreation.forest.gov.tw) and 台灣小百岳; DEM at the summit 2,173 m.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "一等三角點山頂展望：好天氣可遠眺樂山雷達站稜線與西部海岸線（林務局步道官方）；與 tw-089 觀霧榛山（15.4km，雲霧步道）與 tw-016 鳶嘴（中部）題材錯位——苗栗最高展望雲海點。（開放/營運狀態以現場公告為準。）",
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.9907,
-      24.5375
+      121.012426,
+      24.510806
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (zh.wikipedia 加里山（標高2,220m，台灣小百岳，苗栗縣山）＋林務局步道官方（recreation.forest.gov.tw）＋萌芽三角點庫（一等三角點 2220m）；座標 medium（一等三角點山頂推定）; source URLs: https://zh.wikipedia.org/zh-tw/%E5%8A%A0%E9%87%8C%E5%B1%B1 ; https://recreation.forest.gov.tw/Trail/RT?tr_id=043).",
+    "uncertainty_m": 60,
+    "derivation_method": "CL-DATA-126 target correction 2026-11-29: summit subject — camera and target coincide at the 加里山 一等三角點 (OSM node 1513705302).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-119-P01-01",
    "target_id": "SG-tw-119-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-126): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Summit subject: the camera stands on the 加里山 summit ridge that is the subject, so the points coincide; the summit block is a few hundred square metres."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-119-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 24.5375,
-   "lon": 120.9907,
+   "lat": 24.510806,
+   "lon": 121.012426,
    "label_i18n": {
     "zh-TW": "加里山",
     "en": "Jiali Mountain",

@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      119.949,
-      26.159
+      119.923057,
+      26.150606
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-37 2026-11-09: geometry no-conflict — no conflicting authoritative coordinate found in this pass; provisional/derived geometry retained as-is (documented, batch3-progress.json)",
+    "uncertainty_m": 120,
+    "derivation_method": "CL-DATA-126 camera correction 2026-11-29: the 雲台山 observation point over 津沙灣, OSM node 5566659159 tourism=viewpoint 雲台山觀景點 (https://www.openstreetmap.org/node/5566659159, retrieved 2026-11-29), 248 m summit of 南竿 immediately N of it (OSM node 3947428325). Supersedes the V1 point, which sat 2,756 m ENE on the 介壽村 ridge at 73 m ground with no view of 津沙. Ground 222 m at this stance (Open-Meteo/SRTM DEM); 雲台山 summit 248 m.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [
     "e-d37-access-nangan"
    ],
@@ -47,7 +47,7 @@
     "en": "Follow on-site safety guidance.",
     "ja": "現地の安全指示に従ってください。"
    },
-   "altitude_m": null
+   "altitude_m": 222.0
   }
  ],
  "targets": [
@@ -61,16 +61,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      119.949,
-      26.159
+      119.91332,
+      26.145796
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference",
+    "uncertainty_m": 120,
+    "derivation_method": "CL-DATA-126 target correction 2026-11-29: the subject is 津沙聚落 and its bay, OSM village node 1954741593 津沙村 (https://www.openstreetmap.org/node/1954741593); the camera looks 1,110 m SW down onto the village and 津沙海灘.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -87,13 +87,13 @@
    "camera_context_id": "CZ-tw-065-P01-01",
    "target_id": "SG-tw-065-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 241.3,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 1109.9,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-126): 1109.9 m, initial bearing 241.3 deg.",
+   "uncertainty_note": "Area subject: the recorded target is the 津沙村 node at the head of the bay; the camera is the 雲台山 overlook the sunset frames are shot from, looking SW across the village roofscape."
   }
  ],
  "navigation_targets": [
@@ -101,8 +101,8 @@
    "id": "NAV-tw-065-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 26.159,
-   "lon": 119.949,
+   "lat": 26.150606,
+   "lon": 119.923057,
    "label_i18n": {
     "zh-TW": "馬祖南竿",
     "en": "Matsu Nangan",

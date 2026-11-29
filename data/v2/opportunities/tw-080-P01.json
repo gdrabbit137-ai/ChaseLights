@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.5069,
-      22.63366
+      121.507197,
+      22.635107
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-38 2026-11-09: geometry no-conflict — catalog point 22.63366,121.5069 is on Green Island (Lüdao) and matches the official 帆船鼻大草原 site (溫泉路167號, 朝日溫泉旁) — correct feature, not the similarly-named Kenting coast wording",
+    "uncertainty_m": 60,
+    "derivation_method": "CL-DATA-126 camera correction 2026-11-29: the 帆船鼻 (Sail-Nose) grassland viewpoint on the south headland of 綠島, OSM node 4296527956 tourism=viewpoint 帆船鼻 (https://www.openstreetmap.org/node/4296527956, retrieved 2026-11-29), on the raised coral terrace that 帆船鼻大草原 covers, reached from 溫泉路167號 beside 朝日溫泉. Supersedes the V1 point, which sits at the water's edge 163 m S of it at the cape tip (Open-Meteo/SRTM 4 m there; every neighbouring cell reads 0 m = sea). Ground 9 m (same DEM).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [
     "e-d38-access-fansfan-prairie"
    ],
@@ -47,7 +47,7 @@
     "en": "Follow on-site safety guidance.",
     "ja": "現地の安全指示に従ってください。"
    },
-   "altitude_m": null
+   "altitude_m": 9.0
   }
  ],
  "targets": [
@@ -61,16 +61,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.5069,
-      22.63366
+      121.507197,
+      22.635107
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference",
+    "uncertainty_m": 60,
+    "derivation_method": "CL-DATA-126 target correction 2026-11-29: the subject is the grassland/headland itself, so the camera stands on it; camera and subject share OSM node 4296527956.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -87,13 +87,13 @@
    "camera_context_id": "CZ-tw-080-P01-01",
    "target_id": "SG-tw-080-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": 90,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": "legacy_weather_details_v1_view_azimuth_backfill",
-   "uncertainty_note": "CL-DATA-13 backfill: legacy V1 weather_details view_azimuth 90 (north=0, clockwise); view_tolerance 80.0 (legacy spot-level, camera-pan width, not a hard arc). Original note: Imported V1 reference; angles and distance unknown."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-126): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Area subject: the camera stands on the 帆船鼻 grassland that is the subject, so the recorded points coincide; the grassland terrace is roughly 6 ha."
   }
  ],
  "navigation_targets": [
@@ -101,8 +101,8 @@
    "id": "NAV-tw-080-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 22.63366,
-   "lon": 121.5069,
+   "lat": 22.635107,
+   "lon": 121.507197,
    "label_i18n": {
     "zh-TW": "帆船鼻大草原／海岬",
     "en": "Fanchuanbi Grassland · Headland",

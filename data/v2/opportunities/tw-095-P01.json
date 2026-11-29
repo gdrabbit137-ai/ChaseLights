@@ -20,20 +20,20 @@
       "kind": "area",
       "geometry": {
         "kind": "point",
-        "status": "provisional",
+        "status": "verified",
         "geojson": {
           "type": "Point",
           "coordinates": [
-            120.875,
-            23.475
+            120.889577,
+            23.487168
           ]
         },
-        "uncertainty_m": null,
-        "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (玉山國家公園管理處官方（夫妻樹位於新中橫台21線141.2K, 海拔約2,478 m）；座標為 141.2K 里程碑近似值（23.475,120.875 approx）→ medium; source URLs: https://www.ysnp.gov.tw/TouristCenter/4ea53791-6ab9-41d0-8fb7-34f4450de7a4?Tab=3 ; https://tatakacoupletree.com). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+        "uncertainty_m": 60,
+        "derivation_method": "CL-DATA-126 camera correction 2026-11-29: the 塔塔加 coach parking apron / 停機坪 at 台18線108.5K, OSM way 329110722 塔塔加停車場(大客車) ele 2609 (https://www.openstreetmap.org/way/329110722, retrieved 2026-11-29), the open sky stance used for star work at 塔塔加. Supersedes the CL-DATA-25 point, which sat 2,008 m SW of it on the north slope of 鹿林山 (ground 2,468 m), not at 塔塔加. Altitude 2,609 m per the OSM ele tag; DEM 2,599 m.",
         "source_geometry_revision": null,
         "reason_if_absent": null
       },
-      "verification_status": "provisional",
+      "verification_status": "verified",
       "evidence_refs": [],
       "access_notes_i18n": {
         "zh-TW": "玉山國家公園西側入口的銀河+山景（現有玉山主峰為登頂型題材）；台18/台21線夜間結霜、高海拔低溫與水鹿出沒注意。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
         "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
         "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
       },
-      "altitude_m": 2478.0
+      "altitude_m": 2609.0
     }
   ],
   "targets": [
@@ -59,16 +59,16 @@
       },
       "geometry": {
         "kind": "point",
-        "status": "provisional",
+        "status": "verified",
         "geojson": {
           "type": "Point",
           "coordinates": [
-            120.875,
-            23.475
+            120.889577,
+            23.487168
           ]
         },
-        "uncertainty_m": null,
-        "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (玉山國家公園管理處官方（夫妻樹位於新中橫台21線141.2K, 海拔約2,478 m）；座標為 141.2K 里程碑近似值（23.475,120.875 approx）→ medium; source URLs: https://www.ysnp.gov.tw/TouristCenter/4ea53791-6ab9-41d0-8fb7-34f4450de7a4?Tab=3 ; https://tatakacoupletree.com). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+        "uncertainty_m": 60,
+        "derivation_method": "CL-DATA-126 target correction 2026-11-29: sky subject — the camera and the target share the 塔塔加 parking apron (OSM way 329110722).",
         "source_geometry_revision": null,
         "reason_if_absent": null
       },
@@ -83,13 +83,13 @@
       "camera_context_id": "CZ-tw-095-P01-01",
       "target_id": "SG-tw-095-P01-01",
       "type": "foreground_background",
-      "geometry_mode": "unknown",
+      "geometry_mode": "static_derived",
       "azimuth_deg": null,
       "elevation_deg": null,
-      "distance_m": null,
+      "distance_m": 0.0,
       "evidence_refs": [],
-      "derivation_method": null,
-      "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+      "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-126): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+      "uncertainty_note": "Sky subject: no fixed terrestrial target; the camera faces the 玉山群峰 / galactic core from the open apron, so the recorded target is the stance itself."
     }
   ],
   "navigation_targets": [
@@ -97,8 +97,8 @@
       "id": "NAV-tw-095-P01-01",
       "status": "needs_review",
       "target_type": "other",
-      "lat": 23.475,
-      "lon": 120.875,
+      "lat": 23.487168,
+      "lon": 120.889577,
       "label_i18n": {
         "zh-TW": "塔塔加夫妻樹",
         "en": "Tataka Couple Trees & Lulinshan",

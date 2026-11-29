@@ -20,16 +20,16 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.72806,
-      24.369396
+      120.730975,
+      24.377324
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference; CL-DATA-16 elevation 602 m verified 2026-11-06; source: https://www.forest.gov.tw/0007960（火炎山 602 m，林業及自然保育署官方；報告區間 596–614 內取官方值） CL-DATA-35 2026-11-08: geometry re-checked against official/Wikimedia coordinates for the named feature; no conflicting authoritative coordinate found in this pass (see batch1-progress.json).",
+    "uncertainty_m": 60,
+    "derivation_method": "CL-DATA-126 camera correction 2026-11-29: the 火炎山 summit, OSM peak node 12031269004 (24.377324,120.730975, ele 600.7) with the summit board node 12468292328 (ele 596) beside it (https://www.openstreetmap.org/node/12031269004, retrieved 2026-11-29). Supersedes the V1 point, which sat 927 m S on the south ridge at 483 m ground — 119 m below the summit the 礫質惡地 is cut into. Elevation 602 m per 林業及自然保育署 火炎山自然保留區 (https://www.forest.gov.tw/0007960); DEM 585 m.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -61,16 +61,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.72806,
-      24.369396
+      120.730975,
+      24.377324
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference",
+    "uncertainty_m": 60,
+    "derivation_method": "CL-DATA-126 target correction 2026-11-29: summit subject — camera and target coincide at the 火炎山 summit (OSM node 12031269004).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -87,13 +87,13 @@
    "camera_context_id": "CZ-tw-013-P01-01",
    "target_id": "SG-tw-013-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-126): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Summit subject: the camera stands on the 火炎山 summit ridge inside the badland it photographs, so the points coincide."
   }
  ],
  "navigation_targets": [
@@ -101,8 +101,8 @@
    "id": "NAV-tw-013-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 24.369396,
-   "lon": 120.72806,
+   "lat": 24.377324,
+   "lon": 120.730975,
    "label_i18n": {
     "zh-TW": "火炎山",
     "en": "Huoyan Mountain",

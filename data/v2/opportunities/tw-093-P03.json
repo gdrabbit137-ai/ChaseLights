@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.318,
-      24.23
+      121.2469545,
+      24.2468007
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (福壽山農場官網（台中市和平區梨山村福壽路29號, 台7甲線）＋dossier座標 24.23,121.318；農場代表點座標未一手核實 → approx + medium; source URLs: https://www.fushoushan.com.tw/Outer/FarmOverview ; https://www.fushoushan.com.tw/Outer/Traffic). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 80,
+    "derivation_method": "CL-DATA-126 camera correction 2026-11-29: the 福壽山農場 觀景台, OSM node 6643083615 tourism=viewpoint 觀景台 ele 2230 (https://www.openstreetmap.org/node/6643083615, retrieved 2026-11-29), inside the farm, 200 m S of the 福壽山農場 bus stop (OSM node 10983173352, correct name per its own tags). Supersedes the CL-DATA-25 point, which sat 7,452 m E on the 合歡山–大禹嶺 ridge at 2,508 m — outside the farm entirely. Elevation 2,230 m per the OSM ele tag, inside the farm's published 2,100–2,614 m band (https://www.fushoushan.com.tw/Outer/FarmOverview, retrieved 2026-11-29); DEM 2,227 m.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "2,600 m 高山暗空；留宿區域拍攝、避開夜間管制區。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 2600.0
+   "altitude_m": 2230.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.318,
-      24.23
+      121.2469545,
+      24.2468007
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (福壽山農場官網（台中市和平區梨山村福壽路29號, 台7甲線）＋dossier座標 24.23,121.318；農場代表點座標未一手核實 → approx + medium; source URLs: https://www.fushoushan.com.tw/Outer/FarmOverview ; https://www.fushoushan.com.tw/Outer/Traffic). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 80,
+    "derivation_method": "CL-DATA-126 target correction 2026-11-29: area subject — camera and target coincide at the farm 觀景台 (OSM node 6643083615).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-093-P03-01",
    "target_id": "SG-tw-093-P03-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Subject-specific angles/distance not re-verified in CL-DATA-74 (same viewpoint geometry as the sibling subject)."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-126): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Area subject: the camera stands on the farm terrace that is the viewing position for the 梨山谷地 and the night sky, so the recorded points coincide."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-093-P03-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 24.23,
-   "lon": 121.318,
+   "lat": 24.2468007,
+   "lon": 121.2469545,
    "label_i18n": {
     "zh-TW": "福壽山農場",
     "en": "Fushoushan Farm",

@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.4587,
-      23.4433
+      121.39502,
+      23.389638
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (zh.wikipedia 赤科山（花蓮縣玉里鎮，海拔約900m）；座標 medium（玉里鎮竹田村山區推定）; source URLs: https://zh.wikipedia.org/wiki/%E8%B5%A4%E7%A7%91%E5%B1%B1).",
+    "uncertainty_m": 150,
+    "derivation_method": "CL-DATA-126 camera correction 2026-11-29: the 赤科山金針花海 field platform in 玉里鎮觀音里, at the published point of 花蓮縣政府觀光處 赤科山 attraction page (23.3896376,121.3950204, https://hualien.travel/zh-tw/attraction/357/, retrieved 2026-11-29; the 交通部觀光署 media copy of the same attraction now answers 404, so the county page is the live citation). Supersedes the CL-DATA-51 point, which sat 8,814 m NE of the flower fields on the 瑞穗 side at 619 m ground. Field altitude ~900 m per the same page (海拔約900公尺); DEM at this point 903 m.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "海拔約900m山頭金針花海與農舍錯落（zh.wikipedia：8–10月）；與 tw-035 六十石山（同一花季、富里鄉，6.9km）姊妹點但山頭視角與千歲農舍地標不同——題材近緣、地理有距。（開放/營運狀態以現場公告為準。）",
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      121.4587,
-      23.4433
+      121.39502,
+      23.389638
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (zh.wikipedia 赤科山（花蓮縣玉里鎮，海拔約900m）；座標 medium（玉里鎮竹田村山區推定）; source URLs: https://zh.wikipedia.org/wiki/%E8%B5%A4%E7%A7%91%E5%B1%B1).",
+    "uncertainty_m": 150,
+    "derivation_method": "CL-DATA-126 target correction 2026-11-29: the subject is the daylily field itself (area), so the camera stands in it; camera and subject share the 花蓮縣政府 attraction point 23.389638,121.395020.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-114-P01-01",
    "target_id": "SG-tw-114-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-126): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Area subject: the camera stands in the 金針花海 terraces that are the subject, so the recorded points coincide; the planted slopes run ~1.5 km across the 赤科山 basin."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-114-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 23.4433,
-   "lon": 121.4587,
+   "lat": 23.389638,
+   "lon": 121.39502,
    "label_i18n": {
     "zh-TW": "赤科山",
     "en": "Chike Mountain Daylily Sea",

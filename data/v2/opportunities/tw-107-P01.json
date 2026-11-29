@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.873576,
-      22.0028186
+      120.8772,
+      22.0064
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (zh.wikipedia 佳樂水（座標 22°00′10″N 120°52′25″E）＋大鵬灣國家風景區管理處官方（台26線盡頭，滿州鄉）; source URLs: https://zh.wikipedia.org/zh-tw/%E4%BD%B3%E6%A8%82%E6%B0%B4 ; https://www.dbnsa.gov.tw/zh-tw/attraction/AttractionPage?a=205).",
+    "uncertainty_m": 120,
+    "derivation_method": "CL-DATA-126 camera correction 2026-11-29: the sandstone shore platform at the north end of the 佳樂水 coastal strip, in front of 軍艦岩 (22.00640,120.87720; the OSM coastline way 9410681 passes 22.006534,120.877602 at this latitude, so the stance sits ~26 m inland of the water line, https://www.openstreetmap.org/way/9410681, retrieved 2026-11-29). Supersedes the CL-DATA-51 point (zh.wikipedia 佳樂水), which sat 545 m SW inland on the hillside at 131 m ground — a park-centre approximation, not the rock platform. Ground 26 m (Open-Meteo/SRTM DEM).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "砂岩海蝕平台風化奇岩連綿（大鵬灣風管處官方）；與 tw-029 鵝鑾鼻（6.5km近域內唯一石灰岩燈塔海岸對比）與 tw-074 野柳（北海岸蕈狀岩）題材錯位——本點為東海岸風化石床。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 10.0
+   "altitude_m": 26.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      120.873576,
-      22.0028186
+      120.8781,
+      22.00643
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-51 admission web verification 2026-11-09 (zh.wikipedia 佳樂水（座標 22°00′10″N 120°52′25″E）＋大鵬灣國家風景區管理處官方（台26線盡頭，滿州鄉）; source URLs: https://zh.wikipedia.org/zh-tw/%E4%BD%B3%E6%A8%82%E6%B0%B4 ; https://www.dbnsa.gov.tw/zh-tw/attraction/AttractionPage?a=205).",
+    "uncertainty_m": 120,
+    "derivation_method": "CL-DATA-126 target correction 2026-11-29: the subject anchor is 軍艦岩, the near-shore islet the platform is named for. 墾丁國家公園管理處 110.2.26 公告岸釣區域 第11項 bounds the 佳樂水 coast '佳樂水風景區停車場以北至軍艦岩以南之海岸約2,200公尺（緯度21°59.577′至22°0.386′，經度120°51.754′至120°52.616′）' — the north limit 22.00643 is 軍艦岩, recorded at 22.00643,120.87810 (93 m E of the stance across the water) (https://www.nps.gov.tw/uploads/files/d580f67a0525a0b6dc944976b9da578e.pdf, retrieved 2026-11-29).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-107-P01-01",
    "target_id": "SG-tw-107-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 88.0,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 93.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-51 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-29 (CL-DATA-126): 93.0 m, initial bearing 88.0 deg.",
+   "uncertainty_note": "Point subject: 軍艦岩 is a small rock islet just off the platform the tour stops at; the recorded target is its published north-limit latitude on the calculated shoreline offset, ~95 m E of the camera."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-tw-107-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 22.0028186,
-   "lon": 120.873576,
+   "lat": 22.0064,
+   "lon": 120.8772,
    "label_i18n": {
     "zh-TW": "佳樂水",
     "en": "Jialeshui Scenic Area",
