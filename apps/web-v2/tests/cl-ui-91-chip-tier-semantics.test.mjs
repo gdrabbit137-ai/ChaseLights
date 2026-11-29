@@ -207,10 +207,21 @@ test('CL-UI-91 (5): the no-window cards render ONE tier row through the same ana
     assert.ok(j > i, 'the bell builder closes');
     return appSource.slice(i, j) + '})();';
   })();
-  const menuHtmlOf = (entries, best) => new Function('DICT', 'spot', 'scEntries', 'v2Best',
-    `const d=()=>DICT;const esc=s=>String(s);${bellSrc};return clBellHtml;`)(
-      {clui118_bell_menu:'提醒設定', clui118_bell_all:'整個景點', clui118_bell_opp:'最佳時段'},
-      {spot_id:'tw-001'}, entries, best);
+  // CL-UX-03: the builder resolves each row's own opportunity through the
+  // extracted helpers (genre_template → opportunity_id), so they ride along.
+  const helpersSrc = (() => {
+    const i = appSource.indexOf('function clBellGenreOpps(');
+    const j = appSource.indexOf('// CL-UX-03 BELL HELPERS END', i);
+    assert.ok(i >= 0 && j > i, 'the bell opportunity resolver is present');
+    return appSource.slice(i, j);
+  })();
+  const menuHtmlOf = (entries, best) => new Function('DICT', 'spot', 'scEntries', 'v2Best', 'v2PlaceData', 'CL_CONTRACTS',
+    `const d=()=>DICT;const esc=s=>String(s);const currentLang='zh-TW';
+     const v2Contract=id=>(CL_CONTRACTS||{})[id]||null;
+     ${helpersSrc}
+     ${bellSrc};return clBellHtml;`)(
+      {clui118_bell_menu:'提醒設定', clui118_bell_all:'整個景點', clui118_bell_opp:'最佳時段', clux03_bell_all:'全部題材'},
+      {spot_id:'tw-001'}, entries, best, null, null);
   const passedMenu = menuHtmlOf([{name:'夜景', window:['22:00','23:00']}], {oppId:'tw-001-P01'});
   assert.ok(passedMenu.includes('data-rem-opp="tw-001-P01"'),
     'the ONE bell menu mounts the opportunity choice this tier row carried at base bfa313cea (place + opp)');
@@ -253,7 +264,7 @@ test('CL-UI-91 (8): the empty state keys off the actual result count only', () =
 });
 
 test('CL-UI-91 (9): cache-bust stamp — app.js + app.css advanced to clui102', () => {
-  assert.match(indexSource, /assets\/app\.js\?v=clui150/);
-  assert.match(indexSource, /assets\/app\.css\?v=clui150/);
+  assert.match(indexSource, /assets\/app\.js\?v=clui151/);
+  assert.match(indexSource, /assets\/app\.css\?v=clui151/);
   assert.equal((indexSource.match(/\?v=clui102/g) || []).length,2, 'feedback-ui stamps (app.js + app.css advanced to clui120); app.js alone advanced to clui118 (CL-UI-110)');
 });

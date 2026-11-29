@@ -154,7 +154,7 @@ test('CL-UI-71 (5): the old 「本日最佳題材」 render path is retired from
 });
 
 test('CL-UI-71 (6): cache-bust stamp — app.js advanced to clui150 (CL-CI-44 day-weather layer)', () => {
-  assert.match(indexSource, /assets\/app\.js\?v=clui150/);
-  assert.match(indexSource, /assets\/app\.css\?v=clui150/);
+  assert.match(indexSource, /assets\/app\.js\?v=clui151/);
+  assert.match(indexSource, /assets\/app\.css\?v=clui151/);
   assert.ok(!indexSource.includes('app.js?v=clui75'), 'stale app.js stamp retired');
 });

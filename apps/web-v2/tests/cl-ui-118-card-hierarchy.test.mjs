@@ -315,9 +315,16 @@ const sliceSrc = (start, end) => {
 };
 const ROW_SRC = sliceSrc('function clSubjectRowLine', '// CL-E2E-131 (2) (owner');
 const BELL_SRC = sliceSrc('const clBellHtml=(()=>{', '})();') + '})();';
-const DICT = {clui118_bell_menu:'提醒設定', clui118_bell_all:'整個景點', clui118_bell_opp:'最佳時段'};
-const makeMenu = new Function('DICT', 'spot', 'scEntries', 'v2Best',
-  `const d=()=>DICT;const esc=s=>String(s);${BELL_SRC};return clBellHtml;`);
+const DICT = {clui118_bell_menu:'提醒設定', clui118_bell_all:'整個景點', clui118_bell_opp:'最佳時段', clux03_bell_all:'全部題材'};
+// CL-UX-03: the menu builder now resolves each row's OWN opportunity through
+// the helpers below (genre_template → opportunity_id), so the harness passes the
+// resolver sources and a stand-in contract map alongside it.
+const HELPERS_SRC = sliceSrc('function clBellGenreOpps(', '// CL-UX-03 BELL HELPERS END');
+const makeMenu = new Function('DICT', 'spot', 'scEntries', 'v2Best', 'v2PlaceData', 'CL_CONTRACTS',
+  `const d=()=>DICT;const esc=s=>String(s);const currentLang='zh-TW';
+   const v2Contract=id=>(CL_CONTRACTS||{})[id]||null;
+   ${HELPERS_SRC}
+   ${BELL_SRC};return clBellHtml;`);
 const baseRows = new Function(`
   const esc=s=>String(s);
   const colonSep=()=>'：';
@@ -329,48 +336,70 @@ const mountsOf = html => [...String(html).matchAll(/<button\b[^>]*>/g)]
   .map(m => m[0]).filter(tag => /data-rem-place=/.test(tag))
   .map(tag => {
     const g = k => (new RegExp(`data-rem-${k}="([^"]*)"`).exec(tag) || ['', ''])[1];
-    return {place:g('place'), cc:g('cc'), opp:g('opp')};
+    return {place:g('place'), cc:g('cc'), opp:g('opp'), bulk:/data-rem-bulk="1"/.test(tag)};
   });
 const mountKey = m => `${m.place}|${m.cc}|${m.opp}`;
 
-test('CL-UI-118 A (2b): the bell menu mounts every payload the retired per-subject bells carried', () => {
+test('CL-UI-118 A (2b) + CL-UX-03: the bell menu mounts every payload the retired per-subject bells carried', () => {
   const SPOT = {spot_id:'tw-074'};
   const CC = {subject:'夜景'};
-  const E1 = {name:'夜景', window:['22:00','23:00'], cc:CC};
-  const E2 = {name:'日出', window:['05:00','06:00']};
+  // 桃山-shaped fixture: two opportunities of ONE genre (sunrise) plus a
+  // different genre, so the "one row per opportunity" rule is provable.
+  const V2PLACE = {opportunities:[{opportunity_id:'tw-074-P01'},{opportunity_id:'tw-074-P02'},{opportunity_id:'tw-074-P03'}]};
+  const CONTRACTS = {
+    'tw-074-P01': {genre_template:'sunrise', name_i18n:{'zh-TW':'日出'}},
+    'tw-074-P02': {genre_template:'sunrise', name_i18n:{'zh-TW':'日出'}},
+    'tw-074-P03': {genre_template:'city_night', name_i18n:{'zh-TW':'夜景'}},
+  };
+  const E1 = {name:'夜景', genre:'city_night', window:['22:00','23:00'], cc:CC};
+  const E2 = {name:'日出', genre:'sunrise', window:['05:00','06:00']};
+  const menuFor = (entries, best) => mountsOf(makeMenu(DICT, SPOT, entries, best, V2PLACE, CONTRACTS));
   const contexts = [
     {name:'curated rows + a best opportunity', entries:[E1, E2], best:{oppId:'tw-074-P01'},
-     base:[baseRows.clSubjectRowLine(E1, 'tw-074', false), baseRows.clSubjectRowLine(E2, 'tw-074', false)]},
+     want: m => m.some(x => x.opp === 'tw-074-P01') && m.some(x => x.cc) && m.some(x => x.bulk)},
     {name:'scPassedNote (the tier row replaced the subject rows)', entries:[E1], best:{oppId:'tw-074-P01'},
-     base:[baseRows.clTierRowLine('○ 可拍 · 窗已過', '明天 04:00', 'tw-074', 'tw-074-P01')]},
+     want: m => m.some(x => x.opp === 'tw-074-P01') && m.some(x => x.cc)},
     {name:'no subject row, evaluated', entries:[], best:{oppId:'tw-074-P01'},
-     base:['<button type="button" class="cl-rem-btn" data-rem-place="tw-074" data-rem-opp="tw-074-P01">🔔</button>']},
-    {name:'no subject row, not evaluated', entries:[], best:null, base:[]},
+     want: m => m.some(x => x.opp === 'tw-074-P01')},
+    {name:'no subject row, not evaluated', entries:[], best:null,
+     want: m => m.length === 1 && m[0].opp === '' && m[0].cc === ''},
   ];
   for (const ctx of contexts) {
-    const menu = mountsOf(makeMenu(DICT, SPOT, ctx.entries, ctx.best));
+    const menu = menuFor(ctx.entries, ctx.best);
     assert.ok(menu.length >= 1, `${ctx.name}: the bell menu is never empty`);
-    const have = new Set(menu.map(mountKey));
-    for (const html of ctx.base) {
-      for (const m of mountsOf(html)) {
-        assert.ok(have.has(mountKey(m)),
-          `${ctx.name}: the menu must mount ${mountKey(m)} — a retired per-subject bell carried it`);
-      }
-    }
+    assert.ok(ctx.want(menu), `${ctx.name}: menu keeps the retired payloads (${JSON.stringify(menu)})`);
     for (const m of menu) assert.equal(m.place, SPOT.spot_id, `${ctx.name}: every mount targets this place`);
+    // CL-UX-03: a curated subject row is NEVER a place-level mount. At most one
+    // place-only mount survives per menu — 全部題材 (bulk) or the spot-wide
+    // fallback for a card with no subjects at all.
+    assert.ok(menu.filter(m => !m.opp && !m.cc).length <= 1,
+      `${ctx.name}: subject rows never mount place-only (${JSON.stringify(menu)})`);
   }
   // The latent gap the reviewer found: with scPassedNote the tier row is the ONE
   // opportunity carrier and it no longer has a bell — so an opportunity-scoped
   // reminder could not be created on those cards at all.
   const silentTierRow = baseRows.clTierRowLine('○ 可拍 · 窗已過', '明天 04:00', 'tw-074', 'tw-074-P01', {bell:false});
   assert.equal(mountsOf(silentTierRow).length, 0, 'the card tier row carries no bell any more');
-  const passedMenu = mountsOf(makeMenu(DICT, SPOT, [E1], {oppId:'tw-074-P01'}));
+  const passedMenu = menuFor([E1], {oppId:'tw-074-P01'});
   assert.ok(passedMenu.some(m => m.opp === 'tw-074-P01'),
     'so the ONE bell MUST carry the opportunity mount on a scPassedNote card (gap closed)');
   assert.ok(passedMenu.some(m => m.cc && !m.opp), 'and it still offers the curated subject choice');
   // The spot-wide fallback stays for a card with neither subject nor opportunity.
-  const bare = mountsOf(makeMenu(DICT, SPOT, [], null));
-  assert.deepEqual(bare, [{place:'tw-074', cc:'', opp:''}], 'a bare card keeps the spot-wide reminder');
+  const bare = menuFor([], null);
+  assert.deepEqual(bare.map(m => ({place:m.place, cc:m.cc, opp:m.opp})),
+    [{place:'tw-074', cc:'', opp:''}], 'a bare card keeps the spot-wide reminder');
+  // CL-UX-03: a subject row whose opportunity cannot be resolved gets NO subject
+  // mount — a place-level fallback under a subject label is exactly the bug (one
+  // tap lit the whole spot). Only the honest spot-wide row survives.
+  const unresolved = mountsOf(makeMenu(DICT, SPOT, [{name:'日出', genre:'sunrise'}], null, null, null));
+  assert.equal(unresolved.length, 1, 'an unresolvable subject row mounts no subject bell');
+  assert.deepEqual({place:unresolved[0].place, cc:unresolved[0].cc, opp:unresolved[0].opp},
+    {place:'tw-074', cc:'', opp:''});
+  assert.equal(unresolved[0].bulk, false, 'and it is the spot-wide row, not 全部題材');
+  // …and two rows of one genre consume TWO different opportunities, never one.
+  const twins = menuFor([{name:'日出', genre:'sunrise'}, {name:'日出', genre:'sunrise'}], null);
+  assert.deepEqual(twins.map(m => m.opp), ['', 'tw-074-P01', 'tw-074-P02'],
+    'same-genre rows map to distinct opportunities in order (first mount = 全部題材)');
 });
 
 // ---------------------------------------------------- 3. the cap wording on L2

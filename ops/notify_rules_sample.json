@@ -1,0 +1,56 @@
+{
+  "_readme": "CL-UX-03 fixture: a real GET /api/v1/notify/rules payload shape with one polluted rule (the bell bug wrote it) next to four legitimate ones. Prove the repair with: python ops/notify_rules_repair.py --payload ops/notify_rules_sample.json",
+  "userId": "u_fixture_owner",
+  "level": "owner",
+  "rules": [
+    {
+      "id": "r_orphan_1",
+      "place_id": null,
+      "opportunity_id": null,
+      "channel": "push",
+      "min_advance_hours": 24,
+      "custom_conditions": null,
+      "enabled": 1,
+      "created_at": "2026-11-28 10:02:11"
+    },
+    {
+      "id": "r_orphan_2",
+      "place_id": "",
+      "opportunity_id": "",
+      "channel": "push",
+      "min_advance_hours": 24,
+      "enabled": 1,
+      "created_at": "2026-11-28 10:03:02"
+    },
+    {
+      "id": "r_place_level_keep",
+      "place_id": "tw-006",
+      "opportunity_id": null,
+      "channel": "push",
+      "min_advance_hours": 24,
+      "custom_conditions": null,
+      "enabled": 1,
+      "created_at": "2026-11-27 21:11:00"
+    },
+    {
+      "id": "r_subject_keep",
+      "place_id": "tw-006",
+      "opportunity_id": "tw-006-P02",
+      "channel": "push",
+      "min_advance_hours": 24,
+      "custom_conditions": null,
+      "enabled": 1,
+      "created_at": "2026-11-27 21:12:00"
+    },
+    {
+      "id": "r_custom_keep",
+      "place_id": "cp_9f2a",
+      "opportunity_id": null,
+      "channel": "push",
+      "min_advance_hours": 24,
+      "custom_conditions": { "windows": [], "min_tier": "recommend" },
+      "enabled": 1,
+      "created_at": "2026-11-27 22:40:00"
+    }
+  ]
+}

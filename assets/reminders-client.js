@@ -149,24 +149,41 @@
   });
 
   // ---- state ----
-  // rulesByKey: "placeId|oppId" -> rule object (oppId '' = any-subject rule).
-  var state = { rules: {}, loaded: false, signedIn: null, busy: {} };
+  // rulesByKey: "placeId|oppId" -> rule object (oppId '' = a place-level
+  // any-subject rule). CL-UX-03: the key is EXACT. A subject rule is never
+  // aliased onto its place's any-subject key (that aliasing is what lit every
+  // subject row of a spot from one subject rule), and a rule with no place id
+  // is never indexed at all — it used to collide on the shared '|' key.
+  var state = { rules: {}, ccRules: [], orphans: [], loaded: false, signedIn: null, busy: {} };
 
   function ruleKey(placeId, oppId) { return String(placeId || '') + '|' + String(oppId || ''); }
 
-  // The rule governing a card button: an exact place+subject rule wins, else
-  // the place-level any-subject rule (opportunity_id-less) covers the button.
+  // Exact-key lookup. placeId is mandatory: a mount with no place id, or a rule
+  // stored without one, resolves to null instead of matching a shared key.
   function ruleFor(map, placeId, oppId) {
-    return map[ruleKey(placeId, oppId)] || map[ruleKey(placeId, '')] || null;
+    var place = placeId == null ? '' : String(placeId);
+    if (!place) return null;
+    return (map || {})[ruleKey(place, oppId || '')] || null;
   }
+
+  // CL-UX-03: custom-conditions rules (private points) carry opportunity_id
+  // NULL by contract, so they must never share the place-level key — they are
+  // matched by their own serialized conditions instead.
+  function ccSig(cc) { try { return JSON.stringify(cc || null); } catch (e) { return null; } }
 
   function reindex(rules) {
     var map = {};
+    state.ccRules = [];
+    state.orphans = [];
     (rules || []).forEach(function (r) {
-      // A rule with no opportunity_id covers any subject at the place.
-      var k = ruleKey(r.place_id, r.opportunity_id || '');
-      map[k] = r;
-      if (r.opportunity_id) { var any = ruleKey(r.place_id, ''); if (!map[any]) map[any] = r; }
+      if (!r || !r.id) return;
+      var place = r.place_id == null ? '' : String(r.place_id);
+      // A rule that addresses no place can light nothing; it is parked for the
+      // ops repair (ops/notify_rules_repair.py) instead of being rendered.
+      if (!place) { state.orphans.push(r); return; }
+      if (r.custom_conditions) { state.ccRules.push(r); return; }
+      var k = ruleKey(place, r.opportunity_id || '');
+      if (!map[k]) map[k] = r; // GET is created_at DESC — newest rule wins
     });
     return map;
   }
@@ -261,10 +278,71 @@
   // ---- DOM ----
   function placeOf(btn) { return btn.getAttribute('data-rem-place') || ''; }
   function oppOf(btn) { return btn.getAttribute('data-rem-opp') || ''; }
+  function isBulk(btn) { return btn.getAttribute('data-rem-bulk') === '1'; }
+
+  // Every subject mount of ONE place. 「全部題材」 is "on" only when every one of
+  // these has its own rule — it never has a rule of its own, so it can only
+  // auto-light from the individual subscriptions (owner ruling).
+  function subjectMountsOf(place) {
+    var out = [], seen = {};
+    if (!place) return out;
+    var btns = document.querySelectorAll('.cl-rem-btn[data-rem-opp]');
+    for (var i = 0; i < btns.length; i++) {
+      if (placeOf(btns[i]) !== place) continue;
+      var opp = oppOf(btns[i]);
+      if (opp && !seen[opp]) { seen[opp] = 1; out.push(opp); }
+    }
+    return out;
+  }
+
+  // 'off' | 'partial' | 'on' | 'none' (no subject mounts on this spot's card).
+  function bulkState(place) {
+    var subs = subjectMountsOf(place), on = 0;
+    if (!subs.length) return 'none';
+    for (var i = 0; i < subs.length; i++) if (state.rules[ruleKey(place, subs[i])]) on++;
+    return on === 0 ? 'off' : (on === subs.length ? 'on' : 'partial');
+  }
+
+  // The rule that owns ONE button. Per-subject rows match their own
+  // opportunity_id ONLY (a place-level rule never covers a subject row); a
+  // genuinely place-level mount (no data-rem-opp, not bulk) matches the
+  // any-subject rule; custom-conditions mounts match by their own conditions.
+  function ruleForButton(btn) {
+    var place = placeOf(btn), opp = oppOf(btn);
+    if (!place) return null;         // unaddressable mount — never lit
+    if (isBulk(btn)) return null;    // bulk = the N subject rules, nothing else
+    var cc = ccOf(btn);
+    if (cc) {
+      var sig = ccSig(cc);
+      for (var i = 0; i < state.ccRules.length; i++) {
+        var r = state.ccRules[i];
+        if (String(r.place_id) === place && ccSig(r.custom_conditions) === sig) return r;
+      }
+      return null;
+    }
+    if (opp) return ruleFor(state.rules, place, opp);
+    return ruleFor(state.rules, place, '');
+  }
+
+  function countForPlace(place) {
+    var n = 0;
+    for (var k in state.rules) if (Object.prototype.hasOwnProperty.call(state.rules, k) && k.indexOf(place + '|') === 0) n++;
+    for (var i = 0; i < state.ccRules.length; i++) if (String(state.ccRules[i].place_id) === place) n++;
+    return n;
+  }
 
   function applyToButton(btn) {
-    var rule = state.rules[ruleKey(placeOf(btn), oppOf(btn))] || state.rules[ruleKey(placeOf(btn), '')];
-    var added = !!rule;
+    var place = placeOf(btn), opp = oppOf(btn);
+    var added = false;
+    if (place) {
+      if (isBulk(btn)) {
+        var st = bulkState(place);
+        added = st === 'on';
+        btn.setAttribute('data-rem-bulk-state', st);
+      } else {
+        added = !!ruleForButton(btn);
+      }
+    }
     // CL-UI-69 compact mode: per-subject-row bells render the icon only
     // (owner ruling — 🔔 toggle, ★ stays favorites-only; the app.css
     // .cl-rem-compact rules make hollow=off, filled/highlight=on).
@@ -273,26 +351,103 @@
     btn.textContent = compact ? '🔔' : (added ? t('rem_added') : t('rem_add'));
     btn.setAttribute('aria-label', added ? t('rem_added_aria') : t('rem_add_aria'));
     btn.setAttribute('aria-pressed', added ? 'true' : 'false');
-    if (state.busy[ruleKey(placeOf(btn), oppOf(btn))]) btn.setAttribute('data-rem-busy', '1');
+    var busyKey = isBulk(btn) ? ruleKey(place, '*') : ruleKey(place, opp);
+    if (state.busy[busyKey]) btn.setAttribute('data-rem-busy', '1');
     else btn.removeAttribute('data-rem-busy');
+  }
+
+  // CL-UX-03: the spot-level bell on a card used to look identical (bright
+  // yellow) whether or not the spot had a reminder, so one subscription read as
+  // "every place is set". The trigger now carries ITS OWN spot's state, derived
+  // from that spot's rules only — a rule for another place can never light it.
+  function syncTriggers() {
+    var wraps = document.querySelectorAll('.cl-bell-wrap');
+    for (var i = 0; i < wraps.length; i++) {
+      var trig = wraps[i].querySelector('[data-rem-menu-trigger]');
+      if (!trig) continue;
+      var mounts = wraps[i].querySelectorAll('.cl-rem-btn[data-rem-place]');
+      var place = mounts.length ? placeOf(mounts[0]) : '';
+      var any = false;
+      if (place) {
+        for (var j = 0; j < mounts.length && !any; j++) if (ruleForButton(mounts[j])) any = true;
+        if (!any) any = !!state.rules[ruleKey(place, '')];
+      }
+      trig.classList.toggle('cl-bell-on', any);
+      trig.setAttribute('aria-pressed', any ? 'true' : 'false');
+      trig.setAttribute('data-rem-count', String(place ? countForPlace(place) : 0));
+    }
   }
 
   function enhance() {
     var btns = document.querySelectorAll('.cl-rem-btn');
     for (var i = 0; i < btns.length; i++) applyToButton(btns[i]);
+    syncTriggers();
+  }
+
+  // CL-UX-03: 「全部題材」 — the ONLY bulk control: every subject of THIS spot on,
+  // or all of them off. It writes/removes the individual opportunity rules (no
+  // place-level rule is ever created from a card).
+  function toggleBulk(place, btn) {
+    var subs = subjectMountsOf(place);
+    var busyKey = ruleKey(place, '*');
+    if (!place || !subs.length || state.busy[busyKey]) return;
+    if (state.signedIn === false) { showNotice('rem_login'); return; }
+    var st = bulkState(place);
+    state.busy[busyKey] = true;
+    if (btn) btn.setAttribute('data-rem-busy', '1');
+    var work;
+    if (st === 'on') {
+      var doomed = [];
+      subs.forEach(function (o) { var r = state.rules[ruleKey(place, o)]; if (r) doomed.push(r); });
+      work = doomed.reduce(function (p, r) {
+        return p.then(function (out) {
+          if (out && out.status >= 400) return out;
+          return deleteRule(r.id);
+        });
+      }, Promise.resolve(null));
+    } else {
+      var missing = subs.filter(function (o) { return !state.rules[ruleKey(place, o)]; });
+      work = missing.reduce(function (p, o) {
+        return p.then(function (out) {
+          // 401 = signed out, 402/403 = plan limit: stop instead of a half add.
+          if (out && (out.status === 401 || out.status === 402 || out.status === 403)) return out;
+          return createRule(place, o, null);
+        });
+      }, Promise.resolve(null));
+    }
+    work.then(function (res) {
+      if (res && res.status === 401) { state.signedIn = false; showNotice('rem_login'); return; }
+      if (res && (res.status === 402 || res.status === 403)) { showNotice('rem_limit'); return; }
+      if (res && (!res.body || res.body.ok !== true)) { showNotice('rem_err'); return; }
+      showNotice(st === 'on' ? 'rem_removed' : 'rem_saved');
+      return refresh();
+    }).catch(function () {
+      showNotice('rem_err');
+    }).then(function () {
+      delete state.busy[busyKey];
+      enhance();
+    });
   }
 
   function onCardClick(placeId, oppId, btn) {
-    var key = ruleKey(placeId, oppId);
-    if (state.busy[key]) return;
+    // Login guard first: a signed-out visitor never writes (and a null button —
+    // the programmatic/test path — is still handled).
     if (state.signedIn === false) { showNotice('rem_login'); return; }
-    var rule = ruleFor(state.rules, placeOf(btn), oppOf(btn));
+    var place = btn ? placeOf(btn) : String(placeId || '');
+    var opp = btn ? oppOf(btn) : String(oppId || '');
+    // CL-UX-03: a mount with no place id would post an unaddressable rule —
+    // refuse instead of writing one that can never be matched back.
+    if (!place) { showNotice('rem_err'); return; }
+    if (btn && isBulk(btn)) { toggleBulk(place, btn); return; }
+    var key = ruleKey(place, opp);
+    if (state.busy[key]) return;
+    var rule = btn ? ruleForButton(btn) : ruleFor(state.rules, place, opp);
     state.busy[key] = true;
     if (btn) btn.setAttribute('data-rem-busy', '1');
-    var work = rule ? deleteRule(rule.id) : createRule(placeId, oppId, ccOf(btn));
+    var work = rule ? deleteRule(rule.id) : createRule(place, opp, btn ? ccOf(btn) : null);
     work.then(function (res) {
       if (res && res.status === 401) { state.signedIn = false; showNotice('rem_login'); return; }
-      if (res && res.status === 402) { showNotice('rem_limit'); return; }
+      if (res && (res.status === 402 || res.status === 403)) { showNotice('rem_limit'); return; }
       if (!res || !res.body || res.body.ok !== true) { showNotice('rem_err'); return; }
       showNotice(rule ? 'rem_removed' : 'rem_saved');
       if (rule) {
@@ -351,7 +506,12 @@
     state: state,
     ruleKey: ruleKey,
     ruleFor: ruleFor,
+    ruleForButton: ruleForButton,
     reindex: reindex,
+    subjectMountsOf: subjectMountsOf,
+    bulkState: bulkState,
+    toggleBulk: toggleBulk,
+    syncTriggers: syncTriggers,
     t: t,
     lang: lang,
     showRuleBar: showRuleBar,
