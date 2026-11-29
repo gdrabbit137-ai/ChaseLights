@@ -2812,6 +2812,19 @@
 }
 .cl-bell-btn:hover{border-color:color-mix(in srgb, var(--cl-text-1) 30%, transparent);color:var(--cl-text-1)}
 .cl-bell-btn[aria-expanded="true"]{border-color:var(--cl-border-strong);color:var(--cl-text-1)}
+/* CL-UX-03: the spot bell carries ITS spot's state. Unset spots render the
+   hollow/gray bell (the raw 🔔 emoji reads as "on" everywhere otherwise —
+   owner reported every card as lit), a spot with any rule gets the green
+   filled treatment below. */
+.cl-bell-btn:not(.cl-bell-on){filter:grayscale(1);opacity:.55}
+.cl-bell-btn.cl-bell-on{
+  border-color:var(--cl-green);color:var(--cl-green);
+  background:color-mix(in srgb, var(--cl-green) 16%, transparent);
+}
+.cl-bell-btn.cl-bell-on:hover{border-color:var(--cl-green);color:var(--cl-green)}
+/* 全部題材 (data-rem-bulk) is a derived state: partial subscriptions show the
+   half state so the control never claims "all on" before it is. */
+.cl-bell-opt .cl-rem-btn[data-rem-bulk="1"][data-rem-bulk-state="partial"]{opacity:.75;filter:none}
 .cl-bell-menu{
   position:absolute;top:calc(100% + 4px);right:0;z-index:6;
   display:flex;flex-direction:column;gap:var(--cl-sp-1);

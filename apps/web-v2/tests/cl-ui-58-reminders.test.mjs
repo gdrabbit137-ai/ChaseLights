@@ -107,19 +107,23 @@ test('CL-UI-58 (2): client wires the real notify_rules contract (POST/PATCH/DELE
   assert.equal(delCall.url, '/api/v1/notify/rules/r1');
 });
 
-test('CL-UI-58 (3): rule matching reindex — opp rule exact, opp-less rule covers the place', () => {
+test('CL-UI-58 (3) + CL-UX-03: rule matching is EXACT — no place-level aliasing', () => {
   const rem = loadClient(() => Promise.resolve({ ok: false, status: 401, json: () => Promise.resolve({}) }));
   const map = rem.reindex([
     { id: 'a', place_id: 'tw-001', opportunity_id: 'tw-001-P01' },
-    { id: 'b', place_id: 'tw-002', opportunity_id: null }
+    { id: 'b', place_id: 'tw-002', opportunity_id: null },
+    { id: 'c', place_id: null, opportunity_id: null }
   ]);
-  assert.equal(rem.ruleFor(map, 'tw-001', 'tw-001-P01').id, 'a');
-  assert.equal(rem.ruleFor(map, 'tw-002', '').id, 'b');
-  // An any-subject rule covers every subject button at that place…
-  assert.equal(rem.ruleFor(map, 'tw-002', 'tw-002-P09').id, 'b');
-  // …and an exact subject rule wins over the place-level rule.
+  assert.equal(rem.ruleFor(map, 'tw-001', 'tw-001-P01').id, 'a', 'exact subject rule');
+  assert.equal(rem.ruleFor(map, 'tw-002', '').id, 'b', 'place-level rule owns the spot-wide mount');
+  // CL-UX-03: a place-level rule never covers a subject row, and a subject rule
+  // is never aliased onto its place key (one tap used to light every row).
+  assert.equal(rem.ruleFor(map, 'tw-002', 'tw-002-P09'), null, 'no place-level fallback for a subject');
+  assert.equal(rem.ruleFor(map, 'tw-001', 'tw-001-P99'), null, 'no place-level aliasing of a subject rule');
+  assert.equal(rem.ruleFor(map, '', ''), null, 'a rule with no place id is unaddressable');
   assert.equal(rem.ruleFor(map, 'tw-003', ''), null);
-  assert.equal(rem.ruleFor(map, 'tw-001', 'tw-001-P99').id, 'a');
+  // …and such a rule is parked for the ops repair instead of being indexed.
+  assert.deepEqual(rem.state.orphans.map((r) => r.id), ['c'], 'placeless rule parked as an orphan');
 });
 
 test('CL-UI-58 (4) + CL-UI-61: login gate — signed-out users never reach the rules endpoint', async () => {
@@ -261,9 +265,9 @@ test('CL-UI-58 (8): page shell — nav item, script tags, stamps, mobile-first C
   assert.match(remHtml, /<nav class="site-nav"/);
   assert.match(remHtml, /data-nav-target="reminders" data-active="page"/);
   assert.match(remHtml, /assets\/site-nav\.css\?v=clui117/);
-  assert.match(remHtml, /assets\/app\.css\?v=clui150/);
+  assert.match(remHtml, /assets\/app\.css\?v=clui151/);
   assert.match(remHtml, /assets\/member-auth\.js\?v=clui117/);
-  assert.match(remHtml, /assets\/reminders-client\.js\?v=clui126/);
+  assert.match(remHtml, /assets\/reminders-client\.js\?v=clui127/);
   assert.match(remHtml, /assets\/reminders-page\.js\?v=clui134/);
   // Login panel + login deep links present (OAuth 302 anchors, per CL-UI-53).
   assert.match(remHtml, /rem-login-panel/);
@@ -273,9 +277,9 @@ test('CL-UI-58 (8): page shell — nav item, script tags, stamps, mobile-first C
   assert.match(remHtml, /max-width: 390px/);
   assert.match(remHtml, /min-height:44px|min-height: 44px/);
   // The homepage loads the card-side client and carries the bumped stamps.
-  assert.match(indexHtml, /assets\/reminders-client\.js\?v=clui126/);
-  assert.match(indexHtml, /assets\/app\.js\?v=clui150/);
-  assert.match(indexHtml, /assets\/app\.css\?v=clui150/);
+  assert.match(indexHtml, /assets\/reminders-client\.js\?v=clui127/);
+  assert.match(indexHtml, /assets\/app\.js\?v=clui151/);
+  assert.match(indexHtml, /assets\/app\.css\?v=clui151/);
 });
 
 test('CL-UI-58 (9): worker PATCH route — enabled toggle is wired and scoped', () => {
