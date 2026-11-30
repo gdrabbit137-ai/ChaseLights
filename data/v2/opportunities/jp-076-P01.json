@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      131.0756,
-      32.9056
+      131.06709,
+      32.99566
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 大観峰（北外輪山，標高913 m；熊本県阿蘇市）；座標 medium（展望台推定）; source URLs: https://ja.wikipedia.org/wiki/%E5%A4%A7%E8%A6%B3%E5%B3%B0). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 camera correction 2026-11-30: OSM named node 大観峰展望所 (pedestrian, 32.99566,131.06709, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the 北外輪山 rim overlook ground 931.5 m (GSI 1m（レーザ）), retrieved 2026-11-30. Supersedes the CL-DATA-52 point 32.9056,131.0756 in 阿蘇市, 熊本県 (reverse-geocoded), 10.0 km from the subject.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "外輪山稜上俯瞰阿蘇五嶽與火之山下草原（ja.wikipedia）；與 3.6km 的阿蘇山・草千里ヶ浜（草地上野景）題材錯位——本點為稜線俯瞰全景。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 913.0
+   "altitude_m": 931.5
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      131.0756,
-      32.9056
+      131.106,
+      32.8844
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 大観峰（北外輪山，標高913 m；熊本県阿蘇市）；座標 medium（展望台推定）; source URLs: https://ja.wikipedia.org/wiki/%E5%A4%A7%E8%A6%B3%E5%B3%B0). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 target correction 2026-11-30: the subject anchor 32.8844,131.106 (阿蘇五岳 高岳 (32.8844,131.106), the highest of the five caldera peaks on the 164 deg line from 大観峰); camera->subject 12864.4 m at 163.6 deg (WGS84 Vincenty inverse, recomputed 2026-11-30).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-076-P01-01",
    "target_id": "SG-jp-076-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 163.6,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 12864.4,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-132): 12864.4 m at 163.6 deg.",
+   "uncertainty_note": "Camera and subject are separately verified anchors; distance is straight-line (Vincenty), not walking distance."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-076-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 32.9056,
-   "lon": 131.0756,
+   "lat": 32.99566,
+   "lon": 131.06709,
    "label_i18n": {
     "zh-TW": "大観峰",
     "en": "Daikanbo (Aso Five Peaks)",
