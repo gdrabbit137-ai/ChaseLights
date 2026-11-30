@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      138.9467,
-      36.0288
+      139.11363,
+      36.05668
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 美の山（みの山，約1,038 m；埼玉県秩父郡）；座標 medium（山頂展望台推定）; source URLs: https://ja.wikipedia.org/wiki/%E7%BE%8E%E3%81%AE%E5%B1%B1). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 camera correction 2026-11-30: OSM named node 美の山公園 (park, 36.05668,139.11363, https://nominatim.openstreetmap.org, retrieved 2026-11-30), summit park above the 秩父 basin ground 572.5 m (GSI 1m（レーザ）), retrieved 2026-11-30. Supersedes the CL-DATA-52 point 36.0288,138.9467 in 小鹿野町, 秩父郡, 埼玉県 (reverse-geocoded), 15.4 km from the subject.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "山頂展望台俯瞰秩父盆地輻射霧如海（ja.wikipedia；秋冬晴天清晨）；與 jp-074 竹田城（城體主題）錯位——本點為純盆地霧海。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 1038.0
+   "altitude_m": 572.5
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      138.9467,
-      36.0288
+      139.083,
+      35.994
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 美の山（みの山，約1,038 m；埼玉県秩父郡）；座標 medium（山頂展望台推定）; source URLs: https://ja.wikipedia.org/wiki/%E7%BE%8E%E3%81%AE%E5%B1%B1). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 target correction 2026-11-30: the subject anchor 35.994,139.083 (the 秩父 basin fog sea: no fixed point exists, so the basin centre 35.994,139.083 inside the camera's 202 deg line of sight is used); camera->subject 7482.9 m at 201.7 deg (WGS84 Vincenty inverse, recomputed 2026-11-30).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-075-P01-01",
    "target_id": "SG-jp-075-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 201.7,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 7482.9,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-132): 7482.9 m at 201.7 deg.",
+   "uncertainty_note": "Camera and subject are separately verified anchors; distance is straight-line (Vincenty), not walking distance."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-075-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 36.0288,
-   "lon": 138.9467,
+   "lat": 36.05668,
+   "lon": 139.11363,
    "label_i18n": {
     "zh-TW": "美の山公園",
     "en": "Chichibu Minoyama cloud sea",

@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      136.1229,
-      35.4829
+      136.011,
+      35.2744
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 白鬚神社（湖中鳥居，琵琶湖西岸）；琵琶湖面標高約85 m; source URLs: https://ja.wikipedia.org/wiki/%E7%99%BD%E9%AC%9A%E7%A5%9E%E7%A4%BE). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 camera correction 2026-11-30: OSM named node 白鬚神社 (place_of_worship, 35.27458,136.01114, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the 琵琶湖 west-shore shrine whose torii stands in the lake ground 86.5 m (GSI 1m（レーザ）), retrieved 2026-11-30. Supersedes the CL-DATA-52 point 35.4829,136.1229 in 長浜市, 滋賀県 (reverse-geocoded), 25.3 km from the subject.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "琵琶湖面上鳥居與夕陽同框（ja.wikipedia；湖面反射晴日最佳）；與既有 jp 京都清水寺（39km+，寺院藍調）題材錯位。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 86.0
+   "altitude_m": 86.5
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      136.1229,
-      35.4829
+      136.0086,
+      35.2748
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 白鬚神社（湖中鳥居，琵琶湖西岸）；琵琶湖面標高約85 m; source URLs: https://ja.wikipedia.org/wiki/%E7%99%BD%E9%AC%9A%E7%A5%9E%E7%A4%BE). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 target correction 2026-11-30: the subject anchor 35.2748,136.0086 (the 湖中大鳥居 of 白鬚神社 (35.2748,136.0086), standing in 琵琶湖 223 m W of the shrine); camera->subject 222.8 m at 281.5 deg (WGS84 Vincenty inverse, recomputed 2026-11-30).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-077-P01-01",
    "target_id": "SG-jp-077-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 281.5,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 222.8,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-132): 222.8 m at 281.5 deg.",
+   "uncertainty_note": "Camera and subject are separately verified anchors; distance is straight-line (Vincenty), not walking distance."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-077-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 35.4829,
-   "lon": 136.1229,
+   "lat": 35.2744,
+   "lon": 136.011,
    "label_i18n": {
     "zh-TW": "白鬚神社",
     "en": "Shirahige Shrine Lake Torii",

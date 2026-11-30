@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      133.03,
-      33.75
+      133.12973,
+      33.561
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 仁淀川（四国第二長河，上流域仁淀川町）；座標 low——「仁淀ブルー」最佳淵位無單一權威點，以村域錨點誠實標註，待 field survey 校正; source URLs: https://ja.wikipedia.org/wiki/%E4%BB%81%E6%B7%80%E5%B7%9D). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 camera correction 2026-11-30: OSM named node 中津渓谷 (attraction, 33.561,133.12973, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the 仁淀川 upper-reach gorge walk ground 164.0 m (GSI 1m（レーザ）), retrieved 2026-11-30. Supersedes the CL-DATA-52 point 33.75,133.03 in 久万高原町, 上浮穴郡, 愛媛県 (reverse-geocoded), 22.9 km from the subject.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "日本水質第一的仁淀川上流呈寶石藍（ja.wikipedia；「仁淀ブルー」非單一點位——本點為村域錨點）；與 jp-079 五色沼（火山湖水色）錯位——本點為溪流水量與透明度。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": null
+   "altitude_m": 164.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      133.03,
-      33.75
+      133.131,
+      33.563
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 仁淀川（四国第二長河，上流域仁淀川町）；座標 low——「仁淀ブルー」最佳淵位無單一權威點，以村域錨點誠實標註，待 field survey 校正; source URLs: https://ja.wikipedia.org/wiki/%E4%BB%81%E6%B7%80%E5%B7%9D). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 target correction 2026-11-30: the subject anchor 33.563,133.131 (the 仁淀川 中津川渊 (33.563,133.131) under the 中津渓谷 walk); camera->subject 251.2 m at 28.0 deg (WGS84 Vincenty inverse, recomputed 2026-11-30).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-082-P01-01",
    "target_id": "SG-jp-082-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 28.0,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 251.2,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-132): 251.2 m at 28.0 deg.",
+   "uncertainty_note": "Camera and subject are separately verified anchors; distance is straight-line (Vincenty), not walking distance."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-082-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 33.75,
-   "lon": 133.03,
+   "lat": 33.561,
+   "lon": 133.12973,
    "label_i18n": {
     "zh-TW": "仁淀川",
     "en": "Niyodo River (Niyodo Blue)",

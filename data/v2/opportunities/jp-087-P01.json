@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      140.5578,
-      36.0608
+      140.60029,
+      36.40634
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 国営ひたち海浜公園（36°03′38″N 140°33′27″E；みはらしの丘粉蝶花/掃帚草）; source URLs: https://ja.wikipedia.org/wiki/%E5%9B%BD%E5%96%B6%E3%81%B2%E3%81%9F%E3%81%A1%E6%B5%B7%E6%B5%9C%E5%85%AC%E5%9C%92 ; https://hitachinaka-park.jp/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 camera correction 2026-11-30: OSM named node 国営ひたち海浜公園 (park, 36.40253,140.59435, https://nominatim.openstreetmap.org, retrieved 2026-11-30); the camera is みはらしの丘, 0.7 km NE of the park centroid ground 57.0 m (GSI 5m（レーザ）), retrieved 2026-11-30. Supersedes the CL-DATA-52 point 36.0608,140.5578 in 鹿嶋市, 茨城県 (reverse-geocoded), 38.5 km from the subject.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "みはらしの丘 450萬株粉蝶花與海同框（公園官方，4月下旬–5月上旬，花期年度公佈）；與 jp-069 美瑛（農地拼布）錯位。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": null
+   "altitude_m": 57.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      140.5578,
-      36.0608
+      140.60029,
+      36.40634
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 国営ひたち海浜公園（36°03′38″N 140°33′27″E；みはらしの丘粉蝶花/掃帚草）; source URLs: https://ja.wikipedia.org/wiki/%E5%9B%BD%E5%96%B6%E3%81%B2%E3%81%9F%E3%81%A1%E6%B5%B7%E6%B5%9C%E5%85%AC%E5%9C%92 ; https://hitachinaka-park.jp/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 target correction 2026-11-30: the subject anchor 36.40634,140.60029 (みはらしの丘 itself: the nemophila/kochia hill is the ground the camera stands on); camera->subject 0.0 m at None deg (WGS84 Vincenty inverse, recomputed 2026-11-30).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-087-P01-01",
    "target_id": "SG-jp-087-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-132): the camera stands on the subject anchor, 0.0 m, bearing undefined.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-087-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 36.0608,
-   "lon": 140.5578,
+   "lat": 36.40634,
+   "lon": 140.60029,
    "label_i18n": {
     "zh-TW": "国営ひたち海浜公園",
     "en": "Hitachi Seaside Park",

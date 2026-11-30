@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      141.0071,
-      39.7221
+      140.9752,
+      40.52484
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 奥入瀬渓流（阿修羅の滝，十和田湖畔子ノ口至燒山）；座標 medium（渓流步道中段推定）; source URLs: https://ja.wikipedia.org/wiki/%E5%A5%A5%E5%85%A5%E7%80%AC%E6%B8%93%E6%B5%81).",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 camera correction 2026-11-30: ja.wikipedia 奥入瀬渓流 coordinate 40°31′31″N 140°58′28″E = 40.52528,140.9745 (https://ja.wikipedia.org/wiki/奥入瀬渓流, retrieved 2026-11-30); the point is on the stream walk between 石ヶ戸 and 雲井の滝 ground 343.2 m (GSI 1m（レーザ）), retrieved 2026-11-30. Supersedes the CL-DATA-52 point 39.7221,141.0071 in 雫石町, 岩手郡, 岩手県 (reverse-geocoded), 89.2 km from the subject.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "十和田湖畔至燒山14km溪流步道與阿修羅之瀧（ja.wikipedia）；契約以我們的瀑布水量/水霧/能見度語義重推導。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 500.0
+   "altitude_m": 343.2
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      141.0071,
-      39.7221
+      140.9745,
+      40.52528
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 奥入瀬渓流（阿修羅の滝，十和田湖畔子ノ口至燒山）；座標 medium（渓流步道中段推定）; source URLs: https://ja.wikipedia.org/wiki/%E5%A5%A5%E5%85%A5%E7%80%AC%E6%B8%93%E6%B5%81).",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 target correction 2026-11-30: the subject anchor 40.52528,140.9745 (the 阿修羅の流れ reach of the 奥入瀬渓流, ja.wikipedia coordinate 40.52528,140.9745, 77 m from the walkway camera); camera->subject 76.8 m at 309.5 deg (WGS84 Vincenty inverse, recomputed 2026-11-30).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-070-P01-01",
    "target_id": "SG-jp-070-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 309.5,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 76.8,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-52 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-132): 76.8 m at 309.5 deg.",
+   "uncertainty_note": "Camera and subject are separately verified anchors; distance is straight-line (Vincenty), not walking distance."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-070-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 39.7221,
-   "lon": 141.0071,
+   "lat": 40.52484,
+   "lon": 140.9752,
    "label_i18n": {
     "zh-TW": "奥入瀬渓流",
     "en": "Oirase Stream (Ashura Falls)",

@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      131.4556,
-      31.8106
+      131.47846,
+      31.80508
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 青島 (宮崎県)（周囲約860m 小島與隆起海蝕波状岩帯）；座標 high（青島神社前灘）; source URLs: https://ja.wikipedia.org/wiki/%E9%9D%92%E5%B3%B6_(%E5%AE%AE%E5%B4%8E%E7%9C%8C)).",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 camera correction 2026-11-30: OSM named node 青島 (islet, 31.80465,131.47576, https://nominatim.openstreetmap.org, retrieved 2026-11-30); the camera is the 鬼の洗濯板 rock shelf 260 m E of it ground 0.5 m (GSI 5m（レーザ）), retrieved 2026-11-30. Supersedes the CL-DATA-52 point 31.8106,131.4556 in 宮崎市, 宮崎県, 880-8505 (reverse-geocoded), 2.2 km from the subject.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "環島灘面的隆起波状砂岩「鬼の洗濯板」（ja.wikipedia；退潮時紋理最明顯，無潮汐資料源——紋理可見度資訊性說明、契約不偽造反向閾值，照我們的地景語義重推導）；與 jp-076 大観峰（內陸稜線）錯位。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 5.0
+   "altitude_m": 0.5
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      131.4556,
-      31.8106
+      131.47576,
+      31.80465
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 青島 (宮崎県)（周囲約860m 小島與隆起海蝕波状岩帯）；座標 high（青島神社前灘）; source URLs: https://ja.wikipedia.org/wiki/%E9%9D%92%E5%B3%B6_(%E5%AE%AE%E5%B4%8E%E7%9C%8C)).",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 target correction 2026-11-30: the subject anchor 31.80465,131.47576 (青島 islet (OSM 31.80465,131.47576), 260 m W of the 鬼の洗濯板 rock shelf the camera stands on); camera->subject 260.1 m at 259.4 deg (WGS84 Vincenty inverse, recomputed 2026-11-30).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-085-P01-01",
    "target_id": "SG-jp-085-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 259.4,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 260.1,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-52 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-132): 260.1 m at 259.4 deg.",
+   "uncertainty_note": "Camera and subject are separately verified anchors; distance is straight-line (Vincenty), not walking distance."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-085-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 31.8106,
-   "lon": 131.4556,
+   "lat": 31.80508,
+   "lon": 131.47846,
    "label_i18n": {
     "zh-TW": "青島",
     "en": "Aoshima (Devil's Washboard)",
