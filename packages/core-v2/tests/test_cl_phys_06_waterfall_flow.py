@@ -151,7 +151,8 @@ def run_place(place_id, values, trailing_mm=None, golden_required=False):
             "--only-place-id", place_id, "--out", str(out),
             "--archive", str(scratch / "archive"),
             "--details-dir", str(details_dir)]
-    with mock.patch.object(eb.adapter, "fetch_place", fake_fetch), \
+    with mock.patch.object(eb.adapter, "fetch_places",
+                           lambda coords, hours: [fake_fetch(lat, lon, hours) for lat, lon in coords]), \
             mock.patch.object(eb.adapter, "fetch_trailing_precipitation",
                               lambda *a, **k: (list(trailing), "stub://past",
                                                "0" * 64)), \

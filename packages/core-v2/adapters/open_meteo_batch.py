@@ -59,13 +59,32 @@ AQ_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 # "Run batch evaluation" for 55 min with no progress). A 168 h payload is a few
 # hundred KB, so 12 s is ample.
 TIMEOUT_S = 12
+# CL-CI-143: ONE request can carry many coordinates. Open-Meteo accepts
+# comma-separated `latitude=`/`longitude=` lists on /v1/forecast and
+# /v1/air-quality and answers with a JSON ARRAY whose entries follow the
+# requested order (documented provider contract; see CL-DATA-124's
+# fetch_data.prefetch_weather_batches for the same request shape). 468
+# coordinate groups therefore cost 19 forecast round trips instead of 468 —
+# measured live: 25 coordinates x 168 h = ~500 KB in ~3.2 s.
+BATCH_SIZE = int(os.environ.get("CL_EVAL_BATCH_SIZE", "25"))
+# A batch body is N x a per-place body, so its read ceiling and wall clock are
+# larger. 25 x 168 h x 24 fields measured ~0.5 MB / 3.2 s; 60 s covers a slow
+# provider without letting one chunk eat the run budget.
+BATCH_TIMEOUT_S = 60
+MAX_BATCH_BODY_BYTES = 32 * 1024 * 1024
+# Each echoed coordinate is snapped to its model grid cell (~0.25 deg step), so
+# a correct echo may sit up to ~0.14 deg from the request. Anything past this
+# is not the coordinate we asked for and must not be attributed to the place.
+BATCH_COORDINATE_TOLERANCE_DEG = 0.5
 # Belt and braces: a whole-run budget. When the provider degrades globally,
 # failing fast with a named error beats a silent hour-long stall.
-# Wall-clock ceiling for a whole batch. Measured: 464 places at 168h cost ~3.0 s of
-# CPU each on a 2-core GitHub runner (1.0 s locally), so a full run needs ~1450 s.
-# 2400 s leaves ~65% headroom for a slower runner while still failing loudly instead
-# of hanging. Override with CL_EVAL_RUN_BUDGET_S when running a smaller slice.
-RUN_BUDGET_S = int(os.environ.get("CL_EVAL_RUN_BUDGET_S", "2400"))
+# CL-CI-143: with batched fetching a full 459-place run measured 457 s locally
+# (network leg ~145 s of it), so the budget can be tight enough to be
+# meaningful: 1200 s is 2.6x the measured run (headroom for a 2-core CI runner)
+# while still failing loudly long before the 2400 s that let run #88 die at
+# 397/468 places after 14 fetch failures.
+# Override with CL_EVAL_RUN_BUDGET_S when running a different slice.
+RUN_BUDGET_S = int(os.environ.get("CL_EVAL_RUN_BUDGET_S", "1200"))
 MAX_BODY_BYTES = 3 * 1024 * 1024
 RETRIEVAL_FRESHNESS_S = 21600  # same operational cache-age bound as the pilot
 
@@ -74,17 +93,25 @@ class FetchFailure(Exception):
     pass
 
 
-def _get_json(url, params, attempts=3):
+def _get_json(url, params, attempts=3, timeout=None, max_bytes=None):
+    """GET one Open-Meteo response as JSON, with retry/backoff.
+
+    CL-CI-143: `timeout` / `max_bytes` are per-call because a batched request
+    carries many places (larger body, longer provider assembly time) while the
+    single-place path keeps its tight 12 s / 3 MB bounds.
+    """
     query = urllib.parse.urlencode(params)
     target = f"{url}?{query}"
+    read_timeout = TIMEOUT_S if timeout is None else timeout
+    read_ceiling = MAX_BODY_BYTES if max_bytes is None else max_bytes
     request = urllib.request.Request(target, headers={"User-Agent": "ChaseLights-v2-evaluation/0.1 research"})
     last_error = None
     for attempt in range(attempts):
         try:
-            with urllib.request.urlopen(request, timeout=TIMEOUT_S) as response:
+            with urllib.request.urlopen(request, timeout=read_timeout) as response:
                 status = response.status
-                raw = response.read(MAX_BODY_BYTES + 1)
-            if len(raw) > MAX_BODY_BYTES:
+                raw = response.read(read_ceiling + 1)
+            if len(raw) > read_ceiling:
                 raise FetchFailure("OVERSIZED_BODY")
             if status != 200:
                 raise FetchFailure(f"HTTP_{status}")
@@ -92,7 +119,9 @@ def _get_json(url, params, attempts=3):
                 payload = json.loads(raw.decode("utf-8"))
             except (UnicodeDecodeError, json.JSONDecodeError) as error:
                 raise FetchFailure("NOT_JSON") from error
-            if payload.get("error"):
+            # A multi-coordinate answer is a LIST; only a dict carries the
+            # provider's own {"error": true} envelope.
+            if isinstance(payload, dict) and payload.get("error"):
                 raise FetchFailure("PROVIDER_ERROR:" + str(payload.get("reason", ""))[:80])
             digest = hashlib.sha256(raw).hexdigest()
             return payload, target, digest
@@ -104,6 +133,18 @@ def _get_json(url, params, attempts=3):
                 time.sleep(2 * (attempt + 1))
                 continue
             raise
+        except urllib.error.HTTPError as error:
+            # CL-CI-143: urlopen RAISES HTTPError for any non-2xx, so the
+            # `status != 200` branch above never sees them. Naming the real
+            # code is what lets the batch splitter tell a rejected coordinate
+            # (4xx -> worth isolating) from a provider outage (5xx/429 -> the
+            # whole chunk is unhappy, splitting only multiplies round trips).
+            status = int(getattr(error, "code", 0) or 0)
+            last_error = FetchFailure(f"HTTP_{status}")
+            if status == 429 or status >= 500:
+                time.sleep(2 * (attempt + 1))
+                continue
+            raise last_error
         except (urllib.error.URLError, TimeoutError, OSError) as error:
             last_error = FetchFailure(f"TRANSPORT_{type(error).__name__}")
             time.sleep(2 * (attempt + 1))
@@ -150,28 +191,66 @@ def _lcl_cell(t_c, td_c):
 
 # CL-CI-21 fail-closed: no horizon default — every caller states the horizon
 # explicitly; a missing argument raises instead of silently regressing to 72h.
-def fetch_place(lat, lon, forecast_hours):
+def _require_horizon(forecast_hours, caller):
     if not isinstance(forecast_hours, int) or forecast_hours < 1:
-        raise ValueError(f"fetch_place requires an explicit positive forecast_hours, got {forecast_hours!r}")
-    """Return a normalized RAW_ONLY artifact for one coordinate."""
-    retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-    forecast_params = {
+        raise ValueError(
+            f"{caller} requires an explicit positive forecast_hours, got {forecast_hours!r}")
+
+
+def _forecast_params(lat, lon, forecast_hours):
+    """The per-coordinate forecast request (one place)."""
+    return {
         "latitude": f"{lat:.6f}", "longitude": f"{lon:.6f}",
         "forecast_hours": str(forecast_hours), "past_hours": "0",
         "timezone": "GMT", "timeformat": "unixtime", "cell_selection": "land",
         "temperature_unit": "celsius", "wind_speed_unit": "ms",
         "precipitation_unit": "mm", "hourly": ",".join(FORECAST_FIELDS),
     }
-    aq_params = {
+
+
+def _aq_params(lat, lon, forecast_hours):
+    """The per-coordinate air-quality request (one place)."""
+    return {
         "latitude": f"{lat:.6f}", "longitude": f"{lon:.6f}",
         # CL-DATA-06: AOD source ceiling — never request past 168h.
         "forecast_hours": str(min(forecast_hours, AQ_MAX_FORECAST_HOURS)),
         "timezone": "GMT",
         "hourly": ",".join(AQ_FIELDS),
     }
+
+
+def _canonical_url(url, params):
+    """The request URL for one coordinate, in the exact single-place form.
+
+    A batched artifact still names the request IT stands for, one coordinate at
+    a time, so provider provenance in the bundle is byte-for-byte what the
+    single-place path publishes (CL-CI-143: batching must not change the
+    artifact, only how many round trips produce it).
+    """
+    return f"{url}?{urllib.parse.urlencode(params)}"
+
+
+def fetch_place(lat, lon, forecast_hours):
+    """Return a normalized RAW_ONLY artifact for one coordinate."""
+    _require_horizon(forecast_hours, "fetch_place")
+    retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    forecast_params = _forecast_params(lat, lon, forecast_hours)
+    aq_params = _aq_params(lat, lon, forecast_hours)
     forecast, forecast_url, forecast_sha = _get_json(FORECAST_URL, forecast_params)
     time.sleep(0.25)
     aq, aq_url, aq_sha = _get_json(AQ_URL, aq_params)
+    return _artifact_from_payload(lat, lon, forecast, forecast_url, forecast_sha,
+                                  aq, aq_url, aq_sha, retrieved_at)
+
+
+def _artifact_from_payload(lat, lon, forecast, forecast_url, forecast_sha,
+                           aq, aq_url, aq_sha, retrieved_at):
+    """Normalize ONE location's forecast + air-quality payloads into an artifact.
+
+    CL-CI-143: extracted verbatim from fetch_place so the single-place path and
+    the batch path assemble the SAME artifact from the same provider payloads —
+    the hourly variable list, units and Cell shape cannot drift between them.
+    """
     hourly = forecast["hourly"]
     times = hourly["time"]
     if not times or any(not isinstance(t, int) for t in times):
@@ -281,6 +360,204 @@ def fetch_place(lat, lon, forecast_hours):
         },
         "hours": hours,
     }
+
+
+# ---------------------------------------------------------------------------
+# CL-CI-143 — multi-coordinate fetching.
+#
+# Open-Meteo answers one request carrying N comma-separated coordinates with a
+# JSON ARRAY of N responses in REQUEST ORDER. The splitter below therefore maps
+# by INDEX (the echoed coordinate is snapped to its model grid cell and is not
+# a lookup key), and refuses any chunk whose element count does not match the
+# request exactly — a mismatch drops the chunk to a size that can be diagnosed,
+# never onto a neighbour's weather.
+#
+# Per-place failure semantics survive batching in three layers:
+#   1. one bad ELEMENT (missing/!dict hourly, impossible coordinate echo) marks
+#      only that place FETCH_FAILED;
+#   2. a chunk-level provider error (HTTP 4xx/5xx, transport, count mismatch) is
+#      bisected in halves down to single coordinates, so one malformed
+#      coordinate cannot take its 24 neighbours down with it;
+#   3. a single coordinate that still fails is reported as that place's
+#      FetchFailure, exactly like the per-place path.
+# ---------------------------------------------------------------------------
+def _coordinate_lists(coords):
+    return (",".join(f"{lat:.6f}" for lat, _lon in coords),
+            ",".join(f"{lon:.6f}" for _lat, lon in coords))
+
+
+def _batched_params(params_for_one, coords, forecast_hours):
+    """The one-place parameter dict, with the coordinate pair widened to a list.
+
+    Every other field (hourly list, units, timezone, AQ clamp) comes from the
+    SAME builder the single-place path uses, so a batch cannot silently request
+    a different variable set or unit than a single fetch.
+    """
+    params = params_for_one(coords[0][0], coords[0][1], forecast_hours)
+    params["latitude"], params["longitude"] = _coordinate_lists(coords)
+    return params
+
+
+def _location_rows(payload, count, kind):
+    """Split a multi-location response into exactly `count` rows, in order."""
+    if isinstance(payload, dict):
+        rows = [payload]
+    elif isinstance(payload, list):
+        rows = list(payload)
+    else:
+        raise FetchFailure(f"{kind}_MALFORMED_PAYLOAD")
+    if len(rows) != count:
+        raise FetchFailure(f"{kind}_COUNT_MISMATCH:{len(rows)}!={count}")
+    return rows
+
+
+def _coordinate_drift(row, lat, lon):
+    """Degrees between the requested coordinate and the response's echo, or None."""
+    echoed_lat, echoed_lon = row.get("latitude"), row.get("longitude")
+    if echoed_lat is None or echoed_lon is None:
+        return None
+    try:
+        return max(abs(float(echoed_lat) - float(lat)),
+                   abs(float(echoed_lon) - float(lon)))
+    except (TypeError, ValueError):
+        return None
+
+
+def _element_sha256(row):
+    """Digest of ONE location's response element.
+
+    The standalone body of a single-place request is not available inside a
+    multi-location response, so this digests the element's canonical JSON. It
+    identifies the provider bytes that produced the artifact; it is never
+    published in the bundle (only source_url is).
+    """
+    canonical = json.dumps(row, sort_keys=True, separators=(",", ":"),
+                           ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _coordinate_specific(failure):
+    """True when a chunk failure is plausibly caused by ONE bad coordinate.
+
+    Only those are worth bisecting. A 5xx, a 429, a transport error or a
+    provider-wide envelope says the service is unhappy with the request as a
+    whole: splitting it would multiply round trips exactly when the provider is
+    already failing, so those apply to the chunk as it stands.
+    """
+    code = str(failure)
+    if "COUNT_MISMATCH" in code or "MALFORMED" in code:
+        return True
+    return code.startswith("HTTP_4") and not code.startswith("HTTP_429")
+
+
+def _bisect(fetch_chunk, coords, indices, forecast_hours, results, failure):
+    """Apply a chunk-level failure to halves, so one bad coordinate stays local."""
+    if len(indices) <= 1 or not _coordinate_specific(failure):
+        for index in indices:
+            results[index] = failure
+        return
+    middle = len(indices) // 2
+    fetch_chunk(coords, indices[:middle], forecast_hours, results)
+    fetch_chunk(coords, indices[middle:], forecast_hours, results)
+
+
+# Round-trip bookkeeping for the run summary (CL-CI-143): a run's cost is
+# chunks, not places, and the log should say so.
+REQUEST_COUNTS = {"forecast": 0, "air_quality": 0}
+
+
+def _fetch_forecast_chunk(coords, indices, forecast_hours, results):
+    pairs = [coords[i] for i in indices]
+    try:
+        REQUEST_COUNTS["forecast"] += 1
+        payload, _url, _sha = _get_json(
+            FORECAST_URL, _batched_params(_forecast_params, pairs, forecast_hours),
+            timeout=BATCH_TIMEOUT_S, max_bytes=MAX_BATCH_BODY_BYTES)
+        rows = _location_rows(payload, len(pairs), "FORECAST")
+    except FetchFailure as failure:
+        _bisect(_fetch_forecast_chunk, coords, indices, forecast_hours,
+                results, failure)
+        return
+    retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    for index, row in zip(indices, rows):
+        if not isinstance(row, dict) or not isinstance(row.get("hourly"), dict):
+            results[index] = FetchFailure("FORECAST_INVALID_LOCATION_ENTRY")
+            continue
+        lat, lon = coords[index]
+        drift = _coordinate_drift(row, lat, lon)
+        if drift is not None and drift > BATCH_COORDINATE_TOLERANCE_DEG:
+            results[index] = FetchFailure(
+                f"FORECAST_COORDINATE_DRIFT:{drift:.2f}deg")
+            continue
+        results[index] = {"forecast": row, "retrieved_at": retrieved_at}
+
+
+def _fetch_aq_chunk(coords, indices, forecast_hours, results):
+    pairs = [coords[i] for i in indices]
+    try:
+        REQUEST_COUNTS["air_quality"] += 1
+        payload, _url, _sha = _get_json(
+            AQ_URL, _batched_params(_aq_params, pairs, forecast_hours),
+            timeout=BATCH_TIMEOUT_S, max_bytes=MAX_BATCH_BODY_BYTES)
+        rows = _location_rows(payload, len(pairs), "AIR_QUALITY")
+    except FetchFailure as failure:
+        _bisect(_fetch_aq_chunk, coords, indices, forecast_hours, results, failure)
+        return
+    for index, row in zip(indices, rows):
+        if not isinstance(row, dict) or not isinstance(row.get("hourly", {})
+                                                      .get("time"), list):
+            results[index] = FetchFailure("AIR_QUALITY_INVALID_LOCATION_ENTRY")
+            continue
+        results[index]["aq"] = row
+
+
+def fetch_places(coords, forecast_hours):
+    """Artifacts for several coordinates, BATCH_SIZE coordinates per request.
+
+    Returns a list aligned with `coords`: each element is either the artifact
+    dict or the FetchFailure that dropped THAT coordinate only. A whole-run
+    caller can therefore keep its per-place SKIPPED_PLACE semantics unchanged.
+    """
+    _require_horizon(forecast_hours, "fetch_places")
+    pairs = [(float(lat), float(lon)) for lat, lon in coords]
+    results = [None] * len(pairs)
+    if not pairs:
+        return results
+    size = max(1, int(BATCH_SIZE))
+    for start in range(0, len(pairs), size):
+        indices = list(range(start, min(start + size, len(pairs))))
+        _fetch_forecast_chunk(pairs, indices, forecast_hours, results)
+        # CL-CI-143 pacing: the single-place path pauses 0.25 s between its two
+        # calls; the batch path keeps the same courtesy per chunk.
+        time.sleep(0.25)
+        survivors = [i for i in indices if isinstance(results[i], dict)]
+        if survivors:
+            _fetch_aq_chunk(pairs, survivors, forecast_hours, results)
+    artifacts = []
+    for index, staged in enumerate(results):
+        if not isinstance(staged, dict) or "forecast" not in staged:
+            artifacts.append(staged)
+            continue
+        lat, lon = pairs[index]
+        try:
+            artifact = _artifact_from_payload(
+                lat, lon, staged["forecast"],
+                _canonical_url(FORECAST_URL,
+                               _forecast_params(lat, lon, forecast_hours)),
+                _element_sha256(staged["forecast"]),
+                staged.get("aq"),
+                _canonical_url(AQ_URL, _aq_params(lat, lon, forecast_hours)),
+                (_element_sha256(staged["aq"])
+                 if staged.get("aq") is not None else None),
+                staged["retrieved_at"])
+        except FetchFailure as failure:
+            # A malformed payload (bad time axis, non-contiguous hours) drops
+            # THIS coordinate only — the same per-place semantics the
+            # single-place path has always had.
+            artifacts.append(failure)
+            continue
+        artifacts.append(artifact)
+    return artifacts
 
 
 def fetch_trailing_precipitation(lat, lon, past_hours=72):

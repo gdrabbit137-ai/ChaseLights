@@ -134,13 +134,26 @@ class SkippedPlacesTests(unittest.TestCase):
                     raise eb.adapter.FetchFailure("HTTP_502")
             return stub_artifact(lat, lon)
 
+        def fake_fetch_places(coords, forecast_hours):
+            # CL-CI-143: main() fetches a CHUNK per request. The batch contract
+            # is "one outcome per coordinate", so a failed place is returned as
+            # its own FetchFailure instead of aborting the whole chunk.
+            outcomes = []
+            for lat, lon in coords:
+                try:
+                    outcomes.append(fake_fetch(lat, lon, forecast_hours))
+                except eb.adapter.FetchFailure as failure:
+                    outcomes.append(failure)
+            return outcomes
+
         out = scratch / "bundle.json"
         argv = ["evaluate_batch.py", "--forecast-hours", str(HOURS),
                 "--out", str(out), "--archive", str(scratch / "archive"),
                 "--details-dir", str(scratch / "details")]
         stdout, stderr = io.StringIO(), io.StringIO()
         with mock.patch.object(eb, "load_contracted", lambda: docs), \
-                mock.patch.object(eb.adapter, "fetch_place", fake_fetch), \
+                mock.patch.object(eb.adapter, "fetch_places",
+                                  fake_fetch_places), \
                 mock.patch.object(sys, "argv", argv), \
                 contextlib.redirect_stdout(stdout), \
                 contextlib.redirect_stderr(stderr):
