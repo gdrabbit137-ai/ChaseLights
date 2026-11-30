@@ -141,6 +141,12 @@ class ResearchIndexTests(unittest.TestCase):
             # after the access-evidence declaration (blob+sha256 identity per
             # record verified above).
             'b5e2b2380640f3d929ad3ae79af4bf5cfa9b4826',
+            # CL-CI-143 merge re-anchor: the evaluation batcher landed on main
+            # and the merge gate re-pinned the records it touched.
+            '58c66054a5b44640650bf16d9e015718dd16c79d',
+            # CL-DATA-134 merged-tree re-pin (altitudes + the three city_night
+            # additions) — the merge gate re-pins to the merged tree.
+            'e6ceb0cb210e0f611e4e7849e8e22f01fb76e3fc',
         }, {p['commit_sha'] for p in self.lock['canonical_records']})
         p01=next(p for p in self.lock['canonical_records'] if p['opportunity_id']=='tw-026-P01')
         # CL-DATA-72: tw-026-P01 canonical evolved past the 2026-11-02 owner
