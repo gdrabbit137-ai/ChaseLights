@@ -820,7 +820,7 @@ REGIONS = {
             (34.7760, 135.3400, "神戶六甲山", "Mt. Rokko Kobe", "六甲山", "六甲山", "關西/中四國", ["mountain", "city"]),
             (34.2600, 135.2200, "高野山", "Mt. Koya", "高野山", "高野山", "關西/中四國", ["mountain", "forest"]),
             (34.8900, 136.1000, "伊賀上野城", "Iga Ueno Castle", "伊賀上野城", "伊賀上野城", "關西/中四國", ["city"]),
-            (34.0700, 134.6300, "鳴門海峽漩渦", "Naruto Whirlpools", "鳴門海峡", "鳴門海峡", "關西/中四國", ["coast"]),
+            (34.237833, 134.647889, "鳴門海峽漩渦", "Naruto Whirlpools", "鳴門海峡", "鳴門海峡", "關西/中四國", ["coast"]),
             (34.6300, 133.8900, "倉敷美觀地區", "Kurashiki Bikan Historical Quarter", "倉敷美観地区", "倉敷美観地区", "關西/中四國", ["city", "lake"]),
             (33.5900, 130.5800, "福岡城跡", "Fukuoka Castle Ruins", "福岡城跡", "福岡城跡", "九州/沖繩", ["city"]),
             (33.4500, 129.9600, "唐津城", "Karatsu Castle", "唐津城", "唐津城", "九州/沖繩", ["city", "coast"]),
@@ -1076,6 +1076,7 @@ ELEVATION_OVERRIDES = {
     "阿蘇山・草千里ヶ浜": 1138,  # CL-DATA-130 camera correction
     "森吉山樹氷平（阿仁スキー場）": 1208,  # CL-DATA-130 camera correction
     "角島大橋": 18,  # CL-DATA-130 camera correction
+    "鳴門海峽漩渦": 45,  # CL-DATA-130 camera correction
     "卑南溪/利吉惡地": 61,  # CL-DATA-128 camera correction
     "飛鳳山觀日亭": 423,  # CL-DATA-128 camera correction
     "東眼山國家森林遊樂區三角點": 1212,  # CL-DATA-128 camera correction
@@ -3661,13 +3662,13 @@ SPOT_OVERRIDES = {
            'map_query': '伊賀上野城',
            'coordinate_source': 'B50 Mie Prefecture official castle/park research',
            'coordinate_confidence': 'high'},
- '鳴門海峽漩渦': {'lat': 34.24,
-            'lon': 134.651,
+ '鳴門海峽漩渦': {'lat': 34.237833,
+            'lon': 134.647889,
             'scenes': ['coast', 'geology'],
             'themes': ['sunrise', 'sunset', 'long_exposure'],
             'map_query': '渦の道 鳴門',
-            'coordinate_source': 'best-effort Uzu-no-Michi viewpoint',
-            'coordinate_confidence': 'medium'},
+            'coordinate_source': 'CL-DATA-130 camera correction 2026-11-30: OSM node 12647152262 渦の道 展望室 tourism=viewpoint ele=45 (https://www.openstreetmap.org/node/12647152262, retrieved 2026-11-30), the glass-floor observatory at the end of the 450 m 大鳴門橋遊歩道, deck 45 m above the strait (operator uzunomichi.jp); supersedes 34.24,134.651, 563 m NE in mid-strait water',
+            'coordinate_confidence': 'high'},
  '倉敷美觀地區': {'lat': 34.595688,
             'lon': 133.771619,
             'scenes': ['city', 'architecture', 'river'],
