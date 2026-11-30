@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      131.10389,
-      32.88417
+      131.053547,
+      32.881466
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-32 admission web verification 2026-11-08 (ja.wikipedia 阿蘇山 (article coordinate 32.88417,131.10389); grassland anchor within the caldera; source URLs: https://ja.wikipedia.org/wiki/阿蘇山). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-130 camera correction 2026-11-30: OSM relation 7001015 草千里ヶ浜 (https://www.openstreetmap.org/relation/7001015, retrieved 2026-11-30) centre 32.8814658,131.0535468 — the caldera-floor grassland between 米塚 and 杵島岳; ground 1,137.8 m (国土地理院 標高API DEM1A, https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php, retrieved 2026-11-30). Supersedes the CL-DATA-32 point 32.88417,131.10389, 4,721 m E on the 中岳 flank at 1,590.5 m — the ja.wikipedia 阿蘇山 article coordinate, where no grassland exists.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "世界級雙層火山口內的草原（約25 km²）：草千里放馬與中岳噴煙同框；火口封閉／荒天時望向草原仍成立。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": null
+   "altitude_m": 1138.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      131.10389,
-      32.88417
+      131.053547,
+      32.881466
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-32 admission web verification 2026-11-08 (ja.wikipedia 阿蘇山 (article coordinate 32.88417,131.10389); grassland anchor within the caldera; source URLs: https://ja.wikipedia.org/wiki/阿蘇山). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-130 target correction 2026-11-30: the subject is the 草千里 grassland itself, so the camera stands on it; camera and subject share the verified OSM 草千里ヶ浜 anchor 32.881466,131.053547.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-059-P01-01",
    "target_id": "SG-jp-059-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-32 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-130): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-059-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 32.88417,
-   "lon": 131.10389,
+   "lat": 32.881466,
+   "lon": 131.053547,
    "label_i18n": {
     "zh-TW": "草千里ヶ浜",
     "en": "Aso Kusasenri-ga-hama",

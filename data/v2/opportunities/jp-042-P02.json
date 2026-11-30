@@ -20,20 +20,20 @@
       "kind": "area",
       "geometry": {
         "kind": "point",
-        "status": "provisional",
+        "status": "verified",
         "geojson": {
           "type": "Point",
           "coordinates": [
-            140.4919,
-            39.955
+            140.522491,
+            39.976117
           ]
         },
-        "uncertainty_m": null,
-        "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (ja.wikipedia 阿仁スキー場 (北緯39度57分18秒 東経140度29分31秒 = 39.9550,140.4919); elevation not verified (gondola top area) — left null honestly; source URLs: https://ja.wikipedia.org/wiki/阿仁スキー場 ; https://www.aniski.jp/mtmoriyoshi/juhyo/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+        "uncertainty_m": 20,
+        "derivation_method": "CL-DATA-130 camera correction 2026-11-30: OSM way 1128210997 樹氷平 (https://www.openstreetmap.org/way/1128210997, retrieved 2026-11-30) centre 39.9761166,140.5224908 — the 樹氷平 terrace at the top of the 第2ロマンスリフト on 森吉山; ground 1,208 m (国土地理院 標高API DEM10B, retrieved 2026-11-30). Supersedes the CL-DATA-25 point 39.9550,140.4919, 3,511 m SSW at 536 m — the 阿仁スキー場 山麓 (OSM way 302252853 山麓), the gondola base, not 樹氷平.",
         "source_geometry_revision": null,
         "reason_if_absent": null
       },
-      "verification_status": "provisional",
+      "verification_status": "verified",
       "evidence_refs": [],
       "access_notes_i18n": {
         "zh-TW": "ナイトツアー（要予約）含樹氷×星空題材；秋冬晴天夜暗空。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
         "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
         "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
       },
-      "altitude_m": null
+      "altitude_m": 1208.0
     }
   ],
   "targets": [
@@ -59,16 +59,16 @@
       },
       "geometry": {
         "kind": "point",
-        "status": "provisional",
+        "status": "verified",
         "geojson": {
           "type": "Point",
           "coordinates": [
-            140.4919,
-            39.955
+            140.522491,
+            39.976117
           ]
         },
-        "uncertainty_m": null,
-        "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (ja.wikipedia 阿仁スキー場 (北緯39度57分18秒 東経140度29分31秒 = 39.9550,140.4919); elevation not verified (gondola top area) — left null honestly; source URLs: https://ja.wikipedia.org/wiki/阿仁スキー場 ; https://www.aniski.jp/mtmoriyoshi/juhyo/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+        "uncertainty_m": 20,
+        "derivation_method": "CL-DATA-130 target correction 2026-11-30: the subject is the 樹氷平 terrace itself, so the camera stands on it; camera and subject share the verified OSM 樹氷平 anchor 39.976117,140.522491.",
         "source_geometry_revision": null,
         "reason_if_absent": null
       },
@@ -83,13 +83,13 @@
       "camera_context_id": "CZ-jp-042-P02-01",
       "target_id": "SG-jp-042-P02-01",
       "type": "foreground_background",
-      "geometry_mode": "unknown",
+      "geometry_mode": "static_derived",
       "azimuth_deg": null,
       "elevation_deg": null,
-      "distance_m": null,
+      "distance_m": 0.0,
       "evidence_refs": [],
-      "derivation_method": null,
-      "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+      "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-130): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+      "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
     }
   ],
   "navigation_targets": [
@@ -97,8 +97,8 @@
       "id": "NAV-jp-042-P02-01",
       "status": "needs_review",
       "target_type": "other",
-      "lat": 39.955,
-      "lon": 140.4919,
+      "lat": 39.976117,
+      "lon": 140.522491,
       "label_i18n": {
         "zh-TW": "阿仁スキー場 樹氷平",
         "en": "Moriyoshi Juhyo Plain (Ani Ski Resort)",
