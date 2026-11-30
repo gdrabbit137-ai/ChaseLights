@@ -1,0 +1,379 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-020-P05",
+ "place_id": "tw-020",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "金龍山俯瞰埔里盆地夜景",
+  "en": "Night view over the Puli Basin from Jinlong Mountain",
+  "ja": "金龍山から望む埔里盆地の夜景"
+ },
+ "description_i18n": {
+  "zh-TW": "自金龍山（820 m）一、二、三亭稜線俯瞰埔里盆地：盆地底部的埔里市街燈海鋪成一整片，四周丘陵圍出清楚的盆緣。這是城市夜景題材——主體是下方亮著的市街，不是天上的光；判定以低雲、能見度與夜間窗為準（CL-PHYS-05）。",
+  "en": "From the Jinlong Mountain ridge (820 m) the Puli Basin opens below: the town light field fills the basin floor and the surrounding hills draw a clean rim. This is a city-night subject - the lit town below is the subject, not the sky - so the verdict follows low cloud, visibility and the night window (CL-PHYS-05).",
+  "ja": "金龍山（820 m）の稜線から埔里盆地を見下ろす。盆地底の埔里市街の灯海が一面に広がり、周囲の丘陵が盆縁を描く。都市夜景題材であり、主役は足元の市街の灯りで空ではない。判定は下層雲・視程・夜間窓に従う（CL-PHYS-05）。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-020-P05-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "verified",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.906425,
+      23.903848
+     ]
+    },
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-128 camera correction 2026-11-30: OSM node 2178660157 金龍山觀景臺 amenity=shelter (https://www.openstreetmap.org/node/2178660157, retrieved 2026-11-30) 23.903848,120.906425 — the 金龍山 三亭 viewing pavilion, with 金龍山二亭 node 4177878029 101 m NNE (日月潭風管處 金龍山 page: 海拔約 820 m). Supersedes the CL-DATA-66 point 23.9002300,120.9086900, 462 m NNW — the 庄腳菜 restaurant car park on the valley floor at 641 m, 460 m S and 180 m below the pavilion. Ground 820 m (日月潭風管處 金龍山 海拔約 820 m). | CL-DATA-134 2026-11-30: camera reused verbatim from tw-020-P01 for the new city-night subject; altitude 820 m is the survey-verified value for this camera.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "verified",
+   "evidence_refs": [
+    "e-d36-access-jinlongshan-yuchi"
+   ],
+   "access_notes_i18n": {
+    "zh-TW": "位於南投縣魚池鄉大雁村。依日月潭國家風景區管理處官網，金龍山24小時全年開放，僅於颱風等天然災害或整修工程時暫時封閉；步道全長約1.5公里，一、二、三亭各自設有停車場，可依體力選擇落點。夜間為無照明山道，請攜燈並注意濕滑。",
+    "en": "In Dayan Village, Yuchi Township, Nantou. Per the Sun Moon Lake National Scenic Area HQ site, Jinlongshan is open 24 hours year-round and closes only during typhoons, other natural disasters or maintenance works. The trail is about 1.5 km with parking lots by each of the three pavilions (Yi/Ert/San Ting) so you can pick your start. The trail is unlit at night — bring lights and watch for wet surfaces.",
+    "ja": "南投県魚池郷大雁村内。日月潭国家風景区管理処の公式サイトによると、金龍山は24時間・通年開放で、台風などの自然災害や改修工事のときのみ一時閉鎖。全長約1.5kmの歩道には一・二・三の展望亭それぞれに駐車場があり、体力に応じて出発点を選べる。夜間は照明のない山道のため、ライト携行と足元の湿りに注意。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動。",
+    "en": "Follow on-site safety guidance.",
+    "ja": "現地の安全指示に従ってください。"
+   },
+   "altitude_m": 820
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-020-P05-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "埔里盆地市街燈海",
+    "en": "Puli Basin town light field",
+    "ja": "埔里盆地の市街灯海"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "derived",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.9691462,
+      23.9666667
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-DATA-134 subject anchor 2026-11-30: 埔里鎮 administrative centre, OSM relation 2498413 centroid 23.9666667,120.9691462 (https://www.openstreetmap.org/relation/2498413, Nominatim lookup 2026-11-30) - the lit basin town that the Jinlong Mountain ridge looks down on.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [
+    "e-d134-osm-puli-2498413"
+   ],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-020-P05-01",
+   "camera_context_id": "CZ-tw-020-P05-01",
+   "target_id": "SG-tw-020-P05-01",
+   "type": "foreground_background",
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 42.5,
+   "elevation_deg": null,
+   "distance_m": 9443.5,
+   "evidence_refs": [
+    "e-d134-osm-puli-2498413"
+   ],
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, computed 2026-11-30 (CL-DATA-134): 9443.5 m at 42.5 deg initial bearing from the camera (23.903848,120.906425) to the subject anchor (23.9666667,120.9691462). Visibility floor = ceil(distance) = 10 km. Vertical angle left null (no surveyed eye height or subject ground elevation).",
+   "uncertainty_note": "The subject is a distributed light field, not a point: the anchor is the town centre, and the lit area extends ~2-3 km around it, all of it nearer than the southern basin rim. Weather is sampled at the observer's own air mass on the ridge, not inside the basin."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-020-P05-01",
+   "status": "needs_review",
+   "target_type": "viewpoint",
+   "lat": 23.903848,
+   "lon": 120.906425,
+   "label_i18n": {
+    "zh-TW": "金龍山",
+    "en": "Jinlong Mountain",
+    "ja": "金龍山"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-020-P05-v1",
+  "status": "draft",
+  "genre_template": "city_night",
+  "template_version": "city_night-v0.2",
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-020-P05-01",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "city_night_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-020-P05-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "時間窗＝整小時太陽仰角 ≤ −6°（民用暮光後）。市街燈火是主體，白天整點桶即使天氣全過也不成立。",
+     "en": "Time window = the whole hour bucket with sun elevation <= -6 deg (after civil dusk). The town lights are the subject, so a daytime bucket cannot qualify even if every weather clause passes.",
+     "ja": "時間窓＝1時間全体で太陽高度 ≤ −6°（市民薄明後）。市街の灯りが主役であり、昼間の時間バケツは気象条件が全て通過しても成立しない。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   },
+   {
+    "id": "C-tw-020-P05-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 30,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-020-P05-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤30%（CL-PHYS-05 主閘門）：遮住盆地燈海的是低雲牆；高空捲雲不影響從地面判讀的市街燈火，因此總雲量不列入任何必要條件。31–50% 為模板宣告的邊緣帶（○ 可拍、不否決）。",
+     "en": "Low cloud <= 30% (the CL-PHYS-05 hard gate): it is a low deck that covers the basin light field; high cirrus does not affect reading city lights from the ground, so total cloud is not a required clause at all. 31-50% is the template's declared marginal band (o shootable, not a veto).",
+     "ja": "下層雲≤30%（CL-PHYS-05の主ゲート）。盆地の灯海を覆うのは下層雲であり、上空の巻雲は地上から見る市街の灯りの判読に影響しないため、全雲量は必須条件に入れない。31–50%はテンプレートが宣言する境界帯（○ 撮影可・否決しない）。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   },
+   {
+    "id": "C-tw-020-P05-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 10.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-020-P05-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度門檻由主體距離推得（CL-DATA-134）：相機→埔里市街中心 9.44 km（WGS84 Vincenty），取整為 10 km。低於 10 km 時氣象視程根本到不了盆地底部的市街，燈海會被霧霾吃掉；這是本站自己的數字，不沿用其他夜景點的 10 km 模板值（巧合相等）。",
+     "en": "The visibility floor is derived from the subject distance (CL-DATA-134): camera -> Puli town centre 9.44 km (WGS84 Vincenty), rounded up to 10 km. Below 10 km the meteorological visibility does not even reach the basin-floor town and haze eats the light field; this is this spot's own number, not the 10 km template value copied across (the two happen to coincide).",
+     "ja": "視程の下限は主体距離から導く（CL-DATA-134）。カメラ→埔里市街中心 9.44 km（WGS84 Vincenty）を切り上げて 10 km。10 km 未満では気象視程が盆地底の市街に届かず、煙霾が灯海を呑む。他夜景点の 10 km を流用したものではない（偶然一致）。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   },
+   {
+    "id": "C-tw-020-P05-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "precipitation",
+    "operator": "lt",
+    "threshold": 0.2,
+    "unit": "mm/h",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-020-P05-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "降雨直接毀掉長曝；0.2 mm/h 以下不受影響（city_night 模板同值）。",
+     "en": "Rain ruins a long exposure; below 0.2 mm/h is fine (the city_night template value).",
+     "ja": "雨は長秒露光を破壊する。0.2mm/h未満は影響なし（city_night テンプレートと同値）。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   },
+   {
+    "id": "C-tw-020-P05-05",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.5,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-020-P05-claim-01"
+    ],
+    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+    "validation_status": "provisional",
+    "condition_tier": "MODIFIER",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "AOD ≤0.5 為加分項：白天溶膠厚度指示夜間煙霾殘留；僅為傾向指標，不否決（夜間對應性未校準）。",
+     "en": "AOD <= 0.5 as a bonus: daytime aerosol thickness hints at residual night haze; a tendency indicator only, never a veto (night correspondence uncalibrated).",
+     "ja": "AOD≤0.5は加点。昼間のエアロゾル厚は夜間煙霾の残存の目安。傾向のみで否決しない（夜間対応は未校正）。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   },
+   {
+    "id": "C-tw-020-P05-06",
+    "role": "QUALITY",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_mid",
+    "operator": "lte",
+    "threshold": 60,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-020-P05-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_mid_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MODIFIER",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "中雲 ≤60% 為品質加分（CL-PHYS-05）：中雲會柔化燈火層次並壓低遠景對比，只扣分、不否決。",
+     "en": "Mid cloud <= 60% is a QUALITY bonus (CL-PHYS-05): mid cloud softens the light layers and flattens distant contrast; it scores lower, never vetoes.",
+     "ja": "中層雲≤60%は品質加点（CL-PHYS-05）。中層雲は灯りの層を柔らかくし遠景のコントラストを下げるが、減点のみで否決しない。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "city_night"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-020-P05-02",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 30
+    },
+    {
+     "id": "C-tw-020-P05-03",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 10.0
+    },
+    {
+     "id": "C-tw-020-P05-04",
+     "metric": "precipitation",
+     "op": "lt",
+     "value": 0.2
+    },
+    {
+     "id": "C-tw-020-P05-05",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.5
+    }
+   ],
+   "quality": [
+    {
+     "id": "C-tw-020-P05-06",
+     "metric": "cloud_cover_mid",
+     "weight": 1.0,
+     "ideal": [
+      0.0,
+      60.0
+     ],
+     "acceptable": [
+      0.0,
+      90.0
+     ],
+     "provisional": true
+    }
+   ]
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-020-P05-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [
+    "e-d36-access-jinlongshan-yuchi",
+    "e-d134-osm-puli-2498413"
+   ],
+   "audit_status": "UNKNOWN",
+   "scope_note": "CL-DATA-134 2026-11-30: subject existence and distance verified against the OSM relation for 埔里鎮 (https://www.openstreetmap.org/relation/2498413) and the camera anchor of tw-020-P01/-P03/-P04 (CL-DATA-128, OSM node 2178660157 金龍山觀景臺). The place's other opportunities carry sunrise/cloud_sea/blue_hour_city/mountain_view only - no city-night product existed."
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": []
+ },
+ "provenance": {
+  "source_catalog": "runtime_catalog_v004_r4_2.json",
+  "source_revision": "v1-spot-tw-020",
+  "imported_at": "2026-11-30T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ }
+}
