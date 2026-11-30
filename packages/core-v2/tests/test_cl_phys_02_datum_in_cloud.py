@@ -738,7 +738,8 @@ class RealPathMainTests(unittest.TestCase):
                 "--only-place-id", "tw-001", "--out", str(out),
                 "--archive", str(scratch / "archive"),
                 "--details-dir", str(scratch / "details")]
-        with mock.patch.object(eb.adapter, "fetch_place", fake_fetch), \
+        with mock.patch.object(eb.adapter, "fetch_places",
+                               lambda coords, hours: [fake_fetch(lat, lon, hours) for lat, lon in coords]), \
                 mock.patch.object(sys, "argv", argv):
             eb.main()
         bundle = json.loads(out.read_text(encoding="utf-8"))

@@ -97,7 +97,11 @@ def run(root):
         return artifact()
 
     with contextlib.ExitStack() as stack:
-        stack.enter_context(mock.patch.object(eb.adapter, "fetch_place", fake_fetch))
+        # CL-CI-143: main() fetches a CHUNK of coordinate groups per request;
+        # the stub answers per coordinate so the fixture semantics are unchanged.
+        stack.enter_context(mock.patch.object(
+            eb.adapter, "fetch_places",
+            lambda coords, hours: [fake_fetch(lat, lon, hours) for lat, lon in coords]))
         stack.enter_context(mock.patch.object(sys, "argv", argv))
         eb.main()
 

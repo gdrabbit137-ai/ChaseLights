@@ -3100,16 +3100,75 @@ def main():
     # that says how far we got, so the workflow fails fast and visibly.
     _run_started = time.monotonic()
     _run_budget = getattr(adapter, "RUN_BUDGET_S", 1500)
-    for index, (key, group) in enumerate(sorted(by_coordinate.items())):
+    # CL-CI-143: fetch BATCH_SIZE coordinate groups per Open-Meteo request.
+    # `_fetched` holds at most one chunk of artifacts at a time (popped as the
+    # loop consumes them), so peak memory is the same order as one place's
+    # payload times the chunk size rather than the whole catalogue.
+    _ordered_groups = sorted(by_coordinate.items())
+    _batch_size = max(1, int(getattr(adapter, "BATCH_SIZE", 1)))
+    _fetched = {}
+
+    def _single_outcome(key):
+        """One place through the single-place path (CL-CI-143 fallback)."""
+        coordinate = by_coordinate[key]
+        try:
+            return adapter.fetch_place(coordinate["lat"], coordinate["lon"],
+                                       arguments.forecast_hours)
+        except adapter.FetchFailure as failure:
+            return failure
+
+    def _artifact_for(index, key):
+        """Artifact for one coordinate group, fetching its chunk on first touch.
+
+        A coordinate this chunk could not deliver raises its own FetchFailure,
+        so the caller's per-place SKIPPED_PLACE handling is unchanged.
+        """
+        if key in _fetched:
+            outcome = _fetched.pop(key)
+            if isinstance(outcome, adapter.FetchFailure):
+                raise outcome
+            return outcome
+        start = index - (index % _batch_size)
+        chunk_keys = [k for k, _g in _ordered_groups[start:start + _batch_size]]
+        # Budget is checked before a chunk starts, not only per place: one
+        # chunk is several seconds of provider time, so aborting mid-chunk
+        # would waste it and still overshoot.
         _elapsed = time.monotonic() - _run_started
         if _elapsed >= _run_budget:
             raise RuntimeError(
                 "EVALUATION_RUN_BUDGET_EXCEEDED: %.0fs > %ss after %d/%d places "
                 "(%d fetch failures so far)"
-                % (_elapsed, _run_budget, index, len(by_coordinate), len(failures)))
+                % (_elapsed, _run_budget, index, len(_ordered_groups),
+                   len(failures)))
+        fetch_batch = getattr(adapter, "fetch_places", None)
+        if fetch_batch is None:  # an adapter without the batched seam
+            outcomes = [_single_outcome(k) for k in chunk_keys]
+        else:
+            outcomes = fetch_batch(
+                [(by_coordinate[k]["lat"], by_coordinate[k]["lon"])
+                 for k in chunk_keys],
+                arguments.forecast_hours)
+        delivered = 0
+        for chunk_key, outcome in zip(chunk_keys, outcomes):
+            _fetched[chunk_key] = outcome
+            if not isinstance(outcome, adapter.FetchFailure):
+                delivered += 1
+        if delivered != len(chunk_keys):
+            print("BATCH_FETCH chunk=%d-%d places=%d delivered=%d"
+                  % (start + 1, start + len(chunk_keys), len(chunk_keys),
+                     delivered))
+        return _artifact_for(index, key)
+
+    for index, (key, group) in enumerate(_ordered_groups):
+        _elapsed = time.monotonic() - _run_started
+        if _elapsed >= _run_budget:
+            raise RuntimeError(
+                "EVALUATION_RUN_BUDGET_EXCEEDED: %.0fs > %ss after %d/%d places "
+                "(%d fetch failures so far)"
+                % (_elapsed, _run_budget, index, len(_ordered_groups), len(failures)))
         lat, lon = group["lat"], group["lon"]
         try:
-            artifact = adapter.fetch_place(lat, lon, arguments.forecast_hours)
+            artifact = _artifact_for(index, key)
         except adapter.FetchFailure as failure:
             failures.append({"coordinate": [lat, lon], "error": str(failure)})
             # CL-CI-141 §1: name every place this failed group carried. The
@@ -3650,6 +3709,14 @@ def main():
         (details_dir / f"{place_key}.json").write_text(
             json.dumps(place_detail, ensure_ascii=False, separators=(",", ":")) + "\n",
             encoding="utf-8")
+
+    # CL-CI-143: a run's provider cost is CHUNKS, not places — say so once, so
+    # an operator can tell a batched run from a degraded one at a glance.
+    print("BATCH_FETCH_SUMMARY chunk_size=%d coordinate_groups=%d "
+          "forecast_requests=%d air_quality_requests=%d"
+          % (_batch_size, len(_ordered_groups),
+             adapter.REQUEST_COUNTS["forecast"],
+             adapter.REQUEST_COUNTS["air_quality"]))
 
     # CL-CI-36: a place_id spanning several coordinate groups (CL-UI-25) must
     # appear ONCE in the published places list — the CL-UI-25 fix merged the
