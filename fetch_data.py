@@ -187,6 +187,10 @@ _NOAA_KP_CACHE = None
 _NOAA_AURORA_CACHE = None
 _WEATHER_RESPONSE_CACHE = {}
 _SPATIAL_WEATHER_RESPONSE_CACHE = {}
+# CL-PHYS-08: per-coordinate air-quality payloads (CAMS AOD + surface PM2.5 +
+# dust). Same cache discipline as the forecast cache: one entry per requested
+# coordinate, filled by the batched prefetch or the single-Place fallback.
+_AIR_QUALITY_RESPONSE_CACHE = {}
 _MARINE_RESPONSE_CACHE = {}
 _TIDE_RESPONSE_CACHE = {}
 _SHINHOTAKA_ACCESS_CACHE = None
@@ -1935,6 +1939,173 @@ def prefetch_weather_batches(spots, chunk_size=None, log=print):
 
 
 
+# --- CL-PHYS-08 air-quality fetch (AOD + PM2.5 + dust) ----------------------
+# The V2 evaluator already carries AOD from the air-quality API, but the
+# published V1 per-Place shards had NO air-quality call at all, so the card
+# layer could not show a particulate number without a second request per card.
+# These shards now carry, per hour, `pm_2_5` and `dust` (µg/m³) plus
+# `aod_550nm`, all from ONE batched air-quality call per chunk of Places —
+# never one request per Place (CL-CI-143 multi-coordinate contract: the
+# comma-separated latitude/longitude list is answered by a JSON array in
+# request order).
+#
+# CAMS behind this API is hard-capped at 168 h: requesting more is a 400
+# provider error, so the request is clamped and hours past the ceiling simply
+# carry no air-quality values. A missing value is published as None, never 0 —
+# a 0 µg/m³ PM2.5 next to a hazy sky would read as pristine air.
+AIR_QUALITY_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
+AIR_QUALITY_HOURLY_FIELDS = "aerosol_optical_depth,pm2_5,dust"
+AIR_QUALITY_MAX_HOURS = 168
+
+
+def _air_quality_cache_key(spot):
+    return (round(float(spot.get("lat")), 6), round(float(spot.get("lon")), 6))
+
+
+def build_batched_air_quality_url(spots):
+    """One air-quality URL for N Places (same parameter set, same AQ ceiling)."""
+    if not spots:
+        raise ValueError("batched air-quality request needs at least one spot")
+    latitudes = ",".join(f"{float(s['lat']):.6f}" for s in spots)
+    longitudes = ",".join(f"{float(s['lon']):.6f}" for s in spots)
+    params = [
+        f"latitude={latitudes}",
+        f"longitude={longitudes}",
+        f"hourly={AIR_QUALITY_HOURLY_FIELDS}",
+        f"forecast_hours={min(FORECAST_HOURS, AIR_QUALITY_MAX_HOURS)}",
+        "past_hours=0",
+        "timezone=GMT",
+        "timeformat=unixtime",
+    ]
+    return AIR_QUALITY_URL + "?" + "&".join(params)
+
+
+def _split_batched_air_quality_response(spots, payload):
+    """Map a multi-location AQ response back to {cache_key: payload}.
+
+    Same index-mapping contract as the forecast splitter: N requested
+    coordinates -> N array entries in order; an entry that is malformed or
+    echoes a coordinate too far away is dropped (absent, not misattributed).
+    """
+    if isinstance(payload, dict):
+        rows = [payload]
+    elif isinstance(payload, list):
+        rows = list(payload)
+    else:
+        raise ValueError(
+            f"unexpected batched air-quality payload type {type(payload).__name__}")
+    if len(rows) != len(spots):
+        raise ValueError(
+            f"batched air-quality returned {len(rows)} location(s) for "
+            f"{len(spots)} requested")
+    mapped = {}
+    for spot, row in zip(spots, rows):
+        if not isinstance(row, dict) or not isinstance(row.get("hourly"), dict):
+            continue
+        echoed_lat, echoed_lon = row.get("latitude"), row.get("longitude")
+        if echoed_lat is not None and echoed_lon is not None:
+            drift = max(abs(float(echoed_lat) - float(spot["lat"])),
+                        abs(float(echoed_lon) - float(spot["lon"])))
+            if drift > BATCH_COORDINATE_TOLERANCE_DEG:
+                print(f"  ↳ AQ response for {spot.get('spot_id')} is {drift:.2f}° "
+                      "away from the requested coordinate; skipping it")
+                continue
+        mapped[_air_quality_cache_key(spot)] = row
+    return mapped
+
+
+def prefetch_air_quality_batches(spots, chunk_size=None, log=print):
+    """Warm _AIR_QUALITY_RESPONSE_CACHE with batched multi-coordinate AQ calls.
+
+    Returns a stats dict: places, requests, cached, chunks, failed_spot_ids.
+    A failed chunk is not fatal: the affected Places publish no air-quality
+    numbers (None), never a fabricated 0.
+    """
+    size = max(1, int(chunk_size or WEATHER_BATCH_SIZE or 1))
+    pending = [s for s in spots
+               if s.get("lat") is not None and s.get("lon") is not None]
+    stats = {"places": len(pending), "requests": 0, "cached": 0, "chunks": 0,
+             "failed_spot_ids": []}
+    for start in range(0, len(pending), size):
+        chunk = pending[start:start + size]
+        todo = [s for s in chunk
+                if _air_quality_cache_key(s) not in _AIR_QUALITY_RESPONSE_CACHE]
+        if not todo:
+            continue
+        stats["requests"] += 1
+        try:
+            payload = _request_json(build_batched_air_quality_url(todo))
+            mapped = _split_batched_air_quality_response(todo, payload)
+        except Exception as exc:
+            log(f"  ↳ batched air-quality request failed for {len(todo)} place(s): {exc}")
+            stats["failed_spot_ids"].extend(s.get("spot_id") for s in todo)
+            continue
+        stats["chunks"] += 1
+        missing = []
+        for spot in todo:
+            row = mapped.get(_air_quality_cache_key(spot))
+            if row is None:
+                missing.append(spot.get("spot_id"))
+                continue
+            _AIR_QUALITY_RESPONSE_CACHE[_air_quality_cache_key(spot)] = row
+            stats["cached"] += 1
+        stats["failed_spot_ids"].extend(missing)
+        log(f"  ↳ air-quality batch {stats['chunks']}: "
+            f"{len(todo) - len(missing)}/{len(todo)} place(s)")
+    return stats
+
+
+def _fetch_air_quality_response(spot):
+    """The raw air-quality payload for one Place (cache first, then 1 request)."""
+    key = _air_quality_cache_key(spot)
+    if key in _AIR_QUALITY_RESPONSE_CACHE:
+        return _AIR_QUALITY_RESPONSE_CACHE[key]
+    raw = _request_json(build_batched_air_quality_url([spot]))
+    _AIR_QUALITY_RESPONSE_CACHE[key] = raw
+    return raw
+
+
+def _air_quality_by_hour(spot):
+    """{epoch_hour: {"pm_2_5", "dust", "aod_550nm"}} for one Place, or None.
+
+    Pure projection of the provider payload: absent values stay None (never
+    0). Any provider/transport failure returns None so the shard publishes no
+    air-quality numbers rather than a fabricated clean sky.
+    """
+    try:
+        raw = _fetch_air_quality_response(spot)
+    except Exception as exc:  # noqa: BLE001 — air quality is additive, never fatal
+        print(f"Air-quality fetch error for {spot.get('spot_id')}: {exc}")
+        return None
+    hourly = (raw or {}).get("hourly") or {}
+    times = hourly.get("time")
+    if not isinstance(times, list):
+        return None
+    series = {
+        "pm_2_5": hourly.get("pm2_5"),
+        "dust": hourly.get("dust"),
+        "aod_550nm": hourly.get("aerosol_optical_depth"),
+    }
+
+    def _number(value):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return None
+        if value < 0:
+            return None
+        return round(float(value), 2)
+
+    by_hour = {}
+    for index, stamp in enumerate(times):
+        if not isinstance(stamp, (int, float)):
+            continue
+        by_hour[int(stamp)] = {
+            field: (_number(values[index])
+                    if isinstance(values, list) and index < len(values) else None)
+            for field, values in series.items()
+        }
+    return by_hour or None
+
+
 def _build_spatial_open_meteo_url(plan):
     points = plan.get("points", []) if plan else []
     if not points:
@@ -2093,6 +2264,11 @@ def fetch_weather_for_spot(spot, lang="zh-TW", kp_rows=None, snapshot_sink=None)
             print(f"Tide fetch error for {spot.get('spot_id')}: {tide_error}")
             tide_index = None
 
+        # CL-PHYS-08: air-quality series for this Place (usually already cached
+        # by prefetch_air_quality_batches). Additive: None means "no number",
+        # never a zero that would read as pristine air.
+        air_quality = _air_quality_by_hour(spot)
+
         shinhotaka_access_provider = (
             _fetch_shinhotaka_access_provider()
             if spot.get("spot_id") == "jp-021"
@@ -2183,6 +2359,9 @@ def fetch_weather_for_spot(spot, lang="zh-TW", kp_rows=None, snapshot_sink=None)
                 tide_sample_for_timestamp(tide_index, int(ts))
                 if tide_index is not None else None
             )
+            # CL-PHYS-08: this hour's AOD / PM2.5 / dust (None when the AQ
+            # ceiling or a provider gap leaves it unavailable).
+            air_quality_hour = (air_quality or {}).get(int(ts)) or {}
 
             item_data = {
                 "spot_id": spot.get("spot_id"),
@@ -2204,6 +2383,11 @@ def fetch_weather_for_spot(spot, lang="zh-TW", kp_rows=None, snapshot_sink=None)
                 "weather_code_available": hv("weather_code", i, None) is not None,
                 "vis": hv("visibility", i, 10000),
                 "vis_available": hv("visibility", i, None) is not None,
+                # CL-PHYS-08: air-quality numbers for this hour, published so
+                # the card layer needs no second call.
+                "pm_2_5": air_quality_hour.get("pm_2_5"),
+                "dust": air_quality_hour.get("dust"),
+                "aod_550nm": air_quality_hour.get("aod_550nm"),
                 "rh": hv("relative_humidity_2m", i, 50),
                 "rh_available": hv("relative_humidity_2m", i, None) is not None,
                 "wind": hv("wind_speed_10m", i, 0),
@@ -2396,6 +2580,11 @@ def fetch_weather_for_spot(spot, lang="zh-TW", kp_rows=None, snapshot_sink=None)
                 "marine_forecast": item_data["marine_forecast"],
                 "tide_forecast": item_data["tide_forecast"],
                 "visibility": round(float(item_data["vis"]) / 1000, 1),
+                # CL-PHYS-08: per-hour air quality — PM2.5 / dust in µg/m³,
+                # AOD dimensionless. None when unavailable (never 0).
+                "pm_2_5": item_data["pm_2_5"],
+                "dust": item_data["dust"],
+                "aod_550nm": item_data["aod_550nm"],
                 "is_day": item_data["is_day"],
                 "is_twilight": is_twilight,
                 "access_open": item_data["access_open"],
