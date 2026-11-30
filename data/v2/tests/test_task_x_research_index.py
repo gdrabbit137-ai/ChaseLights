@@ -123,6 +123,10 @@ class ResearchIndexTests(unittest.TestCase):
             # records to a69290178 (blob+sha256 identity per record verified
             # above).
             'a6929017864e5101e135a59e592006e49507cd56',
+            # CL-DATA-130 re-anchor: the Japan batch-1 camera correction
+            # re-pinned its eight records to 4518fd5ea (blob+sha256 identity per
+            # record verified above).
+            '4518fd5ea028979bafa1ddc08f7cfb06a59892ce',
         }, {p['commit_sha'] for p in self.lock['canonical_records']})
         p01=next(p for p in self.lock['canonical_records'] if p['opportunity_id']=='tw-026-P01')
         # CL-DATA-72: tw-026-P01 canonical evolved past the 2026-11-02 owner

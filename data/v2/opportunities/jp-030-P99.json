@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      134.651,
-      34.24
+      134.647889,
+      34.237833
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "inherited_from_place_opportunity_geometry CL-DATA-77 2026-11-20: point kept as the walkway-deck reference (consistent with ja.wikipedia 渦の道 entrance 34.237833,134.647889 + the ~450m deck along the Onaruto Bridge girder; the point sits in the deck/deck-end zone above the whirlpool area — representative, not a surveyed spot).",
+    "uncertainty_m": 10,
+    "derivation_method": "CL-DATA-130 camera correction 2026-11-30: re-anchored to the 渦の道 展望室 the place now carries — OSM node 12647152262 tourism=viewpoint ele=45 (https://www.openstreetmap.org/node/12647152262, retrieved 2026-11-30) at 34.237833,134.647889, the seaward end of the 450 m walkway, deck 45 m above the 鳴門海峡 (operator https://www.uzunomichi.jp/usage-guide-uzu-no-michi/facility/, retrieved 2026-11-30). Supersedes the CL-DATA-77 inherited point 34.24,134.651, 563 m NE in mid-strait water.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "representative",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "存取資訊尚未核實；請依現場公告與規定。",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance.",
     "ja": "現地の安全指示に従ってください。"
    },
-   "altitude_m": null
+   "altitude_m": 45.0
   }
  ],
  "targets": [
@@ -59,7 +59,7 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
@@ -83,14 +83,14 @@
    "camera_context_id": "CZ-jp-030-P99-01",
    "target_id": "SG-jp-030-P99-01",
    "type": "foreground_background",
-   "geometry_mode": "static_verified",
-   "azimuth_deg": 236,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 245.8,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 218.6,
    "evidence_refs": [
     "e-d77-geo-jp-030-P99"
    ],
-   "derivation_method": "CL-DATA-77 web verification 2026-11-20: azimuth = initial great-circle bearing (WGS84 geodesic, north=0 clockwise) from the verified camera point to the verified target point, computed with a spherical earth (R=6371km); OSM Nominatim nodes retrieved 2026-11-20. Result: az=236 deg (dist ~0.6 km) — SW from the deck over the strait toward the Hadaka-jima-east whirlpool band.",
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-130): 218.6 m at 245.8 deg initial bearing from the 渦の道 展望室 to the Hadaka-jima-east whirlpool anchor 34.2370252,134.645725.",
    "uncertainty_note": "PARTIAL: the deck looks DOWN on the strait (45 m) and whirlpools form across a wide band; azimuth is the dominant whirlpool-bearing anchor only."
   }
  ],
@@ -99,8 +99,8 @@
    "id": "NAV-jp-030-P99-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 34.24,
-   "lon": 134.651,
+   "lat": 34.237833,
+   "lon": 134.647889,
    "label_i18n": {
     "zh-TW": "鳴門海峽漩渦",
     "en": "Naruto Whirlpools",

@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      145.0093,
-      44.0958
+      145.0094,
+      44.0948
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (mapion プユニ岬 (44.0958,145.0093); cape max elevation ~125 m 北海道の岬カタログ（国土地理院標高データ）; source URLs: https://www.mapion.co.jp/m2/44.09579822,145.00933597,16/poi=L0634319 ; https://hokkaidodo.jp/capes/shari-5/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-130 camera correction 2026-11-30: プユニ岬 cape tip 44.094800,145.009400, on the promontory 国土地理院 地理院地図 labels プユニ岬 (https://maps.gsi.go.jp/#16/44.095136/145.009394/, retrieved 2026-11-30); ground 41.3 m (国土地理院 標高API DEM1A), coastline 25 m W. Supersedes the CL-DATA-25 point 44.0958,145.0093 — 67 m W offshore in the オホーツク海 (GSI DEM null). The survey's 44.0965,145.0145 was NOT adopted: it sits at フレペの滝 (37 m from OSM node 1444257997 フレペの滝), a different named feature 460 m NE of the cape.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "鄂霍次克海海平線日出（東向機位）；冬季海崖結冰注意安全。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 125.0
+   "altitude_m": 41.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      145.0093,
-      44.0958
+      145.0094,
+      44.0948
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (mapion プユニ岬 (44.0958,145.0093); cape max elevation ~125 m 北海道の岬カタログ（国土地理院標高データ）; source URLs: https://www.mapion.co.jp/m2/44.09579822,145.00933597,16/poi=L0634319 ; https://hokkaidodo.jp/capes/shari-5/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-130 target correction 2026-11-30: the subject is the cape and the drift ice that grounds on it, so the camera stands on the cape; camera and subject share the verified プユニ岬 anchor 44.094800,145.009400.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-041-P02-01",
    "target_id": "SG-jp-041-P02-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-130): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-041-P02-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 44.0958,
-   "lon": 145.0093,
+   "lat": 44.0948,
+   "lon": 145.0094,
    "label_i18n": {
     "zh-TW": "プユニ岬",
     "en": "Drift Ice at Utoro (Puyuni Cape), Shiretoko",

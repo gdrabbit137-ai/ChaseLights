@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      134.651,
-      34.24
+      134.647889,
+      34.237833
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-35 2026-11-08: geometry re-checked against official/Wikimedia coordinates for the named feature; no conflicting authoritative coordinate found in this pass (see batch1-progress.json).",
+    "uncertainty_m": 10,
+    "derivation_method": "CL-DATA-130 camera correction 2026-11-30: OSM node 12647152262 渦の道 展望室 tourism=viewpoint ele=45 (https://www.openstreetmap.org/node/12647152262, retrieved 2026-11-30) at 34.237833,134.647889 — the glass-floor observatory at the seaward end of the 450 m 大鳴門橋遊歩道 渦の道; deck 45 m above the 鳴門海峡 (operator 渦の道, https://www.uzunomichi.jp/usage-guide-uzu-no-michi/facility/, retrieved 2026-11-30: 「海上散歩、渦上45m」; GSI DEM null over the strait). Supersedes the CL-DATA-35 point 34.24,134.651, 563 m NE — open water in mid-strait.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [
     "e-d35-access-uzunomichi-tokushima"
    ],
@@ -47,7 +47,7 @@
     "en": "Follow on-site safety guidance.",
     "ja": "現地の安全指示に従ってください。"
    },
-   "altitude_m": null
+   "altitude_m": 45.0
   }
  ],
  "targets": [
@@ -61,16 +61,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      134.651,
-      34.24
+      134.647889,
+      34.237833
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference",
+    "uncertainty_m": 10,
+    "derivation_method": "CL-DATA-130 target correction 2026-11-30: the subject is the whirlpool band in the strait the observatory looks down on; camera and subject share the verified 渦の道 展望室 anchor 34.237833,134.647889.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -87,13 +87,13 @@
    "camera_context_id": "CZ-jp-030-P01-01",
    "target_id": "SG-jp-030-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-130): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -101,8 +101,8 @@
    "id": "NAV-jp-030-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 34.24,
-   "lon": 134.651,
+   "lat": 34.237833,
+   "lon": 134.647889,
    "label_i18n": {
     "zh-TW": "鳴門海峽漩渦",
     "en": "Naruto Whirlpools",

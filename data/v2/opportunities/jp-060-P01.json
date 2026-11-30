@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      130.88616,
-      34.35277
+      130.895565,
+      34.347789
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-32 admission web verification 2026-11-08 (ja.wikipedia 角島大橋 (article coordinate 34.35277,130.88616); source URLs: https://ja.wikipedia.org/wiki/角島大橋). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 20,
+    "derivation_method": "CL-DATA-130 camera correction 2026-11-30: 海士ヶ瀬公園 viewpoint at the 本州 end of 角島大橋, 34.347789,130.895565 — 10 m W of OSM node 3268708763 角島 tourism=viewpoint (https://www.openstreetmap.org/node/3268708763, retrieved 2026-11-30) inside OSM way 670698380 海士ヶ瀬公園; ground 18.1 m (国土地理院 標高API DEM1A, retrieved 2026-11-30). Supersedes the CL-DATA-32 point 34.35277,130.88616, 1,027 m WNW — open water in the 海士ヶ瀬戸 strait beneath the bridge deck (GSI DEM null).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "北長門海岸國定公園：1,780 m 直島架橋在海士ヶ瀬戶畫出弧線，翡翠色海水；強風時橋面禁行以現場公告為準。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": null
+   "altitude_m": 18.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      130.88616,
-      34.35277
+      130.895565,
+      34.347789
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-32 admission web verification 2026-11-08 (ja.wikipedia 角島大橋 (article coordinate 34.35277,130.88616); source URLs: https://ja.wikipedia.org/wiki/角島大橋). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 20,
+    "derivation_method": "CL-DATA-130 target correction 2026-11-30: the subject is the bridge arc over 海士ヶ瀬戸, shot from its own 海士ヶ瀬公園 overlook; camera and subject share the verified anchor 34.347789,130.895565.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-060-P01-01",
    "target_id": "SG-jp-060-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-32 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-130): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-060-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 34.35277,
-   "lon": 130.88616,
+   "lat": 34.347789,
+   "lon": 130.895565,
    "label_i18n": {
     "zh-TW": "角島大橋",
     "en": "Tsunoshima Ohashi Bridge",
