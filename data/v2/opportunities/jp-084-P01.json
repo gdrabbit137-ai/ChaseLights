@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      132.956,
-      36.24
+      133.2045,
+      36.312361
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (日本國家旅遊局/島根觀光官方（蠟燭島，島後岸外約500m，高約20m，夕陽對準時如點燃蠟燭；觀光船 3/15–11/30 需預約）；座標 low——岸外岩礁無精確權威點，以岬角錨點推定; source URLs: https://www.japan.travel/hk/spot/2312/ ; https://www.kankou-shimane.com/zh-tw/destinations/9291). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 camera correction 2026-11-30: ja.wikipedia ローソク島 36°18′44.5″N 133°12′38.2″E = 36.312361,133.210611 (https://ja.wikipedia.org/wiki/ローソク島, retrieved 2026-11-30) and しまね観光ナビ ローソク島 (https://www.kankou-shimane.com/destination/20252): the islet 400 m off 代海岸; the 遊覧船 operator (https://www.town.okinoshima.shimane.jp/soshiki/shokokanko/gyomu/8/2/228.html) runs the sunset cruise from 福浦岸壁, and the recorded camera is a sea-level point 549 m W of the islet (国土地理院 標高API returns no DEM there) ground 2.0 m (sea surface (DEM null)), retrieved 2026-11-30. Supersedes the CL-DATA-52 point 36.24,132.956 in 西ノ島町, 隠岐郡, 島根県 (reverse-geocoded), 36.3 km from the subject.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "夕陽與20m尖岩頂對齊的一刻如點燃蠟燭（日本國家旅遊局官方；僅晴天無風、搭觀光船可賞——船班 3/15–11/30 需預約，契約以季節窗對拍營運期）；岸上尾白鼻公園展望台為替代機位。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": null
+   "altitude_m": 2.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      132.956,
-      36.24
+      133.210611,
+      36.312361
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (日本國家旅遊局/島根觀光官方（蠟燭島，島後岸外約500m，高約20m，夕陽對準時如點燃蠟燭；觀光船 3/15–11/30 需預約）；座標 low——岸外岩礁無精確權威點，以岬角錨點推定; source URLs: https://www.japan.travel/hk/spot/2312/ ; https://www.kankou-shimane.com/zh-tw/destinations/9291). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 target correction 2026-11-30: the subject anchor 36.312361,133.210611 (ローソク島 islet 36.312361,133.210611 (ja.wikipedia 36°18′44.5″N 133°12′38.2″E), the 20 m sea stack the sunset lights like a candle); camera->subject 548.8 m at 90.0 deg (WGS84 Vincenty inverse, recomputed 2026-11-30).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-084-P01-01",
    "target_id": "SG-jp-084-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 90.0,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 548.8,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-132): 548.8 m at 90.0 deg.",
+   "uncertainty_note": "Camera and subject are separately verified anchors; distance is straight-line (Vincenty), not walking distance."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-084-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 36.24,
-   "lon": 132.956,
+   "lat": 36.312361,
+   "lon": 133.2045,
    "label_i18n": {
     "zh-TW": "蠟燭島",
     "en": "Rosoku-jima (Candle Rock), Oki",
