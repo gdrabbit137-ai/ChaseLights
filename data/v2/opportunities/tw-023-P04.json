@@ -1,0 +1,378 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-023-P04",
+ "place_id": "tw-023",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "頂石棹俯瞰嘉義／中埔夜景",
+  "en": "Night view over Chiayi and Zhongpu from Dingfazhao",
+  "ja": "頂石棹から望む嘉義・中埔の夜景"
+ },
+ "description_i18n": {
+  "zh-TW": "自頂石棹聚落觀景點（1,368 m）向西俯瞰：近景是中埔鄉的燈火，遠景是嘉義市的市街燈海，兩者疊在同一個視線扇區裡。這是城市夜景題材——主體是下方亮著的市街，判定以低雲、能見度與夜間窗為準（CL-PHYS-05）。",
+  "en": "From the Dingfazhao settlement viewpoint (1,368 m) the view runs west: Zhongpu's lights in the near field and the Chiayi City light field beyond, layered in the same sight sector. A city-night subject - the lit towns below are the subject - judged on low cloud, visibility and the night window (CL-PHYS-05).",
+  "ja": "頂石棹集落の展望点（1,368 m）から西を見下ろす。近景に中埔郷の灯り、その先に嘉義市の市街灯海が同じ視線扇区に重なる。都市夜景題材で、主役は眼下の市街の灯り。低層雲・視程・夜間窓で判定する（CL-PHYS-05）。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-023-P04-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "verified",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.701277,
+      23.474492
+     ]
+    },
+    "uncertainty_m": 40,
+    "derivation_method": "CL-DATA-127 verification 2026-11-29 (point kept): 石棹 settlement viewpoint — OSM node 12797855303 tourism=viewpoint is 44 m away (https://www.openstreetmap.org/node/12797855303, retrieved 2026-11-29) and the 石棹 village node 3832656682 (23.474676,120.700213) is 118 m SW, so this point does stand in 頂石棹聚落, which is exactly what this record's subject names. Ground 1,368 m (SRTM30m; 阿里山風管處 publishes 1,360 m for the settlement). | CL-DATA-134 2026-11-30: camera reused verbatim from tw-023-P03 for the new city-night subject; altitude 1368 m is the survey-verified value for this camera.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "verified",
+   "evidence_refs": [
+    "e-d36-access-shizhuo-trails"
+   ],
+   "access_notes_i18n": {
+    "zh-TW": "位於嘉義縣石棹附近（阿里山國家風景區管理處官網收錄），步道群由霧、茶、雲、霞、櫻、愛之道六條步道組成，全天開放。霧之道入口自台18線63.4K轉產業道路進入；客運可搭嘉義聯營客運或台灣好行阿里山線至石棹站，步行約1公里。茶園間路徑晨間易滑，夜間無照明請攜燈。",
+    "en": "Near Shizhuo, Chiayi County (listed on the Ali Mountain National Scenic Area HQ site). The trail group comprises six paths — Wu (mist), Cha (tea), Yun (cloud), Xia (glow), Ying (cherry) and Ai (love) — open around the clock. The Wu-trail entrance leaves Highway 18 at 63.4K onto a farm road. By bus, take the Chiayi joint-service bus or the Taiwan Trip Ali Mountain line to Shizhuo stop, then about 1 km on foot. Paths between tea fields are slippery in the morning dew and unlit at night — bring lights.",
+    "ja": "嘉義県石棹付近（阿里山国家風景区管理処公式サイト掲載）。霧・茶・雲・霞・桜・愛の六つの歩道群で、終日開放。霧の道の入口は台18線63.4Kから産業道路へ入る。バスは嘉義共同運行バスか「台湾好行」阿里山線で石棹駅下車、徒歩約1km。茶畑間の径は朝露で滑りやすく、夜間は照明がないためライト携行が必要。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動。",
+    "en": "Follow on-site safety guidance.",
+    "ja": "現地の安全指示に従ってください。"
+   },
+   "altitude_m": 1368
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-023-P04-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "嘉義市與中埔燈海",
+    "en": "Chiayi City and Zhongpu light field",
+    "ja": "嘉義市と中埔の灯海"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "derived",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.4535412,
+      23.4811089
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-DATA-134 subject anchor 2026-11-30: 嘉義市, OSM relation 2790418 centroid 23.4811089,120.4535412 (https://www.openstreetmap.org/relation/2790418, Nominatim lookup 2026-11-30) - the dominant lit city in the west view; 中埔鄉 centre (OSM relation 2790356, 23.4249745,120.5225414) is the 19.07 km near-field layer.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [
+    "e-d134-osm-chiayi-2790418"
+   ],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-023-P04-01",
+   "camera_context_id": "CZ-tw-023-P04-01",
+   "target_id": "SG-tw-023-P04-01",
+   "type": "foreground_background",
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 271.7,
+   "elevation_deg": null,
+   "distance_m": 25318.8,
+   "evidence_refs": [
+    "e-d134-osm-chiayi-2790418"
+   ],
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, computed 2026-11-30 (CL-DATA-134): 25318.8 m at 271.7 deg initial bearing from the camera (23.474492,120.701277) to the subject anchor (23.4811089,120.4535412). Visibility floor = ceil(distance) = 26 km. Vertical angle left null (no surveyed eye height or subject ground elevation).",
+   "uncertainty_note": "The subject is the lit city plus the nearer township: the anchor is the Chiayi City centroid (25.32 km), while 中埔鄉 sits at 19.07 km and fills the near field. The floor is set by the farther, dominant subject."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-023-P04-01",
+   "status": "needs_review",
+   "target_type": "viewpoint",
+   "lat": 23.474492,
+   "lon": 120.701277,
+   "label_i18n": {
+    "zh-TW": "頂石棹",
+    "en": "Dingfazhao Trail",
+    "ja": "頂石棹"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-023-P04-v1",
+  "status": "draft",
+  "genre_template": "city_night",
+  "template_version": "city_night-v0.2",
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-023-P04-01",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "city_night_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-023-P04-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "時間窗＝整小時太陽仰角 ≤ −6°（民用暮光後）。市街燈火是主體，白天整點桶即使天氣全過也不成立。",
+     "en": "Time window = the whole hour bucket with sun elevation <= -6 deg (after civil dusk). The town lights are the subject, so a daytime bucket cannot qualify even if every weather clause passes.",
+     "ja": "時間窓＝1時間全体で太陽高度 ≤ −6°（市民薄明後）。市街の灯りが主役であり、昼間の時間バケツは気象条件が全て通過しても成立しない。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   },
+   {
+    "id": "C-tw-023-P04-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 30,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-023-P04-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤30%（CL-PHYS-05 主閘門）：低雲牆擋住西向視線扇區，中埔與嘉義市的燈火同時消失；高空捲雲不否決，總雲量不列入必要條件。31–50% 為模板邊緣帶（○ 可拍）。",
+     "en": "Low cloud <= 30% (the CL-PHYS-05 hard gate): a low deck blocks the west sight sector and both Zhongpu and Chiayi lights vanish together; high cirrus never vetoes and total cloud is not a required clause. 31-50% is the template's marginal band (o shootable).",
+     "ja": "下層雲≤30%（CL-PHYS-05の主ゲート）。下層雲が西の視線扇区を塞ぐと中埔と嘉義市の灯りが同時に消える。巻雲は否決せず、全雲量は必須条件にしない。31–50%は境界帯（○ 撮影可）。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   },
+   {
+    "id": "C-tw-023-P04-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 26.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-023-P04-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度門檻由主體距離推得（CL-DATA-134）：相機→嘉義市 25.32 km（WGS84 Vincenty），取整為 26 km。26 km 以下視程到不了嘉義市街，只剩近景中埔的燈；此數字大於其他夜景點，是因為本站的主體真的在 25 km 外。",
+     "en": "The visibility floor is derived from the subject distance (CL-DATA-134): camera -> Chiayi City 25.32 km (WGS84 Vincenty), rounded up to 26 km. Below 26 km the visibility does not reach the city and only the near-field Zhongpu lights remain; the number is far above other night spots because this spot's subject really is 25 km away.",
+     "ja": "視程の下限は主体距離から導く（CL-DATA-134）。カメラ→嘉義市 25.32 km（WGS84 Vincenty）を切り上げて 26 km。26 km 未満では視程が嘉義市街に届かず、近景の中埔の灯りだけが残る。他点より大きいのは主体が実際に 25 km 先にあるため。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   },
+   {
+    "id": "C-tw-023-P04-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "precipitation",
+    "operator": "lt",
+    "threshold": 0.2,
+    "unit": "mm/h",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-023-P04-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "降雨直接毀掉長曝；0.2 mm/h 以下不受影響（city_night 模板同值）。",
+     "en": "Rain ruins a long exposure; below 0.2 mm/h is fine (the city_night template value).",
+     "ja": "雨は長秒露光を破壊する。0.2mm/h未満は影響なし（city_night テンプレートと同値）。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   },
+   {
+    "id": "C-tw-023-P04-05",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.5,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-023-P04-claim-01"
+    ],
+    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+    "validation_status": "provisional",
+    "condition_tier": "MODIFIER",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "AOD ≤0.5 為加分項：白天溶膠厚度指示夜間煙霾殘留；僅為傾向指標，不否決（夜間對應性未校準）。",
+     "en": "AOD <= 0.5 as a bonus: daytime aerosol thickness hints at residual night haze; a tendency indicator only, never a veto (night correspondence uncalibrated).",
+     "ja": "AOD≤0.5は加点。昼間のエアロゾル厚は夜間煙霾の残存の目安。傾向のみで否決しない（夜間対応は未校正）。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   },
+   {
+    "id": "C-tw-023-P04-06",
+    "role": "QUALITY",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_mid",
+    "operator": "lte",
+    "threshold": 60,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-023-P04-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_mid_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MODIFIER",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "中雲 ≤60% 為品質加分（CL-PHYS-05）：中雲柔化燈火層次、壓低遠景對比，只扣分不否決。",
+     "en": "Mid cloud <= 60% is a QUALITY bonus (CL-PHYS-05): it softens the light layers and flattens distant contrast - lower score, no veto.",
+     "ja": "中層雲≤60%は品質加点（CL-PHYS-05）。灯りの層を柔らかくし遠景のコントラストを下げるが否決しない。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "city_night"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-023-P04-02",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 30
+    },
+    {
+     "id": "C-tw-023-P04-03",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 26.0
+    },
+    {
+     "id": "C-tw-023-P04-04",
+     "metric": "precipitation",
+     "op": "lt",
+     "value": 0.2
+    },
+    {
+     "id": "C-tw-023-P04-05",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.5
+    }
+   ],
+   "quality": [
+    {
+     "id": "C-tw-023-P04-06",
+     "metric": "cloud_cover_mid",
+     "weight": 1.0,
+     "ideal": [
+      0.0,
+      60.0
+     ],
+     "acceptable": [
+      0.0,
+      90.0
+     ],
+     "provisional": true
+    }
+   ]
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-023-P04-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [
+    "e-d134-osm-chiayi-2790418"
+   ],
+   "audit_status": "UNKNOWN",
+   "scope_note": "CL-DATA-134 2026-11-30: subject existence and distance verified against the OSM relations for 嘉義市 (https://www.openstreetmap.org/relation/2790418) and 中埔鄉 (https://www.openstreetmap.org/relation/2790356), with the camera anchor of tw-023-P03 (120.701277,23.474492, 1,368 m, CL-DATA-127/134). The place had sunset/cloud_sea/blue_hour_city only - no city-night product."
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": []
+ },
+ "provenance": {
+  "source_catalog": "runtime_catalog_v004_r4_2.json",
+  "source_revision": "v1-spot-tw-023",
+  "imported_at": "2026-11-30T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ }
+}

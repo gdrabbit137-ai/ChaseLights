@@ -501,13 +501,13 @@ class TestRuntime(unittest.TestCase):
         for pid in NEW_IDS:
             self.assertIn(pid, ids, pid)
         self.assertEqual(ev["place_count"], 459)  # CL-CI-36 re-anchor: 6 CL-DATA-62-retired + us-111 retired (CL-DATA-76, PRODUCT_RETIRED splice) -> 460 -> 459
-        self.assertEqual(ev["opportunity_count"], 721)  # CL-DATA-84C re-anchor: 720 -> 721 (tw-001-P04 city_night spliced into the merged bundle; research_index already pins 459/721)
+        self.assertEqual(ev["opportunity_count"], 724)  # CL-DATA-134 re-anchor: 721 -> 724 (tw-020-P05 / tw-022-P05 / tw-023-P04 city_night added)
         self.assertEqual(ev["forecast_hours"], 168)
 
     def test_web_catalog_regenerated(self):
         cat = load("apps/web-v2/catalog.v2.json")
         self.assertEqual(len(cat["places"]), 459)  # CL-DATA-76 re-anchor: 460 − us-111 retired = 459
-        self.assertEqual(len(cat["opportunities"]), 721)  # CL-FIX-03 re-anchor: CL-DATA-84C added tw-001-P04 (city night) -> 459 places / 721 opportunities
+        self.assertEqual(len(cat["opportunities"]), 724)  # CL-DATA-134 re-anchor: 721 -> 724 (tw-020-P05 / tw-022-P05 / tw-023-P04 city_night added)
         oids = {o["opportunity_id"] for o in cat["opportunities"]}
         self.assertTrue(set(WAVE1_CONTRACTS) <= oids)
         self.assertTrue(set(WAVE2_CONTRACTS) <= oids)

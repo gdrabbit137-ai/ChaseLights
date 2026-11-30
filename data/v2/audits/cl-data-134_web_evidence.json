@@ -1,0 +1,131 @@
+{
+ "schema": "chaselights.cl-data-134.audit.v1",
+ "ticket": "CL-DATA-134",
+ "generated": "2026-11-30",
+ "owner_ruling": "2026-11-30: 琉璃光 (glazed_light) genre SHELVED - not built here. Only the camera-altitude backfill and the three ordinary city_night opportunities are in scope.",
+ "altitude_backfill": {
+  "source": "景點地理調查 audit sheet (survey-verified camera ground altitude), transcribed from the shelved branch cl-phys-07-glazed-light commit 76920f490 without change",
+  "applied": {
+   "tw-001-P01": 1076,
+   "tw-001-P03": 1076,
+   "tw-001-P04": 1076,
+   "tw-022-P01": 1310,
+   "tw-022-P02": 1310,
+   "tw-022-P03": 1310,
+   "tw-022-P04": 1310,
+   "tw-145-P01": 280,
+   "tw-148-P01": 421,
+   "tw-148-P02": 421,
+   "tw-163-P01": 425
+  },
+  "left_untouched": {
+   "tw-001-P02": 1092,
+   "tw-020-P01": 820,
+   "tw-020-P02": 820,
+   "tw-020-P03": 820,
+   "tw-020-P04": 820,
+   "tw-023-P01": 1556,
+   "tw-023-P02": 1556,
+   "tw-023-P03": 1368,
+   "tw-128-P01": 157
+  },
+  "recorded_in": "camera_contexts[].geometry.derivation_method (the field the earlier backfilled records use)"
+ },
+ "subject_anchors": {
+  "tw-020-P05": {
+   "subject": "埔里盆地市街 (Puli Basin town)",
+   "osm_type": "relation",
+   "osm_id": 2498413,
+   "lat": 23.9666667,
+   "lon": 120.9691462,
+   "retrieved": "2026-11-30",
+   "url": "https://www.openstreetmap.org/relation/2498413",
+   "camera": [
+    23.903848,
+    120.906425
+   ],
+   "camera_altitude_m": 820,
+   "vincenty_m": 9443.5,
+   "bearing_deg": 42.5,
+   "visibility_floor_km": 10
+  },
+  "tw-022-P05": {
+   "subject": "仁義潭／嘉南平原 (Renyitan / Chianan Plain)",
+   "osm_type": "relation",
+   "osm_id": 17059426,
+   "lat": 23.4672945,
+   "lon": 120.5176186,
+   "retrieved": "2026-11-30",
+   "url": "https://www.openstreetmap.org/relation/17059426",
+   "camera": [
+    23.422951,
+    120.651379
+   ],
+   "camera_altitude_m": 1310,
+   "vincenty_m": 14523.6,
+   "bearing_deg": 289.8,
+   "visibility_floor_km": 15,
+   "near_field": "中埔鄉 centre (relation 2790356) 13.17 km @ 271.0 deg"
+  },
+  "tw-023-P04": {
+   "subject": "嘉義市 (Chiayi City)",
+   "osm_type": "relation",
+   "osm_id": 2790418,
+   "lat": 23.4811089,
+   "lon": 120.4535412,
+   "retrieved": "2026-11-30",
+   "url": "https://www.openstreetmap.org/relation/2790418",
+   "camera": [
+    23.474492,
+    120.701277
+   ],
+   "camera_altitude_m": 1368,
+   "vincenty_m": 25318.8,
+   "bearing_deg": 271.7,
+   "visibility_floor_km": 26,
+   "near_field": "中埔鄉 centre (relation 2790356) 19.07 km @ 253.3 deg"
+  }
+ },
+ "method": {
+  "distance": "WGS84 Vincenty inverse, camera anchor -> subject anchor (data/v2/tests/test_cl_data_134_night_backfill.py::geodesic)",
+  "visibility_floor": "ceil(distance_km) - the meteorological visibility at which the lit area is still geometrically reachable; each spot gets its own number (10 / 15 / 26 km)",
+  "physics": "CL-PHYS-05: REQUIRED cloud_cover_low <= 30 (31-50 is the template's marginal band), cloud_cover_mid QUALITY weight, cloud_cover_total not a condition, city_night_window sun <= -6 deg, precipitation < 0.2 mm/h"
+ },
+ "not_built": [
+  "glazed_light genre",
+  "琉璃光 templates/metrics/evaluator",
+  "any 琉璃/glazed naming in the three new records"
+ ],
+ "evidence": [
+  {
+   "id": "e-d134-osm-puli-2498413",
+   "grade": "A",
+   "kind": "official_or_wikipedia_or_osm_text",
+   "url": "https://www.openstreetmap.org/relation/2498413",
+   "supports": "埔里鎮 administrative boundary (OSM relation 2498413), centroid 23.9666667,120.9691462, retrieved 2026-11-30 via Nominatim - the lit basin town below 金龍山 for tw-020-P05.",
+   "retrieved_at": "2026-11-30",
+   "limitation": "Boundary centroid, not a survey point; the lit area extends ~2-3 km around it. Weather is sampled at the ridge camera, not inside the basin.",
+   "ticket": "CL-DATA-134"
+  },
+  {
+   "id": "e-d134-osm-renyitan-17059426",
+   "grade": "A",
+   "kind": "official_or_wikipedia_or_osm_text",
+   "url": "https://www.openstreetmap.org/relation/17059426",
+   "supports": "仁義潭 reservoir (OSM relation 17059426), centroid 23.4672945,120.5176186, 內甕村 番路鄉, retrieved 2026-11-30 via Nominatim - the named water body in the south-west view of tw-022-P05.",
+   "retrieved_at": "2026-11-30",
+   "limitation": "Reservoir centroid, not a survey point; the Chianan Plain light field extends farther west than the anchor.",
+   "ticket": "CL-DATA-134"
+  },
+  {
+   "id": "e-d134-osm-chiayi-2790418",
+   "grade": "A",
+   "kind": "official_or_wikipedia_or_osm_text",
+   "url": "https://www.openstreetmap.org/relation/2790418",
+   "supports": "嘉義市 administrative boundary (OSM relation 2790418), centroid 23.4811089,120.4535412, retrieved 2026-11-30 via Nominatim - the dominant lit city in the west view of tw-023-P04; 中埔鄉 (relation 2790356) is the near-field layer.",
+   "retrieved_at": "2026-11-30",
+   "limitation": "City centroid; the near-field 中埔鄉 lights sit at 19.07 km and the floor is set by the farther, dominant subject.",
+   "ticket": "CL-DATA-134"
+  }
+ ]
+}

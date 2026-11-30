@@ -1,0 +1,378 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-022-P05",
+ "place_id": "tw-022",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "二延平俯瞰嘉南平原／仁義潭夜景",
+  "en": "Night view over the Chianan Plain and Renyitan from Eryanping Trail",
+  "ja": "二延平歩道から望む嘉南平原・仁義潭の夜景"
+ },
+ "description_i18n": {
+  "zh-TW": "自二延平步道鋼構觀景平台（1,310 m）向西南俯瞰：仁義潭水庫的壩體與水面在近景，嘉南平原的鄉鎮燈火一路鋪到海線。這是城市夜景題材——主體是下方亮著的平原，判定以低雲、能見度與夜間窗為準（CL-PHYS-05）。",
+  "en": "From the Eryanping Trail steel platform (1,310 m) the view runs south-west: the Renyitan dam and water sit in the near field and the Chianan Plain's town lights spread out toward the coast. A city-night subject - the lit plain below is the subject - judged on low cloud, visibility and the night window (CL-PHYS-05).",
+  "ja": "二延平歩道の鋼製展望台（1,310 m）から南西を見下ろす。近景に仁義潭ダムと水面、その先に嘉南平原の街の灯りが海岸線まで広がる。都市夜景題材で、主役は眼下の平野の灯り。低層雲・視程・夜間窓で判定する（CL-PHYS-05）。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-022-P05-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.651379,
+      23.422951
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-36 2026-11-09: geometry re-checked against official/Wikimedia coordinates for the named feature; no conflicting authoritative coordinate found in this pass (see batch2-progress.json). | CL-DATA-134 2026-11-30 camera altitude 1310 m (二延平步道觀景平台 viewing platform): survey-verified value from the 景點地理調查 audit sheet for the same camera; no new value invented. | CL-DATA-134 2026-11-30: camera reused verbatim from tw-022-P03 for the new city-night subject; altitude 1310 m is the survey-verified value for this camera.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [
+    "e-d36-access-eryanping-trail"
+   ],
+   "access_notes_i18n": {
+    "zh-TW": "入口位於嘉義縣台18線（阿里山公路）52.8K處，依阿里山國家風景區管理處官網全天開放。單程約2.1公里、原路往返且有階梯。汽車可停鞍頂或隙頂停車場；大眾運輸可搭嘉義縣公車（達邦/奮起湖/阿里山線）或台灣好行阿里山線於鞍頂站下車，步行約30公尺至登山口。",
+    "en": "Trailhead on Provincial Highway 18 (Ali Mountain Highway) at 52.8K, Chiayi County; per the Ali Mountain National Scenic Area HQ site it is open around the clock. One way is about 2.1 km, out-and-back with stairs. Cars can park at Anding or Xiding lots; by bus take the Chiayi County bus (Dabang / Fenqihu / Alishan lines) or the Taiwan Trip Ali Mountain line to Anding stop, about 30 m from the trailhead.",
+    "ja": "嘉義県の台18線（阿里山公路）52.8Kに入口があり、阿里山国家風景区管理処の公式サイトによると終日開放。片道約2.1km、往復で階段を含む。車は鞍頂または隙頂の駐車場を利用。公共交通は嘉義県バス（達邦/奮起湖/阿里山線）か「台湾好行」阿里山線で鞍頂駅下車、徒歩約30mで登山口。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動。",
+    "en": "Follow on-site safety guidance.",
+    "ja": "現地の安全指示に従ってください。"
+   },
+   "altitude_m": 1310
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-022-P05-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "仁義潭與嘉南平原燈海",
+    "en": "Renyitan reservoir and the Chianan Plain light field",
+    "ja": "仁義潭と嘉南平原の灯海"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "derived",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.5176186,
+      23.4672945
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-DATA-134 subject anchor 2026-11-30: 仁義潭 reservoir, OSM relation 17059426 centroid 23.4672945,120.5176186 (https://www.openstreetmap.org/relation/17059426, Nominatim lookup 2026-11-30), 內甕村 番路鄉 - the named water body in the south-west view; the Chianan Plain light field continues beyond it to the coast.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [
+    "e-d134-osm-renyitan-17059426"
+   ],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-022-P05-01",
+   "camera_context_id": "CZ-tw-022-P05-01",
+   "target_id": "SG-tw-022-P05-01",
+   "type": "foreground_background",
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 289.8,
+   "elevation_deg": null,
+   "distance_m": 14523.6,
+   "evidence_refs": [
+    "e-d134-osm-renyitan-17059426"
+   ],
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, computed 2026-11-30 (CL-DATA-134): 14523.6 m at 289.8 deg initial bearing from the camera (23.422951,120.651379) to the subject anchor (23.4672945,120.5176186). Visibility floor = ceil(distance) = 15 km. Vertical angle left null (no surveyed eye height or subject ground elevation).",
+   "uncertainty_note": "The subject is the lit plain, anchored on the named water body in its near field; the plain's lights extend well past the anchor toward the coast, so the true far edge is farther than the recorded distance. 中埔鄉 centre is 13.17 km W."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-022-P05-01",
+   "status": "needs_review",
+   "target_type": "viewpoint",
+   "lat": 23.422951,
+   "lon": 120.651379,
+   "label_i18n": {
+    "zh-TW": "二延平步道鋼構觀景平台",
+    "en": "Eryanping Trail Viewing Platform",
+    "ja": "二延平歩道展望台"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-022-P05-v1",
+  "status": "draft",
+  "genre_template": "city_night",
+  "template_version": "city_night-v0.2",
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-022-P05-01",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "city_night_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-022-P05-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "時間窗＝整小時太陽仰角 ≤ −6°（民用暮光後）。市街燈火是主體，白天整點桶即使天氣全過也不成立。",
+     "en": "Time window = the whole hour bucket with sun elevation <= -6 deg (after civil dusk). The town lights are the subject, so a daytime bucket cannot qualify even if every weather clause passes.",
+     "ja": "時間窓＝1時間全体で太陽高度 ≤ −6°（市民薄明後）。市街の灯りが主役であり、昼間の時間バケツは気象条件が全て通過しても成立しない。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   },
+   {
+    "id": "C-tw-022-P05-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 30,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-022-P05-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤30%（CL-PHYS-05 主閘門）：低雲牆會直接切掉平原燈火與水庫水面；高空捲雲不否決，總雲量不列入必要條件。31–50% 為模板邊緣帶（○ 可拍）。",
+     "en": "Low cloud <= 30% (the CL-PHYS-05 hard gate): a low deck cuts the plain's lights and the reservoir surface outright; high cirrus never vetoes and total cloud is not a required clause. 31-50% is the template's marginal band (o shootable).",
+     "ja": "下層雲≤30%（CL-PHYS-05の主ゲート）。下層雲は平野の灯りとダム水面を直接遮る。巻雲は否決せず、全雲量は必須条件にしない。31–50%は境界帯（○ 撮影可）。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   },
+   {
+    "id": "C-tw-022-P05-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 15.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-022-P05-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度門檻由主體距離推得（CL-DATA-134）：相機→仁義潭 14.52 km（WGS84 Vincenty），取整為 15 km。15 km 以下視程到不了主體所在的平原前緣，水庫與壩體先糊掉；此為本站自己的算術結果。",
+     "en": "The visibility floor is derived from the subject distance (CL-DATA-134): camera -> Renyitan 14.52 km (WGS84 Vincenty), rounded up to 15 km. Below 15 km the visibility does not reach the near edge of the plain where the subject sits and the reservoir and dam blur out first; this is this spot's own arithmetic.",
+     "ja": "視程の下限は主体距離から導く（CL-DATA-134）。カメラ→仁義潭 14.52 km（WGS84 Vincenty）を切り上げて 15 km。15 km 未満では主体のある平野の前縁に視程が届かず、まずダムと水面が潰れる。本站独自の算術結果。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   },
+   {
+    "id": "C-tw-022-P05-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "precipitation",
+    "operator": "lt",
+    "threshold": 0.2,
+    "unit": "mm/h",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-022-P05-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "降雨直接毀掉長曝；0.2 mm/h 以下不受影響（city_night 模板同值）。",
+     "en": "Rain ruins a long exposure; below 0.2 mm/h is fine (the city_night template value).",
+     "ja": "雨は長秒露光を破壊する。0.2mm/h未満は影響なし（city_night テンプレートと同値）。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   },
+   {
+    "id": "C-tw-022-P05-05",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.5,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-022-P05-claim-01"
+    ],
+    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+    "validation_status": "provisional",
+    "condition_tier": "MODIFIER",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "AOD ≤0.5 為加分項：白天溶膠厚度指示夜間煙霾殘留；僅為傾向指標，不否決（夜間對應性未校準）。",
+     "en": "AOD <= 0.5 as a bonus: daytime aerosol thickness hints at residual night haze; a tendency indicator only, never a veto (night correspondence uncalibrated).",
+     "ja": "AOD≤0.5は加点。昼間のエアロゾル厚は夜間煙霾の残存の目安。傾向のみで否決しない（夜間対応は未校正）。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   },
+   {
+    "id": "C-tw-022-P05-06",
+    "role": "QUALITY",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_mid",
+    "operator": "lte",
+    "threshold": 60,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-022-P05-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_mid_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MODIFIER",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "中雲 ≤60% 為品質加分（CL-PHYS-05）：中雲柔化燈火層次、壓低遠景對比，只扣分不否決。",
+     "en": "Mid cloud <= 60% is a QUALITY bonus (CL-PHYS-05): it softens the light layers and flattens distant contrast - lower score, no veto.",
+     "ja": "中層雲≤60%は品質加点（CL-PHYS-05）。灯りの層を柔らかくし遠景のコントラストを下げるが否決しない。"
+    },
+    "notes_i18n": {
+     "zh-TW": "2026-11-30 CL-DATA-134 依 CL-PHYS-05 owner 裁決與 city_night 模板訂立，未校準。",
+     "en": "Established 2026-11-30 by CL-DATA-134 from the CL-PHYS-05 owner ruling and the city_night template; not calibrated.",
+     "ja": "2026-11-30、CL-DATA-134 が CL-PHYS-05 オーナー裁定と city_night テンプレートに基づき設定。未校正。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "city_night"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-022-P05-02",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 30
+    },
+    {
+     "id": "C-tw-022-P05-03",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 15.0
+    },
+    {
+     "id": "C-tw-022-P05-04",
+     "metric": "precipitation",
+     "op": "lt",
+     "value": 0.2
+    },
+    {
+     "id": "C-tw-022-P05-05",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.5
+    }
+   ],
+   "quality": [
+    {
+     "id": "C-tw-022-P05-06",
+     "metric": "cloud_cover_mid",
+     "weight": 1.0,
+     "ideal": [
+      0.0,
+      60.0
+     ],
+     "acceptable": [
+      0.0,
+      90.0
+     ],
+     "provisional": true
+    }
+   ]
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-022-P05-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [
+    "e-d134-osm-renyitan-17059426"
+   ],
+   "audit_status": "UNKNOWN",
+   "scope_note": "CL-DATA-134 2026-11-30: subject existence and distance verified against the OSM relation for 仁義潭 (https://www.openstreetmap.org/relation/17059426) and the camera anchor shared by tw-022-P01..P04 (120.651379,23.422951, CL-DATA-36). The place had sunset/cloud_sea/overlook/sunrise only - no city-night product."
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": []
+ },
+ "provenance": {
+  "source_catalog": "runtime_catalog_v004_r4_2.json",
+  "source_revision": "v1-spot-tw-022",
+  "imported_at": "2026-11-30T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ }
+}
