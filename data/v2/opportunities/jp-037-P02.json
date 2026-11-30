@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      142.6228,
-      43.0617
+      142.598886,
+      43.07712
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (ja.wikipedia 星野リゾート トマム (resort-area coordinate; terrace on Mt Tomamu gondola top station); elevation 1088 m official snowtomamu.jp/summer/unkai/; source URLs: https://ja.wikipedia.org/wiki/星野リゾート トマム ; https://www.snowtomamu.jp/summer/unkai/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 10,
+    "derivation_method": "CL-DATA-131 camera correction 2026-11-30: OSM node 3081653946 雲海テラス at 43.077120,142.598886 (https://www.openstreetmap.org/node/3081653946, retrieved 2026-11-30), the deck 30 m from OSM node 3081653945 山頂駅, the 雲海ゴンドラ summit station (国土地理院 DEM1A 1,071.9 m at the deck). Operator snowtomamu.jp (https://www.snowtomamu.jp/summer/unkai/, retrieved 2026-11-30): the 雲Cafe and terrace sit at 1,088 m 雲海ゴンドラを降りた. Supersedes the CL-DATA-25 point 43.0617,142.6228 - the ゴンドラ山麓 / リゾートセンター at DEM 571.8 m, 2,501 m away. The survey's 43.0790,142.6023 is 300 m NE along the summit ridge (DEM 1,080.1 m), not the terrace deck.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "營運時段（清晨 4:30–8:00）內的山頂朝景：日出前後光線與雲海/山脊線同框。（開放/營運狀態以現場公告為準。）",
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      142.6228,
-      43.0617
+      142.598886,
+      43.07712
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (ja.wikipedia 星野リゾート トマム (resort-area coordinate; terrace on Mt Tomamu gondola top station); elevation 1088 m official snowtomamu.jp/summer/unkai/; source URLs: https://ja.wikipedia.org/wiki/星野リゾート トマム ; https://www.snowtomamu.jp/summer/unkai/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 10,
+    "derivation_method": "CL-DATA-131 target correction 2026-11-30: single-point scene - camera and subject share the verified OSM node 3081653946 雲海テラス anchor 43.077120,142.598886.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-037-P02-01",
    "target_id": "SG-jp-037-P02-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-131): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-037-P02-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 43.0617,
-   "lon": 142.6228,
+   "lat": 43.07712,
+   "lon": 142.598886,
    "label_i18n": {
     "zh-TW": "星野リゾート トマム 雲海テラス",
     "en": "Unkai Terrace (Hoshino Resorts TOMAMU)",

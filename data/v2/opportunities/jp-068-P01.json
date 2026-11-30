@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      137.5964,
-      36.5702
+      137.597222,
+      36.580556
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia みくりが池（室堂平，標高約2,405–2,450 m 帯）＋立山黒部貫光官方（雪の大谷）; source URLs: https://ja.wikipedia.org/wiki/%E3%81%BF%E3%81%8F%E3%82%8A%E3%81%8C%E6%B1%A0 ; https://www.alpen-route.co.jp/kurobe/yuki-no-otani/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 10,
+    "derivation_method": "CL-DATA-131 camera correction 2026-11-30: 国土地理院 地名検索 ミクリガ池 at 36.580580,137.597207 (https://msearch.gsi.go.jp/address-search/AddressSearch?q=みくりが池, retrieved 2026-11-30) = ja.wikipedia ミクリガ池 36.580556,137.597222 (https://ja.wikipedia.org/wiki/ミクリガ池); the pond surface is 2,405 m on 室堂平 and the camera stands on its shore for the 立山連峰 reflection (国土地理院 DEM10B 2,391 m at the pond). Supersedes the CL-DATA-52 point 36.5702,137.5964 - 1,152 m S on the pond's south slope at DEM 2,608.4 m, 203 m above the water.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "室堂平畔高地池塘映立山連峰（開山期限定，冬季雪閉）；與 jp-067 大正池（谷底枯木倒影）同屬倒影但海拔與主體不同。（開放/營運狀態以現場公告為準。）",
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      137.5964,
-      36.5702
+      137.597222,
+      36.580556
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia みくりが池（室堂平，標高約2,405–2,450 m 帯）＋立山黒部貫光官方（雪の大谷）; source URLs: https://ja.wikipedia.org/wiki/%E3%81%BF%E3%81%8F%E3%82%8A%E3%81%8C%E6%B1%A0 ; https://www.alpen-route.co.jp/kurobe/yuki-no-otani/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 10,
+    "derivation_method": "CL-DATA-131 target correction 2026-11-30: single-point scene - camera and subject share the verified 国土地理院 地名 ミクリガ池 anchor 36.580556,137.597222.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-068-P01-01",
    "target_id": "SG-jp-068-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-131): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-068-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 36.5702,
-   "lon": 137.5964,
+   "lat": 36.580556,
+   "lon": 137.597222,
    "label_i18n": {
     "zh-TW": "みくりが池",
     "en": "Mikuri-ga-ike & Yuki-no-Otani",
