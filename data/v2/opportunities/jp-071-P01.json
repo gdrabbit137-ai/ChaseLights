@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      140.8748,
-      39.8808
+      140.9499,
+      40.60061
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 蔦七沼（蔦沼，八戸_lp…）；座標 medium（蔦沼畔推定）；海拔無權威單一值——誠實留空; source URLs: https://ja.wikipedia.org/wiki/%E8%94%A6%E4%B8%83%E6%B2%BC). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 camera correction 2026-11-30: OSM named node 蔦沼 (lake, 40.60088,140.9501, https://nominatim.openstreetmap.org, retrieved 2026-11-30) ground 479.0 m (GSI 10m), retrieved 2026-11-30. Supersedes the CL-DATA-52 point 39.8808,140.8748 in 仙北市, 秋田県, 014-1298 (reverse-geocoded), 80.2 km from the subject.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "池面映紅葉與朝燒——只有三條件同時成立才成：民用光（太陽仰角>−6°）+無風靜水+紅葉峰值（10月下旬短窗，local tourism source）；契約照我們的度量語義重推導（倒影=無風水面、季節窗 10/15–10/31 為紅葉例年峰值期，非保證）。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": null
+   "altitude_m": 479.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      140.8748,
-      39.8808
+      140.9501,
+      40.60088
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 蔦七沼（蔦沼，八戸_lp…）；座標 medium（蔦沼畔推定）；海拔無權威單一值——誠實留空; source URLs: https://ja.wikipedia.org/wiki/%E8%94%A6%E4%B8%83%E6%B2%BC). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 target correction 2026-11-30: the subject anchor 40.60088,140.9501 (the 蔦沼 pond surface, OSM lake node 40.60088,140.9501); camera->subject 34.4 m at 29.4 deg (WGS84 Vincenty inverse, recomputed 2026-11-30).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-071-P01-01",
    "target_id": "SG-jp-071-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 29.4,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 34.4,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-132): 34.4 m at 29.4 deg.",
+   "uncertainty_note": "Camera and subject are separately verified anchors; distance is straight-line (Vincenty), not walking distance."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-071-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 39.8808,
-   "lon": 140.8748,
+   "lat": 40.60061,
+   "lon": 140.9499,
    "label_i18n": {
     "zh-TW": "蔦沼",
     "en": "Tsubo-numa",
