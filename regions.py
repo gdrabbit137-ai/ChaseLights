@@ -831,7 +831,7 @@ REGIONS = {
             (38.154781, 140.431075, "蔵王樹氷（蔵王ロープウェイ・山形側）", "Zao Snow Monsters (Zao Ropeway, Yamagata)", "蔵王温泉の樹氷（蔵王ロープウェイ）", "蔵王ロープウェイ地蔵山頂駅", "北海道/東北", ["snow_ice", "mountain"]),
             (43.5769, 144.2242, "津別峠展望台（屈斜路湖雲海）", "Tsubetsu Pass Observatory", "津別峠展望台", "津別峠展望施設", "北海道/東北", ["cloud_sea", "mountain"]),
             (43.6483, 144.2461, "美幌峠展望台", "Bihoro Pass Observatory", "美幌峠展望台", "美幌峠 展望台", "北海道/東北", ["cloud_sea", "mountain"]),
-            (44.0958, 145.0093, "知床ウトロ流氷（プユニ岬）", "Drift Ice at Utoro (Puyuni Cape), Shiretoko", "知床・ウトロの流氷（プユニ岬）", "プユニ岬", "北海道/東北", ["coast", "snow_ice"]),
+            (44.0948, 145.0094, "知床ウトロ流氷（プユニ岬）", "Drift Ice at Utoro (Puyuni Cape), Shiretoko", "知床・ウトロの流氷（プユニ岬）", "プユニ岬", "北海道/東北", ["coast", "snow_ice"]),
             (39.976117, 140.522491, "森吉山樹氷平（阿仁スキー場）", "Moriyoshi Juhyo Plain (Ani Ski Resort)", "森吉山の樹氷（阿仁スキー場）", "阿仁スキー場 樹氷平", "北海道/東北", ["snow_ice", "starlight"]),
             (43.4189, 142.4266, "富田農場ラベンダーイースト", "Farm Tomita Lavender East", "ラベンダーイースト（ファーム富田）", "ファーム富田 ラベンダーイースト", "北海道/東北", ["forest", "mountain"]),
             (40.5603, 139.9844, "十二湖・青池", "Aoike Pond (Juniko, Shirakami-Sanchi)", "十二湖・青池", "十二湖 青池", "北海道/東北", ["lake", "forest"]),
@@ -850,7 +850,7 @@ REGIONS = {
             (32.75336, 129.84933, "稻佐山夜景", "Mt. Inasa night view", "稲佐山の夜景", "稲佐山展望台", "九州/沖繩", ["city", "mountain"]),
             (31.5915, 130.6299, "櫻島・湯之平展望所", "Sakurajima Yunohira Observatory", "桜島・湯之平展望所", "湯之平展望所", "九州/沖繩", ["mountain", "volcano"]),
             (32.881466, 131.053547, "阿蘇山・草千里ヶ浜", "Aso Kusasenri-ga-hama", "阿蘇山・草千里ヶ浜", "草千里ヶ浜", "九州/沖繩", ["mountain", "forest"]),
-            (34.35277, 130.88616, "角島大橋", "Tsunoshima Ohashi Bridge", "角島大橋", "角島大橋", "関西/中四國", ["coast"]),
+            (34.347789, 130.895565, "角島大橋", "Tsunoshima Ohashi Bridge", "角島大橋", "角島大橋", "関西/中四國", ["coast"]),
             (34.1676, 132.17837, "錦帯橋", "Kintaikyo Bridge", "錦帯橋", "錦帯橋", "関西/中四國", ["city", "coast"]),
             (33.87528, 133.83528, "祖谷的藤橋（祖谷渓）", "Iya Kazurabashi vine bridge", "祖谷のかずら橋", "祖谷のかずら橋", "関西/中四國", ["forest", "mountain"]),
             (33.84554, 132.76572, "松山城（伊予）", "Matsuyama Castle (Iyo)", "松山城（伊予松山城）", "松山城", "関西/中四國", ["city", "mountain"]),
@@ -1075,6 +1075,7 @@ REGIONS = {
 ELEVATION_OVERRIDES = {
     "阿蘇山・草千里ヶ浜": 1138,  # CL-DATA-130 camera correction
     "森吉山樹氷平（阿仁スキー場）": 1208,  # CL-DATA-130 camera correction
+    "角島大橋": 18,  # CL-DATA-130 camera correction
     "卑南溪/利吉惡地": 61,  # CL-DATA-128 camera correction
     "飛鳳山觀日亭": 423,  # CL-DATA-128 camera correction
     "東眼山國家森林遊樂區三角點": 1212,  # CL-DATA-128 camera correction
@@ -1133,7 +1134,7 @@ ELEVATION_OVERRIDES = {
     "蔵王樹氷（蔵王ロープウェイ・山形側）": 1661,
     "津別峠展望台（屈斜路湖雲海）": 947,
     "美幌峠展望台": 525,
-    "知床ウトロ流氷（プユニ岬）": 125,
+    "知床ウトロ流氷（プユニ岬）": 41,
     "地球岬展望台": 100,
     "八甲田山樹氷（八甲田ロープウェー）": 1324,
     "安比高原雲海ゴンドラ": 1304,
@@ -2785,10 +2786,10 @@ SPOT_OVERRIDES = {
            "map_query": "草千里ヶ浜",
            "coordinate_source": "CL-DATA-130 camera correction 2026-11-30: OSM relation 7001015 草千里ヶ浜 centre 32.8814658,131.0535468 (https://www.openstreetmap.org/relation/7001015, retrieved 2026-11-30), ground 1,137.8 m (国土地理院 標高API DEM1A); supersedes the ja.wikipedia 阿蘇山 article point 32.88417,131.10389 on the 中岳 flank 4.7 km E",
            "coordinate_confidence": "high"},
- "角島大橋": {"lat": 34.35277,
-           "lon": 130.88616,
+ "角島大橋": {"lat": 34.347789,
+           "lon": 130.895565,
            "map_query": "角島大橋",
-           "coordinate_source": "CL-DATA-32 admission web verification 2026-11-08: ja.wikipedia 角島大橋 (article coordinate 34.35277,130.88616)",
+           "coordinate_source": "CL-DATA-130 camera correction 2026-11-30: 海士ヶ瀬公園 viewpoint 34.347789,130.895565, 10 m W of OSM node 3268708763 角島 tourism=viewpoint inside way 670698380 海士ヶ瀬公園 (https://www.openstreetmap.org/node/3268708763, retrieved 2026-11-30), ground 18.1 m (国土地理院 標高API DEM1A); supersedes the ja.wikipedia 角島大橋 point 34.35277,130.88616, 1,027 m WNW in the 海士ヶ瀬戸 strait under the deck",
            "coordinate_confidence": "high"},
  "錦帯橋": {"lat": 34.1676,
            "lon": 132.17837,
@@ -2836,11 +2837,11 @@ SPOT_OVERRIDES = {
            "map_query": "美幌峠 展望台",
            "coordinate_source": "CL-DATA-25 admission web verification 2026-11-07: yamareco 美幌峠 (43度38分54秒/144度14分46秒 = 43.6483,144.2461; roadtabi 43.648569,144.248497); elevation 525 m 川湯エコミュージアン公式",
            "coordinate_confidence": "high"},
- "知床ウトロ流氷（プユニ岬）": {"lat": 44.0958,
-           "lon": 145.0093,
+ "知床ウトロ流氷（プユニ岬）": {"lat": 44.0948,
+           "lon": 145.0094,
            "map_query": "プユニ岬",
-           "coordinate_source": "CL-DATA-25 admission web verification 2026-11-07: mapion プユニ岬 (44.0958,145.0093); cape max elevation ~125 m 北海道の岬カタログ（国土地理院標高データ）",
-           "coordinate_confidence": "medium_high"},
+           "coordinate_source": "CL-DATA-130 camera correction 2026-11-30: プユニ岬 cape tip 44.094800,145.009400, on the promontory 国土地理院 地理院地図 labels プユニ岬 (https://maps.gsi.go.jp/#16/44.095136/145.009394/, retrieved 2026-11-30), ground 41.3 m (標高API DEM1A); supersedes the CL-DATA-25 mapion point 44.0958,145.0093, 67 m W offshore in the オホーツク海 (GSI DEM null)",
+           "coordinate_confidence": "high"},
  "森吉山樹氷平（阿仁スキー場）": {"lat": 39.976117,
            "lon": 140.522491,
            "map_query": "阿仁スキー場 樹氷平",
