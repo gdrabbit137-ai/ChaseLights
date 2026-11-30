@@ -127,6 +127,15 @@ class ResearchIndexTests(unittest.TestCase):
             # re-pinned its eight records to 4518fd5ea (blob+sha256 identity per
             # record verified above).
             '4518fd5ea028979bafa1ddc08f7cfb06a59892ce',
+            # CL-DATA-134 re-anchor (altitudes): the survey-verified camera
+            # altitude backfill re-pinned the eleven affected records to
+            # 090e73299 (blob+sha256 identity per record verified above).
+            '090e732996033be8f6b18420a7184465a6cde4dc',
+            # CL-DATA-134 re-anchor (city_night): the three new opportunities
+            # are pinned to b5e2b2380, the commit that carries their bytes
+            # after the access-evidence declaration (blob+sha256 identity per
+            # record verified above).
+            'b5e2b2380640f3d929ad3ae79af4bf5cfa9b4826',
         }, {p['commit_sha'] for p in self.lock['canonical_records']})
         p01=next(p for p in self.lock['canonical_records'] if p['opportunity_id']=='tw-026-P01')
         # CL-DATA-72: tw-026-P01 canonical evolved past the 2026-11-02 owner
@@ -229,7 +238,7 @@ class ResearchIndexTests(unittest.TestCase):
         self.assertTrue(classified <= set(self.docs))
         # Unevidenced opportunities stay honestly unclassified (recorded), never force-fitted.
         self.assertEqual(sorted(set(self.docs)-classified),self.status['unclassified_opportunity_ids'])
-        self.assertEqual(185,sum(len(b['topic_ids']) for b in self.topics['opportunity_topics']))  # 45 (CL-INT-135) + 37 wave1 + 22 wave2 + 15 wave3 + 16 wave4 + 22 wave5 + 16 wave6 + 11 wave7 classified contracts
+        self.assertEqual(188,sum(len(b['topic_ids']) for b in self.topics['opportunity_topics']))  # CL-DATA-134 re-anchor: 185 -> 188 (+3 cityscape links from tw-020-P05 / tw-022-P05 / tw-023-P04); 45 (CL-INT-135) + 37 wave1 + 22 wave2 + 15 wave3 + 16 wave4 + 22 wave5 + 16 wave6 + 11 wave7 classified contracts
         self.assertEqual(len(self.docs)-len(classified),len(self.status['unclassified_opportunity_ids']))
         by_id={b['opportunity_id']:set(b['topic_ids']) for b in self.topics['opportunity_topics']}
         self.assertEqual({'topic:mountain-landscape','topic:flowers'},by_id['jp-010-P01'])
