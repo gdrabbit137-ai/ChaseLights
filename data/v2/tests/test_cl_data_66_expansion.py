@@ -63,7 +63,7 @@ WAVE2_CONTRACTS = _contracts(range(147, 162))
 WAVE3_CONTRACTS = _contracts(range(162, 174))
 WAVE4_CONTRACTS = _contracts(range(174, 184))
 NIGHT_SKY_IDS = {"tw-140-P02", "tw-144-P02"}
-WAVE2_NULL_ELEV = {"tw-147", "tw-148", "tw-152", "tw-153", "tw-154",
+WAVE2_NULL_ELEV = {"tw-147", "tw-152", "tw-153", "tw-154",
                    "tw-155", "tw-156", "tw-157", "tw-158", "tw-159", "tw-160", "tw-161"}
 # CL-DATA-128 moved tw-150 from the honest-null list onto the 大肚山 crest behind
 # 九天玄女廟, whose 300 m comes from the neighbouring 三等三角點 41 (ele 300.553).
@@ -98,7 +98,7 @@ REJECTED_WAVE4 = {
 }
 WAVE4_NULL_ELEV = {"tw-174", "tw-176", "tw-178", "tw-179", "tw-183"}
 WAVE4_SUNRISE_SUNSET = {"tw-175-P01", "tw-178-P01", "tw-182-P01"}
-WAVE3_NULL_ELEV = {"tw-162", "tw-163", "tw-164", "tw-166", "tw-169", "tw-170",
+WAVE3_NULL_ELEV = {"tw-162", "tw-164", "tw-166", "tw-169", "tw-170",
                    "tw-171", "tw-172", "tw-173"}
 WAVE3_SUNRISE_SUNSET = {
     "tw-162-P01", "tw-162-P02", "tw-165-P01", "tw-166-P01",
@@ -336,9 +336,13 @@ class TestContracts(unittest.TestCase):
             self.assertTrue(refs and refs[0] in ids, refs)
 
     def test_honest_null_elevations(self):
-        for pid in ("tw-126", "tw-142", "tw-143", "tw-145"):
+        for pid in ("tw-126", "tw-142", "tw-143"):
             doc = load(f"data/v2/opportunities/{pid}-P01.json")
             self.assertIsNone(doc["camera_contexts"][0]["altitude_m"], pid)
+        # CL-DATA-134: 東華聖宮's 280 m is no longer an honest null — the
+        # 景點地理調查 sheet gives the temple forecourt (280–290 m).
+        self.assertEqual(load("data/v2/opportunities/tw-145-P01.json")
+                         ["camera_contexts"][0]["altitude_m"], 280)
 
     def test_wave2_honest_null_and_verified_elevations(self):
         for pid in WAVE2_NULL_ELEV:
@@ -351,6 +355,10 @@ class TestContracts(unittest.TestCase):
         # 觀瀑台 platform (24.8276994,121.5268794), whose ground elevation is
         # 289 m on SRTM30m; the record carries the rounded 290 m.
         self.assertEqual(load("data/v2/opportunities/tw-151-P01.json")["camera_contexts"][0]["altitude_m"], 290.0)
+        # CL-DATA-134: 中寮山蓮花亭 moved off the honest-null list onto the
+        # survey-verified 421 m (高市觀光局 notice); tw-148-P02 carries it too.
+        self.assertEqual(load("data/v2/opportunities/tw-148-P01.json")
+                         ["camera_contexts"][0]["altitude_m"], 421)
 
     def test_wave3_honest_null_and_verified_elevations(self):
         for pid in WAVE3_NULL_ELEV:
@@ -358,6 +366,10 @@ class TestContracts(unittest.TestCase):
             self.assertIsNone(doc["camera_contexts"][0]["altitude_m"], pid)
         self.assertEqual(load("data/v2/opportunities/tw-165-P01.json")["camera_contexts"][0]["altitude_m"], 2722.0)
         self.assertEqual(load("data/v2/opportunities/tw-167-P01.json")["camera_contexts"][0]["altitude_m"], 2128.0)
+        # CL-DATA-134: 半天岩紫雲寺後山 moved off the honest-null list onto the
+        # survey-verified 425 m temple terrace (後山 ~480 m, terrace 425 m).
+        self.assertEqual(load("data/v2/opportunities/tw-163-P01.json")
+                         ["camera_contexts"][0]["altitude_m"], 425)
 
     def test_wave4_honest_null_and_verified_elevations(self):
         for pid in WAVE4_NULL_ELEV:
