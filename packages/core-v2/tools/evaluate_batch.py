@@ -1324,6 +1324,9 @@ def phys_gate_state(condition, values, local_start_min=None, local_date=None):
             return {"state": "UNKNOWN", "value": None,
                     "reason_code": "SOLAR_ALTITUDE_UNAVAILABLE"}
         return cell
+    if metric == AIR_QUALITY_METRIC:
+        # CL-PHYS-08: the ONE transparency judgement, class-bound.
+        return air_quality_state(condition, values)
     return {"state": "UNKNOWN", "value": None, "reason_code": "UNKNOWN_GATE"}
 
 
@@ -1384,6 +1387,21 @@ def phys_gate_verdict(condition, values, local_start_min=None, local_date=None):
             return "FAIL", (f"DAYLIGHT_SUN_BELOW_HORIZON(alt="
                             f"{cell.get('sun_altitude_deg')}deg)")
         return "PASS", (f"DAYLIGHT_SUN_UP(alt={cell.get('sun_altitude_deg')}deg)")
+    if metric == AIR_QUALITY_METRIC:
+        # CL-PHYS-08: only the explicit class FAIL lines veto (A: PM2.5 > 75 or
+        # AOD > 0.75; D: PM2.5 > 150). A judgment that cannot see its inputs is
+        # NOT a veto — it abstains (PASS with the reason named) exactly like the
+        # fog gate, and the hour publishes no air_quality_class.
+        if cell.get("state") != "AVAILABLE":
+            reason = cell.get("reason_code") or "UNAVAILABLE"
+            return "PASS", f"AIR_QUALITY_UNVERIFIED({reason})"
+        aq = cell.get("air_quality") or {}
+        detail = ("AIR_QUALITY_CLASS(%s:pm=%s,aod=%s,dust=%s,vis=%s,deg=%s,fail=%s,bonus=%s)"
+                  % (value, aq.get("pm_2_5"), aq.get("aod_550nm"),
+                     aq.get("dust"), aq.get("visibility"),
+                     int(bool(aq.get("degrade"))), int(bool(aq.get("fail"))),
+                     int(bool(aq.get("bonus")))))
+        return ("FAIL" if aq.get("fail") else "PASS"), detail
     if cell.get("state") != "AVAILABLE":
         reason = cell.get("reason_code") or "UNAVAILABLE"
         return "UNKNOWN", f"{metric.upper()}_{reason}"
@@ -1707,6 +1725,360 @@ def visibility_cap_applies(values):
     """True when the hour is haze-capped below 推薦 (CL-PHYS-03 §1)."""
     cell = fog_visibility_state(values)
     return cell.get("state") == "AVAILABLE" and cell.get("value") == "hazy"
+
+
+# ---------------------------------------------------------------------------
+# CL-PHYS-08 — ATMOSPHERIC TRANSPARENCY: PM2.5 + AOD, BY SUBJECT CLASS.
+#
+# One transparency judgement for the whole product. Aerial haze is not a
+# single scalar: what ruins a 40 km skyline is invisible to a gorge waterfall,
+# and the basin's PM2.5 must not veto a cloud sea photographed from above the
+# boundary layer. The owner therefore split the judgement into four subject
+# classes (numbers are the owner's; no variants):
+#
+#   A  long sight line (city night / blue hour city / overlook / mountain view,
+#      sight line crossing a basin, strait or city)
+#        degrade -> HAZY   when pm_2_5 > 35 OR aod_550nm > 0.45
+#        FAIL    -> HEAVY_HAZE when pm_2_5 > 75 OR aod_550nm > 0.75
+#        bonus   -> EXTREME_CLEAR when visibility >= 35 km AND
+#                   (pm_2_5 <= 12 OR aod_550nm <= 0.15)
+#   B  high-altitude cloud sea / overlook: judge the AIR AT THE VIEWPOINT, not
+#      the valley PM2.5 — the camera sits above the boundary layer, so a
+#      polluted basin never vetoes it. Only high-altitude dust/wildfire smoke
+#      counts: degrade -> HAZY when aod_550nm > 0.50; no FAIL.
+#        bonus   -> EXTREME_CLEAR when visibility >= 40 km AND aod_550nm <= 0.15
+#   C  night sky / star trails
+#        degrade -> HAZY when pm_2_5 > 35 OR aod_550nm > 0.35; no FAIL.
+#        bonus   -> EXTREME_CLEAR (極澄澈) when pm_2_5 <= 10 AND aod <= 0.12
+#   C_TWILIGHT  sunrise / sunset / golden hour / alpenglow: far more tolerant —
+#      a little aerosol is what makes the afterglow scatter, so the degrade
+#      line is much higher and there is NO low-AOD bonus.
+#        degrade -> HAZY when pm_2_5 > 55 OR aod_550nm > 0.65; no FAIL, no bonus.
+#   D  close subjects / closed microterrain, sight line < 500 m (gorge
+#      waterfalls, forest trails, close architecture): no haze degradation at
+#      all except an extreme
+#        FAIL    -> HEAVY_HAZE when pm_2_5 > 150; no degrade, NO bonus ever
+#      (a 45 km visibility figure says nothing about a 200 m subject and must
+#      never inflate it).
+#
+# Rules that hold for every class:
+#   * a degrade is a QUALITY-tier demotion (✓ 推薦 -> ○ 可拍), never a veto;
+#     only the explicit FAIL lines above remove the hour.
+#   * a missing cell never becomes a 0 (a 0 µg/m³ PM2.5 reads as pristine air)
+#     and never satisfies or violates its own clause. When none of a class's
+#     transparency inputs exist the judgement ABSTAINS: air_quality_class is
+#     absent and the detail names the reason — this project's standing rule.
+#   * dust (µg/m³) is published but never gates: the owner gave no dust
+#     threshold, and inventing one is not this ticket's licence.
+# ---------------------------------------------------------------------------
+AIR_QUALITY_METRIC = "air_quality_class"
+AIR_QUALITY_CONDITION_ID = "EVALGATE-air-quality"
+
+AIR_QUALITY_EXTREME_CLEAR = "EXTREME_CLEAR"
+AIR_QUALITY_GOOD = "GOOD"
+AIR_QUALITY_HAZY = "HAZY"
+AIR_QUALITY_HEAVY_HAZE = "HEAVY_HAZE"
+AIR_QUALITY_CLASSES = (AIR_QUALITY_EXTREME_CLEAR, AIR_QUALITY_GOOD,
+                       AIR_QUALITY_HAZY, AIR_QUALITY_HEAVY_HAZE)
+# Four-level vocabulary shared with CL-UI-124 (exact strings, owner-fixed).
+AIR_QUALITY_LABELS = {
+    AIR_QUALITY_EXTREME_CLEAR: {"zh-TW": "極澄澈", "en": "extremely clear",
+                                "ja": "極めて澄明"},
+    AIR_QUALITY_GOOD: {"zh-TW": "空氣良", "en": "clean air", "ja": "空気良好"},
+    AIR_QUALITY_HAZY: {"zh-TW": "空氣略霾", "en": "slightly hazy", "ja": "やや靄る"},
+    AIR_QUALITY_HEAVY_HAZE: {"zh-TW": "霧霾濃重", "en": "heavy haze",
+                             "ja": "濃い霧靄"},
+}
+
+AIR_QUALITY_ABSENT = "ABSENT"          # no transparency input at all
+AIR_QUALITY_ABSENT_REASON = "AIR_QUALITY_INPUTS_UNAVAILABLE"
+
+SUBJECT_CLASS_A = "A"                  # long sight line
+SUBJECT_CLASS_B = "B"                  # viewpoint above the boundary layer
+SUBJECT_CLASS_C = "C"                  # night sky
+SUBJECT_CLASS_C_TWILIGHT = "C_TWILIGHT"  # sunrise/sunset/golden/alpenglow
+SUBJECT_CLASS_D = "D"                  # close subject, sight line < 500 m
+
+# Genre -> subject class. Every shipped genre is mapped explicitly (a genre
+# with no entry is a data bug, not a silent pass): the classes are physics,
+# and the sight line is what decides them. `reflection`, `snow_scene` and the
+# `general` baseline are long-sight-line scenes; `moonlit_scene` is a night-sky
+# subject; `overcast_soft`, `firefly` and `seasonal_plant` are near subjects.
+SUBJECT_CLASS_BY_GENRE = {
+    # A — 超遠距地景與天際線
+    "city_night": SUBJECT_CLASS_A,
+    "blue_hour_city": SUBJECT_CLASS_A,
+    "overlook": SUBJECT_CLASS_A,
+    "mountain_view": SUBJECT_CLASS_A,
+    "reflection": SUBJECT_CLASS_A,
+    "snow_scene": SUBJECT_CLASS_A,
+    "general": SUBJECT_CLASS_A,
+    # B — 高海拔雲海與俯瞰（觀測點本身在逆溫層之上）
+    "cloud_sea": SUBJECT_CLASS_B,
+    # C — 星空銀河
+    "night_sky": SUBJECT_CLASS_C,
+    "star_trails": SUBJECT_CLASS_C,
+    "moonlit_scene": SUBJECT_CLASS_C,
+    # C-twilight — 日出日落黃金時刻（容忍度高，無低 AOD 加分）
+    "sunrise": SUBJECT_CLASS_C_TWILIGHT,
+    "sunset": SUBJECT_CLASS_C_TWILIGHT,
+    "golden_hour": SUBJECT_CLASS_C_TWILIGHT,
+    "alpenglow": SUBJECT_CLASS_C_TWILIGHT,
+    # D — 近距離與封閉微地形（視線 < 500 m）
+    "waterfall": SUBJECT_CLASS_D,
+    "misty_forest": SUBJECT_CLASS_D,
+    "geological_landform": SUBJECT_CLASS_D,
+    "seasonal_plant": SUBJECT_CLASS_D,
+    "firefly": SUBJECT_CLASS_D,
+    "overcast_soft": SUBJECT_CLASS_D,
+}
+# A genre nobody has classified yet is judged as the strictest reasonable case
+# (long sight line) rather than silently exempted from the physics.
+SUBJECT_CLASS_DEFAULT = SUBJECT_CLASS_A
+
+# The owner's numbers, verbatim, in one table. `None` means "this class has no
+# such line" — never a 0 and never a default.
+AIR_QUALITY_RULES = {
+    SUBJECT_CLASS_A: {
+        "evidence": ("pm_2_5", "aod_550nm"),
+        "degrade_pm": 35.0, "degrade_aod": 0.45,
+        "fail_pm": 75.0, "fail_aod": 0.75,
+        "bonus_mode": "visibility_and_either",
+        "bonus_visibility_km": 35.0, "bonus_pm": 12.0, "bonus_aod": 0.15,
+    },
+    SUBJECT_CLASS_B: {
+        "evidence": ("aod_550nm",),
+        "degrade_pm": None, "degrade_aod": 0.50,
+        "fail_pm": None, "fail_aod": None,
+        "bonus_mode": "visibility_and_aod",
+        "bonus_visibility_km": 40.0, "bonus_pm": None, "bonus_aod": 0.15,
+    },
+    SUBJECT_CLASS_C: {
+        "evidence": ("pm_2_5", "aod_550nm"),
+        "degrade_pm": 35.0, "degrade_aod": 0.35,
+        "fail_pm": None, "fail_aod": None,
+        "bonus_mode": "both_metrics",
+        "bonus_visibility_km": None, "bonus_pm": 10.0, "bonus_aod": 0.12,
+    },
+    SUBJECT_CLASS_C_TWILIGHT: {
+        "evidence": ("pm_2_5", "aod_550nm"),
+        "degrade_pm": 55.0, "degrade_aod": 0.65,
+        "fail_pm": None, "fail_aod": None,
+        # No low-AOD bonus: the afterglow needs some aerosol to scatter.
+        "bonus_mode": None,
+        "bonus_visibility_km": None, "bonus_pm": None, "bonus_aod": None,
+    },
+    SUBJECT_CLASS_D: {
+        "evidence": ("pm_2_5",),
+        # No haze degradation for a subject 200 m away; only an extreme.
+        "degrade_pm": None, "degrade_aod": None,
+        "fail_pm": 150.0, "fail_aod": None,
+        # Never a transparency bonus on a close subject.
+        "bonus_mode": None,
+        "bonus_visibility_km": None, "bonus_pm": None, "bonus_aod": None,
+    },
+}
+
+
+def subject_class_for_genre(genre):
+    """CL-PHYS-08 subject class for one genre template id."""
+    return SUBJECT_CLASS_BY_GENRE.get(genre, SUBJECT_CLASS_DEFAULT)
+
+
+def _aq_exceeds(value, limit):
+    """True only for an AVAILABLE value past an explicit line (None-safe)."""
+    if value is None or limit is None:
+        return False
+    return value > limit
+
+
+def _aq_within(value, limit):
+    """True only for an AVAILABLE value at/below an explicit line (None-safe)."""
+    if value is None or limit is None:
+        return False
+    return value <= limit
+
+
+def _aq_bonus(rule, pm, aod, vis):
+    """EXTREME_CLEAR test for the class's bonus_mode (missing never qualifies)."""
+    mode = rule.get("bonus_mode")
+    if mode == "visibility_and_either":
+        if vis is None or vis < float(rule["bonus_visibility_km"]):
+            return False
+        return (_aq_within(pm, rule["bonus_pm"])
+                or _aq_within(aod, rule["bonus_aod"]))
+    if mode == "visibility_and_aod":
+        if vis is None or aod is None:
+            return False
+        return (vis >= float(rule["bonus_visibility_km"])
+                and _aq_within(aod, rule["bonus_aod"]))
+    if mode == "both_metrics":
+        if pm is None or aod is None:
+            return False
+        return (_aq_within(pm, rule["bonus_pm"])
+                and _aq_within(aod, rule["bonus_aod"]))
+    return False
+
+
+def air_quality_assessment(values, genre=None, subject_class=None):
+    """CL-PHYS-08: the ONE transparency judgement every genre goes through.
+
+    Returns a dict:
+      air_quality_class — EXTREME_CLEAR | GOOD | HAZY | HEAVY_HAZE, or None
+                          when the judgement abstained (no input at all);
+      subject_class, state ("JUDGED" | "ABSENT"), reason_code,
+      degrade / fail / bonus booleans, and the four published numbers
+      (pm_2_5, dust, aod_550nm, visibility; None when unavailable).
+
+    `genre` is what callers normally pass; `subject_class` overrides it for
+    tests and for a future class assignment outside the genre table.
+    """
+    values = values or {}
+    klass = subject_class or subject_class_for_genre(genre)
+    rule = AIR_QUALITY_RULES.get(klass) or AIR_QUALITY_RULES[SUBJECT_CLASS_DEFAULT]
+    pm = _cell_value(values, "pm_2_5")
+    aod = _cell_value(values, "aod_550nm")
+    dust = _cell_value(values, "dust")
+    vis = _cell_value(values, "visibility")
+    evidence = {name: values.get(name) for name in ("pm_2_5", "aod_550nm", "dust")}
+    missing = [name for name in rule["evidence"] if _cell_value(values, name) is None]
+    assessment = {
+        "subject_class": klass,
+        "air_quality_class": None,
+        "state": AIR_QUALITY_ABSENT,
+        "reason_code": AIR_QUALITY_ABSENT_REASON,
+        "degrade": False,
+        "fail": False,
+        "bonus": False,
+        "pm_2_5": pm,
+        "dust": dust,
+        "aod_550nm": aod,
+        "visibility": vis,
+        # Which transparency inputs were unavailable (public detail, so the UI
+        # can say 資料不足 for exactly that half instead of guessing).
+        "missing_inputs": missing,
+        "evidence_states": {
+            name: (cell.get("state") if isinstance(cell, dict) else "ABSENT")
+            for name, cell in evidence.items()},
+    }
+    if len(missing) == len(rule["evidence"]):
+        # Abstain: no transparency input for this class. Never a fabricated
+        # GOOD — a "clean air" claim needs evidence.
+        return assessment
+    assessment["state"] = "JUDGED"
+    assessment["reason_code"] = None
+    assessment["fail"] = (_aq_exceeds(pm, rule["fail_pm"])
+                          or _aq_exceeds(aod, rule["fail_aod"]))
+    assessment["degrade"] = (_aq_exceeds(pm, rule["degrade_pm"])
+                             or _aq_exceeds(aod, rule["degrade_aod"]))
+    assessment["bonus"] = _aq_bonus(rule, pm, aod, vis)
+    if assessment["fail"]:
+        assessment["air_quality_class"] = AIR_QUALITY_HEAVY_HAZE
+    elif assessment["degrade"]:
+        assessment["air_quality_class"] = AIR_QUALITY_HAZY
+    elif assessment["bonus"]:
+        assessment["air_quality_class"] = AIR_QUALITY_EXTREME_CLEAR
+    else:
+        assessment["air_quality_class"] = AIR_QUALITY_GOOD
+    return assessment
+
+
+def air_quality_demotes(assessment, verdict):
+    """True when a judged HAZY hour must be demoted to ○ 可拍 (never a veto).
+
+    One predicate for the hour loop and for tests: the transparency judgement
+    demotes only when it actually judged, its class is HAZY (degrade, not the
+    explicit FAIL), and the gate clause itself passed.
+    """
+    if not isinstance(assessment, dict):
+        return False
+    return (assessment.get("state") == "JUDGED"
+            and bool(assessment.get("degrade"))
+            and not bool(assessment.get("fail"))
+            and verdict == "PASS")
+
+
+def air_quality_hour_fields(assessment):
+    """CL-PHYS-08: the per-hour air-quality fields published on an hour row.
+
+    Four numbers plus the class. `air_quality_class` is null exactly when the
+    judgement abstained (missing inputs) — consumers must render 資料不足 for
+    that hour rather than a default "clean".
+    """
+    return {
+        "air_quality_class": assessment.get("air_quality_class"),
+        "pm_2_5": assessment.get("pm_2_5"),
+        "dust": assessment.get("dust"),
+        "aod_550nm": assessment.get("aod_550nm"),
+        "visibility": assessment.get("visibility"),
+    }
+
+
+def air_quality_detail(assessment):
+    """CL-PHYS-08: the evaluation detail for one hour (why, and with what)."""
+    return {
+        "air_quality_class": assessment.get("air_quality_class"),
+        "subject_class": assessment.get("subject_class"),
+        "state": assessment.get("state"),
+        "reason_code": assessment.get("reason_code"),
+        "degrade": bool(assessment.get("degrade")),
+        "fail": bool(assessment.get("fail")),
+        "bonus": bool(assessment.get("bonus")),
+        "pm_2_5": assessment.get("pm_2_5"),
+        "dust": assessment.get("dust"),
+        "aod_550nm": assessment.get("aod_550nm"),
+        "visibility": assessment.get("visibility"),
+        "missing_inputs": list(assessment.get("missing_inputs") or []),
+        "labels": (AIR_QUALITY_LABELS.get(assessment.get("air_quality_class"))
+                   if assessment.get("air_quality_class") else None),
+    }
+
+
+def air_quality_state(condition, values):
+    """Derived cell for the CL-PHYS-08 air-quality gate condition."""
+    genre = condition.get("genre_template") if isinstance(condition, dict) else None
+    klass = condition.get("subject_class") if isinstance(condition, dict) else None
+    assessment = air_quality_assessment(values, genre=genre,
+                                        subject_class=klass)
+    if assessment["state"] != "JUDGED":
+        return {"state": "UNKNOWN", "value": None,
+                "reason_code": assessment["reason_code"],
+                "air_quality": assessment}
+    return {"state": "AVAILABLE", "value": assessment["air_quality_class"],
+            "reason_code": None, "air_quality": assessment}
+
+
+def _aq_gate_notes():
+    return {
+        "zh-TW": "CL-PHYS-08 大氣透明度（PM2.5＋AOD，依題材分級）：A 遠距地景於 "
+                 "PM2.5>35 或 AOD>0.45 降為可拍、>75／>0.75 不宜，能見度≥35km 且 "
+                 "PM2.5≤12（或 AOD≤0.15）為極澄澈；B 雲海只看觀測點高空 AOD>0.50；"
+                 "C 星空 PM2.5>35 或 AOD>0.35 降級；日落／黃金時刻容忍至 55／0.65 "
+                 "且無低 AOD 加分；D 近距題材僅 PM2.5>150 不宜、永不加分。",
+        "en": "CL-PHYS-08 atmospheric transparency (PM2.5 + AOD by subject class): "
+              "A long sight lines degrade above PM2.5 35 / AOD 0.45 and fail "
+              "above 75 / 0.75, with an extreme-clear bonus at visibility >= 35 km "
+              "plus PM2.5 <= 12 (or AOD <= 0.15); B cloud seas judge only upper-air "
+              "AOD > 0.50; C night skies degrade above 35 / 0.35; twilight genres "
+              "tolerate 55 / 0.65 and carry no low-AOD bonus; D close subjects "
+              "fail only above PM2.5 150 and never earn a bonus.",
+        "ja": "CL-PHYS-08 大気透明度（PM2.5＋AOD、被写体クラス別）：A 遠景は "
+              "PM2.5>35／AOD>0.45 で撮影可へ降格、>75／>0.75 で不適、視程≥35km かつ "
+              "PM2.5≤12（または AOD≤0.15）で極澄明。B 雲海は観測点上空の AOD>0.50 "
+              "のみ。C 星空は >35／>0.35 で降格。夕景・ゴールデンアワーは 55／0.65 "
+              "まで許容し低 AOD 加点なし。D 近接被写体は PM2.5>150 のみ不適、加点なし。",
+    }
+
+
+def air_quality_gate_for(contract):
+    """The CL-PHYS-08 gate clause, bound to this opportunity's subject class."""
+    genre = (contract or {}).get("genre_template")
+    gate = _phys_gate(AIR_QUALITY_CONDITION_ID, AIR_QUALITY_METRIC,
+                      _aq_gate_notes())
+    gate["subject_class"] = subject_class_for_genre(genre)
+    gate["genre_template"] = genre
+    gate["cl_phys_08"] = "air_quality_class_by_subject_class"
+    return [gate]
 
 
 # ---------------------------------------------------------------------------
@@ -2135,6 +2507,10 @@ def daylight_gates_for(contract):
 # The daylight metric joins the single phys-gate implementation so
 # condition_verdict / condition_value route it through one predicate.
 PHYS_GATE_METRICS = PHYS_GATE_METRICS + (DAYLIGHT_GATE_METRIC,)
+
+# CL-PHYS-08: the transparency metric joins the SAME single implementation —
+# one predicate, one table, every genre.
+PHYS_GATE_METRICS = PHYS_GATE_METRICS + (AIR_QUALITY_METRIC,)
 
 
 # ---------------------------------------------------------------------------
@@ -2659,7 +3035,8 @@ def conditions_day_rows(condition_by_id, counts_by_cid, total):
 
 def detail_hour_rows(hour_row, local_stamp, status, conditions_eval,
                      astro_row, states, precise_local, precise_off,
-                     local_date=None, local_start_min=None, night_code=None):
+                     local_date=None, local_start_min=None, night_code=None,
+                     air_quality=None):
     """CL-INT-91: details rows for one hour bucket.
 
     Every good_hour stamp the summary emits must key a details row (the
@@ -2688,11 +3065,16 @@ def detail_hour_rows(hour_row, local_stamp, status, conditions_eval,
     night = ({"night_window": {"code": night_code,
                                "reason": night_window_reason(night_code)}}
              if night_code else {})
+    # CL-PHYS-08: the per-hour transparency judgement rides the details row —
+    # the class, the four numbers, and (when it abstained) the reason.
+    aq = ({"air_quality": air_quality_detail(air_quality)}
+          if isinstance(air_quality, dict) else {})
     rows = [{
         "utc": hour_row["valid_at_utc"],
         "local": local_stamp.strftime("%H:%M"),
         "status": status,
         **night,
+        **aq,
         "conditions": conditions,
     }]
     if precise_local is not None and precise_off:
@@ -2706,6 +3088,7 @@ def detail_hour_rows(hour_row, local_stamp, status, conditions_eval,
             "sample_offset_min": precise_off,
             "status": status,
             **night,
+            **aq,
             "conditions": conditions,
         })
     return rows
@@ -3366,6 +3749,11 @@ def main():
             # It reads the per-hour `daylight_state` cell derived above; no
             # weather threshold, score or owner contract is touched.
             conditions_eval = conditions_eval + daylight_gates_for(contract)
+            # CL-PHYS-08: the atmospheric-transparency gate joins EVERY genre,
+            # bound to that genre's subject class. Its FAIL is the only hard
+            # veto (class A / D extrema); a HAZY class demotes the hour below
+            # 推薦 through the existing marginal (○ 可拍) machinery.
+            conditions_eval = conditions_eval + air_quality_gate_for(contract)
             # CL-DATA-72 batch A / CL-COND-A8: bind the opportunity's
             # seasonal-calendar entries onto every seasonal_state condition
             # (same binding pattern as light_direction/cloud_base_height).
@@ -3420,6 +3808,18 @@ def main():
                 marginal_ids = marginal_condition_ids(
                     conditions_eval, states, hour_row["values"],
                     contract.get("genre_template"))
+                # CL-PHYS-08: the per-hour transparency judgement, through the
+                # ONE class-bound function. A HAZY class is a QUALITY demotion
+                # (✓ 推薦 -> ○ 可拍 · 空氣略霾), never a veto: the hour joins the
+                # marginal set exactly like a CL-PHYS-05 near miss, so it keeps
+                # its status and its place in the published window while the
+                # tier ceiling drops to good. The gate clause itself carries
+                # the FAIL (HEAVY_HAZE) veto through hour_status above.
+                aq_assessment = air_quality_assessment(
+                    hour_row["values"], genre=contract.get("genre_template"))
+                if air_quality_demotes(aq_assessment,
+                                       states.get(AIR_QUALITY_CONDITION_ID)):
+                    marginal_ids = set(marginal_ids) | {AIR_QUALITY_CONDITION_ID}
                 status, fails, unknowns = hour_status(roles, states,
                                                       marginal=marginal_ids)
                 marginal = bool(marginal_ids) and status == "GUIDANCE_SATISFIED"
@@ -3504,6 +3904,10 @@ def main():
                     "status": status,
                     "failed": fails,
                     "unknown": unknowns,
+                    # CL-PHYS-08: per-hour air quality — the four-level class
+                    # (EXTREME_CLEAR / GOOD / HAZY / HEAVY_HAZE) plus the four
+                    # numbers the card layer renders without a second call.
+                    **air_quality_hour_fields(aq_assessment),
                     # CL-PHYS-05 §2: the advisory band that made this a
                     # near miss (○ 可拍) instead of 不宜 — metric ids only.
                     **({"marginal": sorted({c["metric"] for c in conditions_eval
@@ -3525,7 +3929,8 @@ def main():
                         local_start_min=local_start_min,
                         night_code=night_window_code(
                             contract.get("genre_template"),
-                            local_stamp.hour, astro_row)):
+                            local_stamp.hour, astro_row),
+                        air_quality=aq_assessment):
                     entry.setdefault("detail_hours", []).append(row)
             day_out = []
             condition_by_id = {c["id"]: c for c in conditions_eval}
