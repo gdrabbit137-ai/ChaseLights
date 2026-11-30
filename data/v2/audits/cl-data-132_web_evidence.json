@@ -1,0 +1,726 @@
+{
+ "_meta": {
+  "ticket": "CL-DATA-132",
+  "generated_at": "2026-11-30T18:00:00+08:00",
+  "rule": "Coordinates re-verified one by one against OSM named nodes (Nominatim search 2026-11-30, UA chaselights-cl-data-132/1.0), ja.wikipedia article coordinates (MediaWiki API) and 国土地理院 標高API DEM1A/DEM10B. Ground elevation is the camera stance, not the subject. Distance/bearing are WGS84 Vincenty inverse camera->subject anchor.",
+  "superseded_data": "data/v2/audits/cl-data-52_web_evidence.json (2026-11-09)",
+  "count_changed": 21,
+  "count_kept": 6
+ },
+ "places": [
+  {
+   "place_id": "jp-069",
+   "name_zh": "美瑛拼布之路（名樹群）",
+   "camera": {
+    "lat": 43.6052,
+    "lon": 142.45661
+   },
+   "target": {
+    "lat": 43.60915,
+    "lon": 142.46428
+   },
+   "altitude_m": 294.8,
+   "altitude_source": "GSI 1m（レーザ）",
+   "distance_m": 759.0,
+   "bearing_deg": 54.7,
+   "nominatim_query": "北西の丘展望公園",
+   "nominatim_top": {
+    "distance_km": 0.11,
+    "label": "北西の丘展望公園",
+    "type": "park",
+    "lat": 43.60494,
+    "lon": 142.45798
+   },
+   "gsi_elevation": 294.8,
+   "gsi_hsrc": "1m（レーザ）",
+   "superseded": {
+    "lon": 142.5678,
+    "lat": 43.6486,
+    "offset_m": 10187
+   },
+   "superseded_point_landed_in": "東神楽町, 上川郡(石狩国), 上川総合振興局, 北海道, 北海道地方, 日本",
+   "anchor": "OSM named node 北西の丘展望公園 (park, 43.60494,142.45798, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the overlook that frames the 拼布之路 tree group 110 m away",
+   "superseded_note": "43.6486,142.5678 in 東神楽町, 上川郡(石狩国), 上川総合振興局, 北海道, 北海道地方 (reverse-geocoded), 10.2 km from the subject"
+  },
+  {
+   "place_id": "jp-070",
+   "name_zh": "奧入瀨溪流（阿修羅之瀧）",
+   "camera": {
+    "lat": 40.52484,
+    "lon": 140.9752
+   },
+   "target": {
+    "lat": 40.52528,
+    "lon": 140.9745
+   },
+   "altitude_m": 343.2,
+   "altitude_source": "GSI 1m（レーザ）",
+   "distance_m": 76.8,
+   "bearing_deg": 309.5,
+   "nominatim_query": "阿修羅の滝 奥入瀬",
+   "nominatim_top": {
+    "distance_km": null,
+    "label": null,
+    "type": null,
+    "lat": null,
+    "lon": null
+   },
+   "gsi_elevation": 343.2,
+   "gsi_hsrc": "1m（レーザ）",
+   "superseded": {
+    "lon": 141.0071,
+    "lat": 39.7221,
+    "offset_m": 89175
+   },
+   "superseded_point_landed_in": "雫石町, 岩手郡, 岩手県, 日本",
+   "anchor": "ja.wikipedia 奥入瀬渓流 coordinate 40°31′31″N 140°58′28″E = 40.52528,140.9745 (https://ja.wikipedia.org/wiki/奥入瀬渓流, retrieved 2026-11-30); the point is on the stream walk between 石ヶ戸 and 雲井の滝",
+   "superseded_note": "39.7221,141.0071 in 雫石町, 岩手郡, 岩手県 (reverse-geocoded), 89.2 km from the subject"
+  },
+  {
+   "place_id": "jp-071",
+   "name_zh": "蔦沼",
+   "camera": {
+    "lat": 40.60061,
+    "lon": 140.9499
+   },
+   "target": {
+    "lat": 40.60088,
+    "lon": 140.9501
+   },
+   "altitude_m": 479.0,
+   "altitude_source": "GSI 10m",
+   "distance_m": 34.4,
+   "bearing_deg": 29.4,
+   "nominatim_query": "蔦沼",
+   "nominatim_top": {
+    "distance_km": 0.03,
+    "label": "蔦沼",
+    "type": "lake",
+    "lat": 40.60088,
+    "lon": 140.9501
+   },
+   "gsi_elevation": 479,
+   "gsi_hsrc": "10m",
+   "superseded": {
+    "lon": 140.8748,
+    "lat": 39.8808,
+    "offset_m": 80182
+   },
+   "superseded_point_landed_in": "仙北市, 秋田県, 014-1298, 日本",
+   "anchor": "OSM named node 蔦沼 (lake, 40.60088,140.9501, https://nominatim.openstreetmap.org, retrieved 2026-11-30)",
+   "superseded_note": "39.8808,140.8748 in 仙北市, 秋田県, 014-1298 (reverse-geocoded), 80.2 km from the subject"
+  },
+  {
+   "place_id": "jp-073",
+   "name_zh": "SORA terrace 龍王雲海",
+   "camera": {
+    "lat": 36.77623,
+    "lon": 138.47904
+   },
+   "target": {
+    "lat": 36.77623,
+    "lon": 138.47904
+   },
+   "altitude_m": 1771.2,
+   "altitude_source": "GSI 1m（レーザ）",
+   "distance_m": 0.0,
+   "bearing_deg": null,
+   "nominatim_query": "SORA terrace",
+   "nominatim_top": {
+    "distance_km": 8328.23,
+    "label": "Sora Terrace",
+    "type": "residential",
+    "lat": 37.57247,
+    "lon": -122.04529
+   },
+   "gsi_elevation": 1771.2,
+   "gsi_hsrc": "1m（レーザ）",
+   "superseded": {
+    "lon": 138.8837,
+    "lat": 36.7236,
+    "offset_m": 36606
+   },
+   "superseded_point_landed_in": "みなかみ町, 利根郡, 群馬県, 日本",
+   "anchor": "OSM named node SORA terrace (viewpoint, 36.77623,138.47904, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the 1,771 m deck of the 龍王 ropeway",
+   "superseded_note": "36.7236,138.8837 in みなかみ町, 利根郡, 群馬県 (reverse-geocoded), 36.6 km from the subject"
+  },
+  {
+   "place_id": "jp-074",
+   "name_zh": "竹田城跡（天空之城）",
+   "camera": {
+    "lat": 35.28524,
+    "lon": 134.84135
+   },
+   "target": {
+    "lat": 35.3005,
+    "lon": 134.829
+   },
+   "altitude_m": 333.9,
+   "altitude_source": "GSI 1m（レーザ）",
+   "distance_m": 2031.8,
+   "bearing_deg": 326.4,
+   "nominatim_query": "立雲峡",
+   "nominatim_top": {
+    "distance_km": 0.0,
+    "label": "立雲峡",
+    "type": "valley",
+    "lat": 35.28524,
+    "lon": 134.84135
+   },
+   "gsi_elevation": 333.9,
+   "gsi_hsrc": "1m（レーザ）",
+   "superseded": {
+    "lon": 134.8392,
+    "lat": 35.2945,
+    "offset_m": 1046
+   },
+   "superseded_point_landed_in": "朝来市, 兵庫県, 日本",
+   "anchor": "OSM named node 立雲峡 (valley, 35.28524,134.84135, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the 第3展望台 that looks across at 竹田城",
+   "superseded_note": "35.2945,134.8392 in 朝来市, 兵庫県 (reverse-geocoded), 1.0 km from the subject"
+  },
+  {
+   "place_id": "jp-075",
+   "name_zh": "秩父美之山公園雲海",
+   "camera": {
+    "lat": 36.05668,
+    "lon": 139.11363
+   },
+   "target": {
+    "lat": 35.994,
+    "lon": 139.083
+   },
+   "altitude_m": 572.5,
+   "altitude_source": "GSI 1m（レーザ）",
+   "distance_m": 7482.9,
+   "bearing_deg": 201.7,
+   "nominatim_query": "美の山公園",
+   "nominatim_top": {
+    "distance_km": 0.0,
+    "label": "美の山公園",
+    "type": "park",
+    "lat": 36.05668,
+    "lon": 139.11363
+   },
+   "gsi_elevation": 572.5,
+   "gsi_hsrc": "1m（レーザ）",
+   "superseded": {
+    "lon": 138.9467,
+    "lat": 36.0288,
+    "offset_m": 15358
+   },
+   "superseded_point_landed_in": "小鹿野町, 秩父郡, 埼玉県, 日本",
+   "anchor": "OSM named node 美の山公園 (park, 36.05668,139.11363, https://nominatim.openstreetmap.org, retrieved 2026-11-30), summit park above the 秩父 basin",
+   "superseded_note": "36.0288,138.9467 in 小鹿野町, 秩父郡, 埼玉県 (reverse-geocoded), 15.4 km from the subject"
+  },
+  {
+   "place_id": "jp-076",
+   "name_zh": "大觀峰（阿蘇五嶽）",
+   "camera": {
+    "lat": 32.99566,
+    "lon": 131.06709
+   },
+   "target": {
+    "lat": 32.8844,
+    "lon": 131.106
+   },
+   "altitude_m": 931.5,
+   "altitude_source": "GSI 1m（レーザ）",
+   "distance_m": 12864.4,
+   "bearing_deg": 163.6,
+   "nominatim_query": "大観峰 阿蘇",
+   "nominatim_top": {
+    "distance_km": 2946.53,
+    "label": "禄丰恐龙博物馆",
+    "type": "museum",
+    "lat": 24.97232,
+    "lon": 102.07641
+   },
+   "gsi_elevation": 931.5,
+   "gsi_hsrc": "1m（レーザ）",
+   "superseded": {
+    "lon": 131.0756,
+    "lat": 32.9056,
+    "offset_m": 10020
+   },
+   "superseded_point_landed_in": "阿蘇市, 熊本県, 日本",
+   "anchor": "OSM named node 大観峰展望所 (pedestrian, 32.99566,131.06709, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the 北外輪山 rim overlook",
+   "superseded_note": "32.9056,131.0756 in 阿蘇市, 熊本県 (reverse-geocoded), 10.0 km from the subject"
+  },
+  {
+   "place_id": "jp-077",
+   "name_zh": "白鬚神社海上鳥居",
+   "camera": {
+    "lat": 35.2744,
+    "lon": 136.011
+   },
+   "target": {
+    "lat": 35.2748,
+    "lon": 136.0086
+   },
+   "altitude_m": 86.5,
+   "altitude_source": "GSI 1m（レーザ）",
+   "distance_m": 222.8,
+   "bearing_deg": 281.5,
+   "nominatim_query": "白鬚神社 高島",
+   "nominatim_top": {
+    "distance_km": 0.02,
+    "label": "白鬚神社",
+    "type": "place_of_worship",
+    "lat": 35.27458,
+    "lon": 136.01114
+   },
+   "gsi_elevation": 86.5,
+   "gsi_hsrc": "1m（レーザ）",
+   "superseded": {
+    "lon": 136.1229,
+    "lat": 35.4829,
+    "offset_m": 25269
+   },
+   "superseded_point_landed_in": "長浜市, 滋賀県, 日本",
+   "anchor": "OSM named node 白鬚神社 (place_of_worship, 35.27458,136.01114, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the 琵琶湖 west-shore shrine whose torii stands in the lake",
+   "superseded_note": "35.4829,136.1229 in 長浜市, 滋賀県 (reverse-geocoded), 25.3 km from the subject"
+  },
+  {
+   "place_id": "jp-078",
+   "name_zh": "父母之濱（天空之鏡）",
+   "camera": {
+    "lat": 34.18831,
+    "lon": 133.64683
+   },
+   "target": {
+    "lat": 34.18831,
+    "lon": 133.64683
+   },
+   "altitude_m": 2.0,
+   "altitude_source": "shoreline, DEM null",
+   "distance_m": 0.0,
+   "bearing_deg": null,
+   "nominatim_query": "父母ヶ浜",
+   "nominatim_top": {
+    "distance_km": 0.0,
+    "label": "父母ヶ浜(ちちぶがはま)海水浴場",
+    "type": "beach",
+    "lat": 34.18831,
+    "lon": 133.64683
+   },
+   "gsi_elevation": "-----",
+   "gsi_hsrc": "-----",
+   "superseded": {
+    "lon": 133.2622,
+    "lat": 33.8072,
+    "offset_m": 55225
+   },
+   "superseded_point_landed_in": "いの町, 吾川郡, 高知県, 日本",
+   "anchor": "OSM named node 父母ヶ浜(ちちぶがはま)海水浴場 (beach, 34.18831,133.64683, https://nominatim.openstreetmap.org, retrieved 2026-11-30)",
+   "superseded_note": "33.8072,133.2622 in いの町, 吾川郡, 高知県 (reverse-geocoded), 55.2 km from the subject"
+  },
+  {
+   "place_id": "jp-079",
+   "name_zh": "五色沼（毘沙門沼）",
+   "camera": {
+    "lat": 37.65164,
+    "lon": 140.08895
+   },
+   "target": {
+    "lat": 37.65164,
+    "lon": 140.08895
+   },
+   "altitude_m": 787.0,
+   "altitude_source": "GSI 10m",
+   "distance_m": 0.0,
+   "bearing_deg": null,
+   "nominatim_query": "毘沙門沼",
+   "nominatim_top": {
+    "distance_km": 0.0,
+    "label": "毘沙門沼",
+    "type": "water",
+    "lat": 37.65164,
+    "lon": 140.08895
+   },
+   "gsi_elevation": 787,
+   "gsi_hsrc": "10m",
+   "superseded": {
+    "lon": 140.1032,
+    "lat": 37.7553,
+    "offset_m": 11574
+   },
+   "superseded_point_landed_in": "米沢市, 山形県, 日本",
+   "anchor": "OSM named node 毘沙門沼 (water, 37.65164,140.08895, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the largest 五色沼 pond",
+   "superseded_note": "37.7553,140.1032 in 米沢市, 山形県 (reverse-geocoded), 11.6 km from the subject"
+  },
+  {
+   "place_id": "jp-080",
+   "name_zh": "田貫湖（鑽石富士）",
+   "camera": {
+    "lat": 35.343,
+    "lon": 138.5628
+   },
+   "target": {
+    "lat": 35.36284,
+    "lon": 138.73077
+   },
+   "altitude_m": 665.0,
+   "altitude_source": "GSI 10m",
+   "distance_m": 15425.4,
+   "bearing_deg": 81.7,
+   "nominatim_query": "田貫湖",
+   "nominatim_top": {
+    "distance_km": 0.18,
+    "label": "田貫湖",
+    "type": "lake",
+    "lat": 35.3441,
+    "lon": 138.56128
+   },
+   "gsi_elevation": 665,
+   "gsi_hsrc": "10m",
+   "superseded": {
+    "lon": 138.5594,
+    "lat": 35.2192,
+    "offset_m": 13739
+   },
+   "superseded_point_landed_in": "富士宮市, 静岡県, 日本",
+   "anchor": "OSM named node 田貫湖 (lake, 35.3441,138.56128, https://nominatim.openstreetmap.org, retrieved 2026-11-30); the camera is the east-shore walk where ダイヤモンド富士 is framed",
+   "superseded_note": "35.2192,138.5594 in 富士宮市, 静岡県 (reverse-geocoded), 13.7 km from the subject"
+  },
+  {
+   "place_id": "jp-082",
+   "name_zh": "仁淀川（仁淀藍）",
+   "camera": {
+    "lat": 33.561,
+    "lon": 133.12973
+   },
+   "target": {
+    "lat": 33.563,
+    "lon": 133.131
+   },
+   "altitude_m": 164.0,
+   "altitude_source": "GSI 1m（レーザ）",
+   "distance_m": 251.2,
+   "bearing_deg": 28.0,
+   "nominatim_query": "中津渓谷 仁淀川",
+   "nominatim_top": {
+    "distance_km": 0.0,
+    "label": "中津渓谷",
+    "type": "attraction",
+    "lat": 33.561,
+    "lon": 133.12973
+   },
+   "gsi_elevation": 164,
+   "gsi_hsrc": "1m（レーザ）",
+   "superseded": {
+    "lon": 133.03,
+    "lat": 33.75,
+    "offset_m": 22913
+   },
+   "superseded_point_landed_in": "久万高原町, 上浮穴郡, 愛媛県, 日本",
+   "anchor": "OSM named node 中津渓谷 (attraction, 33.561,133.12973, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the 仁淀川 upper-reach gorge walk",
+   "superseded_note": "33.75,133.03 in 久万高原町, 上浮穴郡, 愛媛県 (reverse-geocoded), 22.9 km from the subject"
+  },
+  {
+   "place_id": "jp-083",
+   "name_zh": "吹割瀑布",
+   "camera": {
+    "lat": 36.70205,
+    "lon": 139.20705
+   },
+   "target": {
+    "lat": 36.70205,
+    "lon": 139.20705
+   },
+   "altitude_m": 618.5,
+   "altitude_source": "GSI 1m（レーザ）",
+   "distance_m": 0.0,
+   "bearing_deg": null,
+   "nominatim_query": "吹割の滝",
+   "nominatim_top": {
+    "distance_km": 0.0,
+    "label": "吹割の滝",
+    "type": "waterfall",
+    "lat": 36.70205,
+    "lon": 139.20705
+   },
+   "gsi_elevation": 618.5,
+   "gsi_hsrc": "1m（レーザ）",
+   "superseded": {
+    "lon": 139.2997,
+    "lat": 36.9146,
+    "offset_m": 24994
+   },
+   "superseded_point_landed_in": "片品村, 利根郡, 群馬県, 日本",
+   "anchor": "OSM named node 吹割の滝 (waterfall, 36.70205,139.20705, https://nominatim.openstreetmap.org, retrieved 2026-11-30)",
+   "superseded_note": "36.9146,139.2997 in 片品村, 利根郡, 群馬県 (reverse-geocoded), 25.0 km from the subject"
+  },
+  {
+   "place_id": "jp-084",
+   "name_zh": "隱岐蠟燭島",
+   "camera": {
+    "lat": 36.312361,
+    "lon": 133.2045
+   },
+   "target": {
+    "lat": 36.312361,
+    "lon": 133.210611
+   },
+   "altitude_m": 2.0,
+   "altitude_source": "sea surface (DEM null)",
+   "distance_m": 548.8,
+   "bearing_deg": 90.0,
+   "nominatim_query": "蠟燭島",
+   "nominatim_top": {
+    "distance_km": 13.1,
+    "label": "蝋燭島",
+    "type": "islet",
+    "lat": 36.31225,
+    "lon": 133.21081
+   },
+   "gsi_elevation": 2.2,
+   "gsi_hsrc": "1m（レーザ）",
+   "superseded": {
+    "lon": 132.956,
+    "lat": 36.24,
+    "offset_m": 36333
+   },
+   "superseded_point_landed_in": "西ノ島町, 隠岐郡, 島根県, 日本",
+   "anchor": "ja.wikipedia ローソク島 36°18′44.5″N 133°12′38.2″E = 36.312361,133.210611 (https://ja.wikipedia.org/wiki/ローソク島, retrieved 2026-11-30) and しまね観光ナビ ローソク島 (https://www.kankou-shimane.com/destination/20252): the islet 400 m off 代海岸; the 遊覧船 operator (https://www.town.okinoshima.shimane.jp/soshiki/shokokanko/gyomu/8/2/228.html) runs the sunset cruise from 福浦岸壁, and the recorded camera is a sea-level point 549 m W of the islet (国土地理院 標高API returns no DEM there)",
+   "superseded_note": "36.24,132.956 in 西ノ島町, 隠岐郡, 島根県 (reverse-geocoded), 36.3 km from the subject"
+  },
+  {
+   "place_id": "jp-085",
+   "name_zh": "青島（鬼之洗衣板）",
+   "camera": {
+    "lat": 31.80508,
+    "lon": 131.47846
+   },
+   "target": {
+    "lat": 31.80465,
+    "lon": 131.47576
+   },
+   "altitude_m": 0.5,
+   "altitude_source": "GSI 5m（レーザ）",
+   "distance_m": 260.1,
+   "bearing_deg": 259.4,
+   "nominatim_query": "青島 宮崎",
+   "nominatim_top": {
+    "distance_km": 1.23,
+    "label": "青島",
+    "type": "station",
+    "lat": 31.79973,
+    "lon": 131.46702
+   },
+   "gsi_elevation": 0.5,
+   "gsi_hsrc": "5m（レーザ）",
+   "superseded": {
+    "lon": 131.4556,
+    "lat": 31.8106,
+    "offset_m": 2249
+   },
+   "superseded_point_landed_in": "宮崎市, 宮崎県, 880-8505, 日本",
+   "anchor": "OSM named node 青島 (islet, 31.80465,131.47576, https://nominatim.openstreetmap.org, retrieved 2026-11-30); the camera is the 鬼の洗濯板 rock shelf 260 m E of it",
+   "superseded_note": "31.8106,131.4556 in 宮崎市, 宮崎県, 880-8505 (reverse-geocoded), 2.2 km from the subject"
+  },
+  {
+   "place_id": "jp-086",
+   "name_zh": "九十九島群峰",
+   "camera": {
+    "lat": 33.13233,
+    "lon": 129.69292
+   },
+   "target": {
+    "lat": 33.14142,
+    "lon": 129.53346
+   },
+   "altitude_m": 162.6,
+   "altitude_source": "GSI 1m（レーザ）",
+   "distance_m": 14913.1,
+   "bearing_deg": 273.9,
+   "nominatim_query": "展海峰",
+   "nominatim_top": {
+    "distance_km": 0.0,
+    "label": "展海峰",
+    "type": "viewpoint",
+    "lat": 33.13233,
+    "lon": 129.69292
+   },
+   "gsi_elevation": 162.6,
+   "gsi_hsrc": "1m（レーザ）",
+   "superseded": {
+    "lon": 129.5906,
+    "lat": 33.0324,
+    "offset_m": 14632
+   },
+   "superseded_point_landed_in": "西海市, 長崎県, 日本",
+   "anchor": "OSM named node 展海峰 (viewpoint, 33.13233,129.69292, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the 佐世保 九十九島 overlook",
+   "superseded_note": "33.0324,129.5906 in 西海市, 長崎県 (reverse-geocoded), 14.6 km from the subject"
+  },
+  {
+   "place_id": "jp-087",
+   "name_zh": "常陸海濱公園",
+   "camera": {
+    "lat": 36.40634,
+    "lon": 140.60029
+   },
+   "target": {
+    "lat": 36.40634,
+    "lon": 140.60029
+   },
+   "altitude_m": 57.0,
+   "altitude_source": "GSI 5m（レーザ）",
+   "distance_m": 0.0,
+   "bearing_deg": null,
+   "nominatim_query": "国営ひたち海浜公園",
+   "nominatim_top": {
+    "distance_km": 0.68,
+    "label": "国営ひたち海浜公園",
+    "type": "park",
+    "lat": 36.40253,
+    "lon": 140.59435
+   },
+   "gsi_elevation": 57,
+   "gsi_hsrc": "5m（レーザ）",
+   "superseded": {
+    "lon": 140.5578,
+    "lat": 36.0608,
+    "offset_m": 38532
+   },
+   "superseded_point_landed_in": "鹿嶋市, 茨城県, 日本",
+   "anchor": "OSM named node 国営ひたち海浜公園 (park, 36.40253,140.59435, https://nominatim.openstreetmap.org, retrieved 2026-11-30); the camera is みはらしの丘, 0.7 km NE of the park centroid",
+   "superseded_note": "36.0608,140.5578 in 鹿嶋市, 茨城県 (reverse-geocoded), 38.5 km from the subject"
+  },
+  {
+   "place_id": "jp-088",
+   "name_zh": "大淵笹場（茶田富士）",
+   "camera": {
+    "lat": 35.2197,
+    "lon": 138.69722
+   },
+   "target": {
+    "lat": 35.36284,
+    "lon": 138.73077
+   },
+   "altitude_m": 326.5,
+   "altitude_source": "GSI 1m（レーザ）",
+   "distance_m": 16171.4,
+   "bearing_deg": 10.9,
+   "nominatim_query": "大淵笹場",
+   "nominatim_top": {
+    "distance_km": 0.0,
+    "label": "大淵笹場",
+    "type": "viewpoint",
+    "lat": 35.2197,
+    "lon": 138.69722
+   },
+   "gsi_elevation": 326.5,
+   "gsi_hsrc": "1m（レーザ）",
+   "superseded": {
+    "lon": 138.583,
+    "lat": 35.129,
+    "offset_m": 14475
+   },
+   "superseded_point_landed_in": "静岡市, 静岡県, 420-8602, 日本",
+   "anchor": "OSM named node 大淵笹場 (viewpoint, 35.2197,138.69722, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the tea-terrace viewpoint 富士市 names on its own page",
+   "superseded_note": "35.129,138.583 in 静岡市, 静岡県, 420-8602 (reverse-geocoded), 14.5 km from the subject"
+  },
+  {
+   "place_id": "jp-089",
+   "name_zh": "阿智村（日本第一星空）",
+   "camera": {
+    "lat": 35.45626,
+    "lon": 137.7146
+   },
+   "target": {
+    "lat": 35.45626,
+    "lon": 137.7146
+   },
+   "altitude_m": 576.0,
+   "altitude_source": "GSI 1m（レーザ）",
+   "distance_m": 0.0,
+   "bearing_deg": null,
+   "nominatim_query": "昼神温泉",
+   "nominatim_top": {
+    "distance_km": 0.0,
+    "label": "昼神温泉",
+    "type": "neighbourhood",
+    "lat": 35.45626,
+    "lon": 137.7146
+   },
+   "gsi_elevation": 576,
+   "gsi_hsrc": "1m（レーザ）",
+   "superseded": {
+    "lon": 137.8474,
+    "lat": 35.5066,
+    "offset_m": 13283
+   },
+   "superseded_point_landed_in": "飯田市, 長野県, 日本",
+   "anchor": "OSM named node 昼神温泉 (neighbourhood, 35.45626,137.7146, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the 阿智村 hot-spring street the 星のうみ programme is run from",
+   "superseded_note": "35.5066,137.8474 in 飯田市, 長野県 (reverse-geocoded), 13.3 km from the subject"
+  },
+  {
+   "place_id": "jp-090",
+   "name_zh": "波照間島（南十字星）",
+   "camera": {
+    "lat": 24.04993,
+    "lon": 123.80522
+   },
+   "target": {
+    "lat": 24.04993,
+    "lon": 123.80522
+   },
+   "altitude_m": 10.0,
+   "altitude_source": "GSI 10m",
+   "distance_m": 0.0,
+   "bearing_deg": null,
+   "nominatim_query": "高那崎",
+   "nominatim_top": {
+    "distance_km": 0.0,
+    "label": "高那崎",
+    "type": "cape",
+    "lat": 24.04993,
+    "lon": 123.80522
+   },
+   "gsi_elevation": 10,
+   "gsi_hsrc": "10m",
+   "superseded": {
+    "lon": 123.7583,
+    "lat": 24.2337,
+    "offset_m": 20906
+   },
+   "superseded_point_landed_in": "竹富町, 八重山郡, 沖縄県, 907-8503, 日本",
+   "anchor": "OSM named node 高那崎 (cape, 24.04993,123.80522, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the south cape of 波照間島",
+   "superseded_note": "24.2337,123.7583 in 竹富町, 八重山郡, 沖縄県, 907-8503 (reverse-geocoded), 20.9 km from the subject"
+  },
+  {
+   "place_id": "jp-091",
+   "name_zh": "屋久島白谷雲水峽",
+   "camera": {
+    "lat": 30.38058,
+    "lon": 130.57499
+   },
+   "target": {
+    "lat": 30.38058,
+    "lon": 130.57499
+   },
+   "altitude_m": 618.3,
+   "altitude_source": "GSI 1m（レーザ）",
+   "distance_m": 0.0,
+   "bearing_deg": null,
+   "nominatim_query": "白谷雲水峡",
+   "nominatim_top": {
+    "distance_km": 0.0,
+    "label": "白谷雲水峽",
+    "type": "bus_stop",
+    "lat": 30.38058,
+    "lon": 130.575
+   },
+   "gsi_elevation": 618.3,
+   "gsi_hsrc": "1m（レーザ）",
+   "superseded": {
+    "lon": 130.6064,
+    "lat": 30.3883,
+    "offset_m": 3138
+   },
+   "superseded_point_landed_in": "屋久島町, 熊毛郡, 鹿児島県, 日本",
+   "anchor": "OSM named node 白谷雲水峡 (bus_stop, 30.38058,130.575, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the trailhead/管理棟",
+   "superseded_note": "30.3883,130.6064 in 屋久島町, 熊毛郡, 鹿児島県 (reverse-geocoded), 3.1 km from the subject"
+  }
+ ]
+}
