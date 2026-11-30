@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      140.8317,
-      40.6808
+      140.858858,
+      40.675856
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (ja.wikipedia 八甲田ロープウェー (40.6808,140.8317, dim~1km 山頂公園駅周辺); elevation 1,324 m 山頂公園駅 official hakkoda-ropeway.jp; source URLs: https://ja.wikipedia.org/wiki/八甲田ロープウェー ; https://hakkoda-ropeway.jp/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 10,
+    "derivation_method": "CL-DATA-131 camera correction 2026-11-30: OSM way 442873116 山頂公園 (aerialway=station, building=transportation) at 40.675856,140.858858 (https://www.openstreetmap.org/way/442873116, retrieved 2026-11-30) - the 八甲田ロープウェー summit station on the NW foot of 田茂萢岳, the 樹氷 / 山頂公園 deck anchor. Operator hakkoda-ropeway.jp (https://hakkoda-ropeway.jp/, retrieved 2026-11-30) puts 山麓駅 at 667 m and 山頂公園駅 at 1,324 m over a 2,458 m ropeway; OSM node 4390931065 田茂萢岳 ele=1324 is 640 m SE (国土地理院 DEM1A 1,323.2 m). Supersedes the CL-DATA-25 point 40.6808,140.8317 - the 山麓駅 side at DEM 660.9 m, 2,361 m from the summit station (the survey's 3,487 m is its own 40.6745,140.8725 trail point). The survey's 40.6745,140.8725 is NOT the station: it lies 1,145 m ESE on the 田茂萢岳自然研究路 toward 赤倉岳 (DEM 1,331.6 m), inside the 樹氷 belt but a different, unmarked-trail anchor.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "日本三大樹氷（青森）；山頂 1,324 m ホワイトアウト天候險惡；12–2月營業 9:00–15:40、風速 25 m/s 以上運休。（開放/營運狀態以現場公告為準。）",
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      140.8317,
-      40.6808
+      140.858858,
+      40.675856
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-25 admission web verification 2026-11-07 (ja.wikipedia 八甲田ロープウェー (40.6808,140.8317, dim~1km 山頂公園駅周辺); elevation 1,324 m 山頂公園駅 official hakkoda-ropeway.jp; source URLs: https://ja.wikipedia.org/wiki/八甲田ロープウェー ; https://hakkoda-ropeway.jp/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 10,
+    "derivation_method": "CL-DATA-131 target correction 2026-11-30: single-point scene - camera and subject share the verified OSM way 442873116 山頂公園 (八甲田ロープウェー 山頂公園駅) anchor 40.675856,140.858858.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-047-P01-01",
    "target_id": "SG-jp-047-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-131): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-047-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 40.6808,
-   "lon": 140.8317,
+   "lat": 40.675856,
+   "lon": 140.858858,
    "label_i18n": {
     "zh-TW": "八甲田ロープウェー 山頂公園駅",
     "en": "Hakkoda Snow Monsters (Hakkoda Ropeway)",

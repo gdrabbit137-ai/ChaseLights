@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      138.6692,
-      35.3631
+      138.801356,
+      35.501287
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 新倉山浅間公園（展望台・忠霊塔，山腹展望台約410 m；山梨県富士吉田市）; source URLs: https://ja.wikipedia.org/wiki/%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 10,
+    "derivation_method": "CL-DATA-131 camera correction 2026-11-30: OSM way 242668128 忠霊塔 (man_made=tower) at 35.501287,138.801356 (https://www.openstreetmap.org/way/242668128, retrieved 2026-11-30) - the five-storey pagoda of 新倉山浅間公園 whose deck is the 五重塔+富士 viewpoint. 国土地理院 標高API DEM1A (https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon=138.801356&lat=35.501287&outtype=JSON, retrieved 2026-11-30) reads 852.2 m there; ja.wikipedia 新倉山浅間公園 coordinate 35.501194,138.801389 is 11 m away (https://ja.wikipedia.org/wiki/新倉山浅間公園). Supersedes the CL-DATA-52 point 35.3631,138.6692 - the SW flank of 富士山 at DEM 1,428.1 m, 19,578 m from the park - and the 410 m altitude recorded with it.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "忠靈塔五重塔與富士山同框的代表展望（zh.wikipedia；冬半年積雪期可賞雪化妝富士）；與 jp-065 富士山頂（4.8km，登頂題材）與既有 jp「富士山（河口湖）」（湖畔定番）題材錯位——本點為塔＋山同框。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 410.0
+   "altitude_m": 852.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      138.6692,
-      35.3631
+      138.801356,
+      35.501287
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 新倉山浅間公園（展望台・忠霊塔，山腹展望台約410 m；山梨県富士吉田市）; source URLs: https://ja.wikipedia.org/wiki/%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 10,
+    "derivation_method": "CL-DATA-131 target correction 2026-11-30: single-point scene - camera and subject share the verified OSM way 242668128 忠霊塔 anchor 35.501287,138.801356.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-066-P01-01",
    "target_id": "SG-jp-066-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-131): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-066-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 35.3631,
-   "lon": 138.6692,
+   "lat": 35.501287,
+   "lon": 138.801356,
    "label_i18n": {
     "zh-TW": "新倉山浅間公園",
     "en": "Arakurayama Sengen Park",
