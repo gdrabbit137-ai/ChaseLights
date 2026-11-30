@@ -881,7 +881,7 @@ REGIONS = {
             (35.2197, 138.69722, "大淵笹場（茶田富士）", "Obuchi Sasaba (Tea Fields & Fuji)", "大淵笹場", "大淵笹場", "關東/中部", ["mountain"]),
             (35.45626, 137.7146, "阿智村（日本第一星空）", "Achi Village (Japan's #1 Starry Sky)", "阿智村（日本一の星空）", "阿智村", "關東/中部", ["mountain", "starlight"]),
             (24.04993, 123.80522, "波照間島（南十字星）", "Hateruma Island (Southern Cross)", "波照間島（南十字星）", "波照間島", "九州/沖繩", ["coast", "starlight"]),
-            (30.3883, 130.6064, "屋久島白谷雲水峽", "Shiratani Unsuikyo Ravine", "白谷雲水峡", "白谷雲水峡", "九州/沖繩", ["forest", "waterfall"]),
+            (30.38058, 130.57499, "屋久島白谷雲水峽", "Shiratani Unsuikyo Ravine", "白谷雲水峡", "白谷雲水峡", "九州/沖繩", ["forest", "waterfall"]),
             (33.316056, 131.4690056, "別府海地獄", "Umi Jigoku (Sea Hell, Beppu)", "海地獄（別府）", "海地獄", "九州/沖繩", ["mountain"]),  # CL-DATA-64
             (33.327125, 131.4782583, "別府血池地獄", "Chinoike Jigoku (Blood Pond Hell, Beppu)", "血の池地獄（別府）", "血の池地獄", "九州/沖繩", ["mountain"]),  # CL-DATA-64
             (36.622806, 138.596639, "草津湯畑", "Kusatsu Yubatake (hot-water field)", "草津湯畑", "草津湯畑", "關東/中部", ["mountain"]),  # CL-DATA-64
@@ -1280,6 +1280,7 @@ ELEVATION_OVERRIDES = {
     "大淵笹場（茶田富士）": 326,
     "阿智村（日本第一星空）": 576,
     "波照間島（南十字星）": 10,
+    "屋久島白谷雲水峽": 618,
     # CL-DATA-51 admission elevations (web-verified 2026-11-09; null elevations omitted honestly)
     "桃源谷": 616,
     "石碇千島湖": 406,
@@ -2646,11 +2647,11 @@ SPOT_OVERRIDES = {
            "map_query": "波照間島",
            "coordinate_source": "CL-DATA-132 camera correction 2026-11-30: OSM named node 高那崎 (cape, 24.04993,123.80522, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the south cape of 波照間島; supersedes the CL-DATA-52 point (24.2337,123.7583 in 竹富町, 八重山郡, 沖縄県, 907-8503 (reverse-geocoded), 20.9 km from the subject)",
            "coordinate_confidence": "high"},
- "屋久島白谷雲水峽": {"lat": 30.3883,
-           "lon": 130.6064,
+ "屋久島白谷雲水峽": {"lat": 30.38058,
+           "lon": 130.57499,
            "map_query": "白谷雲水峡",
-           "coordinate_source": "CL-DATA-52 admission web verification 2026-11-09: ja.wikipedia 白谷雲水峡（屋久島安房川支流，入口標高約620 m；宮崎駿もののけ姫の森）；座標 medium（入口遊歩道對位）",
-           "coordinate_confidence": "medium"},
+           "coordinate_source": "CL-DATA-132 camera correction 2026-11-30: OSM named node 白谷雲水峡 (bus_stop, 30.38058,130.575, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the trailhead/管理棟; supersedes the CL-DATA-52 point (30.3883,130.6064 in 屋久島町, 熊毛郡, 鹿児島県 (reverse-geocoded), 3.1 km from the subject)",
+           "coordinate_confidence": "high"},
     # CL-DATA-51 admission (web-verified 2026-11-09)
  "桃源谷（灣坑頭山草原）": {"lat": 24.974556,
            "lon": 121.910444,

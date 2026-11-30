@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      130.6064,
-      30.3883
+      130.57499,
+      30.38058
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 白谷雲水峡（屋久島安房川支流，入口標高約620 m；宮崎駿もののけ姫の森）；座標 medium（入口遊歩道對位）; source URLs: https://ja.wikipedia.org/wiki/%E7%99%BD%E8%B0%B7%E9%9B%B2%E6%B0%B4%E5%B3%A1).",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 camera correction 2026-11-30: OSM named node 白谷雲水峡 (bus_stop, 30.38058,130.575, https://nominatim.openstreetmap.org, retrieved 2026-11-30), the trailhead/管理棟 ground 618.3 m (GSI 1m（レーザ）), retrieved 2026-11-30. Supersedes the CL-DATA-52 point 30.3883,130.6064 in 屋久島町, 熊毛郡, 鹿児島県 (reverse-geocoded), 3.1 km from the subject.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "花崗岩巨岩與深谷溪流、苔覆杉林的世界自然遺產溪谷（ja.wikipedia；「もののけ姫の森」）；與 jp-081 鍋瀑布（裏見水簾）錯位——本點為苔谷＋溪流霧氣氛。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 620.0
+   "altitude_m": 618.3
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      130.6064,
-      30.3883
+      130.57499,
+      30.38058
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (ja.wikipedia 白谷雲水峡（屋久島安房川支流，入口標高約620 m；宮崎駿もののけ姫の森）；座標 medium（入口遊歩道對位）; source URLs: https://ja.wikipedia.org/wiki/%E7%99%BD%E8%B0%B7%E9%9B%B2%E6%B0%B4%E5%B3%A1).",
+    "uncertainty_m": 30,
+    "derivation_method": "CL-DATA-132 target correction 2026-11-30: the subject anchor 30.38058,130.57499 (the 苔むす森 of 白谷雲水峡: the camera stands at the trailhead of the forest it photographs); camera->subject 0.0 m at None deg (WGS84 Vincenty inverse, recomputed 2026-11-30).",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-091-P01-01",
    "target_id": "SG-jp-091-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-52 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-132): the camera stands on the subject anchor, 0.0 m, bearing undefined.",
+   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-jp-091-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 30.3883,
-   "lon": 130.6064,
+   "lat": 30.38058,
+   "lon": 130.57499,
    "label_i18n": {
     "zh-TW": "白谷雲水峡",
     "en": "Shiratani Unsuikyo Ravine",
