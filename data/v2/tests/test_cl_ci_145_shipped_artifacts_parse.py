@@ -62,3 +62,33 @@ def test_no_merge_markers_anywhere_in_shipped_json():
         if any(m in raw for m in ("<<<<<<< ", ">>>>>>> ")):
             offenders.append(path)
     assert not offenders, f"conflict markers left inside published artifacts: {offenders}"
+
+def test_no_merge_markers_in_the_detail_artifacts():
+    """The per-place detail files are ~1.2 MB each (460 of them), so this reads
+    only their head and tail: a conflict marker is always at a boundary. A
+    merge of two bundle branches committed markers into 434 of these and the
+    site served them; the dialogs stopped parsing for most of the catalogue."""
+    detail_dir = ROOT / "apps/web-v2/evaluations-details"
+    if not detail_dir.exists():
+        pytest.skip("no detail artifacts in this checkout")
+    offenders = []
+    for path in sorted(detail_dir.glob("*.json")):
+        with path.open("rb") as fh:
+            head = fh.read(512)
+            fh.seek(max(0, path.stat().st_size - 512))
+            tail = fh.read(512)
+        blob = (head + tail).decode("utf-8", "replace")
+        if ("<<<<<<< " in blob) or (">>>>>>> " in blob):
+            offenders.append(path.name)
+    assert not offenders, (
+        "%d detail artifact(s) carry conflict markers (first: %s) — restore them "
+        "from the last clean publish" % (len(offenders), offenders[:5]))
+
+
+def test_every_detail_artifact_is_json_at_its_head():
+    detail_dir = ROOT / "apps/web-v2/evaluations-details"
+    if not detail_dir.exists():
+        pytest.skip("no detail artifacts in this checkout")
+    for path in sorted(detail_dir.glob("*.json"))[:20]:
+        with path.open("rb") as fh:
+            assert fh.read(1) == b"{", f"{path.name} does not start with '{{'"
