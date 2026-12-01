@@ -356,6 +356,11 @@ def air_quality_fields(place, row, altitude_m=None):
         "dust": aq.get("dust"),
         "aod_550nm": aq.get("aod_550nm"),
         "air_quality_genre": genre,
+        # CL-PHYS-10: the ✦ badge is RARER than the class (owner ruling
+        # 2026-12-01), and only the engine knows both the class and the rare
+        # thresholds. Publish its verdict instead of letting the client
+        # re-derive one from the class alone.
+        "air_quality_bonus": bool(aq.get("bonus")),
     }
 
 
