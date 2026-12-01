@@ -1243,7 +1243,10 @@
       return [{time:`${date} ${hour}`,local_date:date,weather_code:e.wmo,temp:e.temp_c,visibility:e.vis_km,
         // CL-UI-124: the air-quality fields ride through verbatim when the
         // publisher ships them; a sidecar without them stays exactly as today.
-        air_quality_class:e.air_quality_class,pm2_5:e.pm2_5,dust:e.dust,aod_550nm:e.aod_550nm}];
+        air_quality_class:e.air_quality_class,pm2_5:e.pm2_5,dust:e.dust,aod_550nm:e.aod_550nm,
+        // CL-UI-124: the genre the class was judged against — the ✦ badge gate
+        // reads it so it never depends on a v2 lookup that may not have run.
+        air_quality_genre:e.air_quality_genre}];
     }
     function clui117NowRows(spotId,timezone,nowMs){
       return clui117SidecarRows(spotId,timezone,nowMs)||clui115NowRows(spotId);
@@ -2602,7 +2605,13 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
     // — not a hazy far view, not a crystal-clear waterfall — ever earns it.
     function clui124BadgeHtml(spot,row,oppId){
       if(!row||clui124AqClass(row)!=='EXTREME_CLEAR')return '';
-      if(!clui124GenreEnablesBonus(spot,oppId))return '';
+      // The sidecar row carries the genre the class was judged against, so the
+      // badge does not depend on a v2-place lookup that may not have run yet at
+      // first paint. Both signals are the same fact; either one may answer.
+      const rowGenre=row&&row.air_quality_genre;
+      const genreOk=clui124GenreEnablesBonus(spot,oppId)
+        ||(typeof rowGenre==='string'&&CLUI124_BONUS_GENRES.indexOf(rowGenre)>=0);
+      if(!genreOk)return '';
       return `<span class="clui124-badge" data-aq="EXTREME_CLEAR" title="${esc(d().clui124_badge_tip)}">✦ ${esc(d().clui124_badge)}</span>`;
     }
     // CL-UI-124: the air cells are ADDED beside the shipped visibility cell,
