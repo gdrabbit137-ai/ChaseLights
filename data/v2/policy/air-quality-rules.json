@@ -41,7 +41,13 @@
       "fail": [{"class": "HEAVY_HAZE"}],
       "badge": {
         "class": "EXTREME_CLEAR",
-        "requires": [{"metric": "visibility", "gte": 35.0}]
+        "note": "RARE badge (owner ruling 2026-12-01): stricter than the objective class — the ✦ is for crystal-clear days only: strict aerosol purity + full visibility (≥24 km, the source ceiling in TW/JP).",
+        "requires": [
+          {"metric": "pm_2_5", "lte": 8.0},
+          {"metric": "aod_550nm", "lte": 0.08},
+          {"metric": "dust", "lte": 15.0},
+          {"metric": "visibility", "gte": 24.0}
+        ]
       }
     },
     "B": {
@@ -58,7 +64,8 @@
           "fail": [],
           "badge": {
             "class": "EXTREME_CLEAR",
-            "requires": [{"metric": "visibility", "gte": 40.0}]
+            "note": "RARE badge (owner ruling 2026-12-01): same rare thresholds as A.",
+            "requires": [{"metric": "pm_2_5", "lte": 8.0}, {"metric": "aod_550nm", "lte": 0.08}, {"metric": "dust", "lte": 15.0}, {"metric": "visibility", "gte": 24.0}]
           }
         },
         {
@@ -75,7 +82,8 @@
           ],
           "badge": {
             "class": "EXTREME_CLEAR",
-            "requires": [{"metric": "visibility", "gte": 40.0}]
+            "note": "RARE badge (owner ruling 2026-12-01): same rare thresholds as A.",
+            "requires": [{"metric": "pm_2_5", "lte": 8.0}, {"metric": "aod_550nm", "lte": 0.08}, {"metric": "dust", "lte": 15.0}, {"metric": "visibility", "gte": 24.0}]
           }
         }
       ]
@@ -89,7 +97,11 @@
         {"metric": "dust", "gt": 50.0}
       ],
       "fail": [],
-      "badge": {"class": "EXTREME_CLEAR", "requires": []}
+      "badge": {
+        "class": "EXTREME_CLEAR",
+        "note": "RARE badge (owner ruling 2026-12-01): a star field needs zero glow — tightest PM2.5, no visibility term.",
+        "requires": [{"metric": "pm_2_5", "lte": 8.0}, {"metric": "aod_550nm", "lte": 0.10}, {"metric": "dust", "lte": 15.0}]
+      }
     },
     "C2": {
       "label": "twilight (日出日落黃金時刻)",
