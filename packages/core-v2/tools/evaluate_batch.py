@@ -3611,12 +3611,23 @@ def main():
     # that says how far we got, so the workflow fails fast and visibly.
     _run_started = time.monotonic()
     _run_budget = getattr(adapter, "RUN_BUDGET_S", 1500)
+    # CL-CI-147: ONE absolute deadline for the whole run, handed to the adapter
+    # so its fetch workers stop starting NEW chunks past it. It is the same
+    # clock as the per-place check below — four workers buy four requests in
+    # flight, never four budgets.
+    if hasattr(adapter, "RUN_DEADLINE_MONOTONIC"):
+        adapter.RUN_DEADLINE_MONOTONIC = _run_started + _run_budget
     # CL-CI-143: fetch BATCH_SIZE coordinate groups per Open-Meteo request.
-    # `_fetched` holds at most one chunk of artifacts at a time (popped as the
-    # loop consumes them), so peak memory is the same order as one place's
-    # payload times the chunk size rather than the whole catalogue.
+    # `_fetched` holds at most one WINDOW of artifacts at a time (popped as the
+    # loop consumes them), so peak memory is the batch size times the worker
+    # count rather than the whole catalogue.
     _ordered_groups = sorted(by_coordinate.items())
     _batch_size = max(1, int(getattr(adapter, "BATCH_SIZE", 1)))
+    # CL-CI-147: the adapter overlaps chunks, so the caller must hand it more
+    # than one at a time — a window of `workers` chunks, fetched in parallel and
+    # consumed in input order. workers == 1 restores the exact old cadence.
+    _fetch_workers = max(1, int(getattr(adapter, "FETCH_WORKERS", 1)))
+    _window = _batch_size * _fetch_workers
     _fetched = {}
 
     def _single_outcome(key):
@@ -3639,8 +3650,8 @@ def main():
             if isinstance(outcome, adapter.FetchFailure):
                 raise outcome
             return outcome
-        start = index - (index % _batch_size)
-        chunk_keys = [k for k, _g in _ordered_groups[start:start + _batch_size]]
+        start = index - (index % _window)
+        chunk_keys = [k for k, _g in _ordered_groups[start:start + _window]]
         # Budget is checked before a chunk starts, not only per place: one
         # chunk is several seconds of provider time, so aborting mid-chunk
         # would waste it and still overshoot.

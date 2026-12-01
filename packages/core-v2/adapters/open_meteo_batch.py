@@ -23,10 +23,12 @@ import hashlib
 import os
 import json
 import math
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 FORECAST_FIELDS = [
@@ -100,6 +102,33 @@ BATCH_COORDINATE_TOLERANCE_DEG = 0.5
 # 397/468 places after 14 fetch failures.
 # Override with CL_EVAL_RUN_BUDGET_S when running a different slice.
 RUN_BUDGET_S = int(os.environ.get("CL_EVAL_RUN_BUDGET_S", "1200"))
+# CL-CI-147: the 19 chunk requests of a full run are independent provider
+# round trips, so they overlap. The provider is the shared resource, not this
+# machine: FOUR is the ceiling. Measured on the 2026-12-01 run a chunk costs
+# ~49 s at the provider, so 4 in flight turns 19 x 49 s into 5 x 49 s while
+# staying inside Open-Meteo's noncommercial courtesy band (they publish a
+# thousands-per-day cap; 4 concurrent chunk requests is roughly what one
+# browser tab does). More workers do not shorten a chunk, they only queue more
+# of them at the provider.
+FETCH_WORKERS = max(1, int(os.environ.get("CL_EVAL_FETCH_WORKERS", "4")))
+# The per-chunk courtesy pause the sequential path always had (forecast ->
+# 0.25 s -> air quality, and 0.25 s between AQ sub-chunks). It is pacing WITHIN
+# a worker: it is kept verbatim so one worker alone issues exactly the request
+# rhythm the sequential loop did.
+CHUNK_PACING_S = 0.25
+# CL-CI-147: ONE deadline for the whole run, shared by every worker — never a
+# deadline per worker (N workers must not buy N budgets). evaluate_batch sets
+# this to its own `_run_started + RUN_BUDGET_S` before it starts fetching; a
+# worker that finds the deadline passed publishes RUN_BUDGET_EXCEEDED for the
+# coordinates it would have carried and issues no request at all. None means
+# "no adapter-side deadline" (a standalone fetch_places call, and the tests).
+RUN_DEADLINE_MONOTONIC = None
+# Concurrency bookkeeping so a test can prove the worker count is honoured:
+# `peak` never exceeds FETCH_WORKERS, and a chunk is counted as in flight for
+# exactly the span in which it holds a provider request.
+IN_FLIGHT = {"current": 0, "peak": 0}
+IN_FLIGHT_LOCK = threading.Lock()
+
 MAX_BODY_BYTES = 3 * 1024 * 1024
 RETRIEVAL_FRESHNESS_S = 21600  # same operational cache-age bound as the pilot
 
@@ -519,14 +548,22 @@ def _bisect(fetch_chunk, coords, indices, forecast_hours, results, failure):
 
 
 # Round-trip bookkeeping for the run summary (CL-CI-143): a run's cost is
-# chunks, not places, and the log should say so.
+# chunks, not places, and the log should say so. CL-CI-147: workers increment
+# it concurrently, so the increment is a locked read-modify-write (a bare `+=`
+# can lose a count between two threads).
 REQUEST_COUNTS = {"forecast": 0, "air_quality": 0}
+REQUEST_COUNTS_LOCK = threading.Lock()
+
+
+def _count_request(kind):
+    with REQUEST_COUNTS_LOCK:
+        REQUEST_COUNTS[kind] += 1
 
 
 def _fetch_forecast_chunk(coords, indices, forecast_hours, results):
     pairs = [coords[i] for i in indices]
     try:
-        REQUEST_COUNTS["forecast"] += 1
+        _count_request("forecast")
         payload, _url, _sha = _get_json(
             FORECAST_URL, _batched_params(_forecast_params, pairs, forecast_hours),
             timeout=BATCH_TIMEOUT_S, max_bytes=MAX_BATCH_BODY_BYTES)
@@ -552,7 +589,7 @@ def _fetch_forecast_chunk(coords, indices, forecast_hours, results):
 def _fetch_aq_chunk(coords, indices, forecast_hours, results):
     pairs = [coords[i] for i in indices]
     try:
-        REQUEST_COUNTS["air_quality"] += 1
+        _count_request("air_quality")
         payload, _url, _sha = _get_json(
             AQ_URL, _batched_params(_aq_params, pairs, forecast_hours),
             timeout=BATCH_TIMEOUT_S, max_bytes=MAX_BATCH_BODY_BYTES)
@@ -568,12 +605,75 @@ def _fetch_aq_chunk(coords, indices, forecast_hours, results):
         results[index]["aq"] = row
 
 
+def _fetch_one_chunk(coords, indices, forecast_hours, results):
+    """Fetch ONE chunk: forecast leg, pause, then the air-quality sub-chunks.
+
+    CL-CI-147: this body is the sequential loop's per-chunk work, lifted
+    verbatim so a worker runs exactly what the old loop ran — same request
+    order, same 0.25 s pacing, same per-place semantics.
+    """
+    _fetch_forecast_chunk(coords, indices, forecast_hours, results)
+    time.sleep(CHUNK_PACING_S)
+    survivors = [i for i in indices if isinstance(results[i], dict)]
+    # CL-PHYS-08/CL-CI-146: the air-quality call carries three aerosol fields
+    # per hour, so a 25-coordinate AQ body takes far longer to generate than
+    # the forecast body of the same size (the evaluation run went from ~3 min
+    # to 15+ min when pm2_5/dust joined the request). AQ is therefore chunked
+    # smaller — the forecast batch size does not change.
+    aq_size = max(1, int(AQ_BATCH_SIZE))
+    for aq_start in range(0, len(survivors), aq_size):
+        aq_indices = survivors[aq_start:aq_start + aq_size]
+        _fetch_aq_chunk(coords, aq_indices, forecast_hours, results)
+        if aq_start + aq_size < len(survivors):
+            time.sleep(CHUNK_PACING_S)
+
+
+def _run_one_chunk(coords, indices, forecast_hours, results):
+    """One worker's turn: honour the shared deadline, then fetch the chunk.
+
+    Only the auction is budgeted. A chunk that has already started is allowed
+    to finish (cancelling it mid-flight would not refund the provider's work),
+    but no NEW chunk is started past the deadline — so the run's overshoot is
+    bounded by one chunk, not by one chunk per worker.
+    """
+    deadline = RUN_DEADLINE_MONOTONIC
+    if deadline is not None and time.monotonic() >= deadline:
+        for index in indices:
+            results[index] = FetchFailure("RUN_BUDGET_EXCEEDED")
+        return
+    with IN_FLIGHT_LOCK:
+        IN_FLIGHT["current"] += 1
+        IN_FLIGHT["peak"] = max(IN_FLIGHT["peak"], IN_FLIGHT["current"])
+    try:
+        _fetch_one_chunk(coords, indices, forecast_hours, results)
+    except FetchFailure as failure:  # pragma: no cover - per-place paths catch first
+        for index in indices:
+            results[index] = failure
+    except Exception as error:  # never let one worker kill the pool
+        for index in indices:
+            results[index] = FetchFailure(
+                f"CHUNK_WORKER_ERROR:{type(error).__name__}")
+    finally:
+        with IN_FLIGHT_LOCK:
+            IN_FLIGHT["current"] -= 1
+
+
+def _worker_count(chunk_count):
+    configured = int(FETCH_WORKERS)
+    return max(1, min(configured, chunk_count))
+
+
 def fetch_places(coords, forecast_hours):
     """Artifacts for several coordinates, BATCH_SIZE coordinates per request.
 
     Returns a list aligned with `coords`: each element is either the artifact
     dict or the FetchFailure that dropped THAT coordinate only. A whole-run
     caller can therefore keep its per-place SKIPPED_PLACE semantics unchanged.
+
+    CL-CI-147: chunks are fetched by up to FETCH_WORKERS workers at once. Each
+    worker writes only its own chunk's indices, so the slot contract (one
+    artifact per input coordinate, in input order) is untouched by the
+    concurrency; the artifacts are still assembled serially, in input order.
     """
     _require_horizon(forecast_hours, "fetch_places")
     pairs = [(float(lat), float(lon)) for lat, lon in coords]
@@ -581,24 +681,19 @@ def fetch_places(coords, forecast_hours):
     if not pairs:
         return results
     size = max(1, int(BATCH_SIZE))
-    for start in range(0, len(pairs), size):
-        indices = list(range(start, min(start + size, len(pairs))))
-        _fetch_forecast_chunk(pairs, indices, forecast_hours, results)
-        # CL-CI-143 pacing: the single-place path pauses 0.25 s between its two
-        # calls; the batch path keeps the same courtesy per chunk.
-        time.sleep(0.25)
-        survivors = [i for i in indices if isinstance(results[i], dict)]
-        # CL-PHYS-08/CL-CI-146: the air-quality call carries three aerosol fields
-        # per hour, so a 25-coordinate AQ body takes far longer to generate than
-        # the forecast body of the same size (the evaluation run went from ~3 min
-        # to 15+ min when pm2_5/dust joined the request). AQ is therefore chunked
-        # smaller — the forecast batch size does not change.
-        aq_size = max(1, int(AQ_BATCH_SIZE))
-        for aq_start in range(0, len(survivors), aq_size):
-            aq_indices = survivors[aq_start:aq_start + aq_size]
-            _fetch_aq_chunk(pairs, aq_indices, forecast_hours, results)
-            if aq_start + aq_size < len(survivors):
-                time.sleep(0.25)
+    chunks = [list(range(start, min(start + size, len(pairs))))
+              for start in range(0, len(pairs), size)]
+    workers = _worker_count(len(chunks))
+    if workers == 1:
+        for indices in chunks:
+            _run_one_chunk(pairs, indices, forecast_hours, results)
+    else:
+        with ThreadPoolExecutor(max_workers=workers,
+                                thread_name_prefix="om-fetch") as pool:
+            # Chunks are submitted in input order; the pool hands them out as
+            # workers free up, which is the auction the deadline governs.
+            list(pool.map(lambda indices: _run_one_chunk(
+                pairs, indices, forecast_hours, results), chunks))
     artifacts = []
     for index, staged in enumerate(results):
         if not isinstance(staged, dict) or "forecast" not in staged:
