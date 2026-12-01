@@ -3146,3 +3146,33 @@ body:not([data-cp-has-private="1"]) .cl-cp-view-bar{display:none}
   flex:0 0 auto;
   white-space:nowrap;
 }
+
+/* ===== CL-UI-124: visibility + air quality as ONE grouped reading =====
+   The card's now row used to carry the visibility number alone; it now carries
+   「能見度 28 km · 空氣良」 as ONE unit (one nowrap span, so the reader can never
+   see the number and its air word split across two lines). The detail dialog
+   expands the same group into PM2.5 / AOD. The ✦ transparency badge is the only
+   green claim on the row and rides only the bonus-enabled genres at
+   EXTREME_CLEAR. */
+.clui124-aq{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+.clui124-aq .clui124-aq-lbl{color:var(--cl-text-3)}
+.clui124-aq .clui124-aq-word{color:var(--cl-text-1);font-weight:600}
+.clui124-badge{display:inline-flex;align-items:center;gap:2px;padding:0 5px;border-radius:var(--cl-r-xs);background:var(--cl-green-bg);color:var(--cl-green-text);border:1px solid var(--cl-green-border);font-weight:600;line-height:1.3}
+.clui124-aq-kv .clui124-aq-word{color:var(--cl-text-1);font-weight:600}
+.clui124-aq-num{font-variant-numeric:tabular-nums}
+.clui124-aq-missing{color:var(--cl-text-3);font-weight:600}
+/* CL-UI-124 degrade, measured (not eyeballed): the labelled badge group is
+   165 px and the now chip 310 px, so with the cloud-base chip beside it the row
+   needs a SECOND line at 393 px AND on the shipped 410 px 3-column card at
+   1440 px (49 px row vs 22 px). The badge group therefore drops the word
+   能見度 FIRST (the number + unit and the ✦ badge stay); non-badge groups keep
+   it. The group itself never splits: one nowrap span, one line, no clipped
+   number. */
+.clui124-aq.clui124-aq-badge .clui124-aq-lbl{display:none}
+@media (max-width:430px) {
+  /* phone widths: the badge keeps its pill but tightens to 2 px, and the chip
+     gaps shrink by 1 px — measured 328/335 px at 393×852 (7 px of headroom). */
+  .clui124-badge{padding:0 2px}
+  .now-wx{gap:4px}
+  .card-quick-meta .card-metric-chips{gap:4px}
+}

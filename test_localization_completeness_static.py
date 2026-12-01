@@ -43,6 +43,28 @@ class LocalizationCompletenessStaticTests(unittest.TestCase):
         self.assertIn("return currentLang==='zh-TW'?userFacingResearchValue(owner?.[key]):'';", APP)
         self.assertIn("themeLabel(op?.legacy_theme||theme||'mountain_view')", APP)
 
+    def test_homepage_sidecar_covers_all_three_locales(self):
+        """CL-UI-124: the homepage dictionary is extracted into
+        locales/<lang>/home.json (scripts/i18n_extract.py, build_home). The three
+        locales must expose the SAME key set with non-empty copy, so a key added
+        to assets/app.js can never ship untranslated."""
+        dicts = {}
+        for locale in SUPPORTED_LOCALES:
+            path = ROOT / "locales" / locale / "home.json"
+            self.assertTrue(path.exists(), f"missing {path}")
+            dicts[locale] = json.loads(path.read_text(encoding="utf-8"))
+        base = set(dicts["zh-TW"])
+        self.assertGreater(len(base), 300, "the homepage dictionary is extracted, not a stub")
+        for locale in SUPPORTED_LOCALES[1:]:
+            self.assertEqual(base, set(dicts[locale]), f"{locale}/home.json key set differs")
+            for key, value in dicts[locale].items():
+                self.assertIsInstance(value, str, f"{locale}:{key} must be a string")
+                self.assertTrue(value.strip(), f"{locale}:{key} must not be empty")
+        for key in ("clui124_vis_label", "clui124_aq_extreme_clear", "clui124_aq_good",
+                    "clui124_aq_hazy", "clui124_aq_heavy_haze", "clui124_aq_unknown",
+                    "clui124_badge", "clui124_pm25", "clui124_aod"):
+            self.assertIn(key, base, f"CL-UI-124 key {key} missing from the extracted homepage sidecar")
+
     def test_weather_timeline_copy_uses_photographer_language_in_all_locales(self):
         for obsolete in (
             "[模型資料]",

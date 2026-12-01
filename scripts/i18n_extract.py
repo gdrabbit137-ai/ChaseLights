@@ -74,6 +74,148 @@ def _read_js(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def _parse_js_value_literal(text: str) -> object:
+    """Parse the JS object/array/string literal at the start of `text`.
+
+    The homepage dictionary (assets/app.js `i18nDict`) uses bare identifier keys,
+    single-quoted strings, template literals with ${…} interpolation and nested
+    objects — none of which `json.loads` accepts. This is a small, strict reader
+    for that literal shape: strings (all three quote styles, backslash escapes),
+    numbers, true/false/null, nested objects and arrays, trailing commas.
+    """
+    i = 0
+    n = len(text)
+    ws = " \t\r\n"
+
+    def skip() -> None:
+        nonlocal i
+        while i < n and text[i] in ws:
+            i += 1
+
+    def read_string() -> str:
+        nonlocal i
+        quote = text[i]
+        i += 1
+        buf = []
+        escapes = {"n": "\n", "t": "\t", "r": "\r", "b": "\b", "f": "\f", "v": "\v", "0": "\0"}
+        while i < n:
+            ch = text[i]
+            if ch == "\\":
+                nxt = text[i + 1] if i + 1 < n else ""
+                buf.append(escapes.get(nxt, nxt))
+                i += 2
+                continue
+            if ch == quote:
+                i += 1
+                return "".join(buf)
+            buf.append(ch)
+            i += 1
+        raise ValueError("unterminated string in JS literal")
+
+    def read_key() -> str:
+        nonlocal i
+        skip()
+        if i < n and text[i] in "'\"`":
+            return read_string()
+        start = i
+        while i < n and (text[i].isalnum() or text[i] in "_$"):
+            i += 1
+        if start == i:
+            raise ValueError(f"unexpected character {text[i:i+1]!r} at {i}")
+        return text[start:i]
+
+    def read_value() -> object:
+        nonlocal i
+        skip()
+        if i >= n:
+            raise ValueError("unexpected end of JS literal")
+        ch = text[i]
+        if ch in "'\"`":
+            return read_string()
+        if ch == "{":
+            i += 1
+            out = {}
+            while True:
+                skip()
+                if i < n and text[i] == ",":
+                    i += 1
+                    continue
+                if i < n and text[i] == "}":
+                    i += 1
+                    return out
+                key = read_key()
+                skip()
+                if i < n and text[i] == ":":
+                    i += 1
+                out[key] = read_value()
+        if ch == "[":
+            i += 1
+            arr = []
+            while True:
+                skip()
+                if i < n and text[i] == ",":
+                    i += 1
+                    continue
+                if i < n and text[i] == "]":
+                    i += 1
+                    return arr
+                arr.append(read_value())
+        for literal, value in (("true", True), ("false", False), ("null", None), ("undefined", None)):
+            if text.startswith(literal, i):
+                i += len(literal)
+                return value
+        start = i
+        while i < n and (text[i].isdigit() or text[i] in "+-.eE"):
+            i += 1
+        if start == i:
+            raise ValueError(f"unexpected token {text[start:start+20]!r}")
+        raw = text[start:i]
+        return float(raw) if any(c in raw for c in ".eE") else int(raw)
+
+    return read_value()
+
+
+def build_home(app_js: Path) -> dict:
+    """Extract the homepage shell's own trilingual dictionary (assets/app.js).
+
+    The V1 shell renders its copy from `const i18nDict = {'zh-TW':{…}, en:{…},
+    ja:{…}}`; without this block the locale sidecar covers only the V2 shell, so
+    a key added to the homepage could never be verified for all three locales.
+    """
+    src = _read_js(app_js)
+    m = re.search(r"const\s+i18nDict\s*=\s*\{", src)
+    if not m:
+        raise ValueError("i18nDict not found in assets/app.js")
+    start = src.index("{", m.start())
+    depth = 0
+    i = start
+    quote = None
+    esc = False
+    while i < len(src):
+        ch = src[i]
+        if quote:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == quote:
+                quote = None
+        else:
+            if ch in "'\"`":
+                quote = ch
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+        i += 1
+    parsed = _parse_js_value_literal(src[start:i + 1])
+    if not isinstance(parsed, dict):
+        raise ValueError("i18nDict is not an object literal")
+    return {lang: parsed.get(lang, {}) for lang in LOCALES}
+
+
 def build_ui(app_mjs: Path) -> dict:
     src = _read_js(app_mjs)
     merged = {lang: {} for lang in LOCALES}
@@ -168,16 +310,18 @@ def main() -> int:
     ui = build_ui(root / "apps/web-v2/app.mjs")
     tax = build_taxonomy(root)
     cat = build_catalog(root)
+    home = build_home(root / "assets" / "app.js")
     for lang in LOCALES:
         d = root / "locales" / lang
         d.mkdir(parents=True, exist_ok=True)
-        for name, payload in (("ui", ui[lang]), ("taxonomy", tax[lang]), ("catalog", cat[lang])):
+        for name, payload in (("ui", ui[lang]), ("taxonomy", tax[lang]), ("catalog", cat[lang]), ("home", home[lang])):
             (d / f"{name}.json").write_text(
                 json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8", newline="\n")
     print(json.dumps({
         "locales": LOCALES,
         "ui_keys": {l: len(ui[l]["app"]) + len(ui[l]["research"]) for l in LOCALES},
+        "home_keys": {l: len(home[l]) for l in LOCALES},
         "genres": len(tax["zh-TW"]["genre_templates"]),
         "metrics": len(tax["zh-TW"]["metrics"]),
         "places": len(cat["zh-TW"]["places"]),

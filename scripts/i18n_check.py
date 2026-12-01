@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "zh-TW"
 LONG_LOCALES = {"de", "fr", "en", "ko", "es"}
 TITLE_WARN = 64
-FILES = ["ui", "taxonomy", "catalog"]
+FILES = ["ui", "taxonomy", "catalog", "home"]
 
 
 def flatten(obj, prefix=""):
