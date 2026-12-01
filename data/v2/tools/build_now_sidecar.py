@@ -90,6 +90,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import os
 import re
 import sys
@@ -295,6 +296,67 @@ def shard_freshness(doc, bundle_day):
     return True, None
 
 
+# CL-PHYS-08 / CL-UI-124: the card's now row shows 「能見度 28 km · 空氣良」 and
+# the ✦ badge. Both need the per-hour air-quality class, which the evaluator
+# owns. Rather than duplicate the thresholds here, this imports the ONE
+# implementation and feeds it the shard's own cells — the same numbers the
+# evaluator saw, so card and dialog cannot disagree about the class.
+_CORE_TOOLS = Path(__file__).resolve().parents[3] / "packages" / "core-v2" / "tools"
+if str(_CORE_TOOLS) not in sys.path:
+    sys.path.insert(0, str(_CORE_TOOLS))
+try:  # pragma: no cover - import guard, exercised by the sidecar tests
+    from evaluate_batch import air_quality_assessment  # noqa: E402
+except Exception:  # pragma: no cover
+    air_quality_assessment = None
+
+
+def _cell(value):
+    """A shard cell in the evaluator's {value, state} shape."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return {"value": None, "state": "UNAVAILABLE"}
+    return {"value": float(value), "state": "AVAILABLE"}
+
+
+def air_quality_fields(place, row):
+    """(class, pm_2_5, dust, aod, genre) for ONE place at its now hour.
+
+    The class is judged against the genre of the opportunity the card displays
+    — the same best-opportunity rule the client uses — so the card never shows
+    a class computed for a subject it is not showing.
+    """
+    if air_quality_assessment is None:
+        return {}
+    opps = [o for o in (place.get("opportunities") or []) if isinstance(o, dict)]
+    if not opps:
+        return {}
+    def weight(opp):
+        rank = opp.get("s_rank") or {}
+        for key in ("value", "s_quality_best", "agli"):
+            num = rank.get(key)
+            if isinstance(num, (int, float)) and not isinstance(num, bool):
+                return float(num)
+        return 0.0
+    best = max(opps, key=weight)
+    genre = best.get("genre_template")
+    values = {
+        "pm_2_5": _cell(row.get("pm_2_5")),
+        "dust": _cell(row.get("dust")),
+        "aod_550nm": _cell(row.get("aod_550nm")),
+        "visibility": _cell(row.get("visibility")),
+    }
+    try:
+        aq = air_quality_assessment(values, genre=genre)
+    except Exception:  # pragma: no cover - never break a publish over this
+        return {}
+    return {
+        "air_quality_class": aq.get("air_quality_class"),
+        "pm_2_5": aq.get("pm_2_5"),
+        "dust": aq.get("dust"),
+        "aod_550nm": aq.get("aod_550nm"),
+        "air_quality_genre": genre,
+    }
+
+
 def derive(bundle, weather_dir, now=None, stats: dict | None = None):
     """(artifact dict, newest row instant or None, stats counts).
 
@@ -320,6 +382,10 @@ def derive(bundle, weather_dir, now=None, stats: dict | None = None):
         raise NowSidecarError(ERR_BAD_BUNDLE, "bad --now %r: %s" % (now, exc)) from exc
 
     tz_hints = bundle_index(bundle)
+    # CL-PHYS-08: the air-quality class is judged against the genre of the
+    # opportunity the card shows, so the loop needs the place document itself.
+    place_docs = {p.get("place_id"): p for p in (bundle.get("places") or [])
+                  if isinstance(p, dict) and p.get("place_id")}
     place_ids = sorted(tz_hints)
     places = {}
     newest = None
@@ -378,6 +444,10 @@ def derive(bundle, weather_dir, now=None, stats: dict | None = None):
             "temp_c": _number(row.get("temp")),
             "vis_km": _number(row.get("visibility")),
             "is_today": True,
+            # CL-PHYS-08 / CL-UI-124: the grouped reading + badge inputs. A row
+            # whose cells are unavailable carries class null, which the client
+            # renders as 資料不足 — never as clean air.
+            **air_quality_fields(place_docs.get(pid) or {}, row),
         }
 
     if shards_read == 0:
