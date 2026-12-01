@@ -383,3 +383,44 @@ class SidecarFieldsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class RareBadgeTests(unittest.TestCase):
+    """Owner ruling 2026-12-01: the ✦ badge is RARER than EXTREME_CLEAR.
+
+    The objective class still says EXTREME_CLEAR at PM2.5 ≤ 12 / AOD ≤ 0.15 /
+    dust ≤ 20 — the measurement did not change. The badge is a separate,
+    stricter claim ("crystal-clear"), so it needs its own tighter numbers.
+    """
+
+    def test_aod_012_is_extreme_clear_but_earns_no_badge(self):
+        result = assess("mountain_view", vis=60.0, pm=5.0, aod=0.12, dust=5.0)
+        self.assertEqual(result["air_quality_class"],
+                         eb.AIR_QUALITY_EXTREME_CLEAR)
+        self.assertFalse(result["bonus"], "AOD 0.12 is clear, not crystal-clear")
+
+    def test_a_earns_it_exactly_at_the_rare_thresholds(self):
+        result = assess("mountain_view", vis=35.0, pm=10.0, aod=0.10, dust=15.0)
+        self.assertTrue(result["bonus"])
+
+    def test_a_loses_it_one_step_past_any_single_input(self):
+        cases = [dict(pm=10.1, aod=0.05, dust=5.0, vis=60.0),
+                 dict(pm=5.0, aod=0.11, dust=5.0, vis=60.0),
+                 dict(pm=5.0, aod=0.05, dust=15.1, vis=60.0),
+                 dict(pm=5.0, aod=0.05, dust=5.0, vis=34.9)]
+        for kwargs in cases:
+            with self.subTest(case=kwargs):
+                self.assertFalse(assess("mountain_view", **kwargs)["bonus"])
+
+    def test_c1_requires_pm_8_and_ignores_visibility(self):
+        self.assertTrue(assess("night_sky", pm=8.0, aod=0.10, dust=15.0)["bonus"])
+        self.assertFalse(assess("night_sky", pm=8.1, aod=0.10, dust=15.0)["bonus"])
+        # a star field does not use the visibility term at all
+        self.assertTrue(assess("night_sky", pm=5.0, aod=0.05, dust=5.0, vis=3.0)["bonus"])
+
+    def test_b_uses_the_rare_thresholds_on_both_sides_of_the_split(self):
+        for altitude in (400.0, 1200.0):
+            with self.subTest(altitude=altitude):
+                self.assertTrue(assess("cloud_sea", altitude=altitude, vis=35.0,
+                                       pm=10.0, aod=0.10, dust=15.0)["bonus"])
+                self.assertFalse(assess("cloud_sea", altitude=altitude, vis=60.0,
+                                        pm=5.0, aod=0.12, dust=5.0)["bonus"])
