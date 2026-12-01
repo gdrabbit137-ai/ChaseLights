@@ -192,7 +192,7 @@ test('CL-UI-124 A7: wiring + no hard-coded Chinese in the render paths', () => {
   assert.ok(appSource.includes('clui124AirGroupHtml(r,spot,oppId)'), 'the now chip renders the group');
   assert.ok(appSource.includes("(typeof clui124AirGroupHtml==='function')"), 'and guards the helper before calling it');
   assert.ok(appSource.includes('${clui124KvAir(item)}'), 'the dialog kv row appends the air cells');
-  assert.ok(appSource.includes('${clui124MobileVis(item)}'), 'the mobile hour tile renders the same group');
+  assert.ok(appSource.includes('${clui124MobileAir(item)}'), 'the mobile hour tile appends the same group');
   // the sidecar row passes the evaluator fields through verbatim
   assert.ok(appSource.includes('air_quality_class:e.air_quality_class,pm2_5:e.pm2_5,dust:e.dust,aod_550nm:e.aod_550nm'), 'sidecar → row mapping');
   // no threshold was touched

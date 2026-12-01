@@ -2613,6 +2613,13 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
     }
     // Mobile timeline details: ONE tile carries the same group, so the two
     // surfaces of the dialog cannot disagree.
+    function clui124MobileAir(item){
+      const cls=clui124AqClass(item);
+      if(!cls)return '';
+      const pm=clui124PmText(item),aod=clui124AodText(item);
+      const nums=[pm===null?'—':pm,aod===null?'—':aod].join(' · ');
+      return ` · <b class="clui124-aq-word">${esc(clui124AqWord(item))}</b> <span class="clui124-aq-num">${esc(nums)}</span>`;
+    }
     function clui124MobileVis(item){
       const cls=clui124AqClass(item);
       if(!cls)return visCellHtml(item.visibility);
@@ -4648,7 +4655,7 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
         else if(subjCell.kind==='fail')tmSubj=`<span class="tm-mainline-subj tm-subj-fail">${esc(subjCell.word||'')}</span>`;
         else if(subjCell.kind==='gated')tmSubj=`<span class="tm-mainline-subj tm-subj-gated">${esc(d().clui45_day_gated)}</span>`;
         const tmDetailsOpen=tmRestoreOpen.has(card.dataset.v2t)?' open':'';
-        card.innerHTML=`<div class="tm-row"><div class="timeline-mobile-time">${esc(item.time.slice(-5))}${isBest?` <span class="tag-best">${esc(d().tag_best)}</span>`:''}</div>${isNa?`<span class="tm-subj-na">${esc(d().state_outside)}</span>`:`<div class="tm-maincol"><div class="tm-mainline">${tmSubj}</div><div class="timeline-mobile-plain">${hourWxText(item)}</div></div>`}</div>${isNa?'':`<details class="tm-details"${tmDetailsOpen}><summary>${esc(d().clui82_details)}</summary><div class="timeline-mobile-metrics"><div class="timeline-mobile-metric primary"><b>${d().th_vis}</b> ${clui124MobileVis(item)}</div><div class="timeline-mobile-metric"><b>${d().th_temp}</b> ${formatTemp(item.temp)}</div><div class="timeline-mobile-metric"><b>${d().th_wind}</b> ${item.wind??'—'} m/s</div><div class="timeline-mobile-metric"><b>${d().th_rh}</b> ${item.rh??'—'}%</div><div class="timeline-mobile-metric primary"><b>${clIconSvg('cloud_base')} ${d().th_cloud_base}</b> ${clui45CloudBaseText(item.cloud_base_asl,item.cloud_base_agl,clui45HourElev)||'—'}</div><div class="timeline-mobile-metric"><b>${d().th_clow}</b> ${item.c_low??'—'}%</div><div class="timeline-mobile-metric"><b>${d().th_cmid}</b> ${item.c_mid??'—'}%</div><div class="timeline-mobile-metric"><b>${d().th_chigh}</b> ${item.c_high??'—'}%</div>${isAurora?`<div class="timeline-mobile-metric"><b>${d().th_kp}</b> ${item.kp??'—'}</div>`:''}</div>${astro?`<div class="timeline-mobile-astro">${esc(astro)}</div>`:`<div class="timeline-mobile-astro astro-missing" title="${esc(astroMissingTitle(item,true))}">※</div>`}</details>`}`;mobile.appendChild(card);
+        card.innerHTML=`<div class="tm-row"><div class="timeline-mobile-time">${esc(item.time.slice(-5))}${isBest?` <span class="tag-best">${esc(d().tag_best)}</span>`:''}</div>${isNa?`<span class="tm-subj-na">${esc(d().state_outside)}</span>`:`<div class="tm-maincol"><div class="tm-mainline">${tmSubj}</div><div class="timeline-mobile-plain">${hourWxText(item)}</div></div>`}</div>${isNa?'':`<details class="tm-details"${tmDetailsOpen}><summary>${esc(d().clui82_details)}</summary><div class="timeline-mobile-metrics"><div class="timeline-mobile-metric primary"><b>${d().th_vis}</b> ${visCellHtml(item.visibility)}${clui124MobileAir(item)}</div><div class="timeline-mobile-metric"><b>${d().th_temp}</b> ${formatTemp(item.temp)}</div><div class="timeline-mobile-metric"><b>${d().th_wind}</b> ${item.wind??'—'} m/s</div><div class="timeline-mobile-metric"><b>${d().th_rh}</b> ${item.rh??'—'}%</div><div class="timeline-mobile-metric primary"><b>${clIconSvg('cloud_base')} ${d().th_cloud_base}</b> ${clui45CloudBaseText(item.cloud_base_asl,item.cloud_base_agl,clui45HourElev)||'—'}</div><div class="timeline-mobile-metric"><b>${d().th_clow}</b> ${item.c_low??'—'}%</div><div class="timeline-mobile-metric"><b>${d().th_cmid}</b> ${item.c_mid??'—'}%</div><div class="timeline-mobile-metric"><b>${d().th_chigh}</b> ${item.c_high??'—'}%</div>${isAurora?`<div class="timeline-mobile-metric"><b>${d().th_kp}</b> ${item.kp??'—'}</div>`:''}</div>${astro?`<div class="timeline-mobile-astro">${esc(astro)}</div>`:`<div class="timeline-mobile-astro astro-missing" title="${esc(astroMissingTitle(item,true))}">※</div>`}</details>`}`;mobile.appendChild(card);
         }
         // CL-UI-118b: the collapsed line is a REAL toggle now (owner: 「無展開鈕」
         // bug) — the exact collapsed copy is 「非建議時段 · <segments>（N 小時）
