@@ -363,9 +363,11 @@ class SidecarFieldsTests(unittest.TestCase):
             place,
             {"pm_2_5": 21.5, "dust": 3.0, "aod_550nm": 0.15, "visibility": 28.0},
             altitude_m=1200.0)
+        # air_quality_bonus carries the engine's ✦ verdict: the badge is rarer
+        # than the class, so the client must not re-derive it from the class.
         self.assertEqual(sorted(fields),
-                         ["air_quality_class", "air_quality_genre", "aod_550nm",
-                          "dust", "pm_2_5"])
+                         ["air_quality_bonus", "air_quality_class",
+                          "air_quality_genre", "aod_550nm", "dust", "pm_2_5"])
 
     def test_unknown_altitude_cloud_sea_card_carries_no_class(self):
         path = ROOT / "data/v2/tools/build_now_sidecar.py"
@@ -399,14 +401,20 @@ class RareBadgeTests(unittest.TestCase):
         self.assertFalse(result["bonus"], "AOD 0.12 is clear, not crystal-clear")
 
     def test_a_earns_it_exactly_at_the_rare_thresholds(self):
-        result = assess("mountain_view", vis=35.0, pm=10.0, aod=0.10, dust=15.0)
+        result = assess("mountain_view", vis=24.0, pm=8.0, aod=0.08, dust=15.0)
         self.assertTrue(result["bonus"])
 
+    def test_the_visibility_gate_is_the_source_ceiling_not_35_km(self):
+        # TW/JP visibility tops out near 24 km in the provider data, so a 35 km
+        # gate was unreachable there — a threshold no real day could pass.
+        self.assertTrue(assess("mountain_view", vis=24.0, pm=5.0, aod=0.05, dust=5.0)["bonus"])
+        self.assertFalse(assess("mountain_view", vis=23.9, pm=5.0, aod=0.05, dust=5.0)["bonus"])
+
     def test_a_loses_it_one_step_past_any_single_input(self):
-        cases = [dict(pm=10.1, aod=0.05, dust=5.0, vis=60.0),
-                 dict(pm=5.0, aod=0.11, dust=5.0, vis=60.0),
+        cases = [dict(pm=8.1, aod=0.05, dust=5.0, vis=60.0),
+                 dict(pm=5.0, aod=0.09, dust=5.0, vis=60.0),
                  dict(pm=5.0, aod=0.05, dust=15.1, vis=60.0),
-                 dict(pm=5.0, aod=0.05, dust=5.0, vis=34.9)]
+                 dict(pm=5.0, aod=0.05, dust=5.0, vis=23.9)]
         for kwargs in cases:
             with self.subTest(case=kwargs):
                 self.assertFalse(assess("mountain_view", **kwargs)["bonus"])
@@ -420,7 +428,7 @@ class RareBadgeTests(unittest.TestCase):
     def test_b_uses_the_rare_thresholds_on_both_sides_of_the_split(self):
         for altitude in (400.0, 1200.0):
             with self.subTest(altitude=altitude):
-                self.assertTrue(assess("cloud_sea", altitude=altitude, vis=35.0,
-                                       pm=10.0, aod=0.10, dust=15.0)["bonus"])
+                self.assertTrue(assess("cloud_sea", altitude=altitude, vis=24.0,
+                                       pm=8.0, aod=0.08, dust=15.0)["bonus"])
                 self.assertFalse(assess("cloud_sea", altitude=altitude, vis=60.0,
                                         pm=5.0, aod=0.12, dust=5.0)["bonus"])
