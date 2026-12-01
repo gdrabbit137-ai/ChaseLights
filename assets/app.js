@@ -2584,7 +2584,15 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       return `<span class="clui124-aq${badgeCls}" data-aq="${esc(cls)}" title="${esc(d().clui124_aq_tip)}">${visBit?visBit+' · ':''}${word}</span>`;
     }
     function clui124GenreEnablesBonus(spot,oppId){
-      const ops=(spot&&Array.isArray(spot.opportunities))?spot.opportunities:[];
+      // The now-chip call sites hand us the WEATHER spot (spot_id/timezone), which
+      // carries no opportunities; the genre gate needs the V2 place. Resolve it
+      // here so every caller — first paint, shard arrival, dialog — agrees, and a
+      // card can never lose its badge just because a different object was passed.
+      let s=spot;
+      if(!(s&&Array.isArray(s.opportunities))&&typeof v2PlaceForSpot==='function'){
+        try{const p=v2PlaceForSpot(spot);if(p&&Array.isArray(p.opportunities))s=p;}catch(e){}
+      }
+      const ops=(s&&Array.isArray(s.opportunities))?s.opportunities:[];
       const has=o=>!!(o&&o.genre_template&&CLUI124_BONUS_GENRES.indexOf(String(o.genre_template))>=0);
       const op=oppId?ops.find(o=>o&&o.opportunity_id===oppId):null;
       if(op)return has(op);
