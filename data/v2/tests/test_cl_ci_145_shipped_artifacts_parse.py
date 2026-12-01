@@ -92,3 +92,25 @@ def test_every_detail_artifact_is_json_at_its_head():
     for path in sorted(detail_dir.glob("*.json"))[:20]:
         with path.open("rb") as fh:
             assert fh.read(1) == b"{", f"{path.name} does not start with '{{'"
+
+def test_no_merge_markers_in_the_evaluation_artifacts():
+    """subject-cards-*.json is 5 MB of nested data the UI reads for the subject
+    rows; a merge committed 44 conflict markers into it and every consumer died
+    at JSON.parse. Read a window around each marker-shaped line rather than the
+    whole file for every entry, but do scan every file in the directory."""
+    eval_dir = ROOT / "data/v2/evaluations"
+    if not eval_dir.exists():
+        pytest.skip("no evaluation artifacts in this checkout")
+    offenders = []
+    for path in sorted(eval_dir.glob("*.json")):
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            offenders.append(path.name)
+            continue
+        if ("<<<<<<<" in text) or (">>>>>>>" in text):
+            offenders.append(path.name)
+    assert not offenders, (
+        "%d evaluation artifact(s) carry conflict markers: %s — restore them from "
+        "the last clean publish; a marker inside a shipped JSON kills every "
+        "consumer at parse time." % (len(offenders), offenders[:5]))

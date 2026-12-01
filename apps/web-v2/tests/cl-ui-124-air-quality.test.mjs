@@ -45,7 +45,7 @@ const factory = (lang) => new Function('LANG', [
   `let currentLang=LANG;`,
   `const d=()=>i18nDict[currentLang]||i18nDict['zh-TW'];`,
   `const esc=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');`,
-  `return {clui124AqClass,clui124AqWord,clui124PmText,clui124AodText,clui124AirGroupHtml,clui124BadgeHtml,clui124GenreEnablesBonus,clui124KvCells,clui124MobileVis,visibilityText,visCellHtml};`,
+  `return {clui124AqClass,clui124AqWord,clui124PmText,clui124AodText,clui124AirGroupHtml,clui124BadgeHtml,clui124GenreEnablesBonus,clui124KvAir,clui124MobileVis,visibilityText,visCellHtml};`,
 ].join('\n'))(lang);
 
 const zh = factory('zh-TW');
@@ -112,30 +112,33 @@ test('CL-UI-124 A4: no air_quality_class → today\'s UI exactly (no group, no b
   const old = {visibility: 20};
   assert.equal(zh.clui124AirGroupHtml(old, spotOf('mountain_view'), null), null, 'no group');
   assert.equal(zh.clui124BadgeHtml(spotOf('mountain_view'), old, null), '', 'no badge');
-  const cells = zh.clui124KvCells(old);
-  assert.equal(cells, `<span><span class="cap">能見度</span> <b class="key-metric td-vis">20 km</b></span>`, 'the shipped visibility cell, verbatim');
+  const cells = zh.clui124KvAir(old);
+  assert.equal(cells, '', 'no air cells when the hour carries no class');
+  assert.ok(appSource.includes(`<span><span class="cap">\${esc(d().th_vis)}</span> <b class="key-metric td-vis">\${visCellHtml(item.visibility)}</b></span>\${clui124KvAir(item)}`),
+    'the shipped visibility cell stays in the kv row, with the air cells appended after it');
   assert.equal(zh.clui124MobileVis(old), '20 km');
 });
 
 test('CL-UI-124 A5: the dialog expands the group into PM2.5 / AOD; missing numbers are 「—」 + 資料不足, never 0', () => {
-  const cells = zh.clui124KvCells(hour('GOOD'));
-  assert.match(cells, /能見度<\/span> <b class="key-metric td-vis">20 km<\/b> · <b class="clui124-aq-word">空氣良<\/b>/, 'visibility + wording in ONE cell');
+  const cells = zh.clui124KvAir(hour('GOOD'));
+  assert.match(cells, /<span class="cap">空氣<\/span> <b class="clui124-aq-word">空氣良<\/b>/, 'the four-level word in its own cell');
+  assert.ok(!cells.includes('td-vis'), 'the visibility cell is NOT duplicated here — it stays in the kv row');
   assert.match(cells, /<span class="cap">PM2\.5<\/span> <b>12 µg\/m³<\/b>/, 'PM2.5 with its unit');
   assert.match(cells, /<span class="cap">AOD<\/span> <b>0\.11<\/b>/, 'AOD to two decimals');
   assert.ok(!cells.includes('clui124-aq-missing'), 'complete numbers carry no 資料不足 note');
 
-  const partial = zh.clui124KvCells(hour('HAZY', {pm2_5: null, aod_550nm: undefined}));
+  const partial = zh.clui124KvAir(hour('HAZY', {pm2_5: null, aod_550nm: undefined}));
   assert.match(partial, /<span class="cap">PM2\.5<\/span> <b>—<\/b><\/span>/, 'missing PM2.5 is an honest dash');
   assert.match(partial, /<span class="cap">AOD<\/span> <b>—<\/b>/, 'missing AOD is an honest dash');
   assert.match(partial, /clui124-aq-missing">空氣資料不足</, 'the honest 資料不足 wording rides the missing numbers');
   assert.ok(!/<b>0(?:\.0+)?<\/b>/.test(partial), 'a missing number is NEVER printed as 0');
 
-  const zero = zh.clui124KvCells(hour('GOOD', {pm2_5: 0, aod_550nm: 0}));
+  const zero = zh.clui124KvAir(hour('GOOD', {pm2_5: 0, aod_550nm: 0}));
   assert.match(zero, /<b>0 µg\/m³<\/b>/, 'a MEASURED 0 is printed as measured (it is not missing)');
   assert.ok(!zero.includes('空氣資料不足'), 'measured zero is not "no data"');
 
-  assert.equal(en.clui124KvCells(hour('HAZY', {pm2_5: null, aod_550nm: null})).includes('Air data unavailable'), true);
-  assert.equal(ja.clui124KvCells(hour('HAZY', {pm2_5: null, aod_550nm: null})).includes('大気データ不足'), true);
+  assert.equal(en.clui124KvAir(hour('HAZY', {pm2_5: null, aod_550nm: null})).includes('Air data unavailable'), true);
+  assert.equal(ja.clui124KvAir(hour('HAZY', {pm2_5: null, aod_550nm: null})).includes('大気データ不足'), true);
 });
 
 test('CL-UI-124 A6: i18n — every new key in all three dictionaries + the extracted locale sidecar', () => {
@@ -177,7 +180,7 @@ test('CL-UI-124 A7: wiring + no hard-coded Chinese in the render paths', () => {
     return appSource.slice(a, appSource.indexOf(end, a));
   };
   const groupFn = fn('function clui124AirGroupHtml', 'function clui124GenreEnablesBonus');
-  const kvFn = fn('function clui124KvCells', 'function clui124MobileVis');
+  const kvFn = fn('function clui124KvAir', 'function clui124MobileVis');
   for (const body of [groupFn, kvFn]) {
     assert.ok(!/[\u4e00-\u9fff]/.test(body.replace(/\/\/[^\n]*/g, '')), 'user-visible copy comes from d(), never a Chinese literal');
     assert.ok(body.includes('d().'), 'reads the i18n dictionary');
@@ -188,7 +191,7 @@ test('CL-UI-124 A7: wiring + no hard-coded Chinese in the render paths', () => {
   // instead of throwing.
   assert.ok(appSource.includes('clui124AirGroupHtml(r,spot,oppId)'), 'the now chip renders the group');
   assert.ok(appSource.includes("(typeof clui124AirGroupHtml==='function')"), 'and guards the helper before calling it');
-  assert.ok(appSource.includes('${clui124KvCells(item)}'), 'the dialog kv row renders the group + numbers');
+  assert.ok(appSource.includes('${clui124KvAir(item)}'), 'the dialog kv row appends the air cells');
   assert.ok(appSource.includes('${clui124MobileVis(item)}'), 'the mobile hour tile renders the same group');
   // the sidecar row passes the evaluator fields through verbatim
   assert.ok(appSource.includes('air_quality_class:e.air_quality_class,pm2_5:e.pm2_5,dust:e.dust,aod_550nm:e.aod_550nm'), 'sidecar → row mapping');
@@ -519,7 +522,11 @@ browserTest('CL-UI-124 B (dialog): the detail dialog expands the group into PM2.
 
   const ten = await expand('10:00');
   assert.ok(!ten.err, `10:00 row (${ten.err})`);
-  assert.match(ten.group, /能見度 20 km · 空氣良/, 'the dialog shows the same grouped reading as the card');
+  // CL-UI-87 (4) pins the kv row to RAW values with the shipped th_vis cell, so
+  // the dialog does not repeat the card's sentence: the row carries the raw
+  // visibility, then the four-level word, then the two numbers.
+  assert.match(ten.text, /能見度 20 km/, 'the shipped raw visibility cell survives');
+  assert.match(ten.group, /空氣良/, 'the four-level wording sits beside it');
   assert.deepEqual(ten.nums, ['PM2.5 12 µg/m³', 'AOD 0.11'], 'the numbers sit behind the group');
   assert.equal(ten.missing, '', 'complete numbers carry no 資料不足 note');
 
