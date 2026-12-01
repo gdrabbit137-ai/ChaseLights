@@ -104,12 +104,18 @@ BATCH_COORDINATE_TOLERANCE_DEG = 0.5
 RUN_BUDGET_S = int(os.environ.get("CL_EVAL_RUN_BUDGET_S", "1200"))
 # CL-CI-147: the 19 chunk requests of a full run are independent provider
 # round trips, so they overlap. The provider is the shared resource, not this
-# machine: FOUR is the ceiling. Measured on the 2026-12-01 run a chunk costs
-# ~49 s at the provider, so 4 in flight turns 19 x 49 s into 5 x 49 s while
-# staying inside Open-Meteo's noncommercial courtesy band (they publish a
-# thousands-per-day cap; 4 concurrent chunk requests is roughly what one
-# browser tab does). More workers do not shorten a chunk, they only queue more
-# of them at the provider.
+# machine: FOUR is the ceiling, and it is a ceiling on REQUESTS IN FLIGHT, not
+# on throughput — a worker cannot make a chunk faster, it only queues another
+# one at the provider. Measured on 2026-12-01 (468 coordinate groups, 168 h):
+# 111 s of provider time at one worker, and the whole 459-place run went
+# 383 s -> 301 s with zero dropped places.
+# Open-Meteo counts a multi-coordinate request as one call per LOCATION
+# (X-RateLimit-Limit: 5000/h): a 25-coordinate chunk costs 25 calls, so four
+# workers raise the per-minute location rate fourfold. 19 chunks x 25 = 475
+# locations per endpoint per run, and four in flight land near 500/min against
+# the documented 600/min ceiling — hence 4 and not 8. A day that answers 429
+# still costs the same: the per-chunk backoff below is unchanged and a chunk
+# that exhausts it drops only its own coordinates.
 FETCH_WORKERS = max(1, int(os.environ.get("CL_EVAL_FETCH_WORKERS", "4")))
 # The per-chunk courtesy pause the sequential path always had (forecast ->
 # 0.25 s -> air quality, and 0.25 s between AQ sub-chunks). It is pacing WITHIN
