@@ -111,12 +111,15 @@ RUN_BUDGET_S = int(os.environ.get("CL_EVAL_RUN_BUDGET_S", "1200"))
 # 383 s -> 301 s with zero dropped places.
 # Open-Meteo counts a multi-coordinate request as one call per LOCATION
 # (X-RateLimit-Limit: 5000/h): a 25-coordinate chunk costs 25 calls, so four
-# workers raise the per-minute location rate fourfold. 19 chunks x 25 = 475
-# locations per endpoint per run, and four in flight land near 500/min against
-# the documented 600/min ceiling — hence 4 and not 8. A day that answers 429
-# still costs the same: the per-chunk backoff below is unchanged and a chunk
-# that exhausts it drops only its own coordinates.
-FETCH_WORKERS = max(1, int(os.environ.get("CL_EVAL_FETCH_WORKERS", "4")))
+# workers raise the per-minute location rate proportionally. 19 chunks x 25 =
+# 475 locations per endpoint per run; at 4 in flight a probe on a partly-spent
+# hourly quota dropped 150 of 468 air-quality locations to 429, while 3 in
+# flight dropped 18. Three keeps most of the wall-clock win (fetch leg 120.8 s
+# -> ~60 s) without walking into the limiter, so THREE ships as the default;
+# 4-8 stay available for a known-clean quota via CL_EVAL_FETCH_WORKERS. A day
+# that answers 429 still costs the same: the per-chunk backoff below is unchanged
+# and a chunk that exhausts it drops only its own coordinates.
+FETCH_WORKERS = max(1, int(os.environ.get("CL_EVAL_FETCH_WORKERS", "3")))
 # The per-chunk courtesy pause the sequential path always had (forecast ->
 # 0.25 s -> air quality, and 0.25 s between AQ sub-chunks). It is pacing WITHIN
 # a worker: it is kept verbatim so one worker alone issues exactly the request
