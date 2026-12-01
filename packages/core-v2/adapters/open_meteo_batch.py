@@ -75,6 +75,13 @@ TIMEOUT_S = 12
 # coordinate groups therefore cost 19 forecast round trips instead of 468 —
 # measured live: 25 coordinates x 168 h = ~500 KB in ~3.2 s.
 BATCH_SIZE = int(os.environ.get("CL_EVAL_BATCH_SIZE", "25"))
+# CL-CI-146: the Air Quality endpoint is cheap per coordinate but slow per body:
+# three aerosol series per hour (AOD, PM2.5, dust). Measured on 60 coordinates:
+# AQ batch 25 → 18.0 s, AQ batch 10 → 22.7 s, so a SMALLER AQ batch is slower
+# (each extra round trip costs more than the per-body gain). The size stays 25
+# by default and is tunable per environment; the separation exists so an AQ
+# outage can be throttled without touching the forecast leg.
+AQ_BATCH_SIZE = int(os.environ.get("CL_EVAL_AQ_BATCH_SIZE", "25"))
 # A batch body is N x a per-place body, so its read ceiling and wall clock are
 # larger. 25 x 168 h x 24 fields measured ~0.5 MB / 3.2 s; 60 s covers a slow
 # provider without letting one chunk eat the run budget.
@@ -581,8 +588,17 @@ def fetch_places(coords, forecast_hours):
         # calls; the batch path keeps the same courtesy per chunk.
         time.sleep(0.25)
         survivors = [i for i in indices if isinstance(results[i], dict)]
-        if survivors:
-            _fetch_aq_chunk(pairs, survivors, forecast_hours, results)
+        # CL-PHYS-08/CL-CI-146: the air-quality call carries three aerosol fields
+        # per hour, so a 25-coordinate AQ body takes far longer to generate than
+        # the forecast body of the same size (the evaluation run went from ~3 min
+        # to 15+ min when pm2_5/dust joined the request). AQ is therefore chunked
+        # smaller — the forecast batch size does not change.
+        aq_size = max(1, int(AQ_BATCH_SIZE))
+        for aq_start in range(0, len(survivors), aq_size):
+            aq_indices = survivors[aq_start:aq_start + aq_size]
+            _fetch_aq_chunk(pairs, aq_indices, forecast_hours, results)
+            if aq_start + aq_size < len(survivors):
+                time.sleep(0.25)
     artifacts = []
     for index, staged in enumerate(results):
         if not isinstance(staged, dict) or "forecast" not in staged:
