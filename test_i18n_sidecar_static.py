@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 LOCALES = ["zh-TW", "en", "ja"]
-FILES = ["ui.json", "taxonomy.json", "catalog.json"]
+FILES = ["ui.json", "taxonomy.json", "catalog.json", "home.json"]
 
 
 def test_locale_files_exist_and_parse():
