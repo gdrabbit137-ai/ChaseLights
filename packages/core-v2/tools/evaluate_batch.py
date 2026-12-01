@@ -33,6 +33,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
 import os
@@ -3447,7 +3448,31 @@ def regions_fully_dropped(in_scope_place_ids, skipped_places):
     return dead
 
 
+@contextlib.contextmanager
+def _adapter_deadline(adapter):
+    """Put the adapter's run deadline back how we found it, however we leave.
+
+    CL-CI-147: a run hands the adapter ONE absolute deadline for its fetch
+    workers, but the adapter declares `RUN_DEADLINE_MONOTONIC = None` as the
+    contract for "no adapter-side deadline". Leaving our value behind poisoned
+    every later in-process caller — a test, or a second evaluation embedded in
+    the same process — with a deadline already in the past, so each of its
+    chunks aborted with RUN_BUDGET_EXCEEDED before issuing a request. The prior
+    value is restored on the normal path and on exception.
+    """
+    prior = adapter.RUN_DEADLINE_MONOTONIC
+    try:
+        yield prior
+    finally:
+        adapter.RUN_DEADLINE_MONOTONIC = prior
+
+
 def main():
+    with _adapter_deadline(adapter):
+        return _run_evaluation()
+
+
+def _run_evaluation():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default=str(ROOT / "apps/web-v2/evaluations-latest.json"))
     parser.add_argument("--archive", default=str(ROOT / "data/v2/evaluations"))

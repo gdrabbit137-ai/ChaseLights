@@ -20,6 +20,7 @@ What is pinned here:
 
 Offline only — every provider hop is a fake transport.
 """
+import contextlib
 import importlib.util
 import json
 import sys
@@ -357,7 +358,92 @@ class RunBudgetAbortTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,
                                         "EVALUATION_RUN_BUDGET_EXCEEDED"):
                 eb.main()
-        self.assertEqual(eb.adapter.RUN_DEADLINE_MONOTONIC is not None, True)
+        # CL-CI-147 fix: the run must NOT leave its (already expired) deadline
+        # on the adapter — None is the contract for "no adapter-side deadline"
+        # and the next in-process caller owns its own run.
+        self.assertIsNone(eb.adapter.RUN_DEADLINE_MONOTONIC)
+
+
+class DeadlineRestoreTests(unittest.TestCase):
+    """CL-CI-147: a run must hand the adapter back the deadline it borrowed.
+
+    RUN_DEADLINE_MONOTONIC = None on the adapter means "no adapter-side
+    deadline". A run that sets one has to put the attribute back when it ends
+    — on the error path too — or the next in-process caller (a test, an
+    embedded second evaluation) starts every chunk already past the budget and
+    aborts with RUN_BUDGET_EXCEEDED before issuing a single request.
+    """
+
+    def setUp(self):
+        saved_deadline = adapter.RUN_DEADLINE_MONOTONIC
+        self.addCleanup(setattr, adapter, "RUN_DEADLINE_MONOTONIC", saved_deadline)
+        scratch = Path(ROOT / "packages/core-v2/tests" / "_cl_ci_147_restore_tmp")
+        scratch.mkdir(exist_ok=True)
+        self.addCleanup(lambda: [p.unlink() for p in scratch.glob("*")] and
+                        scratch.rmdir())
+        self.scratch = scratch
+
+    def _evaluate_batch(self):
+        spec = importlib.util.spec_from_file_location(
+            "evaluate_batch", ROOT / "packages/core-v2/tools/evaluate_batch.py")
+        eb = importlib.util.module_from_spec(spec)
+        sys.modules["evaluate_batch"] = eb
+        spec.loader.exec_module(eb)
+        return eb
+
+    def _run(self, eb, fetch_places, budget=None):
+        """Run main() against the test fixtures with the given fetch seam."""
+        argv = ["evaluate_batch.py", "--forecast-hours", "24",
+                "--out", str(self.scratch / "bundle.json"),
+                "--archive", str(self.scratch / "archive"),
+                "--details-dir", str(self.scratch / "details")]
+        docs = []
+        for path in sorted((ROOT / "data/v2/opportunities").glob("*.json"))[:4]:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            if doc.get("condition_contract") and eb.coordinate_of(doc) is not None \
+                    and doc.get("lifecycle_status") != "retired":
+                docs.append(doc)
+        self.assertTrue(docs, "no contracted opportunity fixture found")
+        with contextlib.ExitStack() as stack:
+            stack.enter_context(mock.patch.object(eb, "load_contracted", lambda: docs))
+            stack.enter_context(mock.patch.object(eb.adapter, "fetch_places",
+                                                 fetch_places))
+            stack.enter_context(mock.patch.object(sys, "argv", argv))
+            if budget is not None:
+                stack.enter_context(
+                    mock.patch.object(eb.adapter, "RUN_BUDGET_S", budget))
+            return eb.main()
+
+    def test_budget_exhausted_run_leaves_no_deadline_and_the_next_fetch_works(self):
+        eb = self._evaluate_batch()
+        with self.assertRaisesRegex(RuntimeError,
+                                    "EVALUATION_RUN_BUDGET_EXCEEDED"):
+            self._run(eb, lambda coords, hours: [eb.adapter.FetchFailure("unused")],
+                      budget=0)
+        self.assertIsNone(eb.adapter.RUN_DEADLINE_MONOTONIC,
+                          "the run left its expired deadline on the adapter")
+
+        # The defect this pins: a standalone fetch in the same process must
+        # still reach the provider instead of aborting every chunk up front.
+        transport = _Transport()
+        with mock.patch.object(adapter.urllib.request, "urlopen", transport), \
+                mock.patch.object(adapter.time, "sleep", lambda *_: None):
+            results = adapter.fetch_places(_coords(60), HOURS)
+        self.assertTrue(transport.urls, "no provider request issued after the run")
+        self.assertTrue(all(isinstance(r, dict) for r in results),
+                        [r for r in results if not isinstance(r, dict)])
+
+    def test_raising_run_restores_the_prior_deadline(self):
+        eb = self._evaluate_batch()
+        adapter.RUN_DEADLINE_MONOTONIC = 42.0  # a caller-supplied prior value
+
+        def exploding_fetch(coords, hours):
+            raise RuntimeError("provider seam exploded")
+
+        with self.assertRaisesRegex(RuntimeError, "provider seam exploded"):
+            self._run(eb, exploding_fetch)
+        self.assertEqual(adapter.RUN_DEADLINE_MONOTONIC, 42.0,
+                         "the prior deadline was not restored on the error path")
 
 
 if __name__ == "__main__":
