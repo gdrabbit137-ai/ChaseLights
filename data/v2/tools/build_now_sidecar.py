@@ -80,6 +80,18 @@ refresh and the evaluation refresh are separate jobs), and the run prints that
 horizon (`newest_row`) next to the emitted/total counts. Freshness itself is
 enforced per place, never as a global max over the shard set.
 
+Air quality (CL-PHYS-10)
+------------------------
+The `air_quality_*` fields are the EVALUATOR's verdict for the same UTC
+instant, copied from its own detail document
+(`apps/web-v2/evaluations-details/<place>.json`). They are never recomputed
+from the weather shard: the shard is a second product (capped visibility,
+possibly a later CAMS run, spot elevation instead of the contract's camera
+altitude), so recomputing made the card a second opinion — 33 of 459 places
+disagreed with their own detail page at 2026-12-01T15Z. If there is no detail
+hour (or the document belongs to another bundle) the row carries `null`, never
+`false`: an unjudged hour must not read as a measured refusal.
+
 Determinism
 -----------
 The default evaluation instant is the bundle's `generated_at` (not the wall
@@ -101,6 +113,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_BUNDLE = ROOT / "apps/web-v2/evaluations-latest.json"
 DEFAULT_WEATHER_DIR = ROOT / "weather_details"
+DEFAULT_DETAILS_DIR = ROOT / "apps/web-v2/evaluations-details"
 DEFAULT_OUT = ROOT / "apps/web-v2/now-latest.json"
 
 ARTIFACT_VERSION = "now-sidecar@1"
@@ -317,14 +330,103 @@ def _cell(value):
     return {"value": float(value), "state": "AVAILABLE"}
 
 
-def air_quality_fields(place, row, altitude_m=None):
-    """(class, pm_2_5, dust, aod, genre) for ONE place at its now hour.
+_UNCONSULTED = object()
 
-    The class is judged against the genre of the opportunity the card displays
-    — the same best-opportunity rule the client uses — so the card never shows
-    a class computed for a subject it is not showing. CL-PHYS-09: the class
-    itself is objective (numbers only); the genre only decides how it is used,
-    and the camera altitude decides which air mass a cloud sea is judged in.
+
+def _instant(value):
+    """A shard/detail instant → aware UTC datetime, or None (never raises)."""
+    try:
+        return parse_instant(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def engine_air_quality_hours(details_dir, place_id, instant, generated_at=None):
+    """The ENGINE's own per-opportunity verdicts at ONE UTC hour (CL-PHYS-10).
+
+    Returns None when there is no evaluation to consult — no detail document,
+    an unreadable one, or one stamped by a different bundle — so the caller
+    abstains instead of inventing a verdict. An EMPTY LIST means the place was
+    evaluated but has no row at that instant.
+
+    A row is {"opportunity_id", "genre", "air_quality"}; `air_quality` is the
+    evaluator's published detail for that opportunity-hour (class, state,
+    bonus, the four numbers).
+    """
+    if not place_id or instant is None:
+        return None
+    path = Path(details_dir) / ("%s.json" % place_id)
+    try:
+        doc = json.loads(path.read_bytes().decode("utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(doc, dict):
+        return None
+    stamp = doc.get("generated_at")
+    if generated_at and stamp and _instant(stamp) != _instant(generated_at):
+        # A verdict from another run is not this hour's verdict.
+        return None
+    found = []
+    for opp in doc.get("opportunities") or []:
+        if not isinstance(opp, dict):
+            continue
+        for day in opp.get("days") or []:
+            if not isinstance(day, dict):
+                continue
+            for hour in day.get("hours") or []:
+                if not isinstance(hour, dict) or _instant(hour.get("utc")) != instant:
+                    continue
+                aq = hour.get("air_quality")
+                if isinstance(aq, dict):
+                    found.append({"opportunity_id": opp.get("opportunity_id"),
+                                  "genre": opp.get("genre_template"),
+                                  "air_quality": aq})
+    return found
+
+
+def _engine_fields(engine_hours, fallback_genre):
+    """Publish the engine's verdict, never a re-derivation of it."""
+    if not engine_hours:
+        # Evaluated place, no judged hour at this instant: abstain.
+        return {"air_quality_class": None, "pm_2_5": None, "dust": None,
+                "aod_550nm": None, "air_quality_genre": fallback_genre,
+                "air_quality_bonus": None}
+    credited = next((e for e in engine_hours
+                     if e["air_quality"].get("bonus") is True), None)
+    judged = [e for e in engine_hours
+              if e["air_quality"].get("state") == "JUDGED"
+              or e["air_quality"].get("air_quality_class")]
+    shown = None
+    if credited:
+        shown = credited
+    elif judged:
+        shown = next((e for e in judged if e["genre"] == fallback_genre),
+                     judged[0])
+    else:
+        shown = engine_hours[0]
+    aq = shown["air_quality"]
+    return {
+        "air_quality_class": aq.get("air_quality_class"),
+        "pm_2_5": aq.get("pm_2_5"),
+        "dust": aq.get("dust"),
+        "aod_550nm": aq.get("aod_550nm"),
+        # The genre that EARNED the badge documents which subject class the
+        # claim belongs to; otherwise the card's own opportunity.
+        "air_quality_genre": shown.get("genre") or fallback_genre,
+        # True only when the engine awarded it; False only when the engine
+        # judged the air and refused; None when nothing was judged (abstain).
+        "air_quality_bonus": (True if credited else (False if judged else None)),
+    }
+
+
+def air_quality_fields(place, row, altitude_m=None, engine_hours=_UNCONSULTED):
+    """(class, pm_2_5, dust, aod, genre, bonus) for ONE place at its now hour.
+
+    CL-PHYS-10: when the caller passes `engine_hours` (the evaluator's detail
+    rows for this exact UTC instant), those verdicts ARE the answer — the
+    shard is not consulted for air quality at all. Without that argument the
+    legacy shard recomputation runs, kept for callers that have no evaluation
+    document (and pinned by the CL-PHYS-09 sidecar field tests).
     """
     if air_quality_assessment is None:
         return {}
@@ -340,6 +442,8 @@ def air_quality_fields(place, row, altitude_m=None):
         return 0.0
     best = max(opps, key=weight)
     genre = best.get("genre_template")
+    if engine_hours is not _UNCONSULTED:
+        return _engine_fields(engine_hours, genre)
     values = {
         "pm_2_5": _cell(row.get("pm_2_5")),
         "dust": _cell(row.get("dust")),
@@ -364,7 +468,8 @@ def air_quality_fields(place, row, altitude_m=None):
     }
 
 
-def derive(bundle, weather_dir, now=None, stats: dict | None = None):
+def derive(bundle, weather_dir, now=None, stats: dict | None = None,
+           details_dir=None):
     """(artifact dict, newest row instant or None, stats counts).
 
     Pure: reads only `bundle` and the shards under `weather_dir`. Raises
@@ -393,6 +498,10 @@ def derive(bundle, weather_dir, now=None, stats: dict | None = None):
     # opportunity the card shows, so the loop needs the place document itself.
     place_docs = {p.get("place_id"): p for p in (bundle.get("places") or [])
                   if isinstance(p, dict) and p.get("place_id")}
+    # CL-PHYS-10: the verdict itself is READ from the evaluator's detail
+    # document for the same instant — never rebuilt from the shard.
+    if details_dir is None:
+        details_dir = DEFAULT_DETAILS_DIR
     place_ids = sorted(tz_hints)
     places = {}
     newest = None
@@ -444,6 +553,11 @@ def derive(bundle, weather_dir, now=None, stats: dict | None = None):
             # A row stamped for another zone is never a "now" for this place.
             stats["timezone_mismatch"] += 1
             continue
+        # CL-PHYS-10: one UTC instant, one verdict. The air-quality fields come
+        # from the evaluator's detail document for THIS row's instant.
+        engine_hours = engine_air_quality_hours(
+            details_dir, pid, _row_instant(row, spot.get("utc_offset_seconds")),
+            generated_at=generated_at)
         places[pid] = {
             "local_date": pick["date"],
             "hour": pick["hhmm"],
@@ -455,7 +569,8 @@ def derive(bundle, weather_dir, now=None, stats: dict | None = None):
             # whose cells are unavailable carries class null, which the client
             # renders as 資料不足 — never as clean air.
             **air_quality_fields(place_docs.get(pid) or {}, row,
-                                 _number(spot.get("elevation"))),
+                                 _number(spot.get("elevation")),
+                                 engine_hours=engine_hours),
         }
 
     if shards_read == 0:
@@ -588,7 +703,8 @@ def check_publishable(payload, stats):
         )
 
 
-def build(bundle_path, weather_dir, out_path, now=None, stats=None):
+def build(bundle_path, weather_dir, out_path, now=None, stats=None,
+          details_dir=None):
     """Full pipeline: read bundle → derive → publish gate → write. Returns
     (payload, artifact bytes, stats)."""
     bundle_path = Path(bundle_path)
@@ -599,7 +715,8 @@ def build(bundle_path, weather_dir, out_path, now=None, stats=None):
     if not isinstance(bundle, dict) or not isinstance(bundle.get("places"), list):
         raise NowSidecarError(ERR_BAD_BUNDLE, "bundle %s has no places[]" % bundle_path)
 
-    payload, _newest, stats = derive(bundle, weather_dir, now=now, stats=stats)
+    payload, _newest, stats = derive(bundle, weather_dir, now=now, stats=stats,
+                                     details_dir=details_dir)
     check_publishable(payload, stats)
     # Provenance names the bundle the numbers came from; the artifact is only
     # written AFTER the publish gate above.
@@ -636,13 +753,16 @@ def main(argv=None):
                         help="evaluation bundle (default: apps/web-v2/evaluations-latest.json)")
     parser.add_argument("--weather-dir", default=str(DEFAULT_WEATHER_DIR),
                         help="hydrated weather_details root (default: ./weather_details)")
+    parser.add_argument("--details-dir", default=str(DEFAULT_DETAILS_DIR),
+                        help="evaluator detail documents (default: apps/web-v2/evaluations-details)")
     parser.add_argument("--out", default=str(DEFAULT_OUT),
                         help="artifact path (default: apps/web-v2/now-latest.json)")
     parser.add_argument("--now", default=None,
                         help="evaluation instant override (default: the bundle's generated_at)")
     args = parser.parse_args(argv)
     try:
-        payload, data, stats = build(args.bundle, args.weather_dir, args.out, now=args.now)
+        payload, data, stats = build(args.bundle, args.weather_dir, args.out,
+                                     now=args.now, details_dir=args.details_dir)
     except NowSidecarError as exc:
         sys.stderr.write("ERROR %s\n" % exc)
         # A refusal must not leave the PREVIOUS now block standing: the client
