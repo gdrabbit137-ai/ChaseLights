@@ -1,0 +1,124 @@
+{
+  "schema": "chaselights.air-quality-rules/v1",
+  "ticket": "CL-PHYS-09",
+  "title": "Atmospheric transparency: objective class + per-subject-class application",
+  "description": "The class is an OBJECTIVE property of the air, computed only from the numbers. The subject class only decides how that class is USED (degrade / fail / badge). Same place, same hour => same class for every genre.",
+  "units": {
+    "pm_2_5": "µg/m³",
+    "dust": "µg/m³",
+    "aod_550nm": "1",
+    "visibility": "km",
+    "altitude_m": "m"
+  },
+  "objective_class": {
+    "description": "Every listed input must hold for the level (all-of). A missing input makes the class null and the judgement abstains — never a fabricated GOOD.",
+    "requires": ["pm_2_5", "aod_550nm", "dust"],
+    "levels": [
+      {
+        "class": "EXTREME_CLEAR",
+        "max": {"pm_2_5": 12.0, "aod_550nm": 0.15, "dust": 20.0}
+      },
+      {
+        "class": "GOOD",
+        "max": {"pm_2_5": 35.0, "aod_550nm": 0.45, "dust": 50.0}
+      },
+      {
+        "class": "HAZY",
+        "max": {"pm_2_5": 75.0, "aod_550nm": 0.75, "dust": 150.0}
+      },
+      {
+        "class": "HEAVY_HAZE",
+        "min_exclusive_of": "HAZY",
+        "description": "Anything above the HAZY row."
+      }
+    ]
+  },
+  "subject_classes": {
+    "A": {
+      "label": "long sight line (超遠距地景與天際線)",
+      "genres": ["city_night", "blue_hour_city", "overlook", "mountain_view", "reflection", "snow_scene", "general"],
+      "degrade": [{"class": "HAZY"}],
+      "fail": [{"class": "HEAVY_HAZE"}],
+      "badge": {
+        "class": "EXTREME_CLEAR",
+        "requires": [{"metric": "visibility", "gte": 35.0}]
+      }
+    },
+    "B": {
+      "label": "cloud sea — the camera altitude decides whose air is judged",
+      "genres": ["cloud_sea"],
+      "altitude_split_m": 800,
+      "altitude_unknown": "abstain",
+      "description": "Below the split the camera sits inside the basin's boundary layer, so the valley's pm_2_5/dust is NOT the camera's air (an inversion layer is the valley's air); the AOD guard still applies. At or above the split the grid's pm_2_5/dust IS the air mass the camera stands in (wildfire smoke / Asian dust aloft).",
+      "variants": [
+        {
+          "id": "inside_boundary_layer",
+          "when": {"altitude_m": [{"metric": "altitude_m", "lt": 800}]},
+          "degrade": [{"metric": "aod_550nm", "gt": 0.50}],
+          "fail": [],
+          "badge": {
+            "class": "EXTREME_CLEAR",
+            "requires": [{"metric": "visibility", "gte": 40.0}]
+          }
+        },
+        {
+          "id": "above_boundary_layer",
+          "when": {"altitude_m": [{"metric": "altitude_m", "gte": 800}]},
+          "degrade": [
+            {"metric": "pm_2_5", "gt": 35.0},
+            {"metric": "aod_550nm", "gt": 0.50},
+            {"metric": "dust", "gt": 50.0}
+          ],
+          "fail": [
+            {"metric": "pm_2_5", "gt": 75.0},
+            {"metric": "dust", "gt": 150.0}
+          ],
+          "badge": {
+            "class": "EXTREME_CLEAR",
+            "requires": [{"metric": "visibility", "gte": 40.0}]
+          }
+        }
+      ]
+    },
+    "C1": {
+      "label": "night sky / star trails (星空銀河)",
+      "genres": ["night_sky", "star_trails", "moonlit_scene"],
+      "degrade": [
+        {"metric": "pm_2_5", "gt": 35.0},
+        {"metric": "aod_550nm", "gt": 0.35},
+        {"metric": "dust", "gt": 50.0}
+      ],
+      "fail": [],
+      "badge": {"class": "EXTREME_CLEAR", "requires": []}
+    },
+    "C2": {
+      "label": "twilight (日出日落黃金時刻)",
+      "genres": ["sunrise", "sunset", "golden_hour", "alpenglow"],
+      "degrade": [
+        {"metric": "pm_2_5", "gt": 40.0},
+        {"metric": "aod_550nm", "gt": 0.50}
+      ],
+      "fail": [],
+      "badge": null,
+      "description": "The 微量氣溶膠 that enriches an afterglow is still allowed below these lines, but a sunset that has already greyed out must not read as recommended. No low-AOD bonus."
+    },
+    "D": {
+      "label": "close subject, sight line < 500 m (近距離與封閉微地形)",
+      "genres": ["waterfall", "misty_forest", "geological_landform", "seasonal_plant", "firefly", "overcast_soft"],
+      "degrade": [],
+      "fail": [
+        {"metric": "pm_2_5", "gt": 150.0},
+        {"metric": "dust", "gt": 150.0}
+      ],
+      "badge": null,
+      "description": "A 45 km visibility figure says nothing about a 200 m subject: no haze degradation except an extreme HEAVY_HAZE-class input, and never a transparency bonus."
+    }
+  },
+  "default_subject_class": "A",
+  "badge_symbol": "✦",
+  "notes": [
+    "A degrade is a QUALITY-tier demotion (✓ 推薦 -> ○ 可拍), never a veto; only an explicit fail line removes the hour.",
+    "A missing cell never becomes a 0 and never satisfies or violates its own clause; a missing objective-class input abstains.",
+    "This file is the single source of truth: the evaluator loads it, and the published rule table is generated from it."
+  ]
+}

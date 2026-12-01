@@ -317,12 +317,14 @@ def _cell(value):
     return {"value": float(value), "state": "AVAILABLE"}
 
 
-def air_quality_fields(place, row):
+def air_quality_fields(place, row, altitude_m=None):
     """(class, pm_2_5, dust, aod, genre) for ONE place at its now hour.
 
     The class is judged against the genre of the opportunity the card displays
     — the same best-opportunity rule the client uses — so the card never shows
-    a class computed for a subject it is not showing.
+    a class computed for a subject it is not showing. CL-PHYS-09: the class
+    itself is objective (numbers only); the genre only decides how it is used,
+    and the camera altitude decides which air mass a cloud sea is judged in.
     """
     if air_quality_assessment is None:
         return {}
@@ -345,7 +347,7 @@ def air_quality_fields(place, row):
         "visibility": _cell(row.get("visibility")),
     }
     try:
-        aq = air_quality_assessment(values, genre=genre)
+        aq = air_quality_assessment(values, genre=genre, altitude_m=altitude_m)
     except Exception:  # pragma: no cover - never break a publish over this
         return {}
     return {
@@ -447,7 +449,8 @@ def derive(bundle, weather_dir, now=None, stats: dict | None = None):
             # CL-PHYS-08 / CL-UI-124: the grouped reading + badge inputs. A row
             # whose cells are unavailable carries class null, which the client
             # renders as 資料不足 — never as clean air.
-            **air_quality_fields(place_docs.get(pid) or {}, row),
+            **air_quality_fields(place_docs.get(pid) or {}, row,
+                                 _number(spot.get("elevation"))),
         }
 
     if shards_read == 0:

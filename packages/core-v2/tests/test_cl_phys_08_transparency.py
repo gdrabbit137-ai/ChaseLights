@@ -1,19 +1,25 @@
-"""CL-PHYS-08: atmospheric transparency (PM2.5 + AOD), four subject classes.
+"""CL-PHYS-08 (as corrected by CL-PHYS-09): atmospheric transparency.
 
-Everything here is a pure predicate plus one adapter-shape test. The physics
-table is the owner's (2026-11-30) and is asserted EXACTLY at each boundary
-(34.9 / 35.0 / 35.1 µg/m³, AOD 0.44 / 0.45 / 0.46, ...), because an off-by-one
-here silently mislabels a shootable sky.
+One OBJECTIVE class computed from the numbers, then a separate per-subject
+application. The old CL-PHYS-08 file asserted the genre-bound thresholds that
+CL-PHYS-09 removed (a place labelled 空氣良 on one card and 空氣略霾 on another);
+every assertion here is on the corrected model:
 
-Class table (one function, `air_quality_assessment`, used by every genre):
-  A  long sight line      degrade PM2.5 > 35 OR AOD > 0.45; FAIL > 75 / > 0.75;
-                          bonus vis >= 35 km AND (PM2.5 <= 12 OR AOD <= 0.15)
-  B  above boundary layer degrade AOD > 0.50 only (valley PM2.5 irrelevant);
-                          no FAIL; bonus vis >= 40 km AND AOD <= 0.15
-  C  night sky            degrade PM2.5 > 35 OR AOD > 0.35;
-                          bonus PM2.5 <= 10 AND AOD <= 0.12
-  CT twilight genres      degrade PM2.5 > 55 OR AOD > 0.65; no bonus
-  D  close subject        FAIL PM2.5 > 150 only; no degrade, no bonus ever
+  objective class (numbers only, all-of, any missing input => abstain)
+    EXTREME_CLEAR  pm <= 12 AND aod <= 0.15 AND dust <= 20
+    GOOD           pm <= 35 AND aod <= 0.45 AND dust <= 50
+    HAZY           pm <= 75 AND aod <= 0.75 AND dust <= 150
+    HEAVY_HAZE     above the HAZY row
+
+  application (per subject class)
+    A  HAZY -> degrade, HEAVY_HAZE -> fail, ✦ at EXTREME_CLEAR + vis >= 35 km
+    B  camera altitude split at 800 m (see test_cl_phys_09_air_quality)
+    C1 pm > 35 OR aod > 0.35 OR dust > 50 degrade; ✦ only at EXTREME_CLEAR
+    C2 pm > 40 OR aod > 0.50 degrade; never a badge
+    D  pm > 150 OR dust > 150 fail; never a degrade, never a badge
+
+The threshold table itself lives in data/v2/policy/air-quality-rules.json and
+is asserted there (test_cl_phys_09_air_quality.ThePolicySheetTests).
 """
 from __future__ import annotations
 
@@ -42,295 +48,300 @@ def unavailable():
     return {"value": None, "state": "UNAVAILABLE", "reason_code": "NULL_OR_INVALID"}
 
 
-def air(pm=None, aod=None, dust=None, vis=None, pm_missing=False):
-    values = {}
-    values["pm_2_5"] = unavailable() if pm_missing else (available(pm, "µg/m³") if pm is not None else unavailable())
-    if aod is not None:
-        values["aod_550nm"] = available(aod, "1")
-    if dust is not None:
-        values["dust"] = available(dust, "µg/m³")
-    if vis is not None:
-        values["visibility"] = available(vis, "km")
-    return values
+def air(pm=10.0, aod=0.10, dust=5.0, vis=None, missing=()):
+    """An hour's cells; a name in `missing` is UNAVAILABLE (never a 0)."""
+    cells = {}
+    for name, value, unit in (("pm_2_5", pm, "µg/m³"),
+                              ("aod_550nm", aod, "1"),
+                              ("dust", dust, "µg/m³"),
+                              ("visibility", vis, "km")):
+        cells[name] = (unavailable() if (name in missing or value is None)
+                       else available(value, unit))
+    return cells
 
 
-def assess(genre, **kwargs):
-    return eb.air_quality_assessment(air(**kwargs), genre=genre)
+def assess(genre, altitude=None, **kwargs):
+    return eb.air_quality_assessment(air(**kwargs), genre=genre,
+                                     altitude_m=altitude)
 
 
-class ClassADegradeBoundaryTests(unittest.TestCase):
-    """PM2.5 35 and AOD 0.45 — the ✓ 推薦 -> ○ 可拍 line."""
+class ObjectiveClassTests(unittest.TestCase):
+    """The class is a property of the air, never of the card's subject."""
 
-    def test_pm_just_below_the_line_is_good(self):
-        result = assess("mountain_view", pm=34.9, aod=0.2)
-        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_GOOD)
-        self.assertFalse(result["degrade"])
+    def test_class_is_identical_for_four_genres_at_the_same_hour(self):
+        for genre in ("mountain_view", "night_sky", "sunset", "waterfall"):
+            with self.subTest(genre=genre):
+                self.assertEqual(assess(genre, pm=40.0, aod=0.20, dust=10.0)
+                                 ["air_quality_class"], eb.AIR_QUALITY_HAZY)
 
-    def test_pm_exactly_at_the_line_is_not_degraded(self):
-        # The owner's rule is `> 35`, not `>= 35`.
-        result = assess("mountain_view", pm=35.0, aod=0.2)
-        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_GOOD)
+    def test_class_boundaries_pm(self):
+        self.assertEqual(assess("overlook", pm=11.9, aod=0.10, dust=5)
+                         ["air_quality_class"], eb.AIR_QUALITY_EXTREME_CLEAR)
+        self.assertEqual(assess("overlook", pm=12.1, aod=0.10, dust=5)
+                         ["air_quality_class"], eb.AIR_QUALITY_GOOD)
+        self.assertEqual(assess("overlook", pm=35.0, aod=0.10, dust=5)
+                         ["air_quality_class"], eb.AIR_QUALITY_GOOD)
+        self.assertEqual(assess("overlook", pm=35.1, aod=0.10, dust=5)
+                         ["air_quality_class"], eb.AIR_QUALITY_HAZY)
+        self.assertEqual(assess("overlook", pm=75.0, aod=0.10, dust=5)
+                         ["air_quality_class"], eb.AIR_QUALITY_HAZY)
+        self.assertEqual(assess("overlook", pm=75.1, aod=0.10, dust=5)
+                         ["air_quality_class"], eb.AIR_QUALITY_HEAVY_HAZE)
 
-    def test_pm_just_above_the_line_is_hazy(self):
-        result = assess("mountain_view", pm=35.1, aod=0.2)
-        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_HAZY)
-        self.assertTrue(result["degrade"])
+    def test_all_three_inputs_must_hold_for_a_level(self):
+        # PM2.5 alone would be EXTREME_CLEAR; the haze / dust vetoes the level.
+        self.assertEqual(assess("city_night", pm=5.0, aod=0.60, dust=5.0)
+                         ["air_quality_class"], eb.AIR_QUALITY_HAZY)
+        self.assertEqual(assess("city_night", pm=5.0, aod=0.10, dust=60.0)
+                         ["air_quality_class"], eb.AIR_QUALITY_HAZY)
+        self.assertEqual(assess("city_night", pm=5.0, aod=0.10, dust=160.0)
+                         ["air_quality_class"], eb.AIR_QUALITY_HEAVY_HAZE)
 
-    def test_aod_just_below_the_line_is_good(self):
-        result = assess("overlook", pm=10, aod=0.44, vis=20)
-        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_GOOD)
+    def test_only_the_four_owner_classes_are_produced(self):
+        samples = [dict(pm=2, aod=0.02, dust=1, vis=60),
+                   dict(pm=21, aod=0.2, dust=10, vis=10),
+                   dict(pm=40, aod=0.5, dust=80),
+                   dict(pm=90, aod=0.9, dust=200)]
+        for values in samples:
+            for genre in ("city_night", "cloud_sea", "night_sky", "sunset",
+                          "waterfall"):
+                produced = eb.air_quality_assessment(
+                    air(**values), genre=genre, altitude_m=1200.0)[
+                        "air_quality_class"]
+                self.assertIn(produced, eb.AIR_QUALITY_CLASSES)
 
-    def test_aod_just_above_the_line_is_hazy(self):
-        result = assess("overlook", pm=10, aod=0.46, vis=20)
-        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_HAZY)
+    def test_labels_are_the_four_level_vocabulary(self):
+        self.assertEqual(
+            [eb.AIR_QUALITY_LABELS[k]["zh-TW"] for k in eb.AIR_QUALITY_CLASSES],
+            ["極澄澈", "空氣良", "空氣略霾", "霧霾濃重"])
 
-    def test_all_four_class_a_genres_share_the_rule(self):
+
+class ClassAApplicationTests(unittest.TestCase):
+    """A long sight line consumes the class: HAZY demotes, HEAVY_HAZE vetoes."""
+
+    def test_hazy_degrades_and_heavy_haze_fails(self):
+        hazy = assess("mountain_view", pm=40.0, aod=0.20, dust=10.0)
+        self.assertEqual(hazy["air_quality_class"], eb.AIR_QUALITY_HAZY)
+        self.assertTrue(hazy["degrade"])
+        self.assertFalse(hazy["fail"])
+        heavy = assess("mountain_view", pm=90.0, aod=0.20, dust=10.0)
+        self.assertEqual(heavy["air_quality_class"], eb.AIR_QUALITY_HEAVY_HAZE)
+        self.assertTrue(heavy["fail"])
+
+    def test_good_and_extreme_clear_do_not_degrade(self):
+        for pm, aod, dust in ((30.0, 0.30, 30.0), (10.0, 0.10, 5.0)):
+            with self.subTest(pm=pm):
+                result = assess("city_night", pm=pm, aod=aod, dust=dust)
+                self.assertFalse(result["degrade"])
+                self.assertFalse(result["fail"])
+
+    def test_all_four_class_a_genres_share_the_application(self):
         for genre in ("city_night", "blue_hour_city", "overlook", "mountain_view"):
             with self.subTest(genre=genre):
-                self.assertTrue(assess(genre, pm=40, aod=0.2)["degrade"])
-                self.assertFalse(assess(genre, pm=30, aod=0.2)["degrade"])
+                self.assertTrue(assess(genre, pm=40, aod=0.2, dust=10)["degrade"])
+                self.assertFalse(assess(genre, pm=30, aod=0.2, dust=10)["degrade"])
 
-
-class ClassAFailTests(unittest.TestCase):
-    """PM2.5 75 / AOD 0.75 — the ONLY hard vetoes for a long sight line."""
-
-    def test_pm_below_the_fail_line_only_degrades(self):
-        result = assess("city_night", pm=74.9, aod=0.2)
-        self.assertTrue(result["degrade"])
-        self.assertFalse(result["fail"])
-        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_HAZY)
-
-    def test_pm_above_the_fail_line_fails_the_subject(self):
-        result = assess("city_night", pm=75.1, aod=0.2)
-        self.assertTrue(result["fail"])
-        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_HEAVY_HAZE)
-
-    def test_aod_above_the_fail_line_fails_the_subject(self):
-        result = assess("mountain_view", pm=10, aod=0.76)
-        self.assertTrue(result["fail"])
-        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_HEAVY_HAZE)
-
-    def test_aod_below_the_fail_line_only_degrades(self):
-        result = assess("mountain_view", pm=10, aod=0.74)
-        self.assertFalse(result["fail"])
-        self.assertTrue(result["degrade"])
-
-
-class ClassABonusTests(unittest.TestCase):
-    """EXTREME_CLEAR: visibility >= 35 km AND (PM2.5 <= 12 OR AOD <= 0.15)."""
-
-    def test_bonus_at_the_boundary(self):
-        result = assess("mountain_view", pm=12.0, aod=0.2, vis=35.0)
-        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_EXTREME_CLEAR)
-        self.assertTrue(result["bonus"])
-
-    def test_no_bonus_one_tenth_of_a_km_short(self):
-        result = assess("mountain_view", pm=12.0, aod=0.2, vis=34.9)
-        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_GOOD)
-
-    def test_no_bonus_just_above_the_pm_line(self):
-        result = assess("mountain_view", pm=12.1, aod=0.3, vis=40.0)
-        self.assertFalse(result["bonus"])
-
-    def test_aod_branch_of_the_bonus(self):
-        result = assess("mountain_view", pm=25.0, aod=0.15, vis=40.0)
-        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_EXTREME_CLEAR)
-        self.assertFalse(assess("mountain_view", pm=25.0, aod=0.16, vis=40.0)["bonus"])
-
-    def test_missing_visibility_never_bonuses(self):
-        result = assess("mountain_view", pm=2.0, aod=0.05)
-        self.assertFalse(result["bonus"])
+    def test_badge_needs_the_class_and_35_km(self):
+        self.assertTrue(assess("mountain_view", pm=10.0, aod=0.10, dust=5.0,
+                               vis=35.0)["bonus"])
+        self.assertFalse(assess("mountain_view", pm=10.0, aod=0.10, dust=5.0,
+                                vis=34.9)["bonus"])
+        # A GOOD class never earns the badge, however far it can see.
+        self.assertFalse(assess("mountain_view", pm=30.0, aod=0.30, dust=30.0,
+                                vis=60.0)["bonus"])
 
 
 class ClassBCloudSeaTests(unittest.TestCase):
-    """A cloud sea is judged ABOVE the boundary layer: the valley cannot veto it."""
+    """A cloud sea needs to know which air mass the camera stands in."""
 
-    def test_polluted_valley_does_not_veto_a_clean_upper_air_cloud_sea(self):
-        # PM2.5 90 would FAIL class A outright; at the viewpoint AOD 0.20 is
-        # clean, so the subject is untouched by the basin's pollution.
-        result = assess("cloud_sea", pm=90.0, aod=0.20, vis=20.0)
-        self.assertFalse(result["fail"])
-        self.assertFalse(result["degrade"])
-        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_GOOD)
+    def test_unknown_altitude_abstains(self):
+        result = assess("cloud_sea", pm=10.0, aod=0.10, dust=5.0)
+        self.assertEqual(result["state"], eb.AIR_QUALITY_ABSENT)
+        self.assertIsNone(result["air_quality_class"])
+        self.assertEqual(result["reason_code"], eb.AIR_QUALITY_ALTITUDE_REASON)
+        self.assertIn("altitude_m", result["missing_inputs"])
+
+    def test_high_camera_sees_the_grid_particulates(self):
+        result = assess("cloud_sea", altitude=1200.0, pm=60.0, aod=0.20,
+                        dust=10.0)
         self.assertEqual(result["subject_class"], eb.SUBJECT_CLASS_B)
+        self.assertTrue(result["degrade"])
+        self.assertTrue(assess("cloud_sea", altitude=1200.0, pm=90.0,
+                               aod=0.20, dust=10.0)["fail"])
 
-    def test_high_altitude_aod_degrades(self):
-        self.assertFalse(assess("cloud_sea", pm=10, aod=0.50)["degrade"])
-        self.assertTrue(assess("cloud_sea", pm=10, aod=0.51)["degrade"])
-
-    def test_bonus_requires_both_visibility_and_aod(self):
-        self.assertEqual(assess("cloud_sea", aod=0.15, vis=40.0)["air_quality_class"],
-                         eb.AIR_QUALITY_EXTREME_CLEAR)
-        self.assertFalse(assess("cloud_sea", aod=0.15, vis=39.9)["bonus"])
-        self.assertFalse(assess("cloud_sea", aod=0.16, vis=45.0)["bonus"])
-
-    def test_cloud_sea_never_fails_on_particulates(self):
-        result = assess("cloud_sea", pm=300.0, aod=0.9, vis=5.0)
-        self.assertFalse(result["fail"])
-        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_HAZY)
+    def test_badge_needs_40_km(self):
+        self.assertTrue(assess("cloud_sea", altitude=1200.0, pm=10.0,
+                               aod=0.10, dust=5.0, vis=40.0)["bonus"])
+        self.assertFalse(assess("cloud_sea", altitude=1200.0, pm=10.0,
+                                aod=0.10, dust=5.0, vis=39.9)["bonus"])
 
 
 class ClassCNightSkyTests(unittest.TestCase):
     def test_degrade_boundaries(self):
-        self.assertFalse(assess("night_sky", pm=35.0, aod=0.2)["degrade"])
-        self.assertTrue(assess("night_sky", pm=35.1, aod=0.2)["degrade"])
-        self.assertFalse(assess("star_trails", pm=10, aod=0.35)["degrade"])
-        self.assertTrue(assess("star_trails", pm=10, aod=0.36)["degrade"])
+        self.assertFalse(assess("night_sky", pm=35.0, aod=0.2, dust=10)["degrade"])
+        self.assertTrue(assess("night_sky", pm=35.1, aod=0.2, dust=10)["degrade"])
+        self.assertFalse(assess("star_trails", pm=10, aod=0.35, dust=10)["degrade"])
+        self.assertTrue(assess("star_trails", pm=10, aod=0.36, dust=10)["degrade"])
+        self.assertFalse(assess("night_sky", pm=10, aod=0.2, dust=50.0)["degrade"])
+        self.assertTrue(assess("night_sky", pm=10, aod=0.2, dust=50.1)["degrade"])
 
-    def test_extreme_clear_needs_both(self):
-        self.assertEqual(assess("night_sky", pm=10.0, aod=0.12)["air_quality_class"],
-                         eb.AIR_QUALITY_EXTREME_CLEAR)
-        self.assertFalse(assess("night_sky", pm=10.1, aod=0.12)["bonus"])
-        self.assertFalse(assess("night_sky", pm=10.0, aod=0.13)["bonus"])
+    def test_badge_only_at_extreme_clear(self):
+        self.assertTrue(assess("night_sky", pm=10.0, aod=0.12, dust=5.0)["bonus"])
+        self.assertFalse(assess("night_sky", pm=12.1, aod=0.12, dust=5.0)["bonus"])
+        self.assertFalse(assess("night_sky", pm=10.0, aod=0.16, dust=5.0)["bonus"])
 
-    def test_night_sky_never_fails(self):
-        self.assertFalse(assess("night_sky", pm=200.0, aod=1.2)["fail"])
+    def test_night_sky_never_vetoes(self):
+        result = assess("night_sky", pm=200.0, aod=1.2, dust=300.0)
+        self.assertFalse(result["fail"])
+        self.assertTrue(result["degrade"])
 
 
 class TwilightToleranceTests(unittest.TestCase):
-    """Aerosol helps the afterglow: high tolerance AND no low-AOD bonus."""
+    """Tightened to 40 / 0.50, and never a badge."""
 
     def test_degrade_boundaries(self):
         for genre in ("sunrise", "sunset", "golden_hour", "alpenglow"):
             with self.subTest(genre=genre):
-                self.assertEqual(assess(genre, pm=55.0, aod=0.2)["subject_class"],
+                result = assess(genre, pm=39.0, aod=0.20, dust=10.0)
+                self.assertEqual(result["subject_class"],
                                  eb.SUBJECT_CLASS_C_TWILIGHT)
-                self.assertFalse(assess(genre, pm=55.0, aod=0.2)["degrade"])
-                self.assertTrue(assess(genre, pm=55.1, aod=0.2)["degrade"])
-                self.assertFalse(assess(genre, pm=10, aod=0.65)["degrade"])
-                self.assertTrue(assess(genre, pm=10, aod=0.66)["degrade"])
+                self.assertFalse(result["degrade"])
+                self.assertTrue(assess(genre, pm=41.0, aod=0.20,
+                                       dust=10.0)["degrade"])
+                self.assertFalse(assess(genre, pm=10.0, aod=0.49,
+                                        dust=10.0)["degrade"])
+                self.assertTrue(assess(genre, pm=10.0, aod=0.51,
+                                       dust=10.0)["degrade"])
 
     def test_no_bonus_however_clear(self):
         for genre in ("sunrise", "sunset", "golden_hour", "alpenglow"):
             with self.subTest(genre=genre):
-                result = assess(genre, pm=2.0, aod=0.02, vis=60.0)
+                result = assess(genre, pm=2.0, aod=0.02, dust=2.0, vis=60.0)
                 self.assertFalse(result["bonus"])
-                self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_GOOD)
+                self.assertEqual(result["air_quality_class"],
+                                 eb.AIR_QUALITY_EXTREME_CLEAR)
 
 
 class ClassDCloseSubjectTests(unittest.TestCase):
-    """Sight line < 500 m: no haze degrade, no bonus, only an extreme."""
+    """Sight line < 500 m: no haze degrade, no badge, only an extreme."""
 
     def test_pm_at_the_extreme_line_is_not_a_failure(self):
-        result = assess("waterfall", pm=150.0, aod=0.9, vis=45.0)
+        result = assess("waterfall", pm=150.0, aod=0.9, dust=100.0, vis=45.0)
         self.assertFalse(result["fail"])
         self.assertFalse(result["degrade"])
+        self.assertFalse(result["bonus"])
 
     def test_pm_above_the_extreme_line_fails(self):
-        result = assess("waterfall", pm=150.1)
+        result = assess("waterfall", pm=150.1, aod=0.1, dust=10.0)
         self.assertTrue(result["fail"])
+
+    def test_dust_above_the_extreme_line_fails(self):
+        result = assess("misty_forest", pm=10.0, aod=0.1, dust=150.1)
+        self.assertTrue(result["fail"])
+        self.assertFalse(assess("misty_forest", pm=10.0, aod=0.1,
+                                dust=149.9)["fail"])
+
+    def test_no_degrade_in_between(self):
+        # PM2.5 120 / AOD 0.9 is a HEAVY_HAZE class, but a 200 m subject is not
+        # degraded by it — only the explicit extreme vetoes.
+        result = assess("misty_forest", pm=120.0, aod=0.8, dust=100.0)
+        self.assertFalse(result["degrade"])
         self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_HEAVY_HAZE)
 
-    def test_no_degrade_between_the_extremes(self):
-        # PM2.5 120 is extreme for class A but a gorge waterfall is 200 m away.
-        result = assess("misty_forest", pm=120.0, aod=0.8)
-        self.assertFalse(result["degrade"])
-        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_GOOD)
-
-    def test_never_a_bonus_even_with_45_km_visibility(self):
+    def test_never_a_bonus(self):
         for genre in ("waterfall", "misty_forest", "geological_landform",
                       "seasonal_plant", "firefly", "overcast_soft"):
             with self.subTest(genre=genre):
-                result = assess(genre, pm=8.0, aod=0.05, vis=45.0)
+                result = assess(genre, pm=8.0, aod=0.05, dust=2.0, vis=45.0)
                 self.assertEqual(result["subject_class"], eb.SUBJECT_CLASS_D)
                 self.assertFalse(result["bonus"])
-                self.assertNotEqual(result["air_quality_class"],
-                                    eb.AIR_QUALITY_EXTREME_CLEAR)
+                self.assertEqual(result["air_quality_class"],
+                                 eb.AIR_QUALITY_EXTREME_CLEAR)
 
 
 class UnavailableInputTests(unittest.TestCase):
-    """A missing PM2.5 is never a 0 and never a silent 'clean air'."""
+    """A missing input is never a 0 and never a silent 'clean air'."""
 
-    def test_missing_pm_and_aod_abstains(self):
-        result = eb.air_quality_assessment(air(pm_missing=True), genre="mountain_view")
-        self.assertEqual(result["state"], eb.AIR_QUALITY_ABSENT)
-        self.assertIsNone(result["air_quality_class"])
-        self.assertFalse(result["degrade"])
-        self.assertFalse(result["bonus"])
-        self.assertIn("pm_2_5", result["missing_inputs"])
-        self.assertEqual(result["reason_code"], eb.AIR_QUALITY_ABSENT_REASON)
-
-    def test_missing_pm_never_degrades_or_bonuses(self):
-        # AOD neutral, visibility excellent: nothing to degrade, nothing to
-        # award — the PM2.5 half simply abstains.
-        result = eb.air_quality_assessment(
-            air(pm_missing=True, aod=0.2, vis=45.0), genre="mountain_view")
-        self.assertFalse(result["degrade"])
-        self.assertFalse(result["bonus"])
-        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_GOOD)
-        self.assertIn("pm_2_5", result["missing_inputs"])
-
-    def test_missing_pm_is_reported_but_aod_evidence_still_counts(self):
-        # An AOD of 0.8 IS heavy haze; the judgement uses the evidence it has
-        # and names the missing half instead of pretending the air is clean.
-        result = eb.air_quality_assessment(
-            air(pm_missing=True, aod=0.8), genre="mountain_view")
-        self.assertTrue(result["fail"])
-        self.assertIn("pm_2_5", result["missing_inputs"])
-
-    def test_class_b_does_not_depend_on_pm(self):
-        result = eb.air_quality_assessment(air(pm_missing=True, aod=0.2),
-                                           genre="cloud_sea")
-        self.assertEqual(result["state"], "JUDGED")
-        self.assertFalse(result["fail"])
-        self.assertFalse(result["degrade"])
-
-    def test_class_d_without_pm_abstains(self):
-        result = eb.air_quality_assessment(air(pm_missing=True, aod=0.05),
-                                           genre="waterfall")
-        self.assertEqual(result["state"], eb.AIR_QUALITY_ABSENT)
+    def test_any_missing_input_abstains(self):
+        for name in ("pm_2_5", "aod_550nm", "dust"):
+            with self.subTest(missing=name):
+                result = eb.air_quality_assessment(
+                    air(missing=(name,)), genre="mountain_view")
+                self.assertEqual(result["state"], eb.AIR_QUALITY_ABSENT)
+                self.assertIsNone(result["air_quality_class"])
+                self.assertFalse(result["degrade"])
+                self.assertFalse(result["fail"])
+                self.assertFalse(result["bonus"])
+                self.assertIn(name, result["missing_inputs"])
+                self.assertEqual(result["reason_code"],
+                                 eb.AIR_QUALITY_ABSENT_REASON)
 
     def test_absent_cells_are_not_zero(self):
         result = eb.air_quality_assessment({}, genre="city_night")
         self.assertIsNone(result["pm_2_5"])
         self.assertIsNone(result["aod_550nm"])
+        self.assertIsNone(result["dust"])
         self.assertIsNone(result["air_quality_class"])
 
 
 class GatePlumbingTests(unittest.TestCase):
     """The gate clause, the demotion predicate and the published fields."""
 
-    def gate(self, genre):
-        return eb.air_quality_gate_for({"genre_template": genre})[0]
+    def gate(self, genre, altitude=None):
+        return eb.air_quality_gate_for({"genre_template": genre}, altitude)[0]
 
     def test_gate_is_required_and_class_bound(self):
-        self.assertEqual(self.gate("cloud_sea")["subject_class"], eb.SUBJECT_CLASS_B)
+        self.assertEqual(self.gate("cloud_sea")["subject_class"],
+                         eb.SUBJECT_CLASS_B)
         self.assertEqual(self.gate("city_night")["role"], "REQUIRED")
         self.assertEqual(self.gate("city_night")["metric"], eb.AIR_QUALITY_METRIC)
+
+    def test_gate_binds_the_camera_altitude(self):
+        gate = self.gate("cloud_sea", 1200.0)
+        bound = eb.air_quality_state(gate, air(pm=60.0, aod=0.20, dust=10.0))
+        self.assertEqual(bound["state"], "AVAILABLE")
+        self.assertTrue(bound["air_quality"]["degrade"])
 
     def test_gate_verdict_passes_a_hazy_hour(self):
         # HAZY is a demotion, not a veto: the clause PASSES so the hour keeps
         # its status and only its tier ceiling moves.
         condition = self.gate("mountain_view")
-        verdict, detail = eb.condition_verdict(condition, air(pm=40, aod=0.2), {})
+        verdict, detail = eb.condition_verdict(
+            condition, air(pm=40, aod=0.2, dust=10), {})
         self.assertEqual(verdict, "PASS")
         self.assertIn("HAZY", detail)
 
     def test_gate_verdict_fails_heavy_haze(self):
         condition = self.gate("mountain_view")
-        verdict, _detail = eb.condition_verdict(condition, air(pm=90, aod=0.2), {})
+        verdict, _detail = eb.condition_verdict(
+            condition, air(pm=90, aod=0.2, dust=10), {})
         self.assertEqual(verdict, "FAIL")
 
     def test_gate_abstains_without_evidence(self):
         condition = self.gate("mountain_view")
-        verdict, detail = eb.condition_verdict(condition, air(pm_missing=True), {})
+        verdict, detail = eb.condition_verdict(
+            condition, air(missing=("dust",)), {})
         self.assertEqual(verdict, "PASS")
         self.assertIn("AIR_QUALITY_UNVERIFIED", detail)
-        self.assertIsNone(eb.condition_value(condition, air(pm_missing=True), {}))
+        self.assertIsNone(eb.condition_value(
+            condition, air(missing=("dust",)), {}))
 
     def test_hour_status_turns_a_fail_into_unfavorable(self):
         condition = self.gate("city_night")
         states = {condition["id"]: eb.condition_verdict(
-            condition, air(pm=90, aod=0.2), {})[0]}
+            condition, air(pm=90, aod=0.2, dust=10), {})[0]}
         roles = {condition["id"]: "REQUIRED"}
         status, fails, _unknowns = eb.hour_status(roles, states)
         self.assertEqual(status, "UNFAVORABLE")
         self.assertEqual(fails, [condition["id"]])
 
     def test_demotion_predicate(self):
-        hazy = eb.air_quality_assessment(air(pm=40, aod=0.2), genre="city_night")
-        heavy = eb.air_quality_assessment(air(pm=90, aod=0.2), genre="city_night")
-        absent = eb.air_quality_assessment(air(pm_missing=True), genre="city_night")
+        hazy = eb.air_quality_assessment(air(pm=40, aod=0.2, dust=10),
+                                         genre="city_night")
+        heavy = eb.air_quality_assessment(air(pm=90, aod=0.2, dust=10),
+                                          genre="city_night")
+        absent = eb.air_quality_assessment(air(missing=("pm_2_5",)),
+                                           genre="city_night")
         self.assertTrue(eb.air_quality_demotes(hazy, "PASS"))
         self.assertFalse(eb.air_quality_demotes(heavy, "FAIL"))
         self.assertFalse(eb.air_quality_demotes(absent, "PASS"))
@@ -346,22 +357,6 @@ class GatePlumbingTests(unittest.TestCase):
         self.assertEqual(detail["labels"]["zh-TW"], "空氣良")
         self.assertEqual(detail["subject_class"], eb.SUBJECT_CLASS_A)
 
-    def test_only_the_four_owner_classes_are_produced(self):
-        samples = [air(pm=2, aod=0.02, vis=60), air(pm=21, aod=0.2, vis=10),
-                   air(pm=40, aod=0.5), air(pm=90, aod=0.9)]
-        for values in samples:
-            for genre in ("city_night", "cloud_sea", "night_sky", "sunset",
-                          "waterfall"):
-                produced = eb.air_quality_assessment(values, genre=genre)[
-                    "air_quality_class"]
-                if produced is not None:
-                    self.assertIn(produced, eb.AIR_QUALITY_CLASSES)
-
-    def test_labels_are_the_four_level_vocabulary(self):
-        self.assertEqual(
-            [eb.AIR_QUALITY_LABELS[k]["zh-TW"] for k in eb.AIR_QUALITY_CLASSES],
-            ["極澄澈", "空氣良", "空氣略霾", "霧霾濃重"])
-
 
 class GenreCoverageTests(unittest.TestCase):
     def test_every_shipped_genre_has_a_subject_class(self):
@@ -371,8 +366,11 @@ class GenreCoverageTests(unittest.TestCase):
             if doc.get("template_id"):
                 genres.add(doc["template_id"])
         self.assertGreater(len(genres), 15)
-        missing = sorted(g for g in genres if g not in eb.SUBJECT_CLASS_BY_GENRE)
-        self.assertEqual(missing, [], "genres with no CL-PHYS-08 subject class")
+        rules = eb.air_quality_subject_rules()
+        mapped = {genre for rule in rules.values()
+                  for genre in rule.get("genres") or ()}
+        missing = sorted(g for g in genres if g not in mapped)
+        self.assertEqual(missing, [], "genres with no subject class")
 
     def test_owner_named_genres_map_to_the_owner_classes(self):
         expected = {
@@ -393,8 +391,9 @@ class GenreCoverageTests(unittest.TestCase):
                 self.assertEqual(eb.subject_class_for_genre(genre), klass)
 
     def test_unclassified_genre_defaults_to_the_strict_class(self):
-        self.assertEqual(eb.subject_class_for_genre("future_genre"),
-                         eb.SUBJECT_CLASS_DEFAULT)
+        default = eb.air_quality_policy()["default_subject_class"]
+        self.assertEqual(default, eb.SUBJECT_CLASS_A)
+        self.assertEqual(eb.subject_class_for_genre("future_genre"), default)
 
 
 class AdapterCellTests(unittest.TestCase):
