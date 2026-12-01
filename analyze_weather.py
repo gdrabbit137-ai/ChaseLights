@@ -13,6 +13,7 @@ from fetch_data import (
     fetch_weather_for_spot,
     fetch_noaa_kp,
     fetch_noaa_kp_series,
+    prefetch_air_quality_batches,
     prefetch_weather_batches,
     I18N_MESSAGES,
     FACTOR_TEMPLATES,
@@ -559,6 +560,14 @@ def main():
     print(
         f"🌐 {region}: {batch_stats['places']} place(s) prefetched in "
         f"{batch_stats['requests']} batched request(s); {batch_stats['cached']} cached"
+    )
+    # CL-PHYS-08: the published shards now carry per-hour PM2.5 / dust / AOD.
+    # One batched air-quality call per chunk of Places — the forecast prefetch
+    # pattern, no per-Place request.
+    aq_stats = prefetch_air_quality_batches(spots)
+    print(
+        f"🌫 {region}: air quality prefetched for {aq_stats['cached']}/"
+        f"{aq_stats['places']} place(s) in {aq_stats['requests']} batched request(s)"
     )
 
     summaries, details = [], []

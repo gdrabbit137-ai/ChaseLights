@@ -7,7 +7,9 @@ Open-Meteo use per the pilot gate terms review; no fabricated values.
 Two calls per place:
 - /v1/forecast: pilot ten fields + pressure-level vars (925/850 hPa) +
   legacy total cloudcover + visibility.
-- /v1/air-quality: aerosol_optical_depth (CAMS 550 nm).
+- /v1/air-quality: aerosol_optical_depth (CAMS 550 nm) plus the CL-PHYS-08
+  surface particulate fields pm2_5 and dust (µg/m³) from the same CAMS
+  product and the same hourly axis.
 
 Derived quantities (documented approximations, never raw passthrough):
 - cloud_cover_mid_and_high = max(mid, high) (worst of the two layers)
@@ -41,7 +43,13 @@ FORECAST_FIELDS = [
     "temperature_700hPa", "relative_humidity_700hPa", "wind_speed_700hPa",
     "temperature_600hPa", "relative_humidity_600hPa", "wind_speed_600hPa",
 ]
-AQ_FIELDS = ["aerosol_optical_depth"]
+# CL-PHYS-08: the Air Quality API returns the surface particulate fields on the
+# SAME hourly axis as aerosol_optical_depth (one CAMS request, one response), so
+# the two extra fields ride the existing per-place request with no additional
+# round trip. They are emitted as their own per-hour cells:
+#   pm_2_5  µg/m³ (CAMS surface PM2.5)
+#   dust    µg/m³ (CAMS dust component of PM)
+AQ_FIELDS = ["aerosol_optical_depth", "pm2_5", "dust"]
 # CL-DATA-06: the CAMS AOD product behind the Open-Meteo air-quality API is
 # hard-capped at 168 hours (7 days) — requesting more than 168 is a 400
 # provider error, so the AQ call is always clamped to this bound while the
@@ -243,6 +251,31 @@ def fetch_place(lat, lon, forecast_hours):
                                   aq, aq_url, aq_sha, retrieved_at)
 
 
+def _aq_series_by_time(aq, field):
+    """Index ONE air-quality hourly field by UTC-hour ISO key (CL-PHYS-08).
+
+    The AQ API returns "YYYY-MM-DDTHH:00" (no zone marker) while the forecast
+    axis is epoch seconds, so every field is normalised through this one
+    mapping. A field the provider does not return (or a shorter series) simply
+    yields fewer keys: those hours have no entry and their cells stay
+    UNAVAILABLE downstream — never zero-filled (a 0 µg/m³ PM2.5 reads as
+    pristine air). An AQ payload that failed to fetch entirely (aq is None in
+    the batch path) maps to {} for the same reason.
+    """
+    hourly = aq.get("hourly") if isinstance(aq, dict) else None
+    if not isinstance(hourly, dict):
+        return {}
+    times = hourly.get("time")
+    series = hourly.get(field)
+    if not isinstance(times, list) or not isinstance(series, list):
+        return {}
+    indexed = {}
+    for stamp, value in zip(times, series):
+        if isinstance(stamp, str):
+            indexed[stamp.replace("Z", "") + "Z"] = value
+    return indexed
+
+
 def _artifact_from_payload(lat, lon, forecast, forecast_url, forecast_sha,
                            aq, aq_url, aq_sha, retrieved_at):
     """Normalize ONE location's forecast + air-quality payloads into an artifact.
@@ -258,12 +291,13 @@ def _artifact_from_payload(lat, lon, forecast, forecast_url, forecast_sha,
     for earlier, later in zip(times, times[1:]):
         if later - earlier != 3600:
             raise FetchFailure("NON_CONTIGUOUS_HOURS")
-    aq_times = aq["hourly"]["time"]
-    # AQ API returns "YYYY-MM-DDTHH:00" (no zone marker) while the forecast
-    # axis is epoch seconds — normalise AQ stamps to UTC-hour ISO keys.
-    aod_by_time = {}
-    for t, v in zip(aq_times, aq["hourly"]["aerosol_optical_depth"]):
-        aod_by_time[t.replace("Z", "") + "Z"] = v
+    # CL-PHYS-08: every AQ field is indexed through the SAME axis mapping, so a
+    # field the provider omits leaves its own cells UNAVAILABLE (never a 0
+    # that would read as pristine air), and the 168 h AQ ceiling keeps
+    # pm_2_5/dust exactly as unavailable as aod_550nm past it.
+    aod_by_time = _aq_series_by_time(aq, "aerosol_optical_depth")
+    pm25_by_time = _aq_series_by_time(aq, "pm2_5")
+    dust_by_time = _aq_series_by_time(aq, "dust")
     hours = []
     for index, t in enumerate(times):
         values = {
@@ -302,6 +336,18 @@ def _artifact_from_payload(lat, lon, forecast, forecast_url, forecast_sha,
                 aod_by_time.get(
                     datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:00Z")),
                 "1", minimum=0, maximum=5),
+            # CL-PHYS-08: surface particulate cells on the same hour axis and
+            # the same 168 h AQ ceiling. UNAVAILABLE when the provider omits
+            # them — never zero-filled (CL-PHYS-08: a missing PM2.5 must not
+            # read as pristine air; the physics layer abstains instead).
+            "pm_2_5": _cell(
+                pm25_by_time.get(
+                    datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:00Z")),
+                "µg/m³", minimum=0, maximum=2000),
+            "dust": _cell(
+                dust_by_time.get(
+                    datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:00Z")),
+                "µg/m³", minimum=0, maximum=2000),
         }
         t925 = _at(hourly, "temperature_925hPa", index)
         t850 = _at(hourly, "temperature_850hPa", index)
@@ -350,6 +396,10 @@ def _artifact_from_payload(lat, lon, forecast, forecast_url, forecast_sha,
             "lcl_height_m_agl": "125*(T2m-Td2m) parcel approximation, metres above ground",
             "snow_depth_cm": "Open-Meteo snow_depth metres * 100; CL-DATA-78 Phase 1 standard key",
             "cloud_cover_mid_and_high": "max(mid, high) worst-layer",
+            "pm_2_5": "CAMS surface PM2.5 via Open-Meteo air-quality, µg/m³; "
+                      "UNAVAILABLE past the 168 h AQ ceiling (never 0)",
+            "dust": "CAMS dust component of PM, µg/m³; UNAVAILABLE past the "
+                    "168 h AQ ceiling (never 0)",
             "temperature_delta_850_925_c": "T850-T925 inversion indicator",
             "temperature_delta_850_700_c": "T850-T700 inversion indicator (mid elevations)",
             "temperature_delta_700_600_c": "T700-T600 inversion indicator (high-mountain spots)",
