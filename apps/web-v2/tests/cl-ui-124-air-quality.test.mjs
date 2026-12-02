@@ -224,7 +224,7 @@ const TPE = 'Asia/Taipei';
 const tpeDate = (off = 0) => new Intl.DateTimeFormat('en-CA', {timeZone: TPE, year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date(Date.now() + off * 864e5));
 const tpeHour = () => String(Number(new Intl.DateTimeFormat('en-GB', {timeZone: TPE, hour: '2-digit', hour12: false}).format(new Date())) % 24).padStart(2, '0') + ':00';
 
-let server, baseURL, chrome, ws, send, evaljs, ready, sidecarAq = true;
+let server, baseURL, chrome, ws, send, evaljs, ready, sidecarAq = true, sidecarMode = 'ok';
 const pendingCalls = new Map();
 let nextId = 0;
 const pageErrors = [];
@@ -286,6 +286,12 @@ async function boot() {
         res.end(body); return;
       }
       if (raw === '/apps/web-v2/now-latest.json') {
+        // The PUBLISH step withdraws this artifact whenever the weather shards
+        // are stale (NOW_SIDECAR_STALE_SHARDS), so "the live sidecar exists in
+        // this checkout" is the repo's publish state — never a test
+        // precondition. The harness serves its OWN sidecar from `sidecarBody()`
+        // and `sidecarMode:'missing'` reproduces the withdrawn state on purpose.
+        if (sidecarMode === 'missing') { res.writeHead(404, NO_STORE); res.end('withdrawn'); return; }
         const body = sidecarBody();
         res.writeHead(200, {...NO_STORE, 'content-type': 'application/json', 'content-length': Buffer.byteLength(body)});
         res.end(body); return;
@@ -355,12 +361,25 @@ async function boot() {
 }
 
 // Build the three fixture cards through the page's own seams, inside a real
-// `.container` grid, so width/gap/typography are the shipped ones.
-const FX_BUILD = `(specs) => {
+// `.container` grid, so width/gap/typography are the shipped ones. The hourly
+// rows that feed each card's now chip come from the harness's own data
+// (`window.__clui115.setNowRows`, the documented shard seam) whenever the page
+// has no sidecar entry for the id — so the group is measured even on a checkout
+// whose `now-latest.json` was withdrawn and whose list renders no cards at all.
+const FX_BUILD = `(specs, aq) => {
   const R = window.CLForecastRenderers;
   if (!R || !R.createCard || !R.registerSyntheticRows) return {error:'renderer seams missing'};
   const tz = 'Asia/Taipei';
   const today = R.localDate(tz, 0);
+  const hourNow = Number(new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',hour12:false}).format(new Date()));
+  const hh = h => String(((h % 24) + 24) % 24).padStart(2,'0') + ':00';
+  const rowsFor = s => [-1, 0, 1].map(k => {
+    const r = {time: today + ' ' + hh(hourNow + k), local_date: today, weather_code: 3, temp: 21.5,
+      visibility: s.vis, wind: 2.1, rh: 70, c_low: 20, c_mid: 30, c_high: 10, cloud_base_asl: 900, precipitation: 0,
+      theme_scores: {}, opportunity_scores: {}};
+    if (aq) Object.assign(r, {air_quality_class: s.cls, pm2_5: s.pm, aod_550nm: s.aod, dust: 8});
+    return r;
+  });
   const short = (zh,en,ja) => ({'zh-TW':zh, en:en||zh, ja:ja||zh});
   const GENRES = {genre_short_names:{overlook:short('眺望'), waterfall:short('瀑布'), mountain_view:short('山景')}};
   const GOOD = ['11:00','12:00'];
@@ -375,37 +394,101 @@ const FX_BUILD = `(specs) => {
     R.registerSyntheticRows(s.id, {[today]:{tier:'recommend', suitable:[{genre:s.genre,
       subject_short:GENRES.genre_short_names[s.genre], name:GENRES.genre_short_names[s.genre], window:GOOD.slice()}]}},
       GENRES, [{local_date:today, state:'GUIDANCE_SATISFIED', good_hours:GOOD.slice(), hour_counts:{}}]);
+    // no sidecar entry for this id (withdrawn artifact / pending fetch) ⇒ seed
+    // the shard cache with the harness rows BEFORE the card is built, so the
+    // card's own attach paints from them exactly as a serving shard would
+    const hasSidecarRow = !!(window.__clui117 && window.__clui117.hasPlace && window.__clui117.hasPlace(s.id));
+    if (!hasSidecarRow && window.__clui115 && window.__clui115.setNowRows) window.__clui115.setNowRows(s.id, rowsFor(s));
     const card = R.createCard(spot, {opportunity_id:'cp:'+s.id, temp:21.5, cloud_base_asl:800, visibility:24.8}, {theme:'mountain_view'});
     card.style.contentVisibility = 'visible';
     card.setAttribute('data-fixture', s.id);
     host.appendChild(card);
-    out.push(s.id);
+    out.push(card.getAttribute('data-fixture'));
   }
   window.__clui124Cleanup = () => host.remove();
   return {n: out.length};
 }`;
 
-async function load(width, height, {aq = true} = {}) {
+// Load the real page, then build the fixture cards through the page's own
+// renderer seams (`CLForecastRenderers.registerSyntheticRows` + `createCard`).
+//
+// PRECONDITION: the page's own script — NOT the checked-in catalog. `apps/web-v2/now-latest.json` is withdrawn by the publish
+// step whenever the weather shards are stale and `evaluations-latest.json` is a
+// regenerated artifact, so "the live list happens to hold N cards today" is the
+// repo's publish state. Waiting on it made these cases red for reasons that had
+// nothing to do with the reading they assert (CI: "the card opener exists and
+// ran (no card)" after the sidecar was withdrawn).
+async function load(width, height, {aq = true, sidecar = 'ok'} = {}) {
   await boot();
   sidecarAq = aq;
+  sidecarMode = sidecar;
   pageErrors.length = 0;
   await send('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile: width < 700});
   await send('Page.navigate', {url: baseURL + 'index.html'});
-  const deadline = Date.now() + 90000;
-  let cards = 0;
+  // Page-internal readiness only: the renderer seams exist. The sidecar fetch is
+  // waited on only briefly and never asserted — on a checkout whose catalog
+  // renders nothing the page legitimately never requests it, and the fixture
+  // supplies its own hourly rows in that case.
+  const deadline = Date.now() + 60000;
+  let seams = false;
   while (Date.now() < deadline) {
-    await sleep(500);
-    cards = await evaljs(`document.querySelectorAll('#spots-container .card [data-layer="now"]').length`).catch(() => 0);
-    if (cards >= 3) break;
+    await sleep(300);
+    seams = await evaljs(`!!(window.CLForecastRenderers && window.CLForecastRenderers.createCard && window.CLForecastRenderers.registerSyntheticRows)`).catch(() => false);
+    if (seams) break;
   }
-  assert.ok(cards >= 3, `expected at least three layered cards, got ${cards}`);
-  await sleep(1200);
+  assert.ok(seams, 'the page installed its renderer seams');
+  let cards = 0;
+  for (let i = 0; i < 50; ++i) {
+    const settled = await evaljs(`(window.__clui117 && window.__clui117.state()) || 'missing'`).catch(() => 'missing');
+    if (settled === 'ready' || settled === 'unusable') break;
+    await sleep(300);
+  }
+  await sleep(800);
   await evaljs(`(() => { if (window.__clui124Cleanup) window.__clui124Cleanup(); return true; })()`);
-  const specs = FIXTURE.map(f => ({id: f.id, genre: f.genre}));
-  const built = await evaljs(`(${FX_BUILD})(${JSON.stringify(specs)})`);
+  const specs = FIXTURE;
+  const built = await evaljs(`(${FX_BUILD})(${JSON.stringify(specs)}, ${aq ? 'true' : 'false'})`);
   assert.ok(built && built.n === specs.length, `fixture cards built (${built && built.error})`);
-  await sleep(1600); // the sidecar paints twice by design
+  await sleep(1200);
+  cards = await evaljs(`document.querySelectorAll('#spots-container .card').length`).catch(() => 0);
   return cards;
+}
+
+// The dialog fixture. The dialog reads the place's HOURLY SHARD (this harness
+// serves one for DIALOG_PLACE), so the card only has to exist and carry its own
+// opener: build it through the page's renderer (`createCard`, the seam FX_BUILD
+// already uses), never from the shipped list. Looking the card up in
+// `#spots-container` made the case depend on whether that real place was still
+// recommended in the checked-in bundle at run time — the CI red was "no card"
+// while every air assertion was fine.
+const DIALOG_BUILD = `(placeId) => {
+  const R = window.CLForecastRenderers;
+  if (!R || !R.createCard || !R.registerSyntheticRows) return 'renderer seams missing';
+  const tz = 'Asia/Taipei';
+  const today = R.localDate(tz, 0);
+  const short = (zh,en,ja) => ({'zh-TW':zh, en:en||zh, ja:ja||zh});
+  const GENRES = {genre_short_names:{city_night:short('夜景')}};
+  const GOOD = ['18:00','19:00'];
+  const spot = {spot_id:placeId, name:placeId, elevation:500, name_i18n:short(placeId), timezone:tz, scenes:[],
+    opportunities:[{opportunity_id:'cp:'+placeId, genre_template:'city_night'}]};
+  R.registerSyntheticRows(placeId, {[today]:{tier:'recommend', suitable:[{genre:'city_night',
+    subject_short:GENRES.genre_short_names.city_night, name:GENRES.genre_short_names.city_night, window:GOOD.slice()}]}},
+    GENRES, [{local_date:today, state:'GUIDANCE_SATISFIED', good_hours:GOOD.slice(), hour_counts:{}}]);
+  const host = document.createElement('div');
+  host.className = 'container';
+  host.id = 'clui124-dialog-host';
+  document.body.appendChild(host);
+  const card = R.createCard(spot, {opportunity_id:'cp:'+placeId, temp:21.5, cloud_base_asl:800, visibility:24.8}, {theme:'city_night'});
+  host.appendChild(card);
+  // __clui45Open is the product's OWN opener (set by createSpotCard), so this
+  // is the same call the list uses when a click races a repaint.
+  if (typeof card.__clui45Open !== 'function') return 'no opener';
+  card.__clui45Open();
+  return 'ok';
+}`;
+
+async function openDialogCard() {
+  const opened = await evaljs(`(${DIALOG_BUILD})(${JSON.stringify(DIALOG_PLACE)})`);
+  assert.equal(opened, 'ok', `the fixture card opener exists and ran (${opened})`);
 }
 
 async function measure() {
@@ -485,19 +568,12 @@ for (const [w, h] of [[1440, 900], [393, 852]]) {
 
 browserTest('CL-UI-124 B (dialog): the detail dialog expands the group into PM2.5 / AOD, and dashes + 資料不足 when missing', {timeout: 240000}, async () => {
   await load(1440, 900);
-  // Open a REAL catalog card's forecast dialog through the card's OWN opener
-  // (`card.__clui45Open`, the CL-UI-45 seam the product itself uses to open the
-  // pressed place after a repaint). Hit-testing is not what this case asserts;
-  // the real CDP click path is covered by the CL-UI-47 suite, and going through
-  // it here made the case race the list-render transition lock.
-  const opened = await evaljs(`(() => {
-    const card = [...document.querySelectorAll('#spots-container .card')].find(c => c.getAttribute('data-place-id') === ${JSON.stringify(DIALOG_PLACE)});
-    if (!card) return 'no card';
-    if (typeof card.__clui45Open !== 'function') return 'no opener';
-    card.__clui45Open();
-    return 'ok';
-  })()`);
-  assert.equal(opened, 'ok', `the card opener exists and ran (${opened})`);
+  // Open the dialog through a fixture card's OWN opener (`card.__clui45Open`,
+  // the CL-UI-45 seam the product itself uses to open the pressed place after a
+  // repaint). Hit-testing is not what this case asserts; the real CDP click path
+  // is covered by the CL-UI-47 suite, and going through it here made the case
+  // race the list-render transition lock.
+  await openDialogCard();
   const deadline = Date.now() + 40000;
   let rows = 0;
   while (Date.now() < deadline) {
@@ -556,6 +632,55 @@ browserTest('CL-UI-124 B (old bundle): no air_quality_class → today\'s UI exac
       assert.equal(pageErrors.length, 0, `${w}: no page exceptions (${pageErrors.join(' | ')})`);
     }
   }
+});
+
+// The publish step withdraws `apps/web-v2/now-latest.json` whenever the weather
+// shards are stale (NOW_SIDECAR_STALE_SHARDS) — a real product state, worth
+// pinning, and it must never be the case that blocks the pipeline on the
+// artifact's presence. Withdrawn ⇒ the page says so, invents no air reading on
+// the shipped cards, and the dialog still shows the air numbers (they come from
+// the hourly SHARD, not the sidecar).
+browserTest('CL-UI-124 C (sidecar withdrawn): the degraded page invents no air reading, and the dialog still reads the shard', {timeout: 240000}, async () => {
+  await load(1440, 900, {sidecar: 'missing'});
+  const state = await evaljs(`window.__clui117 && window.__clui117.state()`);
+  assert.equal(state, 'unusable', 'a withdrawn sidecar is reported as unusable, never as an empty-but-ready artifact');
+  assert.equal(await evaljs(`!!document.querySelector('.day-picker-trigger')`), true, 'the page keeps its day chip (the documented fallback surface)');
+  // the SHIPPED cards get no air reading (the artifact that carried it is gone,
+  // and this harness serves no shard for them) …
+  assert.equal(await evaljs(`document.querySelectorAll('#spots-container .clui124-aq').length`), 0, 'no air reading is invented on the shipped cards while the artifact is absent');
+  // …while the documented shard fallback still paints the SAME grouped reading:
+  // the fixture rows are what a serving shard would hand the card.
+  for (const r of await measure()) {
+    assert.equal(r.groupRects, 1, `${r.id}: the shard path still renders the group as one line`);
+    assert.ok(r.text.includes('≥ 24 km'), `${r.id}: visibility rides inside the group (${r.text})`);
+    assert.ok(/空氣|澄澈|✦/.test(r.text), `${r.id}: the air word/badge survives the withdrawn artifact (${r.text})`);
+  }
+  assert.equal(pageErrors.length, 0, `no page exceptions (${pageErrors.join(' | ')})`);
+
+  // …and the dialog is unaffected: its PM2.5 / AOD come from the hourly shard.
+  await evaljs(`(() => { if (window.__clui124Cleanup) window.__clui124Cleanup(); return true; })()`);
+  await openDialogCard();
+  const deadline = Date.now() + 40000;
+  let rows = 0;
+  while (Date.now() < deadline) {
+    await sleep(400);
+    rows = await evaljs(`document.querySelectorAll('#timeline-groups tr[data-v2t]').length`).catch(() => 0);
+    if (rows > 5) break;
+  }
+  assert.ok(rows > 5, `the degraded page still renders the dialog rows (${rows})`);
+  const ten = await evaljs(`(() => {
+    const row = [...document.querySelectorAll('#timeline-groups tr[data-v2t]')]
+      .find(r => (r.querySelector('td.hr') || {}).textContent && r.querySelector('td.hr').textContent.trim().startsWith('10:00'));
+    if (!row) return {err: 'no 10:00 row'};
+    row.querySelector('.clui87-more').click();
+    const det = document.querySelector('#timeline-groups tr.detail[data-h="' + row.getAttribute('data-v2t') + '"]');
+    if (!det) return {err: 'no detail row'};
+    return {group: (det.querySelector('.clui124-aq-kv') || {}).innerText || '',
+      nums: [...det.querySelectorAll('.clui124-aq-num')].map(n => n.innerText.replace(/\s+/g, ' ').trim())};
+  })()`);
+  assert.ok(!ten.err, `10:00 row (${ten.err})`);
+  assert.match(ten.group, /空氣良/, 'the dialog reads the air class from the shard, not the sidecar');
+  assert.deepEqual(ten.nums, ['PM2.5 12 µg/m³', 'AOD 0.11']);
 });
 
 // The browser + static server must be torn down, or the test process never
