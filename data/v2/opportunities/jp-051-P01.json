@@ -10,9 +10,9 @@
   "ja": "厳島神社大鳥居（満潮の海中）"
  },
  "description_i18n": {
-  "zh-TW": "海上大鳥居：滿潮時鳥居立於海中，低潮可近攝柱基；社殿與海面倒影全年成立，潮位以現場公告為準。",
-  "en": "The famous torii stands in the sea at high tide; at low tide the base can be approached. Shrine buildings and sea reflections work year-round.",
-  "ja": "満潮時には海中に立つ大鳥居。干潮時は柱礎に近づける。社殿と海面の反射は通年成立。"
+  "zh-TW": "宮島嚴島神社大鳥居：立在社殿前約 160 m 沖的朱漆木造鳥居，滿潮時浮於海面、乾潮時可走到柱腳。契約判讀光線、風速（≤4 m/s，御笠浜淺水成鏡的界線）、降水與能見度，總雲量為加分項；潮位決定的是「浮著」還是「走得過去」，請自行查潮汐表。",
+  "en": "The great torii of Itsukushima Shrine on Miyajima stands ~160 m offshore of the shrine hall: it floats at high water and can be walked to at low. The contract judges light, wind (<= 4 m/s, where the 御笠浜 shallows stop being glassy), rain and visibility, with cloud as a bonus. The tide decides 'floating' vs 'walkable' - read the tide table.",
+  "ja": "宮島・厳島神社の大鳥居：社殿の約160 m 沖に立つ朱塗りの木造鳥居で、満潮時は海に浮かび干潮時は柱元まで歩ける。契約は光、風速（≤4 m/s、御笠浜の浅瀬が鏡になる境界）、降水、視程を判定し全雲量は加点。潮位が「浮かぶ／歩ける」を決めるので潮汐表を確認。"
  },
  "camera_contexts": [
   {
@@ -116,6 +116,31 @@
   "recommendation_policy_version": null,
   "conditions": [
    {
+    "id": "C-jp-051-P01-LW1",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-051-P01-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "時間窗＝太陽仰角 > −6°（民用日光）。朱漆鳥居與海面的對比要在有光時才成立；夜間打燈是另一種題材。",
+     "en": "Time window = sun elevation > -6 deg (civil daylight). The vermilion torii against the sea needs light; the night illumination is a different subject.",
+     "ja": "時間窓＝太陽高度 > −6°（市民日光）。朱塗りの鳥居と海面の対比は光がある時だけ成立。夜間ライトアップは別題材。"
+    }
+   },
+   {
     "id": "C-jp-051-P01-01",
     "role": "REQUIRED",
     "domain": "WEATHER",
@@ -123,7 +148,7 @@
     "capability": "CONDITIONS",
     "metric": "wind_speed_10m",
     "operator": "lte",
-    "threshold": 2,
+    "threshold": 4.0,
     "unit": "m/s",
     "unknown_policy": "propagate_unknown",
     "claim_refs": [
@@ -135,39 +160,14 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "風速 ≤2 m/s：風生毛細波是倒影破碎的直接物理原因；2 m/s 約為鏡面與微漣的分界（實拍校準點）。",
-     "en": "Wind <= 2 m/s: wind-generated capillary waves are the direct physical cause of broken reflections; ~2 m/s is the mirror-vs-ripple boundary (calibration point).",
-     "ja": "風速≤2m/s。風による毛細波は反射を壊す直接の物理原因。約2m/sが鏡面とさざ波の境界（較正点）。"
-    }
-   },
-   {
-    "id": "C-jp-051-P01-02",
-    "role": "REQUIRED",
-    "domain": "HYDROLOGY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "water_surface_state",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-051-P01-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "潮汐決定型（CL-DATA-72 batch A / CHALLENGER-15 A7，manager 定案）：鏡面存續由潮位決定，系統尚無潮汐資料源——誠實 propagate unknown（fail-closed → NOT_EVALUABLE），不以風雨派生水況冒充潮位判據。拍攝指南：需查潮汐表（退潮後殘水或滿潮時位才有鏡面）。",
-     "en": "Tide-decided subject (CL-DATA-72 batch A / CHALLENGER-15 A7, manager ruling): the mirror exists only inside a tide window and the system has no tide data source — honest propagate unknown (fail-closed -> NOT_EVALUABLE); the wind/rain derived proxy must not impersonate a tide gate. Shooting guide: check the tide table — the mirror appears after ebb (residual water) or at the high-tide water level.",
-     "ja": "潮位決定型（CL-DATA-72 batch A / CHALLENGER-15 A7、マネージャー裁定）：鏡面の存続は潮位で決まり、システムに潮汐データソースがない — 誠実に propagate unknown（fail-closed → NOT_EVALUABLE）。風雨派生の水況を潮位判定の代用にしない。撮影ガイド：干潮表を確認（干潮後の残水または満潮時に鏡面）。"
+     "zh-TW": "風速 ≤4.0 m/s：相機到鳥居約 160 m（社殿前約 160 m 沖），御笠浜的淺水要成鏡面才拍得到鳥居倒影；瀨戶內海午後的 4 m/s 以上風會把淺水打成碎光。此條件取代原本無資料源的 water_surface_state。",
+     "en": "Wind <= 4.0 m/s: the torii is ~160 m out from the shrine hall, and the shallows off 御笠浜 must go glassy for the reflection. Seto Inland Sea afternoon wind above 4 m/s turns those shallows into broken glitter. Replaces the source-less water_surface_state.",
+     "ja": "風速 ≤4.0 m/s：鳥居は社殿の約160 m 沖にあり、御笠浜の浅瀬が鏡にならないと反射が撮れない。瀬戸内海の午後の4 m/s 以上の風は浅瀬を砕けた光にする。データ源のないwater_surface_state を置き換える。"
     },
     "notes_i18n": {
-     "zh-TW": "拍攝指南：需查潮汐表——潮位決定鏡面存續；風平浪靜不代表露出水面。",
-     "en": "Shooting guide: check the tide table — the tide decides whether the mirror exists; calm wind does not mean exposed water.",
-     "ja": "撮影ガイド：干潮表を確認 — 鏡面の存続は潮位次第。風が弱くても水面があるとは限らない。"
+     "zh-TW": "潮位自理：大鳥居立在社殿前約 160 m 的海中，任何潮位都看得見——差別在「浮在海面」（潮位 >250 cm）或「可走到柱腳」（<100 cm）。本系統沒有潮汐模型，契約只判讀天氣與光線；請查宮島觀光協會潮汐表決定想要的畫面。",
+     "en": "Tide level is the visitor's responsibility: the torii stands ~160 m offshore from the shrine and is visible at every tide - what changes is whether it floats (above 250 cm) or can be approached on foot (below 100 cm). This system has no tide model; the contract judges weather and light only - read the Miyajima tourism tide table for the frame you want.",
+     "ja": "潮位は利用者側の確認事項：大鳥居は社殿の約160 m 沖に立ち、どの潮位でも見える。変わるのは「海に浮かぶ」（潮位250 cm 超）か「柱元まで歩ける」（100 cm 未満）か。本システムに潮汐モデルはなく、契約は気象と光のみを判定。宮島観光協会の潮汐表で狙う画を決めること。"
     }
    },
    {
@@ -178,7 +178,7 @@
     "capability": "CONDITIONS",
     "metric": "precipitation",
     "operator": "lt",
-    "threshold": 0.2,
+    "threshold": 0.5,
     "unit": "mm/h",
     "unknown_policy": "propagate_unknown",
     "claim_refs": [
@@ -190,9 +190,34 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "降雨同時打碎水面與妨礙拍攝；0.2 mm/h 以下不受影響。",
-     "en": "Rain both breaks the water surface and hampers shooting; below 0.2 mm/h is fine.",
-     "ja": "雨は水面を壊し撮影も妨げる。0.2mm/h未満なら影響なし。"
+     "zh-TW": "降水 <0.5 mm/h：雨滴在 160 m 外的淺水上打出麻點，遠看整片倒影糊掉；同時海風帶雨會直接打在鏡頭。",
+     "en": "Precipitation < 0.5 mm/h: raindrops pit the shallows 160 m out and the whole reflection smears; sea wind also drives the rain onto the lens.",
+     "ja": "降水 <0.5 mm/h：160 m 先の浅瀬に雨粒が点穴を開け、反射全体がぼやける。海風の雨はレンズにも直接当たる。"
+    }
+   },
+   {
+    "id": "C-jp-051-P01-05",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 4,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-051-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥4 km：被攝體 160 m，但構圖含社殿迴廊、御笠浜與背後的弥山；4 km 讓山影與水平線仍分離，只宣稱「沒有霧」，不對近景加空品門檻（原則 2）。",
+     "en": "Visibility >= 4 km: the subject is 160 m away, but the frame carries the shrine corridor, 御笠浜 and 弥山 behind it; 4 km keeps the mountain and horizon separate while claiming only 'no fog' (P2).",
+     "ja": "視程 ≥4 km：被写体は160 m だが、構図には社殿回廊・御笠浜・背後の弥山が入る。4 km で山影と水平線が分離し、「霧がない」ことだけを主張する（原則2）。"
     }
    },
    {
@@ -218,39 +243,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "總雲量 20–60%：雲與彩霞在鏡面裡的對稱構圖是倒影的加分主體；全晴只有山形、全陰無色彩。",
-     "en": "Total cloud 20-60%: symmetric cloud/glow reflections in the mirror are the bonus core of a reflection shot; fully clear gives only the mountain silhouette, fully overcast gives no colour.",
-     "ja": "全雲量20〜60%：鏡面に映る雲と彩雲の対称構図は倒影の加点主体；快晴なら山影のみ、全曇なら色彩がない。"
-    }
-   },
-   {
-    "id": "C-jp-051-P01-LW1",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-051-P01-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "2026-11-06 CL-DATA-19 全面稽查：中緯度全日題材補 light_window（civil，太陽仰角 > −6°，CL-DATA-11 同源定義；夜間一律不符合）。得月樓（tw-062-P01）抽查實證：夜間無光線仍通過天氣門檻——全日題材需必要光線窗。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",
-     "en": "2026-11-06 CL-DATA-19 full audit: mid-latitude all-day subject gains a civil light_window (sun elevation > -6 deg, CL-DATA-11 same-source definition; night hours never qualify). Spotted via tw-062-P01: night hours passed the weather gates although there is no light to shoot in. Semantic correction; layering parity gate exempt, documented here.",
-     "ja": "2026-11-06 CL-DATA-19 全面監査：中緯度の全日題材に light_window を追加（市民光、太陽高度 > -6°、CL-DATA-11 同源定義；夜間は一律成立しない）。tw-062-P01（得月樓）の抽查で実証：夜間に光がないのに気象ゲートを通過——全日題材には必要な光の窓が要る。意味修正のため layering parity ゲートは免除。"
-    },
-    "notes_i18n": {
-     "zh-TW": "2026-11-06 CL-DATA-19 全面稽查：中緯度全日題材補 light_window（civil，太陽仰角 > −6°，CL-DATA-11 同源定義；夜間一律不符合）。得月樓（tw-062-P01）抽查實證：夜間無光線仍通過天氣門檻——全日題材需必要光線窗。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",
-     "en": "2026-11-06 CL-DATA-19 full audit: mid-latitude all-day subject gains a civil light_window (sun elevation > -6 deg, CL-DATA-11 same-source definition; night hours never qualify). Spotted via tw-062-P01: night hours passed the weather gates although there is no light to shoot in. Semantic correction; layering parity gate exempt, documented here.",
-     "ja": "2026-11-06 CL-DATA-19 全面監査：中緯度の全日題材に light_window を追加（市民光、太陽高度 > -6°、CL-DATA-11 同源定義；夜間は一律成立しない）。tw-062-P01（得月樓）の抽查で実証：夜間に光がないのに気象ゲートを通過——全日題材には必要な光の窓が要る。意味修正のため layering parity ゲートは免除。"
+     "zh-TW": "總雲量 20–60%（加分項）：雲與霞映在淺水上形成對稱構圖，是倒影題材的加分主體；不否決。",
+     "en": "Total cloud 20-60% (bonus): cloud and afterglow mirrored in the shallows are the bonus core of the shot. Not a veto.",
+     "ja": "全雲量 20–60%（加点）：浅瀬に映る雲と残照の対称構図が加点の中心。否決はしない。"
     }
    }
   ],
@@ -266,19 +261,19 @@
      "id": "C-jp-051-P01-01",
      "metric": "wind_speed_10m",
      "op": "lte",
-     "value": 2
-    },
-    {
-     "id": "C-jp-051-P01-02",
-     "metric": "water_surface_state",
-     "op": "derived_state",
-     "value": null
+     "value": 4.0
     },
     {
      "id": "C-jp-051-P01-03",
      "metric": "precipitation",
      "op": "lt",
-     "value": 0.2
+     "value": 0.5
+    },
+    {
+     "id": "C-jp-051-P01-05",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 4
     }
    ],
    "quality": [
@@ -288,7 +283,7 @@
      "weight": 1.5,
      "ideal": [
       20,
-      50
+      60
      ],
      "acceptable": [
       0,

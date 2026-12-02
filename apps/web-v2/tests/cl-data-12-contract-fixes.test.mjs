@@ -148,16 +148,24 @@ test('CL-DATA-12 H/I/J: window-role semantics pinned', () => {
   assert.equal(yehliu.find(c => c.metric === 'sunrise_time_window').role, 'QUALITY');
 });
 
-test('CL-DATA-12 N: tidal subjects are tide-decided honest contracts (CL-DATA-76 stage A supersede)', () => {
+test('CL-DATA-12 N: tidal subjects gate on resolved physics (CL-P1-NOSOURCE 2026-12-02 supersede)', () => {
   for (const oid of ['tw-059-P01', 'tw-060-P01', 'tw-078-P01']) {
     const doc = loadContract(oid);
     const conds = doc.condition_contract.conditions;
-    // CL-INT-212 re-anchor: CL-DATA-76 rebuilt the legacy tidal placeholders as
-    // real 3-condition contracts (water_surface_state + window + precipitation);
-    // the live verdict rides water_surface_state (tide-decided), fail-closed.
-    assert.equal(conds.length, 3, `${oid} carries the CL-DATA-76 tide-decided contract`);
-    assert.ok(conds.some(c => c.metric === 'water_surface_state'),
-      `${oid} tide verdict rides water_surface_state`);
+    // CL-P1-NOSOURCE re-anchor: CL-DATA-76 staged these as 3-condition
+    // contracts whose live verdict rode water_surface_state -- a metric no
+    // provider supplies, so every hour was NOT_EVALUABLE. The owner's
+    // 2026-12-02 ruling replaced it with per-site weather physics and kept the
+    // tide table as copy. The dead metric must never come back.
+    assert.equal(conds.length, 4, `${oid} carries the redesigned physics contract`);
+    assert.ok(!conds.some(c => c.metric === 'water_surface_state'),
+      `${oid} must not gate on the source-less water_surface_state`);
+    assert.ok(conds.filter(c => c.metric === 'wind_speed_10m').length === 1,
+      `${oid} gates on wind`);
+    assert.ok(conds.some(c => c.metric === 'visibility'),
+      `${oid} gates on visibility`);
+    const blob = readFileSync(path.join(oppDir, `${oid}.json`), 'utf8');
+    assert.ok(blob.includes('潮汐'), `${oid} keeps the tide-table caveat`);
     assert.ok(!conds.some(c => c.metric.startsWith('legacy_')),
       `${oid} no fabricated weather gates`);
     // The byte guard now protects the CL-DATA-76 rebuilt bytes (no CL-DATA-12 markers).

@@ -10,9 +10,9 @@
   "ja": "建功嶼退潮石板道景觀"
  },
  "description_i18n": {
-  "zh-TW": "建功嶼退潮石板道景觀（V1 最佳時段：官方可登島退潮窗口；V1 季節：全年。V1 遷移骨架；內容待第二輪研究完善。）",
-  "en": "建功嶼退潮石板道景觀 (V1 best time: 官方可登島退潮窗口; V1 season: 全年 V1 migration skeleton; content to be refined in round 2.)",
-  "ja": "建功嶼退潮石板道景觀（V1ベスト時間帯: 官方可登島退潮窗口；V1季節: 全年。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
+  "zh-TW": "金門金城鎮浯江溪口的建功嶼：一條約 500 m 的石板道在退潮時浮現，被稱為金門版摩西分海，兩側「牡蠣人」裝置藝術與夕陽是招牌構圖。契約判讀金色時刻、風速（≤7 m/s）、降水與能見度；登島時段由潮汐與縣府公告決定，請自行查表。",
+  "en": "建功嶼 sits at the mouth of the 浯江溪 in Kinmen's Jincheng township: a ~500 m slab path surfaces on the ebb (Kinmen's own 'parting of the sea'), with the 'oyster-man' sculptures and the setting sun as the signature frame. The contract judges golden hour, wind (<= 7 m/s), rain and visibility; the landing window is set by the tide and the county's daily notice.",
+  "ja": "金門・金城鎮の浯江溪河口にある建功嶼。約500 m の石板道が干潮時に浮かび上がり「金門版モーゼ分海」と呼ばれる。両側の「牡蠣人」オブジェと夕日が定番構図。契約はゴールデンアワー、風速（≤7 m/s）、降水、視程を判定し、渡島時間は潮汐と県公告で決まる。"
  },
  "camera_contexts": [
   {
@@ -115,36 +115,6 @@
   "status": "draft",
   "conditions": [
    {
-    "id": "C-tw-078-P01-01",
-    "role": "REQUIRED",
-    "domain": "HYDROLOGY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "water_surface_state",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-078-P01-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "潮汐決定型（CL-COND-A7 慣例）：金門縣政府依潮汐公布每日建議登島時段（乾潮前後約 ±30 分，石板道僅乾潮露出）；漲潮淹沒即封閉，日落後禁止登島。V2 評估層尚無潮汐資料源——誠實 propagate unknown（fail-closed → NOT_EVALUABLE）；legacy 管線已接 tide_state（low_access_window）。拍攝指南：查金門觀光旅遊網建功嶼潮汐表與現場公告。",
-     "en": "Tide-decided subject (CL-COND-A7 convention): the Kinmen County Government publishes a daily recommended landing window keyed to the tide (about +/- 30 minutes around low tide; the stone causeway shows only at ebb); the rising tide closes it and landing is prohibited after sunset. The V2 evaluation layer has no tide data source - honest propagate unknown (fail-closed -> NOT_EVALUABLE); the legacy pipeline already carries tide_state (low_access_window). Shooting guide: check the Kinmen travel site tide table and on-site notices.",
-     "ja": "潮位決定型（CL-COND-A7 慣例）：金門県政府は潮汐に応じて毎日の上島推奨時刻を公表（干潮前後約±30分、石板道は干潮時のみ現れる）；満潮で閉鎖、日の入り後の上島は禁止。V2評価層に潮汐データソースがない — 誠実に propagate unknown（fail-closed → NOT_EVALUABLE）；legacy パイプラインは tide_state を実装済み（low_access_window）。撮影ガイド：金門観光旅遊網の建功嶼潮汐表と現地告知を確認。"
-    },
-    "notes_i18n": {
-     "zh-TW": "2026-11-20 CL-DATA-76（owner 裁決）：legacy_mountain_view 佔位取代為官方乾潮登島窗＋黃金時段錨點。來源：金門觀光旅遊網建功嶼潮汐頁 https://www.kinmen.travel/zh-tw/guide/jiangongyu-islet-tidal | 2026-11-20 CL-INT-212 整合：本契約為語義合併——CL-DATA-76 的真實條件組（潮汐/光窗/降水）＋ CL-DATA-77 的實測幾何與方位；資料值以最新裁決版（CL-DATA-77）為準。",
-     "en": "2026-11-20 CL-DATA-76 (owner ruling): the legacy_mountain_view placeholder is replaced by the official low-tide landing window plus a golden-hour anchor. Source: Kinmen travel site Jiangong Islet tide page https://www.kinmen.travel/zh-tw/guide/jiangongyu-islet-tidal | 2026-11-20 CL-INT-212 integration: semantic merge - CL-DATA-76 real condition set (tide/light-window/precipitation) + CL-DATA-77 verified geometry and azimuth; data values follow the latest adjudicated version (CL-DATA-77).",
-     "ja": "2026-11-20 CL-DATA-76（オーナー裁定）：legacy_mountain_view のプレースホルダを公式干潮上島窓＋ゴールデンアワーの錨に置換。出典：金門観光旅遊網 建功嶼潮汐ページ https://www.kinmen.travel/zh-tw/guide/jiangongyu-islet-tidal | 2026-11-20 CL-INT-212 統合：意味論マージ — CL-DATA-76 の実条件セット（潮汐/光窓/降水）＋ CL-DATA-77 の検証済み幾何・方位；データ値は最新裁定版（CL-DATA-77）に従う。"
-    }
-   },
-   {
     "id": "C-tw-078-P01-02",
     "role": "REQUIRED",
     "domain": "ASTRONOMY",
@@ -164,9 +134,39 @@
     "threshold_source": "computed",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "黃金時段錨點：官方規定日落後禁止登島，拍攝窗必須在日落前的黃金光線內；夕陽金光灑在潮間帶與石板道是本題材的招牌畫面。",
-     "en": "Golden-hour anchor: landing is prohibited after sunset by the official rule, so the shoot must sit inside the golden light before sunset; golden light over the tidal flats and the stone causeway is the subject's signature frame.",
-     "ja": "ゴールデンアワーの錨：公式規則で日の入り後の上島は禁止——撮影は日の入り前の黄金光の中に限る。潮間帯と石板道に差す金色の光が本題材の代表作。"
+     "zh-TW": "時間窗＝太陽高度 +6°～−6°（金色時刻）。建功嶼的招牌畫面是夕陽把潮間帶與「牡蠣人」裝置染成金紅；正午硬光下濕地反光變成一片死白。",
+     "en": "Time window = sun elevation between +6 and -6 deg (golden hour). The signature frame is the setting sun turning the tidal flat and the 'oyster-man' sculptures gold-red; at midday the wet flat blows out to flat white.",
+     "ja": "時間窓＝太陽高度 +6〜−6°（ゴールデンアワー）。定番は夕日が潮間帯と「牡蠣人」オブジェを金紅色に染める瞬間。正午の硬い光では湿った干潟が白飛びする。"
+    }
+   },
+   {
+    "id": "C-tw-078-P01-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "wind_speed_10m",
+    "operator": "lte",
+    "threshold": 7.0,
+    "unit": "m/s",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-078-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "風速 ≤7.0 m/s（Beaufort 4 界）：相機到建功嶼約 0.46 km，石板道兩側的濕泥與淺水是畫面的一半；4 級以上風把這層鏡面打碎，牡蠣人的倒影消失。此條件取代原本無資料源的 water_surface_state。",
+     "en": "Wind <= 7.0 m/s (the Beaufort 4 line): the islet is ~0.46 km out and the wet mud and shallow water flanking the slab path are half the picture; force-4 wind shatters that sheen and the sculptures lose their reflections. Replaces the source-less water_surface_state.",
+     "ja": "風速 ≤7.0 m/s（Beaufort 4 の境界）：建功嶼まで約0.46 km、石板道両側の湿った泥と浅水が画面の半分を占める。風力4以上でこの鏡面が砕け、牡蠣人の反射が消える。データ源のない water_surface_state を置き換える。"
+    },
+    "notes_i18n": {
+     "zh-TW": "潮汐與開放自理：連接本島與建功嶼的石板道約 500 m，只在退潮時浮現，金門縣政府依潮汐每日公告建議登島時段（通常僅乾潮前後一小時）。本系統沒有潮汐模型，契約只判讀天氣與光線；請查金門觀光旅遊網潮汐表並遵守現場管制。",
+     "en": "Tide and access are the visitor's responsibility: the ~500 m slab path to 建功嶼 surfaces only on the ebb, and the Kinmen county government publishes a daily recommended landing window (usually about an hour around low water). This system has no tide model; the contract judges weather and light only. Check the Kinmen tourism tide table and obey on-site control.",
+     "ja": "潮汐と立入は利用者側の確認事項：本島と建功嶼を結ぶ約500 m の石板道は干潮時のみ浮かび上がり、金門県政府が潮汐に基づく毎日の渡島推奨時間（通常は干潮前後1時間）を公告する。本システムに潮汐モデルはなく、契約は気象と光のみを判定。金門観光旅遊網の潮汐表と現地規制に従うこと。"
     }
    },
    {
@@ -176,22 +176,47 @@
     "evaluation_mode": "GUIDANCE",
     "capability": "CONDITIONS",
     "metric": "precipitation",
-    "operator": "lte",
-    "threshold": 0.3,
+    "operator": "lt",
+    "threshold": 0.2,
     "unit": "mm/h",
     "unknown_policy": "propagate_unknown",
     "claim_refs": [
      "tw-078-P01-claim-01"
     ],
-    "model_binding": "dataset:gfs_0p25|field:precipitation_mm_h|role:MID",
+    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
     "validation_status": "provisional",
     "condition_tier": "SHOOT",
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "拍攝時降雨 <0.3 mm/h：既審通用門檻；雨中石板道濕滑。",
-     "en": "Precipitation < 0.3 mm/h at shoot time: reviewed generic threshold; the wet stone causeway is slippery.",
-     "ja": "撮影時の降水<0.3mm/h。既承認閾値。雨の石板道は滑りやすい。"
+     "zh-TW": "降水 <0.2 mm/h：這個題材靠濕泥的鏡面反射，雨滴會在泥面上打出麻點、也讓石板道溼滑；0.2 mm/h 是「雨滴可辨」的界線，比 tw-060/tw-059 的廣角地景嚴格。",
+     "en": "Precipitation < 0.2 mm/h: the subject lives on the wet-mud specular, and raindrops pit that surface while making the slabs treacherous. 0.2 mm/h is the 'visible raindrop' line - stricter than the wide-landform tw-060/tw-059 pair.",
+     "ja": "降水 <0.2 mm/h：湿った泥の鏡面反射が主題で、雨粒は泥面に点穴を開け石板道も滑る。0.2 mm/h は「雨粒が判別できる」境界で、広角地景の tw-060/tw-059 より厳しい。"
+    }
+   },
+   {
+    "id": "C-tw-078-P01-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 4,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-078-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥4 km：被攝體 0.46 km，但構圖含浯江溪口與對岸廈門方向的水平線；4 km 讓島影與遠岸仍分離，同時只宣稱「沒有霧／霾」，不對近景加空品門檻。",
+     "en": "Visibility >= 4 km: the subject is 0.46 km out, but the frame includes the 浯江溪 mouth and the horizon toward Xiamen; 4 km keeps the islet silhouette separate from the far shore while claiming only 'no fog/haze'.",
+     "ja": "視程 ≥4 km：被写体は 0.46 km だが、構図には浯江溪の河口と対岸・廈門方向の水平線が入る。4 km で島影と遠岸が分離し、「霧・霾がない」ことだけを主張する。"
     }
    }
   ],
@@ -208,15 +233,21 @@
    "required": [
     {
      "id": "C-tw-078-P01-01",
-     "metric": "water_surface_state",
-     "op": "derived_state",
-     "value": null
+     "metric": "wind_speed_10m",
+     "op": "lte",
+     "value": 7.0
     },
     {
      "id": "C-tw-078-P01-03",
      "metric": "precipitation",
-     "op": "lte",
-     "value": 0.3
+     "op": "lt",
+     "value": 0.2
+    },
+    {
+     "id": "C-tw-078-P01-04",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 4
     }
    ],
    "quality": []

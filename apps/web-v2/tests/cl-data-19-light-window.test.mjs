@@ -21,7 +21,7 @@ const repo = path.resolve(here, '..', '..', '..');
 const oppDir = path.join(repo, 'data', 'v2', 'opportunities');
 
 const IDS = {
-  overlook: 29, mountain_view: 39, reflection: 26, // re-anchored CL-INT-103 union: overlook +1 (CL-DATA-33 tw-034-P02 light_window joins the CL-DATA-19 marker sweep)
+  overlook: 29, mountain_view: 39, reflection: 25, // re-anchored CL-INT-103 union: overlook +1 (CL-DATA-33 tw-034-P02 light_window joins the CL-DATA-19 marker sweep); reflection 26->25 (2026-12-02 CL-P1-NOSOURCE: tw-015-P02 swapped its civil light_window for the dusk golden-hour window)
   overcast_soft: 17, geological_landform: 13, seasonal_plant: 13, // CL-FIX-02: geological_landform 15->13 — jp-026-P01 (出雲大社) and tw-066-P01 (東引燈塔) moved to golden_hour under the 2026-11-22 owner ruling; INT-204 re-anchor: seasonal_plant +1 (CL-DATA-83 follow-up jp-010-P01 light_window)
 };
 
@@ -45,7 +45,7 @@ test('CL-DATA-19: 得月樓 (tw-062-P01) carries a REQUIRED civil light_window',
   assert.ok(doc.revision >= 4, 'revision bumped');
 });
 
-test('CL-DATA-19: 137 contracts keep a REQUIRED civil light_window, by genre (structural wave roster)', () => {
+test('CL-DATA-19: 136 contracts keep a REQUIRED civil light_window, by genre (structural wave roster)', () => {
   const counts = {};
   let total = 0;
   for (const f of ['tw-062-P01', 'us-026-P02', 'jp-007-P01']) {
@@ -67,7 +67,11 @@ test('CL-DATA-19: 137 contracts keep a REQUIRED civil light_window, by genre (st
   // genre-count assertion via a manifest-style listing of the touched ids
   const touched = [
     'jp-006-P01','jp-011-P01','jp-027-P01','jp-035-P01','jp-036-P01','jp-036-P03',
-    'tw-015-P02','tw-018-P02','tw-018-P03','tw-022-P03','tw-026-P03','tw-032-P01','tw-032-P03',
+    // tw-015-P02 left this roster 2026-12-02 (CL-P1-NOSOURCE): its civil
+    // light_window was replaced by the dusk golden-hour window, which is what
+    // the official 天空之鏡 timing actually describes. tw-026-P03 keeps the
+    // CL-DATA-19 window unchanged (only the rationale was rewritten).
+    'tw-018-P02','tw-018-P03','tw-022-P03','tw-026-P03','tw-032-P01','tw-032-P03',
     'tw-035-P08','tw-035-P10','tw-045-P02','tw-053-P01','tw-053-P02','tw-054-P01',
     'tw-055-P01','tw-056-P01','tw-056-P02','tw-057-P01','tw-057-P02','tw-082-P05','tw-082-P07',
     'tw-082-P08','tw-085-P03','tw-086-P02',
@@ -94,8 +98,8 @@ test('CL-DATA-19: 137 contracts keep a REQUIRED civil light_window, by genre (st
   assert.ok((lock.repin_note_cl_data_19_20261106 || '').includes('124'), 'source-lock repin note records the CL-DATA-19 wave');
   const roster = JSON.parse(readFileSync(
     path.join(repo, 'data', 'v2', 'tests', 'fixtures', 'cl-data-19-wave.json'), 'utf8'));
-  assert.equal(roster.opportunity_ids.length, 137,
-    'CL-DATA-19 roster is pinned at 137 contracts (was 139 before the 2026-11-22 reclassification)');
+  assert.equal(roster.opportunity_ids.length, 136,
+    'CL-DATA-19 roster is pinned at 136 contracts (139 before the 2026-11-22 reclassification, 137 before the 2026-12-02 CL-P1-NOSOURCE tw-015-P02 window swap)');
   const byPath = new Map(lock.canonical_records.map(r => [r.opportunity_id, r.path]));
   const byGenre = {};
   for (const oid of roster.opportunity_ids) {
@@ -158,10 +162,14 @@ test('CL-DATA-19: review-gated fixtures and legacy stubs stay byte-identical', (
   }
   for (const oid of ['tw-059-P01', 'tw-060-P01', 'tw-078-P01']) {
     const doc = loadContract(oid);
-    // CL-INT-212 re-anchor: CL-DATA-76 stage A rebuilt these legacy stubs as
-    // real tide-decided contracts (3 conditions, verdict rides water_surface_state).
-    assert.equal(doc.condition_contract.conditions.length, 3);
-    assert.ok(doc.condition_contract.conditions.some(c => c.metric === 'water_surface_state'));
+    // CL-P1-NOSOURCE re-anchor (2026-12-02): CL-DATA-76 staged these as
+    // 3-condition contracts riding water_surface_state, a metric no provider
+    // supplies. They now carry 4 resolved-physics conditions, still without
+    // the CL-DATA-19 marker (their window is not part of that wave's roster
+    // aside from tw-059/tw-060/tw-078's own light_window records).
+    assert.equal(doc.condition_contract.conditions.length, 4);
+    assert.ok(!doc.condition_contract.conditions.some(c => c.metric === 'water_surface_state'));
+    assert.ok(doc.condition_contract.conditions.some(c => c.metric === 'wind_speed_10m'));
     assert.ok(!readFileSync(path.join(oppDir, `${oid}.json`), 'utf8').includes('CL-DATA-19'));
   }
   // CL-DATA-77: jp-030-P01 (鳴門渦潮) carries the owner-ruled spring_tide_state

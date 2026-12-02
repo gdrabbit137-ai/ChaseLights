@@ -10,9 +10,9 @@
   "ja": "高美濕地淺水天空之鏡"
  },
  "description_i18n": {
-  "zh-TW": "高美濕地淺水天空之鏡（V1 最佳時段：日落前後/退潮時段；V1 季節：全年；潮汐條件主導。V1 遷移骨架；內容待第二輪研究完善。）",
-  "en": "高美濕地淺水天空之鏡 (V1 best time: 日落前後/退潮時段; V1 season: 全年；潮汐條件主導 V1 migration skeleton; content to be refined in round 2.)",
-  "ja": "高美濕地淺水天空之鏡（V1ベスト時間帯: 日落前後/退潮時段；V1季節: 全年；潮汐條件主導。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
+  "zh-TW": "台中清水高美濕地：退潮後泥灘上留下一層 2–3 cm 的水膜，傍晚把晚霞映成「天空之鏡」。契約判讀金色時刻（黃昏側）、風速（≤2.5 m/s）、降水，總雲量為加分項；木棧道依潮汐開放、日落後禁止進入，請自行查臺中市公告的潮汐時間。",
+  "en": "Gaomei Wetlands, Taichung: the ebb leaves a 2-3 cm film on the mudflat that mirrors the afterglow as a 'sky mirror' at dusk. The contract judges golden hour (dusk side), wind (<= 2.5 m/s) and rain, with cloud as a bonus. The boardwalk opens and closes on the tide and the reserve closes after sunset - check Taichung's published tide times.",
+  "ja": "台中・清水の高美湿地：引き潮後の泥灘に残る2〜3 cm の水膜が、夕方に残照を映して「天空の鏡」になる。契約はゴールデンアワー（夕方側）、風速（≤2.5 m/s）、降水を判定し全雲量は加点。木道は潮汐で開閉し日没後は立入禁止。台中市公告の潮汐時間を確認。"
  },
  "camera_contexts": [
   {
@@ -120,6 +120,37 @@
   "recommendation_policy_version": null,
   "conditions": [
    {
+    "id": "C-tw-015-P02-LW1",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "golden_hour_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-015-P02-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "時間窗＝太陽高度 +6°～−6°（金色時刻，取黃昏側）。官方天空之鏡是「退潮中的傍晚」現象：水面映的是晚霞，不是正午的藍天；且日落後保護區禁止進入，晚於此窗的時段本來就拍不到。",
+     "en": "Time window = sun elevation between +6 and -6 deg (golden hour, dusk side). The official sky mirror is an 'ebbing-tide evening' phenomenon: the film mirrors the afterglow, not a noon sky, and the reserve is closed after sunset, so hours past this window are unshootable anyway.",
+     "ja": "時間窓＝太陽高度 +6〜−6°（ゴールデンアワー、夕方側）。公式の天空の鏡は「引き潮の夕方」現象で、水面は残照を映す。日没後は保護区立入禁止のため、それ以降は撮影できない。"
+    },
+    "phase": "dusk",
+    "notes_i18n": {
+     "zh-TW": "潮汐與開放自理：高美濕地木棧道依潮汐推算開放時間——漲潮前 1.5 小時（大潮前 2 小時）封閉，退潮後 1.5 小時（大潮後 2 小時）重開，日落後全面禁止進入。官方「天空之鏡」預測指木棧道在下午 4 點後仍開放、且正在退潮的傍晚。本系統沒有潮汐模型，契約只判讀天氣與光線；請查臺中市海岸資源漁業發展所公告的潮汐時間。",
+     "en": "Tide and access are the visitor's responsibility: the Gaomei boardwalk opens and closes on the tide - it shuts 1.5 h before high water (2 h on spring tides) and reopens 1.5 h after (2 h on springs), and the reserve is closed entirely after sunset. The official 'sky mirror' prediction means the boardwalk is still open after 16:00 while the tide is ebbing. This system has no tide model; the contract judges weather and light only - check the Taichung coastal fisheries office tide times.",
+     "ja": "潮汐と立入は利用者側の確認事項：高美湿湿地の木道は満潮1.5時間前（大潮2時間前）に閉鎖、満潮1.5時間後（大潮2時間後）に再開、日没後は全面立入禁止。公式の「天空の鏡」予測は16時以降も木道が開いており、かつ潮が引きつつある夕方を指す。本システムに潮汐モデルはなく、契約は気象と光のみを判定。台中市海岸資源漁業発展所の潮汐時間を確認すること。"
+    }
+   },
+   {
     "id": "C-tw-015-P02-01",
     "role": "REQUIRED",
     "domain": "WEATHER",
@@ -127,7 +158,7 @@
     "capability": "CONDITIONS",
     "metric": "wind_speed_10m",
     "operator": "lte",
-    "threshold": 2,
+    "threshold": 2.5,
     "unit": "m/s",
     "unknown_policy": "propagate_unknown",
     "claim_refs": [
@@ -139,39 +170,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "風速 ≤2 m/s：風生毛細波是倒影破碎的直接物理原因；2 m/s 約為鏡面與微漣的分界（實拍校準點）。",
-     "en": "Wind <= 2 m/s: wind-generated capillary waves are the direct physical cause of broken reflections; ~2 m/s is the mirror-vs-ripple boundary (calibration point).",
-     "ja": "風速≤2m/s。風による毛細波は反射を壊す直接の物理原因。約2m/sが鏡面とさざ波の境界（較正点）。"
-    }
-   },
-   {
-    "id": "C-tw-015-P02-02",
-    "role": "REQUIRED",
-    "domain": "HYDROLOGY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "water_surface_state",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-015-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "潮汐決定型（CL-DATA-72 batch A / CHALLENGER-15 A7，manager 定案）：鏡面存續由潮位決定，系統尚無潮汐資料源——誠實 propagate unknown（fail-closed → NOT_EVALUABLE），不以風雨派生水況冒充潮位判據。拍攝指南：需查潮汐表（退潮後殘水或滿潮時位才有鏡面）。",
-     "en": "Tide-decided subject (CL-DATA-72 batch A / CHALLENGER-15 A7, manager ruling): the mirror exists only inside a tide window and the system has no tide data source — honest propagate unknown (fail-closed -> NOT_EVALUABLE); the wind/rain derived proxy must not impersonate a tide gate. Shooting guide: check the tide table — the mirror appears after ebb (residual water) or at the high-tide water level.",
-     "ja": "潮位決定型（CL-DATA-72 batch A / CHALLENGER-15 A7、マネージャー裁定）：鏡面の存続は潮位で決まり、システムに潮汐データソースがない — 誠実に propagate unknown（fail-closed → NOT_EVALUABLE）。風雨派生の水況を潮位判定の代用にしない。撮影ガイド：干潮表を確認（干潮後の残水または満潮時に鏡面）。"
-    },
-    "notes_i18n": {
-     "zh-TW": "拍攝指南：需查潮汐表——潮位決定鏡面存續；風平浪靜不代表露出水面。",
-     "en": "Shooting guide: check the tide table — the tide decides whether the mirror exists; calm wind does not mean exposed water.",
-     "ja": "撮影ガイド：干潮表を確認 — 鏡面の存続は潮位次第。風が弱くても水面があるとは限らない。"
+     "zh-TW": "風速 ≤2.5 m/s：高美的鏡面是退潮後留在泥灘上 2–3 cm 的水膜，比湖泊淺得多，毛細波在約 2.5 m/s 就起；一般倒影契約的 3.0 m/s「可拍」上限對這種薄水膜太鬆。此條件取代原本無資料源的 water_surface_state。",
+     "en": "Wind <= 2.5 m/s: Gaomei's mirror is a 2-3 cm film left on the mudflat by the ebb, far shallower than a lake, so capillary waves start by ~2.5 m/s. The generic 3.0 m/s 'shootable' bound of the reflection family is too loose for a film this thin. Replaces the source-less water_surface_state.",
+     "ja": "風速 ≤2.5 m/s：高美の鏡面は引き潮後に泥灘に残る2〜3 cm の水膜で、湖よりずっと浅く、約2.5 m/s で毛細波が立つ。汎用の3.0 m/s「可拍」上限では薄い水膜に緩すぎる。データ源のない water_surface_state を置き換える。"
     }
    },
    {
@@ -194,9 +195,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "降雨同時打碎水面與妨礙拍攝；0.2 mm/h 以下不受影響。",
-     "en": "Rain both breaks the water surface and hampers shooting; below 0.2 mm/h is fine.",
-     "ja": "雨は水面を壊し撮影も妨げる。0.2mm/h未満なら影響なし。"
+     "zh-TW": "降水 <0.2 mm/h：薄水膜上的一滴雨就是一個同心圓，整片鏡面立刻失效；0.2 mm/h 為「雨滴可辨」界線。",
+     "en": "Precipitation < 0.2 mm/h: one raindrop on a thin film draws a concentric ring and the whole mirror is gone; 0.2 mm/h is the 'visible raindrop' line.",
+     "ja": "降水 <0.2 mm/h：薄い水膜では雨粒一つが同心円を描き、鏡面全体が失われる。0.2 mm/h は「雨粒が判別できる」境界。"
     }
    },
    {
@@ -222,45 +223,15 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "總雲量 20–60%：雲與彩霞在鏡面裡的對稱構圖是倒影的加分主體；全晴只有山形、全陰無色彩。",
-     "en": "Total cloud 20-60%: symmetric cloud/glow reflections in the mirror are the bonus core of a reflection shot; fully clear gives only the mountain silhouette, fully overcast gives no colour.",
-     "ja": "全雲量20〜60%：鏡面に映る雲と彩雲の対称構図は倒影の加点主体；快晴なら山影のみ、全曇なら色彩がない。"
-    }
-   },
-   {
-    "id": "C-tw-015-P02-LW1",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-015-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "2026-11-06 CL-DATA-19 全面稽查：中緯度全日題材補 light_window（civil，太陽仰角 > −6°，CL-DATA-11 同源定義；夜間一律不符合）。得月樓（tw-062-P01）抽查實證：夜間無光線仍通過天氣門檻——全日題材需必要光線窗。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",
-     "en": "2026-11-06 CL-DATA-19 full audit: mid-latitude all-day subject gains a civil light_window (sun elevation > -6 deg, CL-DATA-11 same-source definition; night hours never qualify). Spotted via tw-062-P01: night hours passed the weather gates although there is no light to shoot in. Semantic correction; layering parity gate exempt, documented here.",
-     "ja": "2026-11-06 CL-DATA-19 全面監査：中緯度の全日題材に light_window を追加（市民光、太陽高度 > -6°、CL-DATA-11 同源定義；夜間は一律成立しない）。tw-062-P01（得月樓）の抽查で実証：夜間に光がないのに気象ゲートを通過——全日題材には必要な光の窓が要る。意味修正のため layering parity ゲートは免除。"
-    },
-    "notes_i18n": {
-     "zh-TW": "2026-11-06 CL-DATA-19 全面稽查：中緯度全日題材補 light_window（civil，太陽仰角 > −6°，CL-DATA-11 同源定義；夜間一律不符合）。得月樓（tw-062-P01）抽查實證：夜間無光線仍通過天氣門檻——全日題材需必要光線窗。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",
-     "en": "2026-11-06 CL-DATA-19 full audit: mid-latitude all-day subject gains a civil light_window (sun elevation > -6 deg, CL-DATA-11 same-source definition; night hours never qualify). Spotted via tw-062-P01: night hours passed the weather gates although there is no light to shoot in. Semantic correction; layering parity gate exempt, documented here.",
-     "ja": "2026-11-06 CL-DATA-19 全面監査：中緯度の全日題材に light_window を追加（市民光、太陽高度 > -6°、CL-DATA-11 同源定義；夜間は一律成立しない）。tw-062-P01（得月樓）の抽查で実証：夜間に光がないのに気象ゲートを通過——全日題材には必要な光の窓が要る。意味修正のため layering parity ゲートは免除。"
+     "zh-TW": "總雲量 20–60%（加分項）：天空之鏡的主體是「雲與霞的對稱倒影」；全晴只剩單色漸層，全陰沒有顏色。不否決。",
+     "en": "Total cloud 20-60% (bonus): the subject is the symmetric reflection of cloud and afterglow; clear leaves a single gradient, overcast leaves no colour. Not a veto.",
+     "ja": "全雲量 20–60%（加点）：主題は雲と残照の対称な反射。快晴では単色、全曇では色がない。否決はしない。"
     }
    }
   ],
   "windows": {
    "time_of_day": [
-    "civil_daylight"
+    "golden_hour"
    ],
    "seasonal": null
   },
@@ -270,13 +241,7 @@
      "id": "C-tw-015-P02-01",
      "metric": "wind_speed_10m",
      "op": "lte",
-     "value": 2
-    },
-    {
-     "id": "C-tw-015-P02-02",
-     "metric": "water_surface_state",
-     "op": "derived_state",
-     "value": null
+     "value": 2.5
     },
     {
      "id": "C-tw-015-P02-03",
@@ -292,7 +257,7 @@
      "weight": 1.5,
      "ideal": [
       20,
-      50
+      60
      ],
      "acceptable": [
       0,

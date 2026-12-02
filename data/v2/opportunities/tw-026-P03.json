@@ -10,9 +10,9 @@
   "ja": "井仔腳鹽田鏡面倒影"
  },
  "description_i18n": {
-  "zh-TW": "井仔腳鹽田鏡面倒影（V1 最佳時段：黃金時刻/日落；V1 季節：全年；鹽池水況主導。V1 遷移骨架；內容待第二輪研究完善。）",
-  "en": "井仔腳鹽田鏡面倒影 (V1 best time: 黃金時刻/日落; V1 season: 全年；鹽池水況主導 V1 migration skeleton; content to be refined in round 2.)",
-  "ja": "井仔腳鹽田鏡面倒影（V1ベスト時間帯: 黃金時刻/日落；V1季節: 全年；鹽池水況主導。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
+  "zh-TW": "北門井仔腳瓦盤鹽田：厚約 6 mm 的瓦缸片鋪成的鹽池，夕陽把晚霞倒映在鹽田水面，曾獲 2021 亞太旅行協會金獎。契約判讀風速（≤2 m/s，鹽池唯一的鏡面殺手）、降水與光線，總雲量為加分項；池面注水由營運單位決定（非潮汐），請出發前確認。",
+  "en": "The 井仔腳 tile-pan salt field at Beimen: pans paved with ~6 mm sherds, where the sunset mirrors in the brine - a 2021 PATA Gold Award image. The contract judges wind (<= 2 m/s, the one mirror-killer here), rain and light, with cloud as a bonus. Pan water is set by the operator (not the tide); confirm before travelling.",
+  "ja": "北門・井仔腳瓦盤塩田：厚さ約6 mm の瓦片を敷いた塩池に夕焼けが映り込む、2021年アジア太平洋旅行協会金賞の景。契約は風速（≤2 m/s、鏡面を壊す唯一の要因）、降水、光を判定し全雲量は加点。池の注水は運営者判断（潮汐ではない）なので事前確認を。"
  },
  "camera_contexts": [
   {
@@ -120,6 +120,36 @@
   "recommendation_policy_version": null,
   "conditions": [
    {
+    "id": "C-tw-026-P03-LW1",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-026-P03-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "時間窗＝太陽仰角 > −6°（民用日光）。瓦盤鹽田的馬賽克紋理與鹽堆要在有光時才有層次；夜間只剩反光。此窗沿用 CL-DATA-19 全面稽查加入的 civil light_window，本契約只改寫理由、未改動窗的定義。",
+     "en": "Time window = sun elevation > -6 deg (civil daylight). The tile mosaic and the salt heaps only read with light; at night the pan is just a specular sheet. This is the civil light_window the CL-DATA-19 sweep introduced (CL-DATA-19 marker retained); only the rationale was rewritten here, not the window definition.",
+     "ja": "時間窓＝太陽高度 > −6°（市民日光）。瓦盤塩田のモザイク模様と塩の山は光がある時だけ階調が出る。CL-DATA-19 全面監査で追加された civil light_window をそのまま使い、本契約では理由のみを書き換えた。"
+    },
+    "notes_i18n": {
+     "zh-TW": "CL-DATA-19 全面稽查保留：本時間窗即該波次加入的 civil light_window（太陽仰角 > −6°），定義未變；2026-12-02 CL-P1-NOSOURCE 只改寫理由。",
+     "en": "CL-DATA-19 sweep retained: this window IS the civil light_window that wave added (sun elevation > -6 deg), definition unchanged; the 2026-12-02 CL-P1-NOSOURCE ruling rewrote the rationale only.",
+     "ja": "CL-DATA-19 全面監査を維持：本時間窓はその波次で追加された civil light_window（太陽高度 > −6°）そのもので、定義は不変。2026-12-02 CL-P1-NOSOURCE は理由のみ書き換えた。"
+    }
+   },
+   {
     "id": "C-tw-026-P03-01",
     "role": "REQUIRED",
     "domain": "WEATHER",
@@ -127,7 +157,7 @@
     "capability": "CONDITIONS",
     "metric": "wind_speed_10m",
     "operator": "lte",
-    "threshold": 2,
+    "threshold": 2.0,
     "unit": "m/s",
     "unknown_policy": "propagate_unknown",
     "claim_refs": [
@@ -139,39 +169,14 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "風速 ≤2 m/s：風生毛細波是倒影破碎的直接物理原因；2 m/s 約為鏡面與微漣的分界（實拍校準點）。",
-     "en": "Wind <= 2 m/s: wind-generated capillary waves are the direct physical cause of broken reflections; ~2 m/s is the mirror-vs-ripple boundary (calibration point).",
-     "ja": "風速≤2m/s。風による毛細波は反射を壊す直接の物理原因。約2m/sが鏡面とさざ波の境界（較正点）。"
-    }
-   },
-   {
-    "id": "C-tw-026-P03-02",
-    "role": "REQUIRED",
-    "domain": "HYDROLOGY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "water_surface_state",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-026-P03-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "潮汐決定型（CL-DATA-72 batch A / CHALLENGER-15 A7，manager 定案）：鏡面存續由潮位決定，系統尚無潮汐資料源——誠實 propagate unknown（fail-closed → NOT_EVALUABLE），不以風雨派生水況冒充潮位判據。拍攝指南：需查潮汐表（退潮後殘水或滿潮時位才有鏡面）。",
-     "en": "Tide-decided subject (CL-DATA-72 batch A / CHALLENGER-15 A7, manager ruling): the mirror exists only inside a tide window and the system has no tide data source — honest propagate unknown (fail-closed -> NOT_EVALUABLE); the wind/rain derived proxy must not impersonate a tide gate. Shooting guide: check the tide table — the mirror appears after ebb (residual water) or at the high-tide water level.",
-     "ja": "潮位決定型（CL-DATA-72 batch A / CHALLENGER-15 A7、マネージャー裁定）：鏡面の存続は潮位で決まり、システムに潮汐データソースがない — 誠実に propagate unknown（fail-closed → NOT_EVALUABLE）。風雨派生の水況を潮位判定の代用にしない。撮影ガイド：干潮表を確認（干潮後の残水または満潮時に鏡面）。"
+     "zh-TW": "風速 ≤2.0 m/s：鹽池水深僅數公分，2 m/s 左右就開始出現毛細波，倒影由「鏡面」變成「碎光」。這是唯一會摧毀井仔腳鏡面的氣象變數（池水由營運單位管理，非潮汐）。此條件保留，取代原本無資料源的 water_surface_state 成為水面判據。",
+     "en": "Wind <= 2.0 m/s: the pans hold only a few centimetres of brine, so capillary waves start at about 2 m/s and the reflection goes from mirror to broken glitter. Wind is the only weather variable that destroys the 井仔腳 mirror (the water is operator-managed, not tidal). This gate replaces the source-less water_surface_state as the surface criterion.",
+     "ja": "風速 ≤2.0 m/s：塩池の水深は数cm しかなく、2 m/s 前後で毛細波が立ち、反射が鏡面から砕けた光になる。井仔腳の鏡面を壊す唯一の気象変数（池水は運営者管理で潮汐ではない）。データ源のない water_surface_state に代わる水面判据。"
     },
     "notes_i18n": {
-     "zh-TW": "拍攝指南：需查潮汐表——潮位決定鏡面存續；風平浪靜不代表露出水面。",
-     "en": "Shooting guide: check the tide table — the tide decides whether the mirror exists; calm wind does not mean exposed water.",
-     "ja": "撮影ガイド：干潮表を確認 — 鏡面の存続は潮位次第。風が弱くても水面があるとは限らない。"
+     "zh-TW": "水面由營運單位管理：井仔腳瓦盤鹽田的鹽池注水、放乾與結晶由營運團隊（台灣守護文創）依曬鹽作業決定，不是潮汐也不是降雨。本契約只判讀「池面有沒有被風吹皺」；出發前請洽園區確認當日鹽池是否注水（06-7861629）。此點與潮汐無關——原契約把它標成「潮汐決定型」是語意錯誤。",
+     "en": "The water is operator-managed: the brine pans at 井仔腳 are filled, drained and cropped by the operating team (台灣守護文創) as part of the salt-making cycle, not by the tide or by rain. This contract only judges whether the pan surface is wind-ruffled. Confirm the day's pan water with the site (06-7861629). Nothing here is tidal - labelling this point 'tide-decided' was a semantic error in the old contract.",
+     "ja": "水面は運営者管理：井仔腳瓦盤塩田の塩池の注水・排水・結晶は運営チーム（台湾守護文創）が製塩工程として決めるもので、潮汐でも降雨でもない。本契約は「池面が風で波立っていないか」だけを判定する。当日の注水状況は現地（06-7861629）に確認。潮汐とは無関係で、旧契約の「潮汐決定型」は意味の誤り。"
     }
    },
    {
@@ -190,13 +195,13 @@
     ],
     "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
     "validation_status": "provisional",
-    "condition_tier": "MAIN",
+    "condition_tier": "SHOOT",
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "降雨同時打碎水面與妨礙拍攝；0.2 mm/h 以下不受影響。",
-     "en": "Rain both breaks the water surface and hampers shooting; below 0.2 mm/h is fine.",
-     "ja": "雨は水面を壊し撮影も妨げる。0.2mm/h未満なら影響なし。"
+     "zh-TW": "降水 <0.2 mm/h：雨滴在數公分深的鹽池上會打出環狀漣漪，直接破壞鏡面；同時鹽田遇雨會暫停曬鹽作業。0.2 mm/h 為「雨滴可辨」界線。",
+     "en": "Precipitation < 0.2 mm/h: a raindrop on a few centimetres of brine makes a ring ripple that ruins the mirror, and the salt works stop cropping in rain. 0.2 mm/h is the 'visible raindrop' line.",
+     "ja": "降水 <0.2 mm/h：数cm の塩水に雨粒が落ちると環状の波紋が鏡面を壊し、製塩作業も止まる。0.2 mm/h は「雨粒が判別できる」境界。"
     }
    },
    {
@@ -222,39 +227,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "總雲量 20–60%：雲與彩霞在鏡面裡的對稱構圖是倒影的加分主體；全晴只有山形、全陰無色彩。",
-     "en": "Total cloud 20-60%: symmetric cloud/glow reflections in the mirror are the bonus core of a reflection shot; fully clear gives only the mountain silhouette, fully overcast gives no colour.",
-     "ja": "全雲量20〜60%：鏡面に映る雲と彩雲の対称構図は倒影の加点主体；快晴なら山影のみ、全曇なら色彩がない。"
-    }
-   },
-   {
-    "id": "C-tw-026-P03-LW1",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-026-P03-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "2026-11-06 CL-DATA-19 全面稽查：中緯度全日題材補 light_window（civil，太陽仰角 > −6°，CL-DATA-11 同源定義；夜間一律不符合）。得月樓（tw-062-P01）抽查實證：夜間無光線仍通過天氣門檻——全日題材需必要光線窗。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",
-     "en": "2026-11-06 CL-DATA-19 full audit: mid-latitude all-day subject gains a civil light_window (sun elevation > -6 deg, CL-DATA-11 same-source definition; night hours never qualify). Spotted via tw-062-P01: night hours passed the weather gates although there is no light to shoot in. Semantic correction; layering parity gate exempt, documented here.",
-     "ja": "2026-11-06 CL-DATA-19 全面監査：中緯度の全日題材に light_window を追加（市民光、太陽高度 > -6°、CL-DATA-11 同源定義；夜間は一律成立しない）。tw-062-P01（得月樓）の抽查で実証：夜間に光がないのに気象ゲートを通過——全日題材には必要な光の窓が要る。意味修正のため layering parity ゲートは免除。"
-    },
-    "notes_i18n": {
-     "zh-TW": "2026-11-06 CL-DATA-19 全面稽查：中緯度全日題材補 light_window（civil，太陽仰角 > −6°，CL-DATA-11 同源定義；夜間一律不符合）。得月樓（tw-062-P01）抽查實證：夜間無光線仍通過天氣門檻——全日題材需必要光線窗。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",
-     "en": "2026-11-06 CL-DATA-19 full audit: mid-latitude all-day subject gains a civil light_window (sun elevation > -6 deg, CL-DATA-11 same-source definition; night hours never qualify). Spotted via tw-062-P01: night hours passed the weather gates although there is no light to shoot in. Semantic correction; layering parity gate exempt, documented here.",
-     "ja": "2026-11-06 CL-DATA-19 全面監査：中緯度の全日題材に light_window を追加（市民光、太陽高度 > -6°、CL-DATA-11 同源定義；夜間は一律成立しない）。tw-062-P01（得月樓）の抽查で実証：夜間に光がないのに気象ゲートを通過——全日題材には必要な光の窓が要る。意味修正のため layering parity ゲートは免除。"
+     "zh-TW": "總雲量 20–60%（加分項）：晚霞要在鹽池裡成對稱構圖，全晴只有單色漸層、全陰沒有色彩；不否決，只影響推薦分數。",
+     "en": "Total cloud 20-60% (bonus): the afterglow needs clouds for a symmetric reflection in the pan; clear gives a single gradient, overcast gives no colour. Not a veto - it only moves the score.",
+     "ja": "全雲量 20–60%（加点）：塩池に対称な残照を映すには雲が要る。快晴では単色の階調、全曇では色がない。否決せずスコアのみに影響。"
     }
    }
   ],
@@ -270,13 +245,7 @@
      "id": "C-tw-026-P03-01",
      "metric": "wind_speed_10m",
      "op": "lte",
-     "value": 2
-    },
-    {
-     "id": "C-tw-026-P03-02",
-     "metric": "water_surface_state",
-     "op": "derived_state",
-     "value": null
+     "value": 2.0
     },
     {
      "id": "C-tw-026-P03-03",
@@ -292,7 +261,7 @@
      "weight": 1.5,
      "ideal": [
       20,
-      50
+      60
      ],
      "acceptable": [
       0,

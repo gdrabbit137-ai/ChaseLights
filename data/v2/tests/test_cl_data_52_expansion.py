@@ -11,6 +11,9 @@ Pins:
 - all-day subjects carry a civil light-window; night subjects carry NO light_window;
 - jp-078-P01 (潮汐限定 sky-mirror) carries the honest legacy_tide not_evaluatable gate
   (CL-DATA-20 tidal semantics) — no fabricated weather-only contract;
+  SUPERSEDED 2026-12-02 (owner CL-P1-NOSOURCE): legacy_tide had no provider and
+  pinned the subject dark; it is replaced by the field-calibrated calm-water
+  physics (wind <= 1.5 m/s, rain) with the tide table kept as copy;
 - seasonal windows present in seasonal-calendar.json (11 entries);
 - AGLI v2 dual-board records in agli-final.json (L/P, zero 90+, anchor comparandum for L>75);
 - runtime catalog counts, manifest jp counts (numeric_id_end 91), runtime-deps gap sets.
@@ -110,10 +113,21 @@ class TestContracts(unittest.TestCase):
                 metrics = [c["metric"] for c in doc["condition_contract"]["conditions"]]
                 self.assertNotIn("light_window", metrics, oid)
 
-    def test_tidal_subject_honest_gate(self):
+    def test_tidal_subject_gates_on_physics_not_a_missing_source(self):
+        # 2026-12-02 owner ruling (CL-P1-NOSOURCE): legacy_tide and
+        # water_surface_state had no provider and pinned the subject dark.
+        # Fumotohama now gates on the field-calibrated calm-water physics and
+        # carries the tide table as copy, per principle 1 (keep what is
+        # photographable, caveat the live condition).
         doc = load("data/v2/opportunities/jp-078-P01.json")
-        metrics = [c["metric"] for c in doc["condition_contract"]["conditions"]]
-        self.assertIn("legacy_tide", metrics)  # CL-DATA-20 tidal semantics
+        conds = doc["condition_contract"]["conditions"]
+        metrics = [c["metric"] for c in conds]
+        self.assertNotIn("legacy_tide", metrics)
+        self.assertNotIn("water_surface_state", metrics)
+        wind = next(c for c in conds if c["metric"] == "wind_speed_10m")
+        self.assertEqual((wind["operator"], wind["threshold"]), ("lte", 1.5))
+        blob = json.dumps(doc["condition_contract"], ensure_ascii=False)
+        self.assertIn("潮汐", blob)
 
     def test_batch_evidence_claim_refs(self):
         ev = load("data/v2/audits/cl-data-52_web_evidence.json")

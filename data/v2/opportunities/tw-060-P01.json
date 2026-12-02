@@ -10,9 +10,9 @@
   "ja": "雙心石滬完整形態"
  },
  "description_i18n": {
-  "zh-TW": "雙心石滬完整形態（V1 最佳時段：low_tide_window。V1 遷移骨架；內容待第二輪研究完善。）",
-  "en": "雙心石滬完整形態 (V1 best time: low_tide_window V1 migration skeleton; content to be refined in round 2.)",
-  "ja": "雙心石滬完整形態（V1ベスト時間帯: low_tide_window。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
+  "zh-TW": "七美東湖村頂隙海崖上的雙心石滬：兩座心形石滬相連臥於礁盤，是澎湖保存最完整的石滬之一。最佳視角在崖上觀景台俯瞰（距石滬約 97 m、落差約 30 m）。契約判讀光線與海況（風速 ≤6 m/s、降水、能見度）；石滬完整與否由潮汐決定，請自行查潮汐表。",
+  "en": "The double-heart stone weir below the 頂隙 cliff in Qimei's Donghu village: two heart-shaped weirs joined on the reef flat, one of Penghu's best-preserved. The classic view looks down from the clifftop platform (~97 m out, ~30 m above). The contract judges light and sea state (wind <= 6 m/s, rain, visibility); whether the full shape is exposed is decided by the tide - check the tide table.",
+  "ja": "七美・東湖村の頂隙海崖下にある双心石滬。ハート形の石滬が二つ連なって礁盤に横たわり、澎湖で最も保存状態の良い石滬の一つ。定番は崖上の展望台からの俯瞰（約97 m、比高約30 m）。契約は光と海況（風速 ≤6 m/s、降水、視程）を判定し、完全な形が出るかは潮汐次第（潮汐表を確認）。"
  },
  "camera_contexts": [
   {
@@ -115,36 +115,6 @@
   "status": "draft",
   "conditions": [
    {
-    "id": "C-tw-060-P01-01",
-    "role": "REQUIRED",
-    "domain": "HYDROLOGY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "water_surface_state",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-060-P01-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "潮汐決定型（CL-COND-A7 慣例）：雙心石滬完整形態只在乾潮露出（漲潮淹沒滬石）。V2 評估層尚無潮汐資料源——誠實 propagate unknown（fail-closed → NOT_EVALUABLE）；legacy 管線已接 tide_state（low_exposure）。拍攝指南：出發前查澎湖潮汐表。",
-     "en": "Tide-decided subject (CL-COND-A7 convention): the full double-heart fish-weir form shows only at low tide (the rising tide submerges the stones). The V2 evaluation layer has no tide data source - honest propagate unknown (fail-closed -> NOT_EVALUABLE); the legacy pipeline already carries tide_state (low_exposure). Shooting guide: check the Penghu tide table first.",
-     "ja": "潮位決定型（CL-COND-A7 慣例）：双心石滬の完全な形は干潮時だけ現れる（満潮で石が水没）。V2評価層に潮汐データソースがない — 誠実に propagate unknown（fail-closed → NOT_EVALUABLE）；legacy パイプラインは tide_state を実装済み（low_exposure）。撮影ガイド：出発前に澎湖の干潮表を確認。"
-    },
-    "notes_i18n": {
-     "zh-TW": "2026-11-20 CL-DATA-76（owner 裁決：補真實條件或誠實標記）：legacy_reflection 佔位由潮汐決定語義取代；V2 誠實 not_evaluatable，legacy tide_state 繼續供卡片判讀。 | 2026-11-20 CL-INT-212 整合：本契約為語義合併——CL-DATA-76 的真實條件組（潮汐/光窗/降水）＋ CL-DATA-77 的實測幾何與方位；資料值以最新裁決版（CL-DATA-77）為準。",
-     "en": "2026-11-20 CL-DATA-76 (owner ruling: fill real conditions or label honestly): the legacy_reflection placeholder is replaced by the tide-decided semantics; V2 stays honestly not_evaluatable, and the legacy tide_state module keeps feeding the card verdict. | 2026-11-20 CL-INT-212 integration: semantic merge - CL-DATA-76 real condition set (tide/light-window/precipitation) + CL-DATA-77 verified geometry and azimuth; data values follow the latest adjudicated version (CL-DATA-77).",
-     "ja": "2026-11-20 CL-DATA-76（オーナー裁定）：legacy_reflection のプレースホルダを潮位決定の意味に置換；V2 は誠実に not_evaluatable、legacy tide_state が継続。 | 2026-11-20 CL-INT-212 統合：意味論マージ — CL-DATA-76 の実条件セット（潮汐/光窓/降水）＋ CL-DATA-77 の検証済み幾何・方位；データ値は最新裁定版（CL-DATA-77）に従う。"
-    }
-   },
-   {
     "id": "C-tw-060-P01-02",
     "role": "REQUIRED",
     "domain": "ASTRONOMY",
@@ -164,9 +134,39 @@
     "threshold_source": "computed",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "民用光線窗（civil，太陽仰角 > −6°）：石滬攝影是全日題材，夜間一律不符合（CL-DATA-11 同源定義）。",
-     "en": "Civil light window (sun elevation > -6 deg): the fish-weir shoot is an all-day subject; night hours never qualify (CL-DATA-11 same-source definition).",
-     "ja": "市民光ウィンドウ（太陽高度 > -6°）：石滬撮影は終日題材であり、夜間は一律成立しない（CL-DATA-11 同源定義）。"
+     "zh-TW": "時間窗＝太陽仰角 > −6°（民用日光）。礁盤的玄武岩與海水顏色要在有光時才讀得出來。",
+     "en": "Time window = sun elevation > -6 deg (civil daylight). The basalt and the water colour on the reef flat are only readable with light.",
+     "ja": "時間窓＝太陽高度 > −6°（市民日光）。礁盤の玄武岩と海の色は光がある時だけ読める。"
+    }
+   },
+   {
+    "id": "C-tw-060-P01-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "wind_speed_10m",
+    "operator": "lte",
+    "threshold": 6.0,
+    "unit": "m/s",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-060-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "風速 ≤6.0 m/s（Beaufort 4 界）：從 30 m 高的頂隙平台俯瞰 97 m 下方的礁盤，4 級以上風速的白沫與碎浪會把石滬的雙心線條吃掉；石滬不是鏡面題材，所以門檻比倒影類寬。此條件取代原本無資料源的 water_surface_state。",
+     "en": "Wind <= 6.0 m/s (the Beaufort 4 line): from the 頂隙 platform ~30 m above a reef flat 97 m away, force-4 whitecaps and broken wash erase the weir's double-heart lines. A stone weir is not a mirror subject, so the gate is looser than the reflection family's. Replaces the source-less water_surface_state.",
+     "ja": "風速 ≤6.0 m/s（Beaufort 4 の境界）：標高30 m の頂隙平台から 97 m 下の礁盤を見下ろすと、風力4以上の白波が石滬の双心ラインを消す。石滬は鏡面題材ではないため、倒影系より緩い。データ源のない water_surface_state を置き換える。"
+    },
+    "notes_i18n": {
+     "zh-TW": "潮汐自理：心形石滬在漲潮時幾乎沒頂（澎湖旅遊網、penghu.info 均載「漲潮時海水沒頂、退潮時心形輪廓才完整」）。本系統沒有潮汐模型，契約只判讀天氣與光線；請出發前查七美／澎湖潮汐表，選乾潮前後 1–2 小時到場。",
+     "en": "Tide is the visitor's responsibility: the heart-shaped weir is almost submerged at high water (澎湖旅遊網 and penghu.info both note the outline appears only on the ebb). This system has no tide model; the contract judges weather and light only. Check the Qimei/Penghu tide table and arrive within 1-2 h of low water.",
+     "ja": "潮汐は利用者側の確認事項：双心石滬は満潮時ほぼ水没し、干潮時にのみハート形が現れる（澎湖旅遊網・penghu.info）。本システムに潮汐モデルはなく、契約は気象と光のみを判定。七美／澎湖の潮汐表を確認し、干潮前後1〜2時間に合わせてください。"
     }
    },
    {
@@ -176,22 +176,47 @@
     "evaluation_mode": "GUIDANCE",
     "capability": "CONDITIONS",
     "metric": "precipitation",
-    "operator": "lte",
-    "threshold": 0.3,
+    "operator": "lt",
+    "threshold": 0.5,
     "unit": "mm/h",
     "unknown_policy": "propagate_unknown",
     "claim_refs": [
      "tw-060-P01-claim-01"
     ],
-    "model_binding": "dataset:gfs_0p25|field:precipitation_mm_h|role:MID",
+    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
     "validation_status": "provisional",
     "condition_tier": "SHOOT",
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "拍攝時降雨 <0.3 mm/h：既審通用門檻。",
-     "en": "Precipitation < 0.3 mm/h at shoot time: reviewed generic threshold.",
-     "ja": "撮影時の降水<0.3mm/h。既承認閾値。"
+     "zh-TW": "降水 <0.5 mm/h：降雨讓礁盤反光與海水顏色混濁，也妨礙在崖邊的拍攝安全；澎湖冬季東北季風的短暫陣雨不影響構圖，故只擋持續性降水。",
+     "en": "Precipitation < 0.5 mm/h: rain flattens the reef-flat sheen, muddies the water colour and makes the clifftop footing unsafe. The Penghu winter monsoon's brief showers do not ruin the composition, so only sustained rain is blocked.",
+     "ja": "降水 <0.5 mm/h：雨は礁盤の照り返しと海色を濁し、崖上の足場も危険にする。澎湖の冬の東北季節風による短い通り雨は構図を壊さないため、持続性のある降水のみ止める。"
+    }
+   },
+   {
+    "id": "C-tw-060-P01-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 2,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-060-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥2 km：被攝體僅 97 m（觀景台 23.2194319,119.4465494 → 石滬 23.2202075,119.4469833），2 km 遠大於此距離，只作為「沒有霧／海面霾」的最低保證，不對 97 m 的近景施加空品壓力（原則 2）。",
+     "en": "Visibility >= 2 km: the subject is only 97 m away (platform 23.2194319,119.4465494 -> weir 23.2202075,119.4469833). 2 km is far beyond that and only certifies 'no fog or sea haze', never an air-quality demand on a 97 m foreground (P2).",
+     "ja": "視程 ≥2 km：被写体はわずか 97 m（展望台 23.2194319,119.4465494 → 石滬 23.2202075,119.4469833）。2 km はそれを大きく上回り、「霧・海上の霾がない」ことだけを保証する（原則2）。"
     }
    }
   ],
@@ -208,15 +233,21 @@
    "required": [
     {
      "id": "C-tw-060-P01-01",
-     "metric": "water_surface_state",
-     "op": "derived_state",
-     "value": null
+     "metric": "wind_speed_10m",
+     "op": "lte",
+     "value": 6.0
     },
     {
      "id": "C-tw-060-P01-03",
      "metric": "precipitation",
-     "op": "lte",
-     "value": 0.3
+     "op": "lt",
+     "value": 0.5
+    },
+    {
+     "id": "C-tw-060-P01-04",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 2
     }
    ],
    "quality": []

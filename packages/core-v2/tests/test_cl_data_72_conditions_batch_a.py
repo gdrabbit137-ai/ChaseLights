@@ -312,7 +312,17 @@ class WaterReflectionTests(unittest.TestCase):
                                  {"water_reflection_state": available("unfit")}, {})[0],
             "FAIL")
 
-    def test_46_contracts_use_derived_metric_and_4_tidal_kept(self):
+    def test_46_contracts_use_derived_metric_and_no_contract_keeps_no_source(self):
+        """The 2026-12-02 CL-P1-NOSOURCE ruling leaves the derived count alone.
+
+        Arithmetic: 46 reflection contracts carried water_reflection_state and
+        the 4 TIDAL_SPOTS carried the source-less water_surface_state (50
+        reflection contracts with a water_* gate in total). All four tidal spots
+        now gate on numeric weather conditions, so water_surface_state is gone
+        from the library -- 46 - 0 = 46 derived, 4 -> 0 no-source. The old
+        assertion that those four MUST keep the dead metric is the defect this
+        ruling removes.
+        """
         derived = 0
         for path in (ROOT / "data/v2/opportunities").glob("*.json"):
             doc = json.loads(path.read_text(encoding="utf-8"))
@@ -323,23 +333,19 @@ class WaterReflectionTests(unittest.TestCase):
             conds = [c for c in contract.get("conditions", [])
                      if c["metric"] in ("water_surface_state",
                                         "water_reflection_state")]
-            self.assertEqual(len(conds), 1, path.name)
+            # CL-P1-NOSOURCE: a reflection contract may now carry NO water_*
+            # condition at all (it judges the surface with explicit wind/rain
+            # thresholds instead), but it may never carry the source-less one.
+            self.assertLessEqual(len(conds), 1, path.name)
+            self.assertFalse([c for c in conds
+                              if c["metric"] == "water_surface_state"], oid)
+            if not conds:
+                continue
             cond = conds[0]
-            if oid in TIDAL_SPOTS:
-                # tide-decided subjects: no-source metric kept REQUIRED with
-                # the tide-table shooting guide.
-                self.assertEqual(cond["metric"], "water_surface_state", oid)
-                self.assertEqual(cond["role"], "REQUIRED", oid)
-                self.assertIn("潮汐表",
-                              (cond.get("notes_i18n") or {}).get("zh-TW", ""), oid)
-                verdict, detail = eb.condition_verdict(dict(cond), {}, {})
-                self.assertEqual((verdict, detail), (
-                    "UNKNOWN", "NO_LIVE_OBSERVATION_SOURCE"))
-            else:
-                self.assertEqual(cond["metric"], "water_reflection_state", oid)
-                self.assertEqual((cond["operator"], cond["threshold"]),
-                                 ("none", None), oid)
-                derived += 1
+            self.assertEqual(cond["metric"], "water_reflection_state", oid)
+            self.assertEqual((cond["operator"], cond["threshold"]),
+                             ("none", None), oid)
+            derived += 1
         self.assertEqual(derived, 46)
 
     def test_reflection_template_uses_derived_metric(self):

@@ -14,6 +14,11 @@ Owner-confirmed new semantics (CL-DATA-64):
 - REQUIRED volcanic_activity condition (enum erupting/lava-lake/low/dormant,
   operator in, threshold ["erupting","lava-lake"]) on lava subjects, bound to
   USGS HVO current status — feed pending, honest UNKNOWN (fail-closed);
+  SUPERSEDED 2026-12-02 by the owner's CL-P1-NOSOURCE ruling: no provider ever
+  supplied the enum, so it pinned the subject permanently dark. The condition
+  is removed; the HVO dependency is copy only, and the lava subject now gates
+  on physics (cloud base above camera, visibility, wind, rain) with NO
+  PM2.5/AOD clause — an eruption raises both;
 - geothermal color honesty: midday top-light optimum recorded (opposite of golden hour);
 - blue tears noctiluca concentration NOT forecastable — REQUIRED honest
   not_evaluatable + moon/cloud gates; seasonal window 04-01..09-30 (official).
@@ -110,19 +115,22 @@ class TestContracts(unittest.TestCase):
                 metrics = [c["metric"] for c in doc["condition_contract"]["conditions"]]
                 self.assertNotIn("light_window", metrics, oid)
 
-    def test_volcanic_activity_required_on_lava_subjects(self):
+    def test_lava_subject_keeps_the_hvo_caveat_without_the_dead_gate(self):
+        """2026-12-02 owner ruling (CL-P1-NOSOURCE): the volcanic_activity enum
+        had no provider, so it made the subject permanently dark. It is gone;
+        the USGS-HVO dependency survives as copy, and the air gates are
+        physics only - never PM2.5/AOD (an eruption raises both)."""
         for oid in LAVA_OIDS:
             doc = load(f"data/v2/opportunities/{oid}.json")
-            va = [c for c in doc["condition_contract"]["conditions"]
-                  if c["metric"] == "volcanic_activity"]
-            self.assertTrue(va, oid)
-            c = va[0]
-            self.assertEqual(c["role"], "REQUIRED")
-            self.assertEqual(c["domain"], "SUBJECT_STATE")
-            self.assertEqual(c["operator"], "in")
-            self.assertEqual(c["threshold"], ["erupting", "lava-lake"])
-            self.assertIn("usgs_hvo", c["model_binding"])
-            self.assertIn("USGS HVO", c["rationale_i18n"]["en"])
+            conds = doc["condition_contract"]["conditions"]
+            self.assertFalse([c for c in conds if c["metric"] == "volcanic_activity"], oid)
+            blob = json.dumps(doc["condition_contract"], ensure_ascii=False)
+            self.assertIn("USGS HVO", blob, oid)
+            metrics = {c["metric"] for c in conds}
+            for banned in ("pm_2_5", "aod_550nm", "aerosol_optical_depth"):
+                self.assertNotIn(banned, metrics, f"{oid} gates the plume on {banned}")
+            self.assertIn("wind_speed_10m", metrics, oid)
+            self.assertIn("lcl_height_m_agl", metrics, oid)
 
     def test_blue_tears_noctiluca_honest_not_evaluatable(self):
         for pid in ("tw-121", "tw-122", "tw-123", "tw-124"):

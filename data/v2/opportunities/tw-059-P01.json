@@ -10,9 +10,9 @@
   "ja": "奎壁山摩西分海"
  },
  "description_i18n": {
-  "zh-TW": "奎壁山摩西分海（V1 最佳時段：low_tide_window。V1 遷移骨架；內容待第二輪研究完善。）",
-  "en": "奎壁山摩西分海 (V1 best time: low_tide_window V1 migration skeleton; content to be refined in round 2.)",
-  "ja": "奎壁山摩西分海（V1ベスト時間帯: low_tide_window。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
+  "zh-TW": "奎壁山與東側赤嶼之間約 500 m 的玄武岩礫石步道，退潮時浮現如摩西分海，是澎湖舊八景「奎壁聯輝」所在。契約判讀風速（≤10 m/s）、降水、能見度與光窗；步道是否露出由潮汐決定，漲潮激流危險，請查潮汐表並遵守現場公告。",
+  "en": "A ~500 m basalt-gravel causeway links 奎壁山 to the islet 赤嶼 and appears at low water like the parting of the sea - the old Penghu八景 '奎壁聯輝' site. The contract judges wind (<= 10 m/s), rain, visibility and light; whether the path is exposed is decided by the tide, and the rising-tide rip is lethal - read the tide table and the on-site notices.",
+  "ja": "奎壁山と東側の赤嶼を結ぶ約500 m の玄武岩礫道は、干潮時にモーゼの分海のように現れる。澎湖旧八景「奎壁聯輝」の地。契約は風速（≤10 m/s）、降水、視程、光の窓を判定し、歩道の露出は潮汐次第。満潮の激流は危険なので潮汐表と現地告知に従うこと。"
  },
  "camera_contexts": [
   {
@@ -115,36 +115,6 @@
   "status": "draft",
   "conditions": [
    {
-    "id": "C-tw-059-P01-01",
-    "role": "REQUIRED",
-    "domain": "HYDROLOGY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "water_surface_state",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-059-P01-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "潮汐決定型（CL-COND-A7 慣例）：摩西分海步道僅在乾潮前後露出，漲潮淹沒即封閉（過去有遊客受困救援案例）。V2 評估層尚無潮汐資料源——誠實 propagate unknown（fail-closed → NOT_EVALUABLE）；legacy 管線已接 tide_state（low_exposure_strict，相對潮位 percentile ≤30%）。拍攝指南：出發前查潮汐表與現場公告，勿憑目測冒險登踏。",
-     "en": "Tide-decided subject (CL-COND-A7 convention): the Moses-parting causeway is exposed only around low tide and the rising tide closes it (past rescue incidents). The V2 evaluation layer has no tide data source - honest propagate unknown (fail-closed -> NOT_EVALUABLE); the legacy pipeline already carries tide_state (low_exposure_strict, relative sea-level percentile <= 30%). Shooting guide: check the tide table and on-site notices; never judge by eye.",
-     "ja": "潮位決定型（CL-COND-A7 慣例）：モーゼ分海の歩道は干潮前後だけ露出し、満潮で閉鎖（過去に救助事例）。V2評価層に潮汐データソースがない — 誠実に propagate unknown（fail-closed → NOT_EVALUABLE）；legacy パイプラインは tide_state を実装済み（low_exposure_strict、相対潮位パーセンタイル≤30%）。撮影ガイド：干潮表と現地告知を確認し、目測で判断しない。"
-    },
-    "notes_i18n": {
-     "zh-TW": "2026-11-20 CL-DATA-76（owner 裁決：補真實條件或誠實標記）：CL-DATA-20 的「待潮汐模組再建契約」語義由本契約取代——真實條件即潮汐決定語義，V2 誠實 not_evaluatable，legacy tide_state 繼續供卡片判讀。 | 2026-11-20 CL-INT-212 整合：本契約為語義合併——CL-DATA-76 的真實條件組（潮汐/光窗/降水）＋ CL-DATA-77 的實測幾何與方位；資料值以最新裁決版（CL-DATA-77）為準。",
-     "en": "2026-11-20 CL-DATA-76 (owner ruling: fill real conditions or label honestly): this contract supersedes the CL-DATA-20 'wait for a tide module' stance - the real condition IS the tide-decided semantics, V2 stays honestly not_evaluatable, and the legacy tide_state module keeps feeding the card verdict. | 2026-11-20 CL-INT-212 integration: semantic merge - CL-DATA-76 real condition set (tide/light-window/precipitation) + CL-DATA-77 verified geometry and azimuth; data values follow the latest adjudicated version (CL-DATA-77).",
-     "ja": "2026-11-20 CL-DATA-76（オーナー裁定：実条件の補完または誠実な標記）：本契約は CL-DATA-20 の「潮汐モジュール待ち」方針を置き換える——実条件とは潮位決定の意味であり、V2 は誠実に not_evaluatable、legacy tide_state がカード判定を継続。 | 2026-11-20 CL-INT-212 統合：意味論マージ — CL-DATA-76 の実条件セット（潮汐/光窓/降水）＋ CL-DATA-77 の検証済み幾何・方位；データ値は最新裁定版（CL-DATA-77）に従う。"
-    }
-   },
-   {
     "id": "C-tw-059-P01-02",
     "role": "REQUIRED",
     "domain": "ASTRONOMY",
@@ -164,9 +134,39 @@
     "threshold_source": "computed",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "民用光線窗（civil，太陽仰角 > −6°）：分海步道攝影是全日題材，夜間一律不符合（CL-DATA-11 同源定義）。",
-     "en": "Civil light window (sun elevation > -6 deg): the causeway shoot is an all-day subject; night hours never qualify (CL-DATA-11 same-source definition).",
-     "ja": "市民光ウィンドウ（太陽高度 > -6°）：分海歩道の撮影は終日題材であり、夜間は一律成立しない（CL-DATA-11 同源定義）。"
+     "zh-TW": "時間窗＝太陽仰角 > −6°（民用日光）。分海步道與潮間帶的層次需要低角度日照才讀得出來。",
+     "en": "Time window = sun elevation > -6 deg (civil daylight). The parting causeway and the intertidal shelves need low-angle light to read.",
+     "ja": "時間窓＝太陽高度 > −6°（市民日光）。分海の歩道と潮間帯の階調は低角の光でこそ読める。"
+    }
+   },
+   {
+    "id": "C-tw-059-P01-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "wind_speed_10m",
+    "operator": "lte",
+    "threshold": 10.0,
+    "unit": "m/s",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-059-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "風速 ≤10.0 m/s（Beaufort 5–6 界）：步道全長約 500 m、相機到赤嶼約 0.43 km，S 形礫石脊要在沒有大片碎浪覆蓋時才成形；10 m/s 以上浪花跨過步道，畫面上只剩白沫且通行危險。此條件取代原本無資料源的 water_surface_state。",
+     "en": "Wind <= 10.0 m/s (Beaufort 5-6 line): the causeway runs ~500 m and the camera sits ~0.43 km from 赤嶼; the S-shaped gravel ridge only reads when broken swell is not washing across it. Above 10 m/s spray crosses the path (white mush in frame, unsafe to walk). Replaces the source-less water_surface_state.",
+     "ja": "風速 ≤10.0 m/s（Beaufort 5–6 の境界）：歩道は約500 m、カメラから赤嶼まで約0.43 km。S字の礫の尾根は砕波が覆わない時にだけ形になる。10 m/s 以上では波しぶきが歩道を越え、画面は白い泡だけになり通行も危険。データ源のない water_surface_state を置き換える。"
+    },
+    "notes_i18n": {
+     "zh-TW": "潮汐安全自理：奎壁山→赤嶼的玄武岩礫石步道長約 500 m，只在退潮時露出；漲潮時海水會從赤嶼兩側夾擊形成激流，曾發生溺斃事故。本系統沒有潮汐模型，契約只判讀天氣與光線；請查澎湖潮汐表並遵守現場公告，勿憑目測通行。",
+     "en": "Tide and safety are the visitor's responsibility: the ~500 m basalt-gravel causeway to 赤嶼 is exposed only at low water, and the rising tide converges from both sides of the islet into a rip that has killed people. This system has no tide model; the contract judges weather and light only. Read the Penghu tide table, obey on-site notices, and never judge by eye.",
+     "ja": "潮汐と安全は利用者側の確認事項：奎壁山→赤嶼の玄武岩礫道は約500 m で干潮時のみ露出し、満潮時は赤嶼の両側から潮が押し寄せて激流となり、死亡事故も起きている。本システムに潮汐モデルはなく、契約は気象と光のみを判定。澎湖の潮汐表と現地告知に従い、目測で判断しないこと。"
     }
    },
    {
@@ -177,7 +177,7 @@
     "capability": "CONDITIONS",
     "metric": "precipitation",
     "operator": "lt",
-    "threshold": 0.3,
+    "threshold": 1.0,
     "unit": "mm/h",
     "unknown_policy": "propagate_unknown",
     "claim_refs": [
@@ -189,9 +189,34 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "拍攝時降雨 <0.3 mm/h：既審通用門檻；雨中潮間帶岩面濕滑。",
-     "en": "Precipitation < 0.3 mm/h at shoot time: reviewed generic threshold; wet intertidal rock is slippery in rain.",
-     "ja": "撮影時の降水<0.3mm/h。既承認閾値。雨の潮間帯岩面は滑りやすい。"
+     "zh-TW": "降水 <1.0 mm/h：此題材是「陸連島與潮間帶」的廣角地景，短暫陣雨不破壞構圖，但持續降雨會讓礫石步道濕滑難行且海色全灰；門檻刻意比近景題材寬。",
+     "en": "Precipitation < 1.0 mm/h: this is a wide landform-and-intertidal subject; a passing shower does not break the composition, but sustained rain greys the sea and makes the gravel path slippery. Deliberately looser than the close-range subjects.",
+     "ja": "降水 <1.0 mm/h：陸連島と潮間帯の広角景観題材で、通り雨は構図を壊さないが、持続的な雨は海を灰色にし礫道を滑らかにする。近景題材より意図的に緩い。"
+    }
+   },
+   {
+    "id": "C-tw-059-P01-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 5,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-059-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥5 km：雖然赤嶼僅在 0.43 km 外，但這個構圖的價值在「步道＋赤嶼＋澎湖海岸線／水平線」的層次；5 km 是讓遠景島嶼仍可辨識的下限，同時只宣稱「沒有霧」，不對空品加嚴（原則 2）。",
+     "en": "Visibility >= 5 km: 赤嶼 is only 0.43 km away, but the composition's value is the layering of path + islet + Penghu coastline/horizon; 5 km is the floor at which the far islets stay legible. It certifies 'no fog' only, with no air-quality tightening (P2).",
+     "ja": "視程 ≥5 km：赤嶼はわずか 0.43 km だが、この構図の価値は「歩道＋赤嶼＋澎湖の海岸線／水平線」の重なりにある。5 km は遠方の島が識別できる下限で、「霧がない」ことだけを主張する（原則2）。"
     }
    }
   ],
@@ -208,15 +233,21 @@
    "required": [
     {
      "id": "C-tw-059-P01-01",
-     "metric": "water_surface_state",
-     "op": "derived_state",
-     "value": null
+     "metric": "wind_speed_10m",
+     "op": "lte",
+     "value": 10.0
     },
     {
      "id": "C-tw-059-P01-03",
      "metric": "precipitation",
      "op": "lt",
-     "value": 0.3
+     "value": 1.0
+    },
+    {
+     "id": "C-tw-059-P01-04",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 5
     }
    ],
    "quality": []
