@@ -1760,6 +1760,16 @@ def visibility_cap_applies(values):
 #                         out must not read as recommended). No low-AOD bonus.
 #    D  close subject     no haze degradation except an extreme HEAVY_HAZE-class
 #                         input (pm_2_5 > 150 OR dust > 150); never a badge.
+#    V  volcanic plume    the aerosol IS the subject — split by SIGHTLINE
+#                         (owner ruling 2026-12-02):
+#                           sightline < 1000 m — full exemption, no particulate
+#                             clause at all (the plume is the frame);
+#                           sightline >= 1000 m — still no class-A table, but
+#                             ONE ceiling: aod_550nm > 1.0 degrades to ○ 可拍
+#                             and never fails (an extreme smoke column that
+#                             hides the crater must cost the recommendation).
+#                           sightline unknown — abstains (never the lenient
+#                             branch by omission).
 #    B  cloud sea         split by CAMERA ALTITUDE (FIX 2):
 #                           altitude < 800 m  — the camera sits inside the
 #                             basin's boundary layer, so the valley's pm_2_5 /
@@ -1805,6 +1815,10 @@ AIR_QUALITY_ABSENT = "ABSENT"          # no transparency input at all
 AIR_QUALITY_ABSENT_REASON = "AIR_QUALITY_INPUTS_UNAVAILABLE"
 # CL-PHYS-09 FIX 2: a cloud sea whose camera altitude is unknown abstains.
 AIR_QUALITY_ALTITUDE_REASON = "AIR_QUALITY_ALTITUDE_UNKNOWN"
+# Owner ruling 2026-12-02: a volcanic subject whose sightline to the crater is
+# unknown abstains too — the <1 km / >=1 km split must not default to the
+# lenient branch just because the distance was never recorded.
+AIR_QUALITY_SIGHTLINE_REASON = "AIR_QUALITY_SIGHTLINE_UNKNOWN"
 # CL-PHYS-10: a genre (and a contract) that declares NO air class is SKIPPED.
 # CL-PHYS-09 judged an undeclared genre as the default class A "rather than
 # exempting it" — that fabricated a 20-100 km panorama policy for subjects
@@ -1919,13 +1933,67 @@ def _validate_air_quality_policy(doc, path):
         need(isinstance(rule.get("fail", []), list),
              "subject class %r fail is not a list" % key)
         if rule.get("variants"):
-            need(isinstance(rule.get("altitude_split_m"), (int, float)),
-                 "subject class %r has variants but no altitude_split_m" % key)
+            # A split class names ONE axis the variants branch on. The axis is
+            # DATA: `altitude_split_m` (CL-PHYS-09 cloud sea) or
+            # `sightline_split_m` (owner ruling 2026-12-02, volcanic plume).
+            # Exactly one must be present, every `when` bound must equal the
+            # declared split, and the split must be covered on both sides —
+            # otherwise a policy edit could silently collapse the split into
+            # one branch (a disappearance, not a decision).
+            axes = [name for name in ("altitude_split_m", "sightline_split_m")
+                    if isinstance(rule.get(name), (int, float))
+                    and not isinstance(rule.get(name), bool)]
+            need(len(axes) == 1,
+                 "subject class %r must declare exactly one split axis "
+                 "(altitude_split_m or sightline_split_m), got %r" % (key, axes))
+            axis = axes[0]
+            split = float(rule[axis])
+            metric = "altitude_m" if axis == "altitude_split_m" else "sightline_m"
+            if metric == "sightline_m":
+                need(rule.get("sightline_unknown") == "abstain",
+                     "subject class %r splits on sightline but does not declare "
+                     "sightline_unknown=abstain" % key)
+            sides = set()
             for variant in rule["variants"]:
                 need(isinstance(variant.get("when"), dict),
                      "variant in %r has no when" % key)
                 need("badge" in variant,
                      "variant in %r has no badge key" % key)
+                # An omitted clause list is an omission; an explicit [] is a
+                # decision. Fail loud so "the ceiling was deleted" cannot read
+                # as "the class exempts everything".
+                for field in ("degrade", "fail"):
+                    need(isinstance(variant.get(field), list),
+                         "variant %r in %r must declare %s (use [] for none)"
+                         % (variant.get("id"), key, field))
+                bounds = (variant.get("when") or {}).get(metric)
+                need(isinstance(bounds, list) and bounds,
+                     "variant %r in %r has no when.%s" % (variant.get("id"),
+                                                          key, metric))
+                for clause in bounds:
+                    need(clause.get("metric") == metric,
+                         "variant %r in %r branches on %r, not %r"
+                         % (variant.get("id"), key,
+                            clause.get("metric"), metric))
+                    for op in ("lt", "gte"):
+                        if op in clause:
+                            need(float(clause[op]) == split,
+                                 "variant %r in %r uses %s %r but %s is %r"
+                                 % (variant.get("id"), key, op,
+                                    clause[op], axis, split))
+                            sides.add(op)
+            need(sides == {"lt", "gte"},
+                 "subject class %r variants must cover <%r and >=%r, got %r"
+                 % (key, split, split, sorted(sides)))
+            if metric == "sightline_m":
+                # The at-or-beyond branch must carry a real clause: a numeric
+                # split whose far side judges nothing is the full exemption
+                # wearing a distance label.
+                far = [v for v in rule["variants"]
+                       if any("gte" in c for c in (v.get("when") or {})[metric])]
+                need(far and any(v["degrade"] or v["fail"] for v in far),
+                     "subject class %r far-side variant (%s >= %r) declares no "
+                     "degrade/fail clause" % (key, metric, split))
         else:
             need("badge" in rule, "subject class %r has no badge key" % key)
 
@@ -2085,28 +2153,39 @@ def _aq_matches_all(clauses, klass, numbers):
                for clause in (clauses or ()))
 
 
-def _aq_variant(rule, altitude_m):
-    """(variant, reason): the altitude branch of a split subject class.
+def _aq_variant(rule, altitude_m, sightline_m=None):
+    """(variant, reason): the split branch of a subject class.
 
-    A class without variants is its own variant. A split class with an unknown
-    camera altitude yields (None, AIR_QUALITY_ALTITUDE_REASON): abstain rather
-    than guess which air mass the camera stands in.
+    A class without variants is its own variant. Two split axes exist, both
+    declared as DATA on the rule:
+      * `altitude_split_m` — CL-PHYS-09 cloud sea, branches on the CAMERA
+        altitude (which air mass the camera stands in);
+      * `sightline_split_m` — owner ruling 2026-12-02, class V volcanic plume,
+        branches on the RECORDED camera->crater distance carried on the gate.
+    An unknown value for the axis the class splits on yields (None, reason):
+    abstain rather than guess which branch the subject belongs to.
     """
     variants = rule.get("variants")
     if not variants:
         return rule, None
-    if altitude_m is None:
-        return None, AIR_QUALITY_ALTITUDE_REASON
-    numbers = {"altitude_m": float(altitude_m)}
+    if isinstance(rule.get("altitude_split_m"), (int, float)):
+        axis, value, reason = ("altitude_m", altitude_m,
+                               AIR_QUALITY_ALTITUDE_REASON)
+    else:
+        axis, value, reason = ("sightline_m", sightline_m,
+                               AIR_QUALITY_SIGHTLINE_REASON)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None, reason
+    numbers = {axis: float(value)}
     for variant in variants:
-        when = (variant.get("when") or {}).get("altitude_m") or ()
+        when = (variant.get("when") or {}).get(axis) or ()
         if _aq_matches_all(when, None, numbers):
             return variant, None
-    return None, AIR_QUALITY_ALTITUDE_REASON
+    return None, reason
 
 
 def air_quality_assessment(values, genre=None, subject_class=None,
-                           altitude_m=None):
+                           altitude_m=None, sightline_m=None):
     """CL-PHYS-09: the ONE transparency judgement every genre goes through.
 
     Returns a dict:
@@ -2134,6 +2213,8 @@ def air_quality_assessment(values, genre=None, subject_class=None,
     numbers["visibility"] = _cell_value(values, "visibility")
     if isinstance(altitude_m, bool) or not isinstance(altitude_m, (int, float)):
         altitude_m = None
+    if isinstance(sightline_m, bool) or not isinstance(sightline_m, (int, float)):
+        sightline_m = None
     objective, missing = air_quality_objective_class(values)
     assessment = {
         "subject_class": klass,
@@ -2149,6 +2230,7 @@ def air_quality_assessment(values, genre=None, subject_class=None,
         "aod_550nm": numbers.get("aod_550nm"),
         "visibility": numbers["visibility"],
         "altitude_m": altitude_m,
+        "sightline_m": sightline_m,
         # Which transparency inputs were unavailable (public detail, so the UI
         # can say 資料不足 for exactly that half instead of guessing).
         "missing_inputs": missing,
@@ -2168,10 +2250,13 @@ def air_quality_assessment(values, genre=None, subject_class=None,
         # Abstain: no objective class without all three inputs. Never a
         # fabricated GOOD — a "clean air" claim needs evidence.
         return assessment
-    variant, altitude_reason = _aq_variant(rule, altitude_m)
+    variant, split_reason = _aq_variant(rule, altitude_m, sightline_m)
     if variant is None:
-        assessment["reason_code"] = altitude_reason
-        assessment["missing_inputs"] = ["altitude_m"]
+        assessment["reason_code"] = split_reason
+        # Name the axis that was missing, so the abstain is diagnosable.
+        assessment["missing_inputs"] = [
+            "sightline_m" if split_reason == AIR_QUALITY_SIGHTLINE_REASON
+            else "altitude_m"]
         return assessment
     assessment["state"] = "JUDGED"
     assessment["reason_code"] = None
@@ -2246,9 +2331,11 @@ def air_quality_state(condition, values):
     genre = condition.get("genre_template") if isinstance(condition, dict) else None
     klass = condition.get("subject_class") if isinstance(condition, dict) else None
     altitude = condition.get("altitude_m") if isinstance(condition, dict) else None
+    sightline = condition.get("sightline_m") if isinstance(condition, dict) else None
     assessment = air_quality_assessment(values, genre=genre,
                                         subject_class=klass,
-                                        altitude_m=altitude)
+                                        altitude_m=altitude,
+                                        sightline_m=sightline)
     if assessment["state"] != "JUDGED":
         return {"state": "UNKNOWN", "value": None,
                 "reason_code": assessment["reason_code"],
@@ -2266,7 +2353,7 @@ def _aq_gate_notes():
                  "C2 日落／黃金時刻收緊至 40／0.50 且無低 AOD 加分；D 近距僅 "
                  "PM2.5>150 或沙塵>150 不宜；B 雲海以相機高度 800m 分界，低於 800m "
                  "只看 AOD、達 800m 起 PM2.5>35／沙塵>50 降級、>75／>150 不宜，"
-                 "高度不明則不行判。有實測相機→被攝體距離 <500 m 的契約一律用 D（近景）。V 火山噴發：氣膠就是題材本身，不判 PM2.5／AOD（改由能見度、風雨把關）。",
+                 "高度不明則不行判。有實測相機→被攝體距離 <500 m 的契約一律用 D（近景）。V 火山噴發：1 km 內氣膠就是題材本身，不判 PM2.5／AOD；1 km 以上只保留一個上限 AOD>1.0 降為可拍（不否決），相機→火山口距離不明則不行判。",
         "en": "CL-PHYS-09 atmospheric transparency: the class is an objective "
               "property of the air (PM2.5 <= 12/35/75, AOD <= 0.15/0.45/0.75, "
               "dust <= 20/50/150 — all three must hold), independent of the "
@@ -2279,8 +2366,10 @@ def _aq_gate_notes():
               "it PM2.5 > 35 / dust > 50 degrades and > 75 / > 150 fails; an "
               "unknown altitude abstains. A contract with a recorded camera->subject "
               "distance under 500 m is always class D (near field). V volcanic "
-              "plumes are never graded on particulates: the aerosol IS the "
-              "subject.",
+              "plumes: within 1 km the aerosol IS the subject and is never "
+              "graded; at or beyond 1 km one ceiling survives — AOD > 1.0 "
+              "demotes to 可拍 and never vetoes; an unknown camera->crater "
+              "distance abstains.",
         "ja": "CL-PHYS-09 大気透明度：等級は空気の客観的性質（PM2.5≤12/35/75、"
               "AOD≤0.15/0.45/0.75、ダスト≤20/50/150 の三つが全て成立した場合）で"
               "被写体に依存しない。被写体はその等級の使い方だけを決める。A 遠景は "
@@ -2290,7 +2379,9 @@ def _aq_gate_notes():
               "カメラ高度 800m で分岐し、800m 未満は AOD のみ、800m 以上は "
               "PM2.5>35／ダスト>50 で降格、>75／>150 で不適、高度不明は判定しない。"
               "実測のカメラ→被写体距離が 500 m 未満の契約は常に D（近景）。"
-              "V 火山噴火：エアロゾルが主題そのものであり、PM2.5／AOD では判定しない。",
+              "V 火山噴火：1 km 以内はエアロゾルが主題そのもので判定しない。"
+              "1 km 以上は AOD>1.0 のみ撮影可へ降格（不適にはしない）。"
+              "カメラ→火口の距離が不明なら判定しない。",
     }
 
 
@@ -4118,7 +4209,7 @@ def _run_evaluation():
                 aq_assessment = air_quality_assessment(
                     hour_row["values"], genre=contract.get("genre_template"),
                     subject_class=air_quality_class_for(contract, oid),
-                    altitude_m=camera_alt)
+                    altitude_m=camera_alt, sightline_m=sightline_m)
                 if air_quality_demotes(aq_assessment,
                                        states.get(AIR_QUALITY_CONDITION_ID)):
                     marginal_ids = set(marginal_ids) | {AIR_QUALITY_CONDITION_ID}

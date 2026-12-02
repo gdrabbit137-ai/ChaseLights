@@ -8,7 +8,8 @@
     "dust": "µg/m³",
     "aod_550nm": "1",
     "visibility": "km",
-    "altitude_m": "m"
+    "altitude_m": "m",
+    "sightline_m": "m"
   },
   "objective_class": {
     "description": "Every listed input must hold for the level (all-of). A missing input makes the class null and the judgement abstains — never a fabricated GOOD.",
@@ -127,10 +128,27 @@
     "V": {
       "label": "volcanic plume — the particulates ARE the subject (火山噴發紅光)",
       "genres": ["volcanic_glow"],
-      "degrade": [],
-      "fail": [],
-      "badge": null,
-      "description": "The subject is the eruption: an erupting vent RAISES local PM2.5, AOD and dust, and those particulates are what scatters the lava glow the photographer came for. Grading this genre on particulate loading inverts the product (the more the volcano smokes, the worse the verdict). Visibility, precipitation and wind carry the physical claim instead; the objective class is still computed and published, it is simply never used to degrade or veto the hour."
+      "sightline_split_m": 1000,
+      "sightline_unknown": "abstain",
+      "description": "The subject is the eruption: an erupting vent RAISES local PM2.5, AOD and dust, and those particulates are what scatters the lava glow the photographer came for. Owner ruling 2026-12-02: the full exemption holds only UNDER 1 km of sightline, where the plume IS the frame and any loading is the subject. At or beyond 1 km the subject stays exempt from the class-A degrade/fail table (a routine steam plume must not be punished) but gains ONE honest ceiling: aod_550nm > 1.0 degrades to ○ 可拍 and never fails — an extreme smoke column that genuinely hides the crater at 2 km must cost the recommendation. An unknown sightline abstains (AIR_QUALITY_SIGHTLINE_UNKNOWN) instead of defaulting to the lenient branch. Visibility, precipitation and wind still carry the rest of the physical claim, and the objective class is always computed and published.",
+      "variants": [
+        {
+          "id": "plume_within_1km",
+          "when": {"sightline_m": [{"metric": "sightline_m", "lt": 1000}]},
+          "degrade": [],
+          "fail": [],
+          "badge": null,
+          "description": "The plume is the subject at point-blank range: no particulate clause at all."
+        },
+        {
+          "id": "plume_beyond_1km",
+          "when": {"sightline_m": [{"metric": "sightline_m", "gte": 1000}]},
+          "degrade": [{"metric": "aod_550nm", "gt": 1.0}],
+          "fail": [],
+          "badge": null,
+          "description": "The single honest ceiling at >= 1 km: an extreme smoke column (AOD > 1.0) demotes to ○ 可拍. PM2.5 and dust are still never graded, and nothing here can fail the hour."
+        }
+      ]
     },
     "UNSPECIFIED": {
       "label": "no declared air class — the gate is skipped, never defaulted to A",

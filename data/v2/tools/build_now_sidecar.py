@@ -451,7 +451,13 @@ def air_quality_fields(place, row, altitude_m=None, engine_hours=_UNCONSULTED):
         "visibility": _cell(row.get("visibility")),
     }
     try:
-        aq = air_quality_assessment(values, genre=genre, altitude_m=altitude_m)
+        # Owner ruling 2026-12-02: class V splits on the recorded sightline.
+        # The legacy shard path only knows it when the bundle's opportunity
+        # carries one; without it the volcanic judgement abstains (never the
+        # lenient branch by omission).
+        sightline_m = best.get("sightline_m")
+        aq = air_quality_assessment(values, genre=genre, altitude_m=altitude_m,
+                                    sightline_m=sightline_m)
     except Exception:  # pragma: no cover - never break a publish over this
         return {}
     return {
