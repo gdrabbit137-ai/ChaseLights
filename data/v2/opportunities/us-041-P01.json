@@ -2,7 +2,7 @@
  "schema_version": "2.2.0",
  "opportunity_id": "us-041-P01",
  "place_id": "us-041",
- "revision": 3,
+ "revision": 4,
  "lifecycle_status": "draft",
  "name_i18n": {
   "zh-TW": "Mountain Vista・Denali／Alaska Range遠景",
@@ -186,8 +186,8 @@
     "evaluation_mode": "GUIDANCE",
     "capability": "CONDITIONS",
     "metric": "cloud_cover_low",
-    "operator": "none",
-    "threshold": null,
+    "operator": "lte",
+    "threshold": 30,
     "unit": "%",
     "unknown_policy": "propagate_unknown",
     "claim_refs": [
@@ -204,9 +204,9 @@
      "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
     },
     "notes_i18n": {
-     "zh-TW": "2026-11-01 manager 依既有已審模板訂立，未校準。",
-     "en": "Established 2026-11-01 by the manager from already-reviewed template values; not calibrated.",
-     "ja": "2026-11-01、マネージャーが承認済みテンプレート値に基づき設定。未校正。"
+     "zh-TW": "2026-12-02 P1 死閘修復：門檻補回 30%（模板 overlook V3 的 owner 修正值），原為 null 導致 168 小時全 UNKNOWN。",
+     "en": "2026-12-02 P1 dead-gate repair: restored the 30% threshold from overlook template V3's owner correction; the null made all 168 h UNKNOWN.",
+     "ja": "2026-12-02 P1 デッドゲート修正：overlook テンプレート V3 のオーナー修正値 30% を復元。null のため 168 時間すべて UNKNOWN だった。"
     }
    },
    {
@@ -292,8 +292,8 @@
     {
      "id": "C-us-041-P01-03",
      "metric": "cloud_cover_low",
-     "op": "derived_state",
-     "value": null
+     "op": "lte",
+     "value": 30
     },
     {
      "id": "C-us-041-P01-04",
