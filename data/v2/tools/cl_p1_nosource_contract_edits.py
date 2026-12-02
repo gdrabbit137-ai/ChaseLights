@@ -21,10 +21,10 @@ two contracts share a threshold block.
                             precip / light; pan water is operator-managed.
   tw-015-P02 reflection     water_surface_state -> wind/precip in the dusk
                             golden-hour window (2-3 cm water film).
-  jp-051-P01 reflection     water_surface_state -> wind/precip/visibility at
-                            160 m (torii stands offshore, visible at all tides).
-  jp-078-P01 reflection     legacy_tide + water_surface_state -> the tightest
-                            wind gate in the set + precip (tide-pool mirror).
+  jp-051-P01 reflection     water_surface_state -> wind/precip/visibility on a
+                            215.1 m sightline (O-torii way 555763409).
+  jp-078-P01 reflection     legacy_tide + water_surface_state -> wind <= 2.0
+                            (the evidence breakpoint) + 1.5 quality bonus.
 
 Idempotent: running it twice rewrites the same bytes.
 """
@@ -155,8 +155,14 @@ def v2_entry(condition):
         return None, None
     op = "derived_state" if condition["operator"] in ("none", None) else condition["operator"]
     if condition["role"] == "QUALITY":
+        # The QUALITY band is owned by the CL-DATA-80 migration (§5 rows +
+        # lower-is-better trapezoid); conditions_v2 is regenerated from the
+        # legacy conditions right after this script, so it is not duplicated
+        # here. Cloud cover keeps its [20,60]/[0,75] band there.
+        ideal = [20, 60]
+        acceptable = [0, 75]
         return None, {"id": condition["id"], "metric": metric, "weight": 1.5,
-                      "ideal": [20, 60], "acceptable": [0, 75],
+                      "ideal": ideal, "acceptable": acceptable,
                       "provisional": False}
     return {"id": condition["id"], "metric": metric, "op": op,
             "value": condition["threshold"]}, None
@@ -178,7 +184,7 @@ def set_conditions(doc, conditions, windows):
 
 
 # --------------------------------------------------------------------------
-# 1. us-161-P01 Kilauea Overlook -> Halemaʻumaʻu (1980.6 m, camera 1230.5 m)
+# 1. us-161-P01 Kilauea Overlook -> Halemaʻumaʻu (1972.2 m WGS84, camera 1230.5 m)
 # --------------------------------------------------------------------------
 def us_161(doc):
     """Volcanic glow at night.
@@ -187,7 +193,7 @@ def us_161(doc):
     generic air-quality gate would veto the very hours the plume is brightest.
     The old contract carried `aod_550nm <= 0.5` REQUIRED *and* the dead
     `volcanic_activity` enum; both leave. What remains is the short-path test
-    for a 1.98 km sightline plus the cloud-base-above-camera test that rules
+    for a 1.97 km sightline plus the cloud-base-above-camera test that rules
     out an orographic white-out (rim at 1230.5 m, crater floor ~1100 m).
     """
     claim = "us-161-P01-claim-01"
@@ -229,15 +235,15 @@ def us_161(doc):
             notes=va_note),
         num_cond(
             "C-us-161-P01-02", "visibility", "gte", 3, "REQUIRED", "MAIN", claim,
-            {"zh-TW": "能見度 ≥3 km：相機→口緣 1980.6 m（WGS84 Vincenty，Kilauea Overlook OSM "
+            {"zh-TW": "能見度 ≥3 km：相機→口緣 1972.2 m（WGS84 Vincenty，Kilauea Overlook OSM "
                       "node 4357413492 → Halemaʻumaʻu node 9488840277）×1.5 餘裕。短視線只需"
                       "「沒有霧擋住」；火山霧（vog）本身會壓低能見度，這正是上限 3 km 而非嚴格"
                       "空品門檻的原因（原則 2＋原則 3）。",
-             "en": "Visibility >= 3 km: camera->rim 1980.6 m (WGS84 Vincenty, Kilauea Overlook OSM "
+             "en": "Visibility >= 3 km: camera->rim 1972.2 m (WGS84 Vincenty, Kilauea Overlook OSM "
                    "node 4357413492 -> Halemaʻumaʻu node 9488840277) x 1.5 headroom. A short path "
                    "only needs 'no fog in the way'; volcanic vog genuinely lowers visibility, which "
                    "is why the gate is 3 km and not an air-quality limit (P2 + P3).",
-             "ja": "視程 ≥3 km：カメラ→口縁 1980.6 m（WGS84 Vincenty、OSM node 4357413492 → "
+             "ja": "視程 ≥3 km：カメラ→口縁 1972.2 m（WGS84 Vincenty、OSM node 4357413492 → "
                    "node 9488840277）×1.5。短い光路は「霧がない」だけで足りる。火山ガス（vog）は"
                    "視程を実際に下げるため、厳しい空気質基準ではなく 3 km を採る（原則2＋原則3）。"}),
         num_cond(
@@ -261,19 +267,19 @@ def us_161(doc):
     ]
     set_conditions(doc, conditions, {"time_of_day": ["city_night"], "seasonal": None})
     doc["description_i18n"] = {
-        "zh-TW": "口緣展望台（Kilauea Overlook，OSM node 4357413492，海拔 1230.5 m）望向 1980.6 m 外"
+        "zh-TW": "口緣展望台（Kilauea Overlook，OSM node 4357413492，海拔 1230.5 m）望向 1972.2 m 外"
                  "的哈雷茂茂火口，長曝熔岩紅光與蒸氣柱。契約只判讀物理條件：暗空窗、雲底高於相機"
                  "（無地形白牆）、能見度 ≥3 km、非風暴級風雨；刻意不以 PM2.5/AOD 把關——噴發本身"
                  "就會拉高氣膠。噴發狀態與口緣管制請查 USGS HVO 與 NPS 公告（安全 note：SO2/vog "
                  "下風向）。與 us-112 的銀河題材互補而非重複。",
-        "en": "From Kilauea Overlook (OSM node 4357413492, 1230.5 m) the 1980.6 m sightline crosses "
+        "en": "From Kilauea Overlook (OSM node 4357413492, 1230.5 m) the 1972.2 m sightline crosses "
               "the caldera to Halemaʻumaʻu; long exposures catch the lava glow and the steam plume. "
               "The contract judges physics only: dark-sky window, cloud base above the camera (no "
               "orographic white-out), visibility >= 3 km, and no storm-force wind or rain. It "
               "deliberately carries NO PM2.5/AOD gate - an eruption raises aerosol on its own. "
               "Eruption status and rim closures: USGS HVO + NPS notices (safety: SO2/vog downwind). "
               "Complements us-112's Milky-Way subject rather than duplicating it.",
-        "ja": "口縁展望台（Kilauea Overlook、OSM node 4357413492、標高1230.5 m）から 1980.6 m 先の"
+        "ja": "口縁展望台（Kilauea Overlook、OSM node 4357413492、標高1230.5 m）から 1972.2 m 先の"
               "ハレマウマウ火口を望み、長時間露光で溶岩の紅光と蒸気柱を捉える。契約は物理条件のみ："
               "暗空の時間窓、カメラより上の雲底（地形性ホワイトアウトなし）、視程 ≥3 km、风暴级でない"
               "風雨。PM2.5/AOD のゲートは意図的に持たない（噴火自体がエアロゾルを上げる）。噴火状況と"
@@ -683,20 +689,20 @@ def tw_015(doc):
 
 
 # --------------------------------------------------------------------------
-# 7. jp-051-P01 嚴島神社大鳥居 (Miyajima) - torii 160 m offshore
+# 7. jp-051-P01 嚴島神社大鳥居 (Miyajima) - 215.1 m camera->O-torii (WGS84)
 # --------------------------------------------------------------------------
 def jp_051(doc):
     claim = "jp-051-P01-claim-01"
     tide_note = {
-        "zh-TW": "潮位自理：大鳥居立在社殿前約 160 m 的海中，任何潮位都看得見——差別在「浮在海面」"
+        "zh-TW": "潮位自理：大鳥居立在社殿前的海中，任何潮位都看得見——差別在「浮在海面」"
                  "（潮位 >250 cm）或「可走到柱腳」（<100 cm）。本系統沒有潮汐模型，契約只判讀天氣"
                  "與光線；請查宮島觀光協會潮汐表決定想要的畫面。",
-        "en": "Tide level is the visitor's responsibility: the torii stands ~160 m offshore from the "
+        "en": "Tide level is the visitor's responsibility: the torii stands in the sea in front of the "
               "shrine and is visible at every tide - what changes is whether it floats (above 250 cm) "
               "or can be approached on foot (below 100 cm). This system has no tide model; the "
               "contract judges weather and light only - read the Miyajima tourism tide table for the "
               "frame you want.",
-        "ja": "潮位は利用者側の確認事項：大鳥居は社殿の約160 m 沖に立ち、どの潮位でも見える。変わるのは"
+        "ja": "潮位は利用者側の確認事項：大鳥居は社殿前の海に立ち、どの潮位でも見える。変わるのは"
               "「海に浮かぶ」（潮位250 cm 超）か「柱元まで歩ける」（100 cm 未満）か。本システムに潮汐"
               "モデルはなく、契約は気象と光のみを判定。宮島観光協会の潮汐表で狙う画を決めること。",
     }
@@ -711,33 +717,33 @@ def jp_051(doc):
                    "夜間ライトアップは別題材。"}),
         num_cond(
             "C-jp-051-P01-01", "wind_speed_10m", "lte", 4.0, "REQUIRED", "MAIN", claim,
-            {"zh-TW": "風速 ≤4.0 m/s：相機到鳥居約 160 m（社殿前約 160 m 沖），御笠浜的淺水要成鏡面"
+            {"zh-TW": "風速 ≤4.0 m/s：相機到鳥居 215 m（WGS84；鳥居立於社殿前的海面上），御笠浜的淺水要成鏡面"
                       "才拍得到鳥居倒影；瀨戶內海午後的 4 m/s 以上風會把淺水打成碎光。此條件取代原本"
                       "無資料源的 water_surface_state。",
-             "en": "Wind <= 4.0 m/s: the torii is ~160 m out from the shrine hall, and the shallows off "
+             "en": "Wind <= 4.0 m/s: the torii is 215 m from the shrine-area camera point, and the shallows off "
                    "御笠浜 must go glassy for the reflection. Seto Inland Sea afternoon wind above "
                    "4 m/s turns those shallows into broken glitter. Replaces the source-less "
                    "water_surface_state.",
-             "ja": "風速 ≤4.0 m/s：鳥居は社殿の約160 m 沖にあり、御笠浜の浅瀬が鏡にならないと反射が"
+             "ja": "風速 ≤4.0 m/s：鳥居はカメラから 215 m（WGS84）先にあり、御笠浜の浅瀬が鏡にならないと反射が"
                    "撮れない。瀬戸内海の午後の4 m/s 以上の風は浅瀬を砕けた光にする。データ源のない"
                    "water_surface_state を置き換える。"},
             notes=tide_note),
         num_cond(
             "C-jp-051-P01-03", "precipitation", "lt", 0.5, "REQUIRED", "MAIN", claim,
-            {"zh-TW": "降水 <0.5 mm/h：雨滴在 160 m 外的淺水上打出麻點，遠看整片倒影糊掉；同時海風"
+            {"zh-TW": "降水 <0.5 mm/h：雨滴在淺水上打出麻點，遠看整片倒影糊掉；同時海風"
                       "帶雨會直接打在鏡頭。",
-             "en": "Precipitation < 0.5 mm/h: raindrops pit the shallows 160 m out and the whole "
+             "en": "Precipitation < 0.5 mm/h: raindrops pit the shallows and the whole "
                    "reflection smears; sea wind also drives the rain onto the lens.",
-             "ja": "降水 <0.5 mm/h：160 m 先の浅瀬に雨粒が点穴を開け、反射全体がぼやける。海風の雨は"
+             "ja": "降水 <0.5 mm/h：浅瀬に雨粒が点穴を開け、反射全体がぼやける。海風の雨は"
                    "レンズにも直接当たる。"}),
         num_cond(
             "C-jp-051-P01-05", "visibility", "gte", 4, "REQUIRED", "MAIN", claim,
-            {"zh-TW": "能見度 ≥4 km：被攝體 160 m，但構圖含社殿迴廊、御笠浜與背後的弥山；4 km 讓"
+            {"zh-TW": "能見度 ≥4 km：被攝體 215 m，但構圖含社殿迴廊、御笠浜與背後的弥山；4 km 讓"
                       "山影與水平線仍分離，只宣稱「沒有霧」，不對近景加空品門檻（原則 2）。",
-             "en": "Visibility >= 4 km: the subject is 160 m away, but the frame carries the shrine "
+             "en": "Visibility >= 4 km: the subject is 215 m away, but the frame carries the shrine "
                    "corridor, 御笠浜 and 弥山 behind it; 4 km keeps the mountain and horizon separate "
                    "while claiming only 'no fog' (P2).",
-             "ja": "視程 ≥4 km：被写体は160 m だが、構図には社殿回廊・御笠浜・背後の弥山が入る。4 km で"
+             "ja": "視程 ≥4 km：被写体は215 m だが、構図には社殿回廊・御笠浜・背後の弥山が入る。4 km で"
                    "山影と水平線が分離し、「霧がない」ことだけを主張する（原則2）。"}),
         num_cond(
             "C-jp-051-P01-04", "cloud_cover_total", "between", [20, 60], "QUALITY", "BONUS", claim,
@@ -749,14 +755,14 @@ def jp_051(doc):
     ]
     set_conditions(doc, conditions, {"time_of_day": ["civil_daylight"], "seasonal": None})
     doc["description_i18n"] = {
-        "zh-TW": "宮島嚴島神社大鳥居：立在社殿前約 160 m 沖的朱漆木造鳥居，滿潮時浮於海面、乾潮時可"
+        "zh-TW": "宮島嚴島神社大鳥居：立在社殿前海面上的朱漆木造鳥居，滿潮時浮於海面、乾潮時可"
                  "走到柱腳。契約判讀光線、風速（≤4 m/s，御笠浜淺水成鏡的界線）、降水與能見度，"
                  "總雲量為加分項；潮位決定的是「浮著」還是「走得過去」，請自行查潮汐表。",
-        "en": "The great torii of Itsukushima Shrine on Miyajima stands ~160 m offshore of the shrine "
+        "en": "The great torii of Itsukushima Shrine on Miyajima stands in the sea in front of the shrine "
               "hall: it floats at high water and can be walked to at low. The contract judges light, "
               "wind (<= 4 m/s, where the 御笠浜 shallows stop being glassy), rain and visibility, with "
               "cloud as a bonus. The tide decides 'floating' vs 'walkable' - read the tide table.",
-        "ja": "宮島・厳島神社の大鳥居：社殿の約160 m 沖に立つ朱塗りの木造鳥居で、満潮時は海に浮かび"
+        "ja": "宮島・厳島神社の大鳥居：社殿前の海に立つ朱塗りの木造鳥居で、満潮時は海に浮かび"
               "干潮時は柱元まで歩ける。契約は光、風速（≤4 m/s、御笠浜の浅瀬が鏡になる境界）、降水、"
               "視程を判定し全雲量は加点。潮位が「浮かぶ／歩ける」を決めるので潮汐表を確認。",
     }
@@ -792,18 +798,34 @@ def jp_078(doc):
              "ja": "時間窓＝太陽高度 > −6°（市民日光）。潮だまりが空と人影を映すには斜光が要る。夜間は"
                    "反射は残っても砂浜のテクスチャ（主題の半分）が消える。"}),
         num_cond(
-            "C-jp-078-P01-01", "wind_speed_10m", "lte", 1.5, "REQUIRED", "MAIN", claim,
-            {"zh-TW": "風速 ≤1.5 m/s：這是八個契約中最嚴的風速門檻，來自現地實測建議——風速 1.0 m/s "
-                      "以下為理想、超過 2 m/s 鏡面反射消失（香川在地攝影指南）；1.5 m/s 取其間，"
-                      "對應倒影模型裡「鏡面」級的邊界。此條件取代原本無資料源的 legacy_tide。",
-             "en": "Wind <= 1.5 m/s: the tightest wind gate of these eight, taken from local field "
-                   "guidance - 1.0 m/s or less is ideal and the mirror is gone above 2 m/s (Kagawa "
-                   "photography guides); 1.5 m/s sits between them and matches the 'mirror' class "
-                   "boundary in the derived reflection model. Replaces the source-less legacy_tide.",
-             "ja": "風速 ≤1.5 m/s：8契約で最も厳しい風速ゲート。現地ガイドでは 1.0 m/s 以下が理想、"
-                   "2 m/s 超で鏡面反射が消える（香川の撮影ガイド）。1.5 m/s はその中間で、派生する"
-                   "倒影モデルの「鏡面」区分境界に対応。データ源のない legacy_tide を置き換える。"},
+            "C-jp-078-P01-01", "wind_speed_10m", "lte", 2.0, "REQUIRED", "MAIN", claim,
+            {"zh-TW": "風速 ≤2.0 m/s（REQUIRED）：門檻取證據給的斷點，不是更嚴的整數——現地指南："
+                      "風速 1.0 m/s 以下為理想、超過 2 m/s 鏡面反射消失（香川在地攝影指南）。"
+                      "1.5 m/s 當 REQUIRED 時，168 小時只有 1 小時通過，等於把產品關掉；"
+                      "2.0 m/s 是「鏡子還在」的物理上限，嚴格度改由 1.5 m/s 的 QUALITY 加分項"
+                      "表達（見 C-jp-078-P01-05）。此條件取代原本無資料源的 legacy_tide。",
+             "en": "Wind <= 2.0 m/s (REQUIRED): the gate sits on the breakpoint the evidence gives, "
+                   "not on a stricter round number - local guidance says 1.0 m/s or less is ideal and "
+                   "the mirror is GONE above 2 m/s (Kagawa photography guides). At 1.5 m/s REQUIRED "
+                   "only 1 hour in 168 passed, i.e. the product was switched off; 2.0 m/s is the "
+                   "physical 'mirror still exists' limit, and the stricter intent lives in the "
+                   "1.5 m/s QUALITY bonus (C-jp-078-P01-05). Replaces the source-less legacy_tide.",
+             "ja": "風速 ≤2.0 m/s（REQUIRED）：閾値は証拠が示すブレークポイントに置く。現地ガイドでは "
+                   "1.0 m/s 以下が理想、2 m/s 超で鏡面反射が消える（香川の撮影ガイド）。1.5 m/s を "
+                   "REQUIRED にすると 168 時間で 1 時間しか通らず、製品を止めたのと同じ。2.0 m/s が"
+                   "「鏡が残る」物理的上限で、厳しさは 1.5 m/s の QUALITY 加点（C-jp-078-P01-05）で"
+                   "表現する。データ源のない legacy_tide を置き換える。"},
             threshold_source="evidence_review", notes=tide_note),
+        num_cond(
+            "C-jp-078-P01-05", "wind_speed_10m", "lte", 1.5, "QUALITY", "BONUS", claim,
+            {"zh-TW": "風速 ≤1.5 m/s（加分項，不否決）：1.5 m/s 是「平靜到幾乎無漣漪」的品質線，"
+                      "介於理想值 1.0 與鏡面消失的 2.0 之間。達標加分，未達標不影響可拍判定。",
+             "en": "Wind <= 1.5 m/s (QUALITY bonus, never a veto): 1.5 m/s is the 'calm enough for "
+                   "an unrippled reflection' quality line between the ideal 1.0 and the 2.0 physical "
+                   "limit. Earns a bonus; missing it does not remove the hour.",
+             "ja": "風速 ≤1.5 m/s（QUALITY 加点、否決しない）：1.5 m/s は「波紋がほぼ無い」品質線で、"
+                   "理想 1.0 と鏡面消失 2.0 の間。達成で加点、未達でも可拍判定は変わらない。"},
+            threshold_source="evidence_review"),
         num_cond(
             "C-jp-078-P01-03", "precipitation", "lt", 0.2, "REQUIRED", "MAIN", claim,
             {"zh-TW": "降水 <0.2 mm/h：潮池水深僅數公分，一滴雨就是一個同心圓；0.2 mm/h 為「雨滴"
@@ -824,14 +846,14 @@ def jp_078(doc):
     set_conditions(doc, conditions, {"time_of_day": ["civil_daylight"], "seasonal": None})
     doc["description_i18n"] = {
         "zh-TW": "香川三豊市父母ヶ浜：乾潮時沙灘上留下大片潮池，日落前後映出「日本版烏尤尼」的鏡面。"
-                 "契約判讀光線、風速（≤1.5 m/s，最嚴的一關）、降水，總雲量為加分項；乾潮與日落的"
+                 "契約判讀光線、風速（≤2.0 m/s 為必要，≤1.5 m/s 另計加分）、降水，總雲量為加分項；乾潮與日落的"
                  "重疊由潮汐決定，請查三豊市公告的年度可拍時段。",
         "en": "Fumotohama in Mitoyo, Kagawa: low water leaves broad tide pools on the sand that mirror "
-              "the sunset - Japan's 'Uyuni'. The contract judges light, wind (<= 1.5 m/s, the tightest "
-              "gate here) and rain, with cloud as a bonus. Whether low water meets sunset is decided by "
+              "the sunset - Japan's 'Uyuni'. The contract judges light, wind (<= 2.0 m/s required, "
+              "<= 1.5 m/s earns the calm bonus) and rain, with cloud as a bonus. Whether low water meets sunset is decided by "
               "the tide - check Mitoyo's published shooting calendar.",
         "ja": "香川・三豊市の父母ヶ浜：干潮時に砂浜へ広い潮だまりが残り、日没前後に「日本版ウユニ」の"
-              "鏡面が現れる。契約は光、風速（≤1.5 m/s、最も厳しい）、降水を判定し全雲量は加点。"
+              "鏡面が現れる。契約は光、風速（≤2.0 m/s が必須、≤1.5 m/s は加点）、降水を判定し全雲量は加点。"
               "干潮と日没の重なりは潮汐次第で、三豊市の年間撮影カレンダーを確認。",
     }
 

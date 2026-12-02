@@ -84,14 +84,14 @@
    "target_id": "SG-tw-078-P01-01",
    "type": "foreground_background",
    "geometry_mode": "static_verified",
-   "azimuth_deg": 284,
+   "azimuth_deg": 283.7,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 457.6,
    "evidence_refs": [
     "e-d77-geo-tw-078-P01"
    ],
-   "derivation_method": "CL-DATA-77 web verification 2026-11-20: azimuth = initial great-circle bearing (WGS84 geodesic, north=0 clockwise) from the verified camera point to the verified target point, computed with a spherical earth (R=6371km); OSM Nominatim nodes retrieved 2026-11-20. Result: az=284 deg (dist ~0.46 km) — west along the stone causeway to the islet; replaces the legacy V1 weather_details azimuth 270 (CL-DATA-13 backfill), which sits within the same wide tolerance band.",
-   "uncertainty_note": "Wide tolerance: the causeway curves and the composition includes the islet AND its baroque gate; the legacy 270 and computed 284 agree within ~14 deg."
+   "derivation_method": "WGS84 ellipsoidal inverse (pyproj Geod; re-derived 2026-12-02, fix round 2): 457.6 m at 283.7 deg from the recorded camera point to the 建功嶼 causeway target node. Fills a distance the copy already stated but the relation left null.",
+   "uncertainty_note": "Recorded nodes are metre-level OSM points; the copy quotes the same value rounded to 0.01 km."
   }
  ],
  "navigation_targets": [
@@ -285,4 +285,4 @@
   "review_status": "pending",
   "reviewed_by": null
  }
-}
+}

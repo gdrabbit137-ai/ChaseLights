@@ -141,11 +141,15 @@ class ClassAApplicationTests(unittest.TestCase):
                 self.assertTrue(assess(genre, pm=40, aod=0.2, dust=10)["degrade"])
                 self.assertFalse(assess(genre, pm=30, aod=0.2, dust=10)["degrade"])
 
-    def test_badge_needs_the_class_and_35_km(self):
-        self.assertTrue(assess("mountain_view", pm=10.0, aod=0.10, dust=5.0,
-                               vis=35.0)["bonus"])
-        self.assertFalse(assess("mountain_view", pm=10.0, aod=0.10, dust=5.0,
-                                vis=34.9)["bonus"])
+    def test_badge_needs_rare_aerosol_purity_and_no_visibility_term(self):
+        # Owner ruling (policy badge: pm<=8, aod<=0.06, dust<=15, NO visibility
+        # term - the TW/JP visibility column saturates near 24 km, so a
+        # visibility threshold was a silent zero). These assertions follow the
+        # POLICY FILE, not the 35 km rule the sheet carried before the ruling.
+        self.assertTrue(assess("mountain_view", pm=8.0, aod=0.06, dust=15.0,
+                               vis=5.0)["bonus"])
+        self.assertFalse(assess("mountain_view", pm=8.1, aod=0.06, dust=15.0,
+                                vis=60.0)["bonus"])
         # A GOOD class never earns the badge, however far it can see.
         self.assertFalse(assess("mountain_view", pm=30.0, aod=0.30, dust=30.0,
                                 vis=60.0)["bonus"])
@@ -169,11 +173,11 @@ class ClassBCloudSeaTests(unittest.TestCase):
         self.assertTrue(assess("cloud_sea", altitude=1200.0, pm=90.0,
                                aod=0.20, dust=10.0)["fail"])
 
-    def test_badge_needs_40_km(self):
-        self.assertTrue(assess("cloud_sea", altitude=1200.0, pm=10.0,
-                               aod=0.10, dust=5.0, vis=40.0)["bonus"])
-        self.assertFalse(assess("cloud_sea", altitude=1200.0, pm=10.0,
-                                aod=0.10, dust=5.0, vis=39.9)["bonus"])
+    def test_badge_uses_the_rare_thresholds_on_both_sides_of_the_split(self):
+        self.assertTrue(assess("cloud_sea", altitude=1200.0, pm=8.0,
+                               aod=0.06, dust=15.0, vis=5.0)["bonus"])
+        self.assertTrue(assess("cloud_sea", altitude=400.0, pm=8.0,
+                               aod=0.06, dust=15.0, vis=5.0)["bonus"])
 
 
 class ClassCNightSkyTests(unittest.TestCase):
@@ -186,9 +190,10 @@ class ClassCNightSkyTests(unittest.TestCase):
         self.assertTrue(assess("night_sky", pm=10, aod=0.2, dust=50.1)["degrade"])
 
     def test_badge_only_at_extreme_clear(self):
-        self.assertTrue(assess("night_sky", pm=10.0, aod=0.12, dust=5.0)["bonus"])
-        self.assertFalse(assess("night_sky", pm=12.1, aod=0.12, dust=5.0)["bonus"])
-        self.assertFalse(assess("night_sky", pm=10.0, aod=0.16, dust=5.0)["bonus"])
+        # C1 rare thresholds: pm<=8, aod<=0.10, dust<=15 (owner ruling).
+        self.assertTrue(assess("night_sky", pm=8.0, aod=0.10, dust=15.0)["bonus"])
+        self.assertFalse(assess("night_sky", pm=8.1, aod=0.10, dust=15.0)["bonus"])
+        self.assertFalse(assess("night_sky", pm=8.0, aod=0.11, dust=15.0)["bonus"])
 
     def test_night_sky_never_vetoes(self):
         result = assess("night_sky", pm=200.0, aod=1.2, dust=300.0)
@@ -390,10 +395,22 @@ class GenreCoverageTests(unittest.TestCase):
             with self.subTest(genre=genre):
                 self.assertEqual(eb.subject_class_for_genre(genre), klass)
 
-    def test_unclassified_genre_defaults_to_the_strict_class(self):
+    def test_unclassified_genre_is_skipped_not_judged_as_class_a(self):
+        """CL-PHYS-10: no declaration => skip, never a fabricated class A.
+
+        The old rule ("judged as the strictest reasonable case") is what
+        graded an erupting Kilauea hour on PM2.5 and failed it.
+        """
         default = eb.air_quality_policy()["default_subject_class"]
-        self.assertEqual(default, eb.SUBJECT_CLASS_A)
-        self.assertEqual(eb.subject_class_for_genre("future_genre"), default)
+        self.assertEqual(default, "UNSPECIFIED")
+        self.assertIsNone(eb.subject_class_for_genre("future_genre"))
+        assessment = eb.air_quality_assessment(
+            air(pm=180.0, aod=3.0, dust=20.0), genre="future_genre")
+        self.assertEqual(assessment["reason_code"],
+                         eb.AIR_QUALITY_UNSPECIFIED_REASON)
+        self.assertFalse(assessment["fail"])
+        self.assertFalse(assessment["degrade"])
+        self.assertEqual(eb.air_quality_conditions_for({}, {"genre_template": "future_genre"}), [])
 
 
 class AdapterCellTests(unittest.TestCase):

@@ -124,8 +124,15 @@ class TestContracts(unittest.TestCase):
         metrics = [c["metric"] for c in conds]
         self.assertNotIn("legacy_tide", metrics)
         self.assertNotIn("water_surface_state", metrics)
-        wind = next(c for c in conds if c["metric"] == "wind_speed_10m")
-        self.assertEqual((wind["operator"], wind["threshold"]), ("lte", 1.5))
+        # Fix round 2: the REQUIRED gate sits on the evidence breakpoint
+        # (2.0 m/s = "the mirror is gone above this"); the stricter 1.5 m/s
+        # survives as a QUALITY bonus instead of a dead REQUIRED gate.
+        wind = next(c for c in conds
+                    if c["metric"] == "wind_speed_10m" and c["role"] == "REQUIRED")
+        self.assertEqual((wind["operator"], wind["threshold"]), ("lte", 2.0))
+        bonus = [c["threshold"] for c in conds
+                 if c["metric"] == "wind_speed_10m" and c["role"] == "QUALITY"]
+        self.assertEqual(bonus, [1.5])
         blob = json.dumps(doc["condition_contract"], ensure_ascii=False)
         self.assertIn("潮汐", blob)
 

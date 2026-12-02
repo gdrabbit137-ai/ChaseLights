@@ -86,12 +86,12 @@
    "geometry_mode": "static_verified",
    "azimuth_deg": 27,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 96.7,
    "evidence_refs": [
     "e-d77-geo-tw-060-P01"
    ],
-   "derivation_method": "CL-DATA-77 web verification 2026-11-20: azimuth = initial great-circle bearing (WGS84 geodesic, north=0 clockwise) from the verified camera point to the verified target point, computed with a spherical earth (R=6371km); OSM Nominatim nodes retrieved 2026-11-20. Result: az=27 deg (dist ~0.1 km) — NNE from the shore platform down to the double-heart weir below.",
-   "uncertainty_note": "Short-baseline bearing (~100 m): azimuth is sensitive to the exact platform spot; tolerance kept wide."
+   "derivation_method": "WGS84 ellipsoidal inverse (pyproj Geod; re-derived 2026-12-02, fix round 2): 96.7 m at 27.3 deg from the verified 雙心石滬觀景台 OSM node (23.2194319,119.4465494) to the 雙心石滬 weir node (23.2202075,119.4469833). Matches the ~97 m the copy has always cited and the ~30 m drop of the clifftop platform.",
+   "uncertainty_note": "Short baseline: the platform node and the weir node are both OSM points with metre-level uncertainty, so 96.7 m is quoted to the nearest metre; a point 30 m closer to the reef edge would measure ~65 m."
   }
  ],
  "navigation_targets": [

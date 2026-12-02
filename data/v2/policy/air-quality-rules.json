@@ -115,7 +115,7 @@
     },
     "D": {
       "label": "close subject, sight line < 500 m (近距離與封閉微地形)",
-      "genres": ["waterfall", "misty_forest", "geological_landform", "seasonal_plant", "firefly", "overcast_soft"],
+      "genres": ["waterfall", "misty_forest", "geological_landform", "seasonal_plant", "firefly", "overcast_soft", "tidal", "blue_tears", "drift_ice", "snow_ice", "snow_ice_night"],
       "degrade": [],
       "fail": [
         {"metric": "pm_2_5", "gt": 150.0},
@@ -123,13 +123,40 @@
       ],
       "badge": null,
       "description": "A 45 km visibility figure says nothing about a 200 m subject: no haze degradation except an extreme HEAVY_HAZE-class input, and never a transparency bonus."
+    },
+    "V": {
+      "label": "volcanic plume — the particulates ARE the subject (火山噴發紅光)",
+      "genres": ["volcanic_glow"],
+      "degrade": [],
+      "fail": [],
+      "badge": null,
+      "description": "The subject is the eruption: an erupting vent RAISES local PM2.5, AOD and dust, and those particulates are what scatters the lava glow the photographer came for. Grading this genre on particulate loading inverts the product (the more the volcano smokes, the worse the verdict). Visibility, precipitation and wind carry the physical claim instead; the objective class is still computed and published, it is simply never used to degrade or veto the hour."
+    },
+    "UNSPECIFIED": {
+      "label": "no declared air class — the gate is skipped, never defaulted to A",
+      "genres": [],
+      "degrade": [],
+      "fail": [],
+      "badge": null,
+      "skip": true,
+      "description": "CL-PHYS-10: a genre that declares no class is NOT graded as class A. The hour publishes reason_code AIR_QUALITY_CLASS_UNSPECIFIED and no air gate is injected. test_cl_phys_10_air_class_coverage fails whenever a shipped genre_template has no declaration, so a genre cannot reach this entry by accident."
     }
   },
-  "default_subject_class": "A",
+  "contract_subject_classes": {
+    "tw-015-P02": {"class": "D", "reason": "2-3 cm water film at the photographer's feet (0 m recorded sightline); a 20-100 km panorama policy does not describe a mirror you stand on."},
+    "tw-026-P03": {"class": "D", "reason": "Brine film on the pan at the platform edge (0 m recorded sightline); the subject is 10-40 m of water surface, not a distant landform."},
+    "tw-059-P01": {"class": "D", "reason": "426.6 m camera->赤嶼 across a ~500 m causeway: the shot is the path under your feet plus the islet, inside the near-field band."},
+    "tw-060-P01": {"class": "D", "reason": "97 m clifftop sightline to the weir (96.7 m recorded): class A's 20-100 km air policy is three orders of magnitude off."},
+    "tw-078-P01": {"class": "D", "reason": "0.44 km slab path at 建功嶼: the subject is the tidal causeway and the islet 457.6 m out, inside the near-field band."},
+    "jp-051-P01": {"class": "D", "reason": "215.1 m from the shrine-area camera point to the O-torii; the frame is the torii and its reflection, not a long panorama."},
+    "jp-078-P01": {"class": "D", "reason": "0 m: the camera stands on the tide-pool mirror itself (single-point scene)."}
+  },
+  "default_subject_class": "UNSPECIFIED",
   "badge_symbol": "✦",
   "notes": [
     "A degrade is a QUALITY-tier demotion (✓ 推薦 -> ○ 可拍), never a veto; only an explicit fail line removes the hour.",
     "A missing cell never becomes a 0 and never satisfies or violates its own clause; a missing objective-class input abstains.",
-    "This file is the single source of truth: the evaluator loads it, and the published rule table is generated from it."
+    "This file is the single source of truth: the evaluator loads it, and the published rule table is generated from it.",
+    "CL-PHYS-10: the class is resolved PER CONTRACT — a recorded camera->subject distance under 500 m is near-field (class D) whatever the genre default is, and a genre with no declaration injects no gate (reason AIR_QUALITY_CLASS_UNSPECIFIED) instead of inheriting class A."
   ]
 }

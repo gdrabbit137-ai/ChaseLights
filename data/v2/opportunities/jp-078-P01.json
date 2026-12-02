@@ -10,9 +10,9 @@
   "ja": "父母ヶ浜の鏡面ビーチ"
  },
  "description_i18n": {
-  "zh-TW": "香川三豊市父母ヶ浜：乾潮時沙灘上留下大片潮池，日落前後映出「日本版烏尤尼」的鏡面。契約判讀光線、風速（≤1.5 m/s，最嚴的一關）、降水，總雲量為加分項；乾潮與日落的重疊由潮汐決定，請查三豊市公告的年度可拍時段。",
-  "en": "Fumotohama in Mitoyo, Kagawa: low water leaves broad tide pools on the sand that mirror the sunset - Japan's 'Uyuni'. The contract judges light, wind (<= 1.5 m/s, the tightest gate here) and rain, with cloud as a bonus. Whether low water meets sunset is decided by the tide - check Mitoyo's published shooting calendar.",
-  "ja": "香川・三豊市の父母ヶ浜：干潮時に砂浜へ広い潮だまりが残り、日没前後に「日本版ウユニ」の鏡面が現れる。契約は光、風速（≤1.5 m/s、最も厳しい）、降水を判定し全雲量は加点。干潮と日没の重なりは潮汐次第で、三豊市の年間撮影カレンダーを確認。"
+  "zh-TW": "香川三豊市父母ヶ浜：乾潮時沙灘上留下大片潮池，日落前後映出「日本版烏尤尼」的鏡面。契約判讀光線、風速（≤2.0 m/s 為必要，≤1.5 m/s 另計加分）、降水，總雲量為加分項；乾潮與日落的重疊由潮汐決定，請查三豊市公告的年度可拍時段。",
+  "en": "Fumotohama in Mitoyo, Kagawa: low water leaves broad tide pools on the sand that mirror the sunset - Japan's 'Uyuni'. The contract judges light, wind (<= 2.0 m/s required, <= 1.5 m/s earns the calm bonus) and rain, with cloud as a bonus. Whether low water meets sunset is decided by the tide - check Mitoyo's published shooting calendar.",
+  "ja": "香川・三豊市の父母ヶ浜：干潮時に砂浜へ広い潮だまりが残り、日没前後に「日本版ウユニ」の鏡面が現れる。契約は光、風速（≤2.0 m/s が必須、≤1.5 m/s は加点）、降水を判定し全雲量は加点。干潮と日没の重なりは潮汐次第で、三豊市の年間撮影カレンダーを確認。"
  },
  "camera_contexts": [
   {
@@ -148,7 +148,7 @@
     "capability": "CONDITIONS",
     "metric": "wind_speed_10m",
     "operator": "lte",
-    "threshold": 1.5,
+    "threshold": 2.0,
     "unit": "m/s",
     "unknown_policy": "propagate_unknown",
     "claim_refs": [
@@ -160,14 +160,39 @@
     "threshold_source": "evidence_review",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "風速 ≤1.5 m/s：這是八個契約中最嚴的風速門檻，來自現地實測建議——風速 1.0 m/s 以下為理想、超過 2 m/s 鏡面反射消失（香川在地攝影指南）；1.5 m/s 取其間，對應倒影模型裡「鏡面」級的邊界。此條件取代原本無資料源的 legacy_tide。",
-     "en": "Wind <= 1.5 m/s: the tightest wind gate of these eight, taken from local field guidance - 1.0 m/s or less is ideal and the mirror is gone above 2 m/s (Kagawa photography guides); 1.5 m/s sits between them and matches the 'mirror' class boundary in the derived reflection model. Replaces the source-less legacy_tide.",
-     "ja": "風速 ≤1.5 m/s：8契約で最も厳しい風速ゲート。現地ガイドでは 1.0 m/s 以下が理想、2 m/s 超で鏡面反射が消える（香川の撮影ガイド）。1.5 m/s はその中間で、派生する倒影モデルの「鏡面」区分境界に対応。データ源のない legacy_tide を置き換える。"
+     "zh-TW": "風速 ≤2.0 m/s（REQUIRED）：門檻取證據給的斷點，不是更嚴的整數——現地指南：風速 1.0 m/s 以下為理想、超過 2 m/s 鏡面反射消失（香川在地攝影指南）。1.5 m/s 當 REQUIRED 時，168 小時只有 1 小時通過，等於把產品關掉；2.0 m/s 是「鏡子還在」的物理上限，嚴格度改由 1.5 m/s 的 QUALITY 加分項表達（見 C-jp-078-P01-05）。此條件取代原本無資料源的 legacy_tide。",
+     "en": "Wind <= 2.0 m/s (REQUIRED): the gate sits on the breakpoint the evidence gives, not on a stricter round number - local guidance says 1.0 m/s or less is ideal and the mirror is GONE above 2 m/s (Kagawa photography guides). At 1.5 m/s REQUIRED only 1 hour in 168 passed, i.e. the product was switched off; 2.0 m/s is the physical 'mirror still exists' limit, and the stricter intent lives in the 1.5 m/s QUALITY bonus (C-jp-078-P01-05). Replaces the source-less legacy_tide.",
+     "ja": "風速 ≤2.0 m/s（REQUIRED）：閾値は証拠が示すブレークポイントに置く。現地ガイドでは 1.0 m/s 以下が理想、2 m/s 超で鏡面反射が消える（香川の撮影ガイド）。1.5 m/s を REQUIRED にすると 168 時間で 1 時間しか通らず、製品を止めたのと同じ。2.0 m/s が「鏡が残る」物理的上限で、厳しさは 1.5 m/s の QUALITY 加点（C-jp-078-P01-05）で表現する。データ源のない legacy_tide を置き換える。"
     },
     "notes_i18n": {
      "zh-TW": "潮汐自理：父母ヶ浜的「鏡」是乾潮時留在沙灘上的潮池，滿潮前後約 3 小時乾潟不會出現（三豊市觀光交流局）。最理想的畫面是乾潮與日落前後 30 分鐘重疊。本系統沒有潮汐模型，契約只判讀天氣與光線；請查三豊市公告的年度可拍時段表。",
      "en": "Tide is the visitor's responsibility: Fumotohama's mirror is the tide pool left on the sand at low water, and no tidal flat appears within about 3 h either side of high water (Mitoyo tourism bureau). The ideal frame is low water overlapping the 30 min around sunset. This system has no tide model; the contract judges weather and light only - check Mitoyo's published shooting-calendar.",
      "ja": "潮汐は利用者側の確認事項：父母ヶ浜の「鏡」は干潮時に砂浜に残る潮だまりで、満潮前後約3時間は干潟が現れない（三豊市観光交流局）。理想は干潮と日没前後30分の重なり。本システムに潮汐モデルはなく、契約は気象と光のみを判定。三豊市の年間撮影カレンダーを確認すること。"
+    }
+   },
+   {
+    "id": "C-jp-078-P01-05",
+    "role": "QUALITY",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "wind_speed_10m",
+    "operator": "lte",
+    "threshold": 1.5,
+    "unit": "m/s",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-078-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "BONUS",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "風速 ≤1.5 m/s（加分項，不否決）：1.5 m/s 是「平靜到幾乎無漣漪」的品質線，介於理想值 1.0 與鏡面消失的 2.0 之間。達標加分，未達標不影響可拍判定。",
+     "en": "Wind <= 1.5 m/s (QUALITY bonus, never a veto): 1.5 m/s is the 'calm enough for an unrippled reflection' quality line between the ideal 1.0 and the 2.0 physical limit. Earns a bonus; missing it does not remove the hour.",
+     "ja": "風速 ≤1.5 m/s（QUALITY 加点、否決しない）：1.5 m/s は「波紋がほぼ無い」品質線で、理想 1.0 と鏡面消失 2.0 の間。達成で加点、未達でも可拍判定は変わらない。"
     }
    },
    {
@@ -236,7 +261,7 @@
      "id": "C-jp-078-P01-01",
      "metric": "wind_speed_10m",
      "op": "lte",
-     "value": 1.5
+     "value": 2.0
     },
     {
      "id": "C-jp-078-P01-03",
@@ -247,12 +272,26 @@
    ],
    "quality": [
     {
+     "id": "C-jp-078-P01-05",
+     "metric": "wind_speed_10m",
+     "weight": 3.0,
+     "ideal": [
+      0,
+      0.8
+     ],
+     "acceptable": [
+      0,
+      2.0
+     ],
+     "provisional": false
+    },
+    {
      "id": "C-jp-078-P01-04",
      "metric": "cloud_cover_total",
      "weight": 1.5,
      "ideal": [
       20,
-      60
+      50
      ],
      "acceptable": [
       0,

@@ -10,9 +10,9 @@
   "ja": "ハレマウマウの溶岩紅光"
  },
  "description_i18n": {
-  "zh-TW": "口緣展望台（Kilauea Overlook，OSM node 4357413492，海拔 1230.5 m）望向 1980.6 m 外的哈雷茂茂火口，長曝熔岩紅光與蒸氣柱。契約只判讀物理條件：暗空窗、雲底高於相機（無地形白牆）、能見度 ≥3 km、非風暴級風雨；刻意不以 PM2.5/AOD 把關——噴發本身就會拉高氣膠。噴發狀態與口緣管制請查 USGS HVO 與 NPS 公告（安全 note：SO2/vog 下風向）。與 us-112 的銀河題材互補而非重複。",
-  "en": "From Kilauea Overlook (OSM node 4357413492, 1230.5 m) the 1980.6 m sightline crosses the caldera to Halemaʻumaʻu; long exposures catch the lava glow and the steam plume. The contract judges physics only: dark-sky window, cloud base above the camera (no orographic white-out), visibility >= 3 km, and no storm-force wind or rain. It deliberately carries NO PM2.5/AOD gate - an eruption raises aerosol on its own. Eruption status and rim closures: USGS HVO + NPS notices (safety: SO2/vog downwind). Complements us-112's Milky-Way subject rather than duplicating it.",
-  "ja": "口縁展望台（Kilauea Overlook、OSM node 4357413492、標高1230.5 m）から 1980.6 m 先のハレマウマウ火口を望み、長時間露光で溶岩の紅光と蒸気柱を捉える。契約は物理条件のみ：暗空の時間窓、カメラより上の雲底（地形性ホワイトアウトなし）、視程 ≥3 km、风暴级でない風雨。PM2.5/AOD のゲートは意図的に持たない（噴火自体がエアロゾルを上げる）。噴火状況と口縁規制は USGS HVO と NPS の告知を確認（安全：SO2・vog の風下）。"
+  "zh-TW": "口緣展望台（Kilauea Overlook，OSM node 4357413492，海拔 1230.5 m）望向 1972.2 m 外的哈雷茂茂火口，長曝熔岩紅光與蒸氣柱。契約只判讀物理條件：暗空窗、雲底高於相機（無地形白牆）、能見度 ≥3 km、非風暴級風雨；刻意不以 PM2.5/AOD 把關——噴發本身就會拉高氣膠。噴發狀態與口緣管制請查 USGS HVO 與 NPS 公告（安全 note：SO2/vog 下風向）。與 us-112 的銀河題材互補而非重複。",
+  "en": "From Kilauea Overlook (OSM node 4357413492, 1230.5 m) the 1972.2 m sightline crosses the caldera to Halemaʻumaʻu; long exposures catch the lava glow and the steam plume. The contract judges physics only: dark-sky window, cloud base above the camera (no orographic white-out), visibility >= 3 km, and no storm-force wind or rain. It deliberately carries NO PM2.5/AOD gate - an eruption raises aerosol on its own. Eruption status and rim closures: USGS HVO + NPS notices (safety: SO2/vog downwind). Complements us-112's Milky-Way subject rather than duplicating it.",
+  "ja": "口縁展望台（Kilauea Overlook、OSM node 4357413492、標高1230.5 m）から 1972.2 m 先のハレマウマウ火口を望み、長時間露光で溶岩の紅光と蒸気柱を捉える。契約は物理条件のみ：暗空の時間窓、カメラより上の雲底（地形性ホワイトアウトなし）、視程 ≥3 km、风暴级でない風雨。PM2.5/AOD のゲートは意図的に持たない（噴火自体がエアロゾルを上げる）。噴火状況と口縁規制は USGS HVO と NPS の告知を確認（安全：SO2・vog の風下）。"
  },
  "camera_contexts": [
   {
@@ -86,10 +86,10 @@
    "geometry_mode": "static_derived",
    "azimuth_deg": 169.0,
    "elevation_deg": null,
-   "distance_m": 1980.6,
+   "distance_m": 1972.2,
    "evidence_refs": [],
-   "derivation_method": "WGS84 Vincenty inverse camera->subject, recomputed 2026-12-02 (CL-P0-COORDS): 1980.6 m at 169.0 deg initial bearing from the corrected camera point 19.423185,-155.284061 to the Halema'uma'u crater anchor 19.405698,-155.280471.",
-   "uncertainty_note": "Camera moved 1791.3 m from the catalog point. Straight-line distance, not walking distance; subject anchor is a mapped landmark centre, so bearings carry the anchor's own extent."
+   "derivation_method": "WGS84 ellipsoidal inverse (pyproj Geod, ellps=WGS84; re-derived 2026-12-02 in fix round 2): 1972.2 m at 169.0 deg initial bearing from Kilauea Overlook OSM node 4357413492 (19.423185,-155.284061) to the Halema'uma'u crater OSM node 9488840277 (19.4056978,-155.280471). The superseded 1980.6 m was a SPHERICAL haversine (R=6371008.8) on the same pair, not the ellipsoidal figure its label claimed (0.4 % datum difference).",
+   "uncertainty_note": "Subject anchor is a mapped caldera-rim node, so the sightline carries the crater's own ~1.6 km extent: an anchor 170 m nearer the overlook measures ~1.81 km. The contract's own camera/target pair, re-derived on WGS84, is 1972.2 m."
   }
  ],
  "navigation_targets": [
@@ -190,9 +190,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "能見度 ≥3 km：相機→口緣 1980.6 m（WGS84 Vincenty，Kilauea Overlook OSM node 4357413492 → Halemaʻumaʻu node 9488840277）×1.5 餘裕。短視線只需「沒有霧擋住」；火山霧（vog）本身會壓低能見度，這正是上限 3 km 而非嚴格空品門檻的原因（原則 2＋原則 3）。",
-     "en": "Visibility >= 3 km: camera->rim 1980.6 m (WGS84 Vincenty, Kilauea Overlook OSM node 4357413492 -> Halemaʻumaʻu node 9488840277) x 1.5 headroom. A short path only needs 'no fog in the way'; volcanic vog genuinely lowers visibility, which is why the gate is 3 km and not an air-quality limit (P2 + P3).",
-     "ja": "視程 ≥3 km：カメラ→口縁 1980.6 m（WGS84 Vincenty、OSM node 4357413492 → node 9488840277）×1.5。短い光路は「霧がない」だけで足りる。火山ガス（vog）は視程を実際に下げるため、厳しい空気質基準ではなく 3 km を採る（原則2＋原則3）。"
+     "zh-TW": "能見度 ≥3 km：相機→口緣 1972.2 m（WGS84 Vincenty，Kilauea Overlook OSM node 4357413492 → Halemaʻumaʻu node 9488840277）×1.5 餘裕。短視線只需「沒有霧擋住」；火山霧（vog）本身會壓低能見度，這正是上限 3 km 而非嚴格空品門檻的原因（原則 2＋原則 3）。",
+     "en": "Visibility >= 3 km: camera->rim 1972.2 m (WGS84 Vincenty, Kilauea Overlook OSM node 4357413492 -> Halemaʻumaʻu node 9488840277) x 1.5 headroom. A short path only needs 'no fog in the way'; volcanic vog genuinely lowers visibility, which is why the gate is 3 km and not an air-quality limit (P2 + P3).",
+     "ja": "視程 ≥3 km：カメラ→口縁 1972.2 m（WGS84 Vincenty、OSM node 4357413492 → node 9488840277）×1.5。短い光路は「霧がない」だけで足りる。火山ガス（vog）は視程を実際に下げるため、厳しい空気質基準ではなく 3 km を採る（原則2＋原則3）。"
     }
    },
    {

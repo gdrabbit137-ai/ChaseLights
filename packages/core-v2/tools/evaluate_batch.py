@@ -1805,6 +1805,20 @@ AIR_QUALITY_ABSENT = "ABSENT"          # no transparency input at all
 AIR_QUALITY_ABSENT_REASON = "AIR_QUALITY_INPUTS_UNAVAILABLE"
 # CL-PHYS-09 FIX 2: a cloud sea whose camera altitude is unknown abstains.
 AIR_QUALITY_ALTITUDE_REASON = "AIR_QUALITY_ALTITUDE_UNKNOWN"
+# CL-PHYS-10: a genre (and a contract) that declares NO air class is SKIPPED.
+# CL-PHYS-09 judged an undeclared genre as the default class A "rather than
+# exempting it" — that fabricated a 20-100 km panorama policy for subjects
+# nobody had measured, and for a genre whose subject IS the aerosol it graded
+# a smoking volcano as unsuitable air. The rule now: no declaration => no
+# judgement, published as this explicit reason (never a silent pass, never a
+# fabricated A). test_cl_phys_10_air_class_coverage fails when a shipped genre
+# has no declaration, so the hole cannot reopen quietly.
+AIR_QUALITY_UNSPECIFIED_REASON = "AIR_QUALITY_CLASS_UNSPECIFIED"
+# A subject closer than this is NEAR-FIELD: class D's policy describes it, and
+# a long-panorama policy must not be pasted onto it. The boundary is DATA; the
+# measurement that puts a contract under it is its own recorded sightline (a
+# test asserts it), never an inference made here.
+AIR_QUALITY_NEAR_FIELD_MAX_M = 500.0
 
 SUBJECT_CLASS_A = "A"                  # long sight line
 SUBJECT_CLASS_B = "B"                  # cloud sea, camera altitude decides
@@ -1871,6 +1885,31 @@ def _validate_air_quality_policy(doc, path):
     need(isinstance(subjects, dict) and subjects, "subject_classes missing")
     need(doc.get("default_subject_class") in subjects,
          "default_subject_class must name a subject class")
+    # CL-PHYS-10: per-contract class declarations must name a real class that
+    # actually judges (a "skip" class here would be a contract silently
+    # opting out of the transparency claim it used to make).
+    overrides = doc.get("contract_subject_classes") or {}
+    need(isinstance(overrides, dict), "contract_subject_classes is not an object")
+    for oid, entry in overrides.items():
+        klass = entry.get("class") if isinstance(entry, dict) else entry
+        need(klass in subjects, "contract %r declares unknown class %r" % (oid, klass))
+        need(not subjects[klass].get("skip"),
+             "contract %r cannot declare the skip class %r" % (oid, klass))
+    # CL-PHYS-10: a "skip" class is the explicit unclassified entry; it must
+    # not also claim genres, and no genre may be claimed by two classes (the
+    # genre table is a dict, so a duplicate would silently take the last one).
+    declared = {}
+    for key, rule in subjects.items():
+        if not isinstance(rule, dict):
+            continue          # reported by the per-class validation below
+        if rule.get("skip"):
+            need(not rule.get("genres"),
+                 "skip class %r must declare no genres" % key)
+        for genre in rule.get("genres") or ():
+            need(genre not in declared,
+                 "genre %r declared by both %r and %r"
+                 % (genre, declared.get(genre), key))
+            declared[genre] = key
     for key, rule in subjects.items():
         need(isinstance(rule, dict), "subject class %r is not an object" % key)
         need(isinstance(rule.get("genres"), list),
@@ -1931,13 +1970,64 @@ def _genre_class_table():
 
 
 def subject_class_for_genre(genre):
-    """CL-PHYS-09 subject class for one genre template id.
+    """The DECLARED air-quality subject class for one genre id, else None.
 
-    A genre with no entry is a data bug, not a silent pass: it is judged as
-    the strictest reasonable case (long sight line) rather than exempted.
+    CL-PHYS-10 replaces CL-PHYS-09's "undeclared genres are judged as class A"
+    fallback. That fallback was the reason an erupting Kilauea hour at
+    PM2.5 = 180 evaluated REQUIRED-FAIL: `volcanic_glow` declared nothing, so
+    it silently inherited the long-panorama policy written for 20-100 km
+    vistas and the gate vetoed the very hours the plume is brightest.
+
+    None is the honest answer for "nobody has classified this genre": the
+    caller skips the gate and publishes AIR_QUALITY_UNSPECIFIED_REASON, and
+    the coverage test fails until the genre is declared. A fabricated A is a
+    worse answer than an absent one — it looks like evidence.
     """
-    policy = air_quality_policy()
-    return _genre_class_table().get(genre, policy["default_subject_class"])
+    if not genre:
+        return None
+    klass = _genre_class_table().get(genre)
+    if klass is None:
+        return None
+    rule = air_quality_subject_rules().get(klass) or {}
+    if rule.get("skip"):
+        return None
+    return klass
+
+
+def contract_class_overrides():
+    """opportunity_id -> subject class, declared in the policy sheet.
+
+    CL-PHYS-10: a genre's class is a DEFAULT for its template. A contract whose
+    own sightline contradicts that default declares its class here, with a
+    reason, instead of carrying a policy that describes a different subject.
+    The declarations are validated (known class, no skip) and a test asserts
+    each one's recorded sightline really is near-field.
+    """
+    return air_quality_policy().get("contract_subject_classes") or {}
+
+
+def air_quality_class_for(contract, opportunity_id=None):
+    """The subject class ONE contract is judged under (CL-PHYS-10).
+
+    Order, and why:
+      1. an explicit per-contract declaration in the policy sheet (its
+         sightline contradicts its genre's default);
+      2. otherwise the genre's declared class;
+      3. otherwise None -> the gate is skipped (never an inherited A).
+    """
+    override = contract_class_overrides().get(opportunity_id or "")
+    if override:
+        return override.get("class") if isinstance(override, dict) else override
+    return subject_class_for_genre((contract or {}).get("genre_template"))
+
+
+def contract_sightline_m(doc):
+    """The recorded camera->subject distance of one opportunity, else None."""
+    for relation in (doc or {}).get("observation_relations") or ():
+        distance = relation.get("distance_m")
+        if isinstance(distance, (int, float)) and not isinstance(distance, bool):
+            return float(distance)
+    return None
 
 
 def air_quality_objective_class(values):
@@ -2036,7 +2126,9 @@ def air_quality_assessment(values, genre=None, subject_class=None,
     policy = air_quality_policy()
     klass = subject_class or subject_class_for_genre(genre)
     rules = policy["subject_classes"]
-    rule = rules.get(klass) or rules[policy["default_subject_class"]]
+    rule = rules.get(klass) if klass in rules else None
+    if rule is not None and rule.get("skip"):
+        rule = None
     required = tuple(policy["objective_class"]["requires"])
     numbers = {name: _cell_value(values, name) for name in required}
     numbers["visibility"] = _cell_value(values, "visibility")
@@ -2066,6 +2158,12 @@ def air_quality_assessment(values, genre=None, subject_class=None,
             for name in required},
         "policy_schema": policy.get("schema"),
     }
+    if rule is None:
+        # CL-PHYS-10: the genre (and this contract) declare no subject class.
+        # No judgement, and the reason is published explicitly — the hour is
+        # NOT graded on particulate loading that its subject may produce.
+        assessment["reason_code"] = AIR_QUALITY_UNSPECIFIED_REASON
+        return assessment
     if objective is None:
         # Abstain: no objective class without all three inputs. Never a
         # fabricated GOOD — a "clean air" claim needs evidence.
@@ -2168,7 +2266,7 @@ def _aq_gate_notes():
                  "C2 日落／黃金時刻收緊至 40／0.50 且無低 AOD 加分；D 近距僅 "
                  "PM2.5>150 或沙塵>150 不宜；B 雲海以相機高度 800m 分界，低於 800m "
                  "只看 AOD、達 800m 起 PM2.5>35／沙塵>50 降級、>75／>150 不宜，"
-                 "高度不明則不行判。",
+                 "高度不明則不行判。有實測相機→被攝體距離 <500 m 的契約一律用 D（近景）。V 火山噴發：氣膠就是題材本身，不判 PM2.5／AOD（改由能見度、風雨把關）。",
         "en": "CL-PHYS-09 atmospheric transparency: the class is an objective "
               "property of the air (PM2.5 <= 12/35/75, AOD <= 0.15/0.45/0.75, "
               "dust <= 20/50/150 — all three must hold), independent of the "
@@ -2179,7 +2277,10 @@ def _aq_gate_notes():
               "fail only above PM2.5 150 or dust 150. B cloud seas split at an "
               "800 m camera altitude: below it only AOD is judged, at or above "
               "it PM2.5 > 35 / dust > 50 degrades and > 75 / > 150 fails; an "
-              "unknown altitude abstains.",
+              "unknown altitude abstains. A contract with a recorded camera->subject "
+              "distance under 500 m is always class D (near field). V volcanic "
+              "plumes are never graded on particulates: the aerosol IS the "
+              "subject.",
         "ja": "CL-PHYS-09 大気透明度：等級は空気の客観的性質（PM2.5≤12/35/75、"
               "AOD≤0.15/0.45/0.75、ダスト≤20/50/150 の三つが全て成立した場合）で"
               "被写体に依存しない。被写体はその等級の使い方だけを決める。A 遠景は "
@@ -2187,22 +2288,49 @@ def _aq_gate_notes():
               "AOD>0.35／ダスト>50 で降格。C2 夕景は 40／0.50 に厳格化し低 AOD "
               "加点なし。D 近接は PM2.5>150 またはダスト>150 のみ不適。B 雲海は"
               "カメラ高度 800m で分岐し、800m 未満は AOD のみ、800m 以上は "
-              "PM2.5>35／ダスト>50 で降格、>75／>150 で不適、高度不明は判定しない。",
+              "PM2.5>35／ダスト>50 で降格、>75／>150 で不適、高度不明は判定しない。"
+              "実測のカメラ→被写体距離が 500 m 未満の契約は常に D（近景）。"
+              "V 火山噴火：エアロゾルが主題そのものであり、PM2.5／AOD では判定しない。",
     }
 
 
-def air_quality_gate_for(contract, altitude_m=None):
-    """The CL-PHYS-08/09 gate clause, bound to this opportunity's subject class.
+def air_quality_conditions_for(doc, contract, altitude_m=None):
+    """The air-quality clause(s) ONE opportunity injects (CL-PHYS-10).
+
+    Reads the contract AND its recorded sightline, so the near-field rule and
+    the undeclared-genre skip are resolved in the same place the batch run
+    uses. Returns [] when the class cannot be resolved: no fabricated A.
+    """
+    return air_quality_gate_for(contract, altitude_m,
+                                contract_sightline_m(doc),
+                                (doc or {}).get("opportunity_id"))
+
+
+def air_quality_gate_for(contract, altitude_m=None, sightline_m=None,
+                         opportunity_id=None):
+    """The CL-PHYS-08/09 gate clause, bound to THIS contract's subject class.
 
     CL-PHYS-09: the camera altitude is bound onto the clause for the split
     cloud-sea class (the same binding pattern as viewpoint_elevation_m), so
     the verdict judges the air mass the camera actually stands in.
+
+    CL-PHYS-10: the class is resolved per CONTRACT (an explicit declaration
+    for a near-field subject, else the genre's default). A contract whose
+    class cannot be resolved injects NO gate — the assessment then publishes
+    AIR_QUALITY_CLASS_UNSPECIFIED instead of a fabricated class-A verdict.
+    Skipping the clause is a visible, testable decision; inheriting A was a
+    silent one that vetoed eruption hours.
     """
     genre = (contract or {}).get("genre_template")
+    subject_class = air_quality_class_for(contract, opportunity_id)
+    if subject_class is None:
+        return []
     gate = _phys_gate(AIR_QUALITY_CONDITION_ID, AIR_QUALITY_METRIC,
                       _aq_gate_notes())
-    gate["subject_class"] = subject_class_for_genre(genre)
+    gate["subject_class"] = subject_class
     gate["genre_template"] = genre
+    if isinstance(sightline_m, (int, float)) and not isinstance(sightline_m, bool):
+        gate["sightline_m"] = float(sightline_m)
     if isinstance(altitude_m, (int, float)) and not isinstance(altitude_m, bool):
         gate["altitude_m"] = float(altitude_m)
     gate["cl_phys_08"] = "air_quality_class_by_subject_class"
@@ -3919,8 +4047,13 @@ def _run_evaluation():
             # 推薦 through the existing marginal (○ 可拍) machinery.
             # CL-PHYS-09: the camera altitude is bound too — a cloud sea's
             # judgement depends on which air mass the camera stands in.
-            conditions_eval = conditions_eval + air_quality_gate_for(
-                contract, camera_alt)
+            # CL-PHYS-10: the sightline is bound too — a near-field subject is
+            # class D, and an undeclared genre injects no clause at all. The
+            # resolution lives in ONE function so the engine regression test
+            # exercises the same injector the batch run uses.
+            sightline_m = contract_sightline_m(doc)
+            conditions_eval = conditions_eval + air_quality_conditions_for(
+                doc, contract, camera_alt)
             # CL-DATA-72 batch A / CL-COND-A8: bind the opportunity's
             # seasonal-calendar entries onto every seasonal_state condition
             # (same binding pattern as light_direction/cloud_base_height).
@@ -3984,6 +4117,7 @@ def _run_evaluation():
                 # the FAIL (HEAVY_HAZE) veto through hour_status above.
                 aq_assessment = air_quality_assessment(
                     hour_row["values"], genre=contract.get("genre_template"),
+                    subject_class=air_quality_class_for(contract, oid),
                     altitude_m=camera_alt)
                 if air_quality_demotes(aq_assessment,
                                        states.get(AIR_QUALITY_CONDITION_ID)):

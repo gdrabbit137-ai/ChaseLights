@@ -10,9 +10,9 @@
   "ja": "厳島神社大鳥居（満潮の海中）"
  },
  "description_i18n": {
-  "zh-TW": "宮島嚴島神社大鳥居：立在社殿前約 160 m 沖的朱漆木造鳥居，滿潮時浮於海面、乾潮時可走到柱腳。契約判讀光線、風速（≤4 m/s，御笠浜淺水成鏡的界線）、降水與能見度，總雲量為加分項；潮位決定的是「浮著」還是「走得過去」，請自行查潮汐表。",
-  "en": "The great torii of Itsukushima Shrine on Miyajima stands ~160 m offshore of the shrine hall: it floats at high water and can be walked to at low. The contract judges light, wind (<= 4 m/s, where the 御笠浜 shallows stop being glassy), rain and visibility, with cloud as a bonus. The tide decides 'floating' vs 'walkable' - read the tide table.",
-  "ja": "宮島・厳島神社の大鳥居：社殿の約160 m 沖に立つ朱塗りの木造鳥居で、満潮時は海に浮かび干潮時は柱元まで歩ける。契約は光、風速（≤4 m/s、御笠浜の浅瀬が鏡になる境界）、降水、視程を判定し全雲量は加点。潮位が「浮かぶ／歩ける」を決めるので潮汐表を確認。"
+  "zh-TW": "宮島嚴島神社大鳥居：立在社殿前海面上的朱漆木造鳥居，滿潮時浮於海面、乾潮時可走到柱腳。契約判讀光線、風速（≤4 m/s，御笠浜淺水成鏡的界線）、降水與能見度，總雲量為加分項；潮位決定的是「浮著」還是「走得過去」，請自行查潮汐表。",
+  "en": "The great torii of Itsukushima Shrine on Miyajima stands in the sea in front of the shrine hall: it floats at high water and can be walked to at low. The contract judges light, wind (<= 4 m/s, where the 御笠浜 shallows stop being glassy), rain and visibility, with cloud as a bonus. The tide decides 'floating' vs 'walkable' - read the tide table.",
+  "ja": "宮島・厳島神社の大鳥居：社殿前の海に立つ朱塗りの木造鳥居で、満潮時は海に浮かび干潮時は柱元まで歩ける。契約は光、風速（≤4 m/s、御笠浜の浅瀬が鏡になる境界）、降水、視程を判定し全雲量は加点。潮位が「浮かぶ／歩ける」を決めるので潮汐表を確認。"
  },
  "camera_contexts": [
   {
@@ -63,12 +63,12 @@
     "geojson": {
      "type": "Point",
      "coordinates": [
-      132.31989,
-      34.29602
+      132.3181348,
+      34.2972997
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-32 admission web verification 2026-11-08 (ja.wikipedia 厳島神社 (article coordinate 34.29602,132.31989); UNESCO World Heritage shrine area; source URLs: https://ja.wikipedia.org/wiki/厳島神社). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 15,
+    "derivation_method": "Fix round 2: subject anchor = OSM way 555763409 '大鳥居' (Nominatim place_id 267961451, Miyajima, 廿日市市), bbox centre 34.29730,132.31813 retrieved 2026-12-02. The record previously reused the shrine polygon coordinate for BOTH camera and subject, which produced a 0 m relation for a torii that stands in the sea in front of the hall.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-jp-051-P01-01",
    "target_id": "SG-jp-051-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 311.3,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 215.1,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-32 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 ellipsoidal inverse (pyproj Geod; re-derived 2026-12-02, fix round 2): 215.1 m at 311.3 deg from the shrine-area camera point (34.29602,132.31989) to the O-torii way centre (34.29730,132.31813). Supersedes the 0 m derived from a degenerate camera==subject pair.",
+   "uncertainty_note": "Camera point is the shrine-area (provisional) coordinate, ~55 m inland of the 平舞台 steps; a tighter camera point would shorten the measured sightline. The relation records the distance from THIS camera point: 215.1 m."
   }
  ],
  "navigation_targets": [
@@ -160,14 +160,14 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "風速 ≤4.0 m/s：相機到鳥居約 160 m（社殿前約 160 m 沖），御笠浜的淺水要成鏡面才拍得到鳥居倒影；瀨戶內海午後的 4 m/s 以上風會把淺水打成碎光。此條件取代原本無資料源的 water_surface_state。",
-     "en": "Wind <= 4.0 m/s: the torii is ~160 m out from the shrine hall, and the shallows off 御笠浜 must go glassy for the reflection. Seto Inland Sea afternoon wind above 4 m/s turns those shallows into broken glitter. Replaces the source-less water_surface_state.",
-     "ja": "風速 ≤4.0 m/s：鳥居は社殿の約160 m 沖にあり、御笠浜の浅瀬が鏡にならないと反射が撮れない。瀬戸内海の午後の4 m/s 以上の風は浅瀬を砕けた光にする。データ源のないwater_surface_state を置き換える。"
+     "zh-TW": "風速 ≤4.0 m/s：相機到鳥居 215 m（WGS84；鳥居立於社殿前的海面上），御笠浜的淺水要成鏡面才拍得到鳥居倒影；瀨戶內海午後的 4 m/s 以上風會把淺水打成碎光。此條件取代原本無資料源的 water_surface_state。",
+     "en": "Wind <= 4.0 m/s: the torii is 215 m from the shrine-area camera point, and the shallows off 御笠浜 must go glassy for the reflection. Seto Inland Sea afternoon wind above 4 m/s turns those shallows into broken glitter. Replaces the source-less water_surface_state.",
+     "ja": "風速 ≤4.0 m/s：鳥居はカメラから 215 m（WGS84）先にあり、御笠浜の浅瀬が鏡にならないと反射が撮れない。瀬戸内海の午後の4 m/s 以上の風は浅瀬を砕けた光にする。データ源のないwater_surface_state を置き換える。"
     },
     "notes_i18n": {
-     "zh-TW": "潮位自理：大鳥居立在社殿前約 160 m 的海中，任何潮位都看得見——差別在「浮在海面」（潮位 >250 cm）或「可走到柱腳」（<100 cm）。本系統沒有潮汐模型，契約只判讀天氣與光線；請查宮島觀光協會潮汐表決定想要的畫面。",
-     "en": "Tide level is the visitor's responsibility: the torii stands ~160 m offshore from the shrine and is visible at every tide - what changes is whether it floats (above 250 cm) or can be approached on foot (below 100 cm). This system has no tide model; the contract judges weather and light only - read the Miyajima tourism tide table for the frame you want.",
-     "ja": "潮位は利用者側の確認事項：大鳥居は社殿の約160 m 沖に立ち、どの潮位でも見える。変わるのは「海に浮かぶ」（潮位250 cm 超）か「柱元まで歩ける」（100 cm 未満）か。本システムに潮汐モデルはなく、契約は気象と光のみを判定。宮島観光協会の潮汐表で狙う画を決めること。"
+     "zh-TW": "潮位自理：大鳥居立在社殿前的海中，任何潮位都看得見——差別在「浮在海面」（潮位 >250 cm）或「可走到柱腳」（<100 cm）。本系統沒有潮汐模型，契約只判讀天氣與光線；請查宮島觀光協會潮汐表決定想要的畫面。",
+     "en": "Tide level is the visitor's responsibility: the torii stands in the sea in front of the shrine and is visible at every tide - what changes is whether it floats (above 250 cm) or can be approached on foot (below 100 cm). This system has no tide model; the contract judges weather and light only - read the Miyajima tourism tide table for the frame you want.",
+     "ja": "潮位は利用者側の確認事項：大鳥居は社殿前の海に立ち、どの潮位でも見える。変わるのは「海に浮かぶ」（潮位250 cm 超）か「柱元まで歩ける」（100 cm 未満）か。本システムに潮汐モデルはなく、契約は気象と光のみを判定。宮島観光協会の潮汐表で狙う画を決めること。"
     }
    },
    {
@@ -190,9 +190,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "降水 <0.5 mm/h：雨滴在 160 m 外的淺水上打出麻點，遠看整片倒影糊掉；同時海風帶雨會直接打在鏡頭。",
-     "en": "Precipitation < 0.5 mm/h: raindrops pit the shallows 160 m out and the whole reflection smears; sea wind also drives the rain onto the lens.",
-     "ja": "降水 <0.5 mm/h：160 m 先の浅瀬に雨粒が点穴を開け、反射全体がぼやける。海風の雨はレンズにも直接当たる。"
+     "zh-TW": "降水 <0.5 mm/h：雨滴在淺水上打出麻點，遠看整片倒影糊掉；同時海風帶雨會直接打在鏡頭。",
+     "en": "Precipitation < 0.5 mm/h: raindrops pit the shallows and the whole reflection smears; sea wind also drives the rain onto the lens.",
+     "ja": "降水 <0.5 mm/h：浅瀬に雨粒が点穴を開け、反射全体がぼやける。海風の雨はレンズにも直接当たる。"
     }
    },
    {
@@ -215,9 +215,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "能見度 ≥4 km：被攝體 160 m，但構圖含社殿迴廊、御笠浜與背後的弥山；4 km 讓山影與水平線仍分離，只宣稱「沒有霧」，不對近景加空品門檻（原則 2）。",
-     "en": "Visibility >= 4 km: the subject is 160 m away, but the frame carries the shrine corridor, 御笠浜 and 弥山 behind it; 4 km keeps the mountain and horizon separate while claiming only 'no fog' (P2).",
-     "ja": "視程 ≥4 km：被写体は160 m だが、構図には社殿回廊・御笠浜・背後の弥山が入る。4 km で山影と水平線が分離し、「霧がない」ことだけを主張する（原則2）。"
+     "zh-TW": "能見度 ≥4 km：被攝體 215 m，但構圖含社殿迴廊、御笠浜與背後的弥山；4 km 讓山影與水平線仍分離，只宣稱「沒有霧」，不對近景加空品門檻（原則 2）。",
+     "en": "Visibility >= 4 km: the subject is 215 m away, but the frame carries the shrine corridor, 御笠浜 and 弥山 behind it; 4 km keeps the mountain and horizon separate while claiming only 'no fog' (P2).",
+     "ja": "視程 ≥4 km：被写体は215 m だが、構図には社殿回廊・御笠浜・背後の弥山が入る。4 km で山影と水平線が分離し、「霧がない」ことだけを主張する（原則2）。"
     }
    },
    {
@@ -283,7 +283,7 @@
      "weight": 1.5,
      "ideal": [
       20,
-      60
+      50
      ],
      "acceptable": [
       0,

@@ -87,13 +87,13 @@
    "camera_context_id": "CZ-tw-015-P02-01",
    "target_id": "SG-tw-015-P02-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": 270,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 0.0,
    "evidence_refs": [],
-   "derivation_method": "legacy_weather_details_v1_view_azimuth_backfill",
-   "uncertainty_note": "CL-DATA-13 backfill: legacy V1 weather_details view_azimuth 270 (north=0, clockwise); view_tolerance 60.0 (legacy spot-level, camera-pan width, not a hard arc). Original note: Imported V1 reference; angles and distance unknown."
+   "derivation_method": "Single-point scene (CL-PHYS-10): the subject is the 2-3 cm water film ON the sand at the photographer's feet - the mirror is under the camera, so the camera->subject distance is 0 m and the relation carries no bearing. Same convention as jp-078's tide-pool mirror. A 0 m sightline is a NEAR-FIELD subject: class D, never the class-A panorama policy.",
+   "uncertainty_note": "The reflective surface extends 10-40 m in front of the camera; 0 m records that the photographer stands ON the mirror, not that the whole scene is 0 m away."
   }
  ],
  "navigation_targets": [
@@ -257,7 +257,7 @@
      "weight": 1.5,
      "ideal": [
       20,
-      60
+      50
      ],
      "acceptable": [
       0,
