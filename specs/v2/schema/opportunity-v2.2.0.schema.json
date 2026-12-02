@@ -44,6 +44,17 @@
         "retired"
       ]
     },
+    "max_tier": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "PLAYABLE",
+        null
+      ],
+      "description": "Per-opportunity verdict cap. PLAYABLE: the engine may at most emit the shootable tier (○ 可拍) for this subject and never ✓ 推薦. null/absent = no cap. Enforced in build_subject_cards tier derivation, not in copy."
+    },
     "name_i18n": {
       "$ref": "#/$defs/i18n"
     },

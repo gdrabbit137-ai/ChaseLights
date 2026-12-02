@@ -1914,6 +1914,74 @@
         "en": "Not a plant window: the annual event window of the New Year fireworks, consumed by seasonal_state (CL-DATA-123). Date granularity: 12-31 and 01-01 (the post-midnight fireworks fall on 01-01); the hour itself is further constrained by the city_night window.",
         "ja": "植物窓ではない：年越し花火の年度イベント窓で、seasonal_state が参照する（CL-DATA-123）。日付粒度は 12-31 と 01-01（年明け直後の花火は 01-01）。時間は city_night の夜間窓でさらに制約される。"
       }
+    },
+    {
+      "plant_id": "daylily_playable",
+      "spots": [
+        "tw-035-P11"
+      ],
+      "name_i18n": {
+        "zh-TW": "金針花（白晝花坡）",
+        "en": "Daylily (daylight slope)",
+        "ja": "カンゾウ（昼の花坡）"
+      },
+      "typical_window": {
+        "start": "08-01",
+        "end": "09-30"
+      },
+      "sources": [
+        {
+          "url": "https://hualien.travel/zh-tw/attraction/395/",
+          "kind": "official",
+          "note_i18n": {
+            "zh-TW": "花蓮觀光資訊網（花季）",
+            "en": "Hualien tourism (season)",
+            "ja": "花蓮観光情報（花季）"
+          }
+        }
+      ]
+    },
+    {
+      "plant_id": "green_algae",
+      "spots": [
+        "tw-073-P02"
+      ],
+      "name_i18n": {
+        "zh-TW": "老梅綠石槽綠藻",
+        "en": "Laomei green-algae slots",
+        "ja": "老梅の緑藻石槽"
+      },
+      "typical_window": {
+        "start": "02-01",
+        "end": "05-31"
+      },
+      "sources": [
+        {
+          "url": "https://www.northguan-nsa.gov.tw/user/Article.aspx?Lang=1&SNo=04002497",
+          "kind": "official",
+          "note_i18n": {
+            "zh-TW": "北觀處（綠石槽季節）",
+            "en": "North Guan NSA (green reef season)",
+            "ja": "北観処（緑石槽の季節）"
+          }
+        }
+      ]
+    },
+    {
+      "plant_id": "lavender_playable",
+      "spots": [
+        "jp-043-P02"
+      ],
+      "name_i18n": {
+        "zh-TW": "薰衣草",
+        "en": "Lavender",
+        "ja": "ラベンダー"
+      },
+      "typical_window": {
+        "start": "07-01",
+        "end": "07-31"
+      },
+      "sources": []
     }
   ]
 }

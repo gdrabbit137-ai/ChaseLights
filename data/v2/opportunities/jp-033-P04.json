@@ -1,0 +1,303 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "jp-033-P04",
+ "place_id": "jp-033",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "唐津城天守から虹の松原と唐津湾の昼景",
+  "en": "Karatsu Castle Keep, Rainbow Matsubara, and Karatsu Bay Daytime View",
+  "ja": "唐津城天守閣、レインボー松原、唐津湾昼景"
+ },
+ "description_i18n": {
+  "zh-TW": "唐津城天守から虹の松原と唐津湾の昼景。機位與主體：満島山の天守台（37.9 m、DEM 1 m）。西は虹の松原の砂州（2.1 km・方位 244°）、北は唐津湾。天守から 180° 以上が海と松原で、比高 38 m でも 3°–5° の廣角パノラマになる。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥3 km（主體實測 2.1 km）、低雲 ≤40%、AOD550 ≤0.45、降水 <0.3 mm/h 為判據；建議取景時段 07:56–16:49（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "The daytime view of Karatsu Castle Keep, Rainbow Matsubara, and Karatsu Bay. Location and main body: Kaidao Mountain’s Castle Tower (37.9 m, DEM 1 m). West is Rainbow, Matsubara and Shazhou (2.1 km, azimuth 244°), and North is Karatsu Bay. The castle tower is 180° above the sea and the pine forest, and the height is 38 m. It is a 3°–5° wide-angle castle. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥3 km (subject actual measurement 2.1 km), low clouds ≤40%, AOD550 ≤0.45, and precipitation <0.3 mm/h; the recommended viewing period is 07:56–16:49 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "唐津城天守閣、レインボー松原、唐津湾の昼景。場所と本体: 開道山の城塔 (37.9 m、DEM 1 m)。西はレインボー、松原、沙州（2.1km、方位244°）、北は唐津湾です。天守閣は海と松林の上に180度あり、高さは38メートルあります。 3°～5°の広角城です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥3 km (被写体の実測値 2.1 km)、低い雲 ≤40%、AOD550 ≤0.45、および降水量 <0.3 mm/h です。推奨観察時間帯は 07:56 ～ 16:49 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-jp-033-P04-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      129.97818,
+      33.453529
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 2.1 km and camera altitude 37.9 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [],
+   "access_notes_i18n": {
+    "zh-TW": "舞鶴公園官方花巡資料列 05:00–22:00；天守內部另為 09:00–17:00、16:40 最終入館且可能季節調整。外部公園時段不可當作天守內部已開放。",
+    "en": "Official Maizuru Park guidance lists 05:00–22:00. The castle keep is separately 09:00–17:00 with last entry 16:40 and may change seasonally; park access does not prove keep access.",
+    "ja": "舞鶴公園は公式案内で05:00〜22:00。天守閣内部は別契約で09:00〜17:00（最終入館16:40、季節変更あり）。公園が開いていても天守開館を意味しません。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動。",
+    "en": "Follow on-site safety guidance.",
+    "ja": "現地の安全指示に従ってください。"
+   },
+   "altitude_m": 37.9
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-jp-033-P04-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "唐津城天守から虹の松原と唐津湾の昼景",
+    "en": "Karatsu Castle Keep, Rainbow Matsubara, and Karatsu Bay Daytime View",
+    "ja": "唐津城天守閣、レインボー松原、唐津湾昼景"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      129.97818,
+      33.453529
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 2.1 km and camera altitude 37.9 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-jp-033-P04-01",
+   "camera_context_id": "CZ-jp-033-P04-01",
+   "target_id": "SG-jp-033-P04-01",
+   "type": "foreground_background",
+   "geometry_mode": "static_verified",
+   "azimuth_deg": 244.0,
+   "elevation_deg": null,
+   "distance_m": 2100.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 2.1 km, azimuth 244 deg; camera altitude 37.9 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-jp-033-P04-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 33.453529,
+   "lon": 129.97818,
+   "label_i18n": {
+    "zh-TW": "唐津城天守から虹の松原と唐津湾の昼景",
+    "en": "Karatsu Castle Keep, Rainbow Matsubara, and Karatsu Bay Daytime View",
+    "ja": "唐津城天守閣、レインボー松原、唐津湾昼景"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-jp-033-P04-v1",
+  "status": "draft",
+  "genre_template": "overlook",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-jp-033-P04-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 3.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-033-P04-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥3 km：主體實測 2.1 km，能見度 3 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+     "en": "Visibility >= 3 km: The surveyed subject distance is 2.1 km; visibility 3 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+     "ja": "視程 ≥3 km：主体までの実測距離2.1 km。視程3 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+    }
+   },
+   {
+    "id": "C-jp-033-P04-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.45,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-033-P04-claim-01"
+    ],
+    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 2.1 km，氣膠厚度直接吃掉遠距對比。",
+     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 2.1 km the aerosol load directly eats long-range contrast.",
+     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで2.1 kmでエアロゾルが遠景コントラストを直接落とす。"
+    }
+   },
+   {
+    "id": "C-jp-033-P04-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 40.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-033-P04-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-jp-033-P04-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "precipitation",
+    "operator": "lt",
+    "threshold": 0.3,
+    "unit": "mm/h",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-033-P04-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "降水 <0.3 mm/h：雨幕與雨滴破壞白晝細節。",
+     "en": "Precipitation < 0.3 mm/h: rain veils and drops destroy daylight detail.",
+     "ja": "降水 <0.3 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+    }
+   },
+   {
+    "id": "C-jp-033-P04-05",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-033-P04-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:56–16:49（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:56–16:49 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:56–16:49（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-jp-033-P04-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 3.0
+    },
+    {
+     "id": "C-jp-033-P04-02",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.45
+    },
+    {
+     "id": "C-jp-033-P04-03",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 40.0
+    },
+    {
+     "id": "C-jp-033-P04-04",
+     "metric": "precipitation",
+     "op": "lt",
+     "value": 0.3
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "jp-033-P04-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位・天守台海拔・松原 2.1 km と方位は jp-profile（DEM 1 m 37.9 m、地形遮蔽記述）；門檻重寫：主體視線 2.1 km（西は虹の松原の砂州（2.1 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 3；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/jp-033",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

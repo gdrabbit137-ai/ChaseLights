@@ -1,0 +1,303 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-129-P03",
+ "place_id": "tw-129",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "姜子寮山四向稜線展望（日間）",
+  "en": "View of the four-way ridgeline of Jiangziliao Mountain (daytime)",
+  "ja": "江子寮山の四方の稜線の眺め（昼間）"
+ },
+ "description_i18n": {
+  "zh-TW": "姜子寮山四向稜線展望（日間）。機位與主體：機位：山頂四方觀景台（海拔 729 m）。主體：南望平溪三尖、北望五指山系與基隆嶼的稜線層次，取平台欄杆為前景的水平全景。視線：四向皆開，俯角 5–8°。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥17 km（主體實測 16.5 km）、低雲 ≤46%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 06:50–17:15（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "View of the four-way ridgeline of Jiangziliao Mountain (daytime). Camera location and main body: Camera location: Sifang Observation Deck on the top of the mountain (729 m above sea level). Main body: A horizontal panoramic view looking at the three peaks of Pingxi River in the south, the Wuzhi Mountains and the ridges of Keelung Island in the north, with the platform railing as the foreground. Sights: Open in all directions, depression angle 5–8°. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥17 km (subject actual measurement 16.5 km), low clouds ≤46%, AOD550 ≤0.45, and precipitation <0.2 mm/h; the recommended viewing period is 06:50–17:15 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "江子寮山の四方の稜線を望む（昼間）。カメラの位置と本体: カメラの位置: 四方展望台 (標高 729 m)本体：プラットホームの手すりを前景として、南は平渓三峰、北は五指山、基隆島の稜線を望む水平方向のパノラマ。照準器: 全方向に開き、俯角 5 ～ 8°。このテーマは、所有者 2026-12 によって承認された日中の撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥17 km (被写体の実測値 16.5 km)、下層雲 ≤46%、AOD550 ≤0.45、および降水量 <0.2 mm/h です。推奨観察時間帯は 06:50 ～ 17:15 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-129-P03-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.73011,
+      25.053278
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 16.5 km and camera altitude 729.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [],
+   "access_notes_i18n": {
+    "zh-TW": "山頂四方皆設觀景台（南望平溪三尖、北望五指山系與基隆嶼；zh.wikipedia；海拔729m）；與既有 基隆港夜景點題材錯位。（開放/營運狀態以現場公告為準。）",
+    "en": "Four viewing platforms on the summit - Pingxi peaks to the south, Wuzhi range and Keelung Isle to the north (zh.wikipedia; 729 m). (Opening/operating status follows on-site notices.)",
+    "ja": "山頂の四方に展望台（標高729m）。基隆港夜景とは題材が別。（開放・営業状況は現地の案内に従う。）"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+   },
+   "altitude_m": 729.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-129-P03-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "姜子寮山四向稜線展望（日間）",
+    "en": "View of the four-way ridgeline of Jiangziliao Mountain (daytime)",
+    "ja": "江子寮山の四方の稜線の眺め（昼間）"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.73011,
+      25.053278
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 16.5 km and camera altitude 729.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-129-P03-01",
+   "camera_context_id": "CZ-tw-129-P03-01",
+   "target_id": "SG-tw-129-P03-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": 16500.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 16.5 km; camera altitude 729.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-129-P03-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 25.053278,
+   "lon": 121.73011,
+   "label_i18n": {
+    "zh-TW": "姜子寮山四向稜線展望（日間）",
+    "en": "View of the four-way ridgeline of Jiangziliao Mountain (daytime)",
+    "ja": "江子寮山の四方の稜線の眺め（昼間）"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-129-P03-v1",
+  "status": "draft",
+  "genre_template": "overlook",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-129-P03-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 17.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-129-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥17 km：主體實測 16.5 km，能見度 17 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+     "en": "Visibility >= 17 km: The surveyed subject distance is 16.5 km; visibility 17 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+     "ja": "視程 ≥17 km：主体までの実測距離16.5 km。視程17 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+    }
+   },
+   {
+    "id": "C-tw-129-P03-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.45,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-129-P03-claim-01"
+    ],
+    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 16.5 km，氣膠厚度直接吃掉遠距對比。",
+     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 16.5 km the aerosol load directly eats long-range contrast.",
+     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで16.5 kmでエアロゾルが遠景コントラストを直接落とす。"
+    }
+   },
+   {
+    "id": "C-tw-129-P03-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 46.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-129-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤46%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 46%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤46%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-tw-129-P03-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "precipitation",
+    "operator": "lt",
+    "threshold": 0.2,
+    "unit": "mm/h",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-129-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "降水 <0.2 mm/h：雨幕與雨滴破壞白晝細節。",
+     "en": "Precipitation < 0.2 mm/h: rain veils and drops destroy daylight detail.",
+     "ja": "降水 <0.2 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+    }
+   },
+   {
+    "id": "C-tw-129-P03-05",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-129-P03-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 06:50–17:15（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 06:50–17:15 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は06:50–17:15（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-129-P03-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 17.0
+    },
+    {
+     "id": "C-tw-129-P03-02",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.45
+    },
+    {
+     "id": "C-tw-129-P03-03",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 46.0
+    },
+    {
+     "id": "C-tw-129-P03-04",
+     "metric": "precipitation",
+     "op": "lt",
+     "value": 0.2
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-129-P03-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位座標 25.05328,121.73011（provisional）；機位海拔 729 m（catalog 登錄值）。既有契約 tw-129-P01、tw-129-P02 含正午排除窗（city_night_window、sunrise_time_window），故晴天正午落在建議時段外——本列補的正是這個缺口；門檻重寫：主體視線 16.5 km（OSM 基隆嶼 25.1925,121.7868 距機位 25.0533,121.7301 實測 16.5 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 17；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：海拔 729 m（zh.wikipedia 小百岳）provisional；四向平台故不註冊單一方位窗；max_tier 建議 PLAYABLE（本列不進 catalog）"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/tw-129",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

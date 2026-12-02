@@ -1,0 +1,243 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-070-P03",
+ "place_id": "tw-070",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "草原海岬與外海島影白晝",
+  "en": "Prairie headland and outer island shadows in daytime",
+  "ja": "昼間の草原の岬と外島の影"
+ },
+ "description_i18n": {
+  "zh-TW": "草原海岬與外海島影白晝。機位與主體：青青草原步道（海拔未登錄）向南：主體為 50–500 m 的草原坡與海崖，背景 5–10 km 的外海島影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.5 km）、低雲 ≤47%、AOD 不設門檻（近景） 為判據；建議取景時段 08:26–14:59（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "The prairie headlands and offshore islands are shadowed in daylight. Camera position and subject: Qingqing Prairie Trail (elevation not logged in) To the south: the subject is grassland slopes and sea cliffs of 50–500 m, with the offshore island shadow of 5–10 km in the background. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.5 km), low clouds ≤47%, and AOD without threshold (close-up view); the recommended viewing period is 08:26–14:59 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "草原の岬と沖合の島々は日光の下で影になります。カメラの位置と被写体: 清清草原歩道 (標高未ログイン) 南側: 被写体は高さ 50 ～ 500 m の草原の斜面と海食崖で、背景には 5 ～ 10 km の沖合の島の影があります。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 1 km (被写体の実測値 0.5 km)、下層雲 47% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:26 ～ 14:59 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-070-P03-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.57489,
+      22.0055
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.5 km and camera altitude 54.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [
+    "e-d37-access-lanyu-qingqing"
+   ],
+   "access_notes_i18n": {
+    "zh-TW": "位於台東縣蘭嶼鄉南端（隆起珊瑚礁台地）。官方旅遊資訊：青青草原為蘭嶼南端開闊草原海岸，經環島公路即可抵達、無門票；草原邊坡接近海崖，夜間無照明，攝影請自備燈光並注意風勢與崖緣安全；達悟部落活動期間部分區域依部落公告管理。",
+    "en": "On the southern end of Lanyu, Taitung County (an uplifted coral-reef terrace). Per official travel info: Qingqing Grassland is an open grassy coastal terrace reached by the island ring road, with no ticket; the grassland edge meets sea cliffs — unlit at night, so bring lights and mind wind and cliff-edge safety; during Tao community events some areas follow village notices.",
+    "ja": "台東県蘭嶼郷南端（隆起サンゴ礁台地）。公式観光情報：青青草原は蘭嶼南端の広々とした草原海岸で、環島公路で到達可・入場無料。草原の縁は海崖に接し夜間は無照明——ライト携行と風・崖際の安全に注意。タオ族の催事期間は一部区域が部落の告知に従い管理される。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動。",
+    "en": "Follow on-site safety guidance.",
+    "ja": "現地の安全指示に従ってください。"
+   },
+   "altitude_m": 54.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-070-P03-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "草原海岬與外海島影白晝",
+    "en": "Prairie headland and outer island shadows in daytime",
+    "ja": "昼間の草原の岬と外島の影"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.57489,
+      22.0055
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.5 km and camera altitude 54.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-070-P03-01",
+   "camera_context_id": "CZ-tw-070-P03-01",
+   "target_id": "SG-tw-070-P03-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": 500.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.5 km; camera altitude 54.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-070-P03-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 22.0055,
+   "lon": 121.57489,
+   "label_i18n": {
+    "zh-TW": "草原海岬與外海島影白晝",
+    "en": "Prairie headland and outer island shadows in daytime",
+    "ja": "昼間の草原の岬と外島の影"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-070-P03-v1",
+  "status": "draft",
+  "genre_template": "overlook",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-070-P03-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 1.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-070-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥1 km：主體僅 0.5 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+     "en": "Visibility >= 1 km: The subject sits 0.5 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+     "ja": "視程 ≥1 km：主体は0.5 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+    }
+   },
+   {
+    "id": "C-tw-070-P03-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 47.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-070-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤47%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 47%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤47%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-tw-070-P03-03",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-070-P03-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:26–14:59（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:26–14:59 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:26–14:59（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-070-P03-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 1.0
+    },
+    {
+     "id": "C-tw-070-P03-02",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 47.0
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-070-P03-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 為夕照與銀河；門檻重寫：主體視線 0.5 km（主體為 50–500 m 的草原坡與海崖）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：54 m（SRTM30m 隆起珊瑚礁台地草原，來源：景點地理調查（https://taitung.taitungminsu.com.tw/lanyu-spot-south-coast.php | https://tenjo.tw/qingqing-grassland/，查核日 2026-11-29））；草原與崖 500 m 內，海面 10 km。"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/tw-070",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

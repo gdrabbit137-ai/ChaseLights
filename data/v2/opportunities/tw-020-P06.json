@@ -1,0 +1,274 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-020-P06",
+ "place_id": "tw-020",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "魚池盆地與層巒白晝",
+  "en": "Yuchi Basin and mountains of daylight",
+  "ja": "魚池盆地と日光の山々"
+ },
+ "description_i18n": {
+  "zh-TW": "魚池盆地與層巒白晝。機位與主體：金龍山三座觀景亭（820 m）西望：主體為 8–20 km 的盆地底與層巒交界，白晝看盆地亮度與山脊陰影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥20 km（主體實測 20 km）、低雲 ≤30%、AOD550 ≤0.45 為判據；建議取景時段 08:35–14:55（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "Fish pond basin and mountains of daylight. Camera position and main body: Three viewing pavilions (820 m) on Jinlong Mountain. Looking west: The main body is the junction of the basin bottom and the mountain ranges of 8–20 km. During the day, you can see the brightness of the basin and the shadow of the ridges. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥20 km (subject actual measurement 20 km), low cloud ≤30%, AOD550 ≤0.45; the recommended viewing period is 08:35–14:55 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "魚のいる池の盆地と日光の山。カメラの位置と本体: 金龍山にある 3 つの展望パビリオン (820 m)。西側を見る：本体は盆地の底と8〜20kmの山脈の接合部です。日中は盆地の明るさと尾根の影が見えます。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥20 km (被写体の実測値 20 km)、低雲 ≤30%、AOD550 ≤0.45 です。推奨観察時間帯は 08:35 ～ 14:55 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-020-P06-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "verified",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.906425,
+      23.903848
+     ]
+    },
+    "uncertainty_m": 30,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 20 km and camera altitude 820.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [
+    "e-d36-access-jinlongshan-yuchi"
+   ],
+   "access_notes_i18n": {
+    "zh-TW": "位於南投縣魚池鄉大雁村。依日月潭國家風景區管理處官網，金龍山24小時全年開放，僅於颱風等天然災害或整修工程時暫時封閉；步道全長約1.5公里，一、二、三亭各自設有停車場，可依體力選擇落點。夜間為無照明山道，請攜燈並注意濕滑。",
+    "en": "In Dayan Village, Yuchi Township, Nantou. Per the Sun Moon Lake National Scenic Area HQ site, Jinlongshan is open 24 hours year-round and closes only during typhoons, other natural disasters or maintenance works. The trail is about 1.5 km with parking lots by each of the three pavilions (Yi/Ert/San Ting) so you can pick your start. The trail is unlit at night — bring lights and watch for wet surfaces.",
+    "ja": "南投県魚池郷大雁村内。日月潭国家風景区管理処の公式サイトによると、金龍山は24時間・通年開放で、台風などの自然災害や改修工事のときのみ一時閉鎖。全長約1.5kmの歩道には一・二・三の展望亭それぞれに駐車場があり、体力に応じて出発点を選べる。夜間は照明のない山道のため、ライト携行と足元の湿りに注意。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動。",
+    "en": "Follow on-site safety guidance.",
+    "ja": "現地の安全指示に従ってください。"
+   },
+   "altitude_m": 820.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-020-P06-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "魚池盆地與層巒白晝",
+    "en": "Yuchi Basin and mountains of daylight",
+    "ja": "魚池盆地と日光の山々"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "verified",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.906425,
+      23.903848
+     ]
+    },
+    "uncertainty_m": 30,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 20 km and camera altitude 820.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-020-P06-01",
+   "camera_context_id": "CZ-tw-020-P06-01",
+   "target_id": "SG-tw-020-P06-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": 20000.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 20 km; camera altitude 820.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-020-P06-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 23.903848,
+   "lon": 120.906425,
+   "label_i18n": {
+    "zh-TW": "魚池盆地與層巒白晝",
+    "en": "Yuchi Basin and mountains of daylight",
+    "ja": "魚池盆地と日光の山々"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-020-P06-v1",
+  "status": "draft",
+  "genre_template": "mountain_view",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-020-P06-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 20.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-020-P06-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥20 km：主體實測 20 km，能見度 20 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+     "en": "Visibility >= 20 km: The surveyed subject distance is 20 km; visibility 20 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+     "ja": "視程 ≥20 km：主体までの実測距離20 km。視程20 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+    }
+   },
+   {
+    "id": "C-tw-020-P06-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.45,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-020-P06-claim-01"
+    ],
+    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 20 km，氣膠厚度直接吃掉遠距對比。",
+     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 20 km the aerosol load directly eats long-range contrast.",
+     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで20 kmでエアロゾルが遠景コントラストを直接落とす。"
+    }
+   },
+   {
+    "id": "C-tw-020-P06-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 30.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-020-P06-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤30%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 30%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤30%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-tw-020-P06-04",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-020-P06-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:35–14:55（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:35–14:55 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:35–14:55（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-020-P06-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 20.0
+    },
+    {
+     "id": "C-tw-020-P06-02",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.45
+    },
+    {
+     "id": "C-tw-020-P06-03",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 30.0
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-020-P06-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P05 為晨曦/雲海/琉璃光/夜景，白晝盆地題材未定義；門檻重寫：主體視線 20.0 km（主體為 8–20 km 的盆地底與層巒交界）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 20；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；盆地底在 8–20 km，低雲 30% 依盆地被低雲填滿的上下界"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/tw-020",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

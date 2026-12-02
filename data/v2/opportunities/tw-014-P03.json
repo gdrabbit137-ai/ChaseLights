@@ -1,0 +1,274 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-014-P03",
+ "place_id": "tw-014",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "西向稜線白晝層巒",
+  "en": "West-facing ridgeline with daylight layers",
+  "ja": "昼光層のある西向きの稜線"
+ },
+ "description_i18n": {
+  "zh-TW": "西向稜線白晝層巒。機位與主體：山莊觀景台（海拔未登錄）向西：主體為 3–10 km 的稜線層次，白晝看稜線交疊與谷地亮度差。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥10 km（主體實測 10 km）、低雲 ≤35%、AOD550 ≤0.45 為判據；建議取景時段 07:59–15:33（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "The west-facing ridge is covered with mountains in the daytime. Camera position and subject: Mountain Villa Observation Deck (elevation not registered) to the west: the subject is a ridge level of 3–10 km. During the day, the overlap of the ridges and the brightness difference in the valley are seen. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥10 km (subject actual measurement 10 km), low cloud ≤35%, AOD550 ≤0.45; the recommended viewing period is 07:59–15:33 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "西向きの尾根は昼間は山々に覆われています。カメラ位置と被写体：山荘展望台（標高未登録）西側：被写体は尾根レベル3～10km。日中は尾根の重なりや谷の明暗差が見えます。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥10 km (被写体の実測値 10 km)、低雲 ≤35%、AOD550 ≤0.45 です。推奨観察時間帯は 07:59 ～ 15:33 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-014-P03-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.822056,
+      24.388806
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 10 km and camera altitude 813.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [
+    "e-d35-access-yundong-guesthouse"
+   ],
+   "access_notes_i18n": {
+    "zh-TW": "雲洞山莊為私有景觀民宿（苗栗縣政府客家景點資料收錄）：其觀景台屬民宿營業設施，非公共開放空間——白天及夜間使用宜事先聯繫或住宿確認開放與收費方式，勿在未獲同意下進入。通聯道路沿山區產業道路，夜間無照明、會車困難。",
+    "en": "Yundong Shanzhuang is a private scenic guesthouse (listed in Miaoli County's Hakka attraction records). Its viewing deck is part of the guesthouse operation, not public space — arrange access (day or night) in advance by contacting/staying; do not enter without consent. Access roads are narrow mountain farm roads, unlit at night with limited passing space.",
+    "ja": "雲洞山荘は私有の景観民宿（苗栗県政府の客家景点資料に収録）。展望台は営業設備で公共空間ではないため、昼・夜とも事前に連絡または宿泊して利用可否・料金を確認し、同意なく入ることはしない。アクセスは山間の農道で夜間照明はなく、すれ違いも困難。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動。",
+    "en": "Follow on-site safety guidance.",
+    "ja": "現地の安全指示に従ってください。"
+   },
+   "altitude_m": 813.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-014-P03-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "西向稜線白晝層巒",
+    "en": "West-facing ridgeline with daylight layers",
+    "ja": "昼光層のある西向きの稜線"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.822056,
+      24.388806
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 10 km and camera altitude 813.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-014-P03-01",
+   "camera_context_id": "CZ-tw-014-P03-01",
+   "target_id": "SG-tw-014-P03-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": 10000.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 10 km; camera altitude 813.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-014-P03-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 24.388806,
+   "lon": 120.822056,
+   "label_i18n": {
+    "zh-TW": "西向稜線白晝層巒",
+    "en": "West-facing ridgeline with daylight layers",
+    "ja": "昼光層のある西向きの稜線"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-014-P03-v1",
+  "status": "draft",
+  "genre_template": "mountain_view",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-014-P03-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 10.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-014-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥10 km：主體實測 10 km，能見度 10 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+     "en": "Visibility >= 10 km: The surveyed subject distance is 10 km; visibility 10 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+     "ja": "視程 ≥10 km：主体までの実測距離10 km。視程10 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+    }
+   },
+   {
+    "id": "C-tw-014-P03-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.45,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-014-P03-claim-01"
+    ],
+    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 10 km，氣膠厚度直接吃掉遠距對比。",
+     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 10 km the aerosol load directly eats long-range contrast.",
+     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで10 kmでエアロゾルが遠景コントラストを直接落とす。"
+    }
+   },
+   {
+    "id": "C-tw-014-P03-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 35.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-014-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤35%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 35%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤35%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-tw-014-P03-04",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-014-P03-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:59–15:33（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:59–15:33 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:59–15:33（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-014-P03-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 10.0
+    },
+    {
+     "id": "C-tw-014-P03-02",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.45
+    },
+    {
+     "id": "C-tw-014-P03-03",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 35.0
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-014-P03-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 為 V1 骨架（日間/晨昏），無海拔與機位高程；門檻重寫：主體視線 10.0 km（主體為 3–10 km 的稜線層次）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 10；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：813 m（SRTM30m 內插於山莊前平台；山莊自述約 800 m，來源：景點地理調查（https://zh.wikipedia.org/wiki/%E9%A6%AC%E9%82%A3%E9%82%A6%E5%B1%B1 | https://zh.wikipedia.org/wiki/%E9%9B%AA%E5%B1%B1_(%E5%8F%B0%E7%81%A3)，查核日 2026-11-30））；僅能以 5 km 級視線推門檻；苗栗山區 10–4 月低雲日多，晴朗窗短"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/tw-014",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

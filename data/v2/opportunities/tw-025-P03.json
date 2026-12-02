@@ -1,0 +1,274 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-025-P03",
+ "place_id": "tw-025",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "白堊丘陵層巒白晝（長焦壓縮）",
+  "en": "Chalk hills in daylight (telephoto compression)",
+  "ja": "昼間の白亜の丘（望遠圧縮）"
+ },
+ "description_i18n": {
+  "zh-TW": "白堊丘陵層巒白晝（長焦壓縮）。機位與主體：二寮觀日亭（185 m）西向：主體為 3–15 km 的白堊丘陵脊線，長焦壓縮層巒；白晝看堊土反光與谷地陰影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥15 km（主體實測 15 km）、低雲 ≤25%、AOD550 ≤0.45 為判據；建議取景時段 08:07–15:28（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "Chalk hills in daylight (telephoto compression). Camera position and subject: Erliao Guaniri Pavilion (185 m) West direction: the subject is the 3-15 km chalk hill ridge line, telephoto compression layer mountains; see the reflection of chalk soil and the shadow of the valley during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥15 km (subject actual measurement 15 km), low cloud ≤25%, AOD550 ≤0.45; the recommended viewing period is 08:07–15:28 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "日中の白亜の丘（望遠圧縮）。カメラの位置と被写体: 二寮グアニリ パビリオン (185 m) 西方向: 被写体は 3 ～ 15 km の白亜の丘の稜線、望遠圧縮層の山々です。日中は白亜の土の反射と谷の影をご覧ください。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥15 km (被写体の実測値 15 km)、低雲 ≤25%、AOD550 ≤0.45 です。推奨観察時間帯は 08:07 ～ 15:28 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-025-P03-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.40972,
+      22.9928
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 15 km and camera altitude 185.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [
+    "e-d36-access-erliao-sunrise"
+   ],
+   "access_notes_i18n": {
+    "zh-TW": "位於台南市左鎮區二寮里，依西拉雅國家風景區管理處官網全天開放、免門票。新建觀景平台旁設有停車場與公廁；管理處並提供二寮觀日平台即時影像。日出以6至9月為佳，雨後隔日最易出現雲海大景；清晨路面與觀景台易結露濕滑，請注意腳下。",
+    "en": "In Erliao Village, Zuozhen District, Tainan; per the Siraya National Scenic Area HQ site it is open around the clock with no admission fee. The new viewing platform has a parking lot and public toilets beside it, and the HQ runs a live camera of the platform. June–September is the best season for sunrise, with big cloud-sea scenes most likely the morning after rain. The pre-dawn pavement and platform are dew-slick — mind your footing.",
+    "ja": "台南市左鎮区二寮里。西拉雅国家風景区管理処の公式サイトによると終日開放・入場無料。新設の展望台の脇に駐車場とトイレがあり、管理処は展望台のライブカメラも提供している。日の出は6〜9月が狙い目で、雨上がりの翌朝に雲海が最も出やすい。早朝の路面と展望台は露で滑りやすいので足元に注意。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動。",
+    "en": "Follow on-site safety guidance.",
+    "ja": "現地の安全指示に従ってください。"
+   },
+   "altitude_m": 185.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-025-P03-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "白堊丘陵層巒白晝（長焦壓縮）",
+    "en": "Chalk hills in daylight (telephoto compression)",
+    "ja": "昼間の白亜の丘（望遠圧縮）"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.40972,
+      22.9928
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 15 km and camera altitude 185.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-025-P03-01",
+   "camera_context_id": "CZ-tw-025-P03-01",
+   "target_id": "SG-tw-025-P03-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": 15000.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 15 km; camera altitude 185.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-025-P03-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 22.9928,
+   "lon": 120.40972,
+   "label_i18n": {
+    "zh-TW": "白堊丘陵層巒白晝（長焦壓縮）",
+    "en": "Chalk hills in daylight (telephoto compression)",
+    "ja": "昼間の白亜の丘（望遠圧縮）"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-025-P03-v1",
+  "status": "draft",
+  "genre_template": "mountain_view",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-025-P03-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 15.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-025-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥15 km：主體實測 15 km，能見度 15 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+     "en": "Visibility >= 15 km: The surveyed subject distance is 15 km; visibility 15 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+     "ja": "視程 ≥15 km：主体までの実測距離15 km。視程15 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+    }
+   },
+   {
+    "id": "C-tw-025-P03-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.45,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-025-P03-claim-01"
+    ],
+    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 15 km，氣膠厚度直接吃掉遠距對比。",
+     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 15 km the aerosol load directly eats long-range contrast.",
+     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで15 kmでエアロゾルが遠景コントラストを直接落とす。"
+    }
+   },
+   {
+    "id": "C-tw-025-P03-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 25.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-025-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤25%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 25%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤25%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-tw-025-P03-04",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-025-P03-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:07–15:28（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:07–15:28 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:07–15:28（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-025-P03-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 15.0
+    },
+    {
+     "id": "C-tw-025-P03-02",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.45
+    },
+    {
+     "id": "C-tw-025-P03-03",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 25.0
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-025-P03-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 官方最佳季為 6–9 月（雨後通透）；既有 P01/P02 皆日出/清晨，白晝層巒未定義；門檻重寫：主體視線 15.0 km（主體為 3–15 km 的白堊丘陵脊線）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 15；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；丘陵脊線在 15 km 內，能見度 20 km 才壓得出多層次；低雲 25% 因丘陵僅高出谷地 100–150 m"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/tw-025",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

@@ -1,0 +1,303 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "jp-073-P02",
+ "place_id": "jp-073",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "SORA terraceから善光寺平と後立山連峰の昼景",
+  "en": "SORA Terrace's daytime view of the Zenkoji Temple and the Tateyama Mountain Range",
+  "ja": "SORA Terraceからの善光寺と立山連峰の昼間の眺め"
+ },
+ "description_i18n": {
+  "zh-TW": "SORA terraceから善光寺平と後立山連峰の昼景。機位與主體：北志賀竜王山頂駅上の尾根（1,771.2 m、GSI 實測）。眼下 1,400 m 下が善光寺平（約 350 m）、西〜北西 64 km に後立山連峰（白馬岳 2,932 m）。東の竜王山本体（1,933 m）が日出を 20–30 分遅らせる。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥24 km（主體實測 64 km）、低雲 ≤60%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:33–16:05（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "SORA terrace is a daytime view of the Zenkoji Temple and the Tateyama mountain peaks. Location and main body: The tail root on the top of Kita Shiga Ryuou Mountain Station (1,771.2 m, GSI actual measurement). The current area is 1,400 m below Zenkojidaira (approximately 350 m), and 64 km to the west to northwest are the Gotateyama Mountain Range (Hakumayake 2,932 m). The main body of Higashi Ryūo Mountain (1,933 m) is the sunrise at 20–30 minutes. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥24 km (main body measured 64 km), low clouds ≤60%, AOD550 ≤0.45, and precipitation <0.2 mm/h; the recommended viewing period is 07:33–16:05 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "SORAテラスからは昼間の善光寺と立山連峰の景色を眺めることができます。場所と本体：北志賀竜王山駅山頂尾根部（標高1,771.2m、地理院実測）。現在の地域は善光寺平（約350メートル）の1,400メートル下で、西から北西へ64キロメートルのところに後立山連峰（白熊岳2,932メートル）があります。東竜王山（1,933m）本体の日の出は20～30分です。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥24 km (本体測定 64 km)、低い雲 ≤60%、AOD550 ≤0.45、および降水量 <0.2 mm/h です。推奨観察時間帯は 07:33 ～ 16:05 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-jp-073-P02-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "verified",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      138.47904,
+      36.77623
+     ]
+    },
+    "uncertainty_m": 30,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 64 km and camera altitude 1771.2 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [],
+   "access_notes_i18n": {
+    "zh-TW": "龍王峰山頂 SORA terrace（1,933m）俯瞰信州盆地晨雲（官方；纜車營運季內、日出前後最盛）——雲海判準 LCL = DEM−200（1,733m），契公式為主，非宣傳語。（開放/營運狀態以現場公告為準。）",
+    "en": "SORA terrace at 1,933 m over Shinshu morning clouds (official; within the gondola season, best around sunrise) - cloud-sea verdict by the LCL = DEM-200 formula (1,733 m), not marketing prose. (Opening/operating status follows on-site notices.)",
+    "ja": "龍王峰1,933mのSORA terraceから信州の朝雲を望む（公式；ゴンドラ営業期間内、日の出前後が最盛）。雲海判定はLCL=DEM−200の公式（1,733m）による。（開放・営業状況は現地の案内に従う。）"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+   },
+   "altitude_m": 1771.2
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-jp-073-P02-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "SORA terraceから善光寺平と後立山連峰の昼景",
+    "en": "SORA Terrace's daytime view of the Zenkoji Temple and the Tateyama Mountain Range",
+    "ja": "SORA Terraceからの善光寺と立山連峰の昼間の眺め"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "verified",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      138.47904,
+      36.77623
+     ]
+    },
+    "uncertainty_m": 30,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 64 km and camera altitude 1771.2 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-jp-073-P02-01",
+   "camera_context_id": "CZ-jp-073-P02-01",
+   "target_id": "SG-jp-073-P02-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": 64000.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 64 km; camera altitude 1771.2 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-jp-073-P02-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 36.77623,
+   "lon": 138.47904,
+   "label_i18n": {
+    "zh-TW": "SORA terraceから善光寺平と後立山連峰の昼景",
+    "en": "SORA Terrace's daytime view of the Zenkoji Temple and the Tateyama Mountain Range",
+    "ja": "SORA Terraceからの善光寺と立山連峰の昼間の眺め"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-jp-073-P02-v1",
+  "status": "draft",
+  "genre_template": "overlook",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-jp-073-P02-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 24.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-073-P02-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥24 km：主體實測 64 km，能見度 24 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+     "en": "Visibility >= 24 km: The surveyed subject distance is 64 km; visibility 24 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+     "ja": "視程 ≥24 km：主体までの実測距離64 km。視程24 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+    }
+   },
+   {
+    "id": "C-jp-073-P02-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.45,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-073-P02-claim-01"
+    ],
+    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 64 km，氣膠厚度直接吃掉遠距對比。",
+     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 64 km the aerosol load directly eats long-range contrast.",
+     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで64 kmでエアロゾルが遠景コントラストを直接落とす。"
+    }
+   },
+   {
+    "id": "C-jp-073-P02-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 60.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-073-P02-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤60%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 60%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤60%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-jp-073-P02-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "precipitation",
+    "operator": "lt",
+    "threshold": 0.2,
+    "unit": "mm/h",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-073-P02-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "降水 <0.2 mm/h：雨幕與雨滴破壞白晝細節。",
+     "en": "Precipitation < 0.2 mm/h: rain veils and drops destroy daylight detail.",
+     "ja": "降水 <0.2 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+    }
+   },
+   {
+    "id": "C-jp-073-P02-05",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-073-P02-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:33–16:05（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:33–16:05 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:33–16:05（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-jp-073-P02-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 24.0
+    },
+    {
+     "id": "C-jp-073-P02-02",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.45
+    },
+    {
+     "id": "C-jp-073-P02-03",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 60.0
+    },
+    {
+     "id": "C-jp-073-P02-04",
+     "metric": "precipitation",
+     "op": "lt",
+     "value": 0.2
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "jp-073-P02-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：テラス海拔 1,771.2 m・盆底との比高・後立山 64 km は jp-profile（catalog 點はみなかみ町猿ヶ京温泉のため座標修正済み）。営業期は竜王公式；門檻重寫：主體視線 64.0 km（西〜北西 64 km に後立山連峰）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 24.0；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證（座標修正済み）。"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/jp-073",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

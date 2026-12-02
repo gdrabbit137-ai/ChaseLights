@@ -1,0 +1,272 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "jp-039-P02",
+ "place_id": "jp-039",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "津別峠から屈斜路湖と外輪山の昼景",
+  "en": "Daytime view of Tsubetsu Pass, Lake Kussharo and Mt. Wairin",
+  "ja": "昼の津別峠、屈斜路湖、和林山の眺め"
+ },
+ "description_i18n": {
+  "zh-TW": "津別峠から屈斜路湖と外輪山の昼景。機位與主體：屈斜路カルデラ外輪山南西稜の峠（GSI 5 m DEM 932.7 m、公称 947 m）。湖面 351 m まで 8.2 km・方位 57.6°、俯角は美幌峠より陡。四周はエゾマツ・トドマツ林。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.35 km）、低雲 ≤60%、AOD 不設門檻（近景）、降水 <0.2 mm/h 為判據；建議取景時段 07:36–15:16（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "Daytime view of Tsubetsu Pass, Lake Kussharo and Mt. Wairin. The location and main body of the machine: the south west edge of the Wailu Mountain on Kusshaji Road (GSI 5 m DEM 932.7 m, nominal 947 m). The lake surface is 351 m, the length is 8.2 km, the azimuth is 57.6°, and the angle of depression is steep. Surrounded by green forest. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.35 km), low clouds ≤60%, AOD without threshold (close-up view), and precipitation <0.2 mm/h; the recommended viewing period is 07:36–15:16 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "津別峠、屈斜路湖、和林岳の昼景。機械の位置と本体: クシャジ道路の外鹿山の南西端 (地理院 5 メートル DEM 932.7 メートル、公称 947 メートル)。湖面は351m、長さは8.2km、方位角は57.6°、俯角は急です。緑の森に囲まれています。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.35 km)、下層雲 ≤60%、しきい値なしの AOD (クローズアップ ビュー)、および降水量 <0.2 mm/h です。推奨観察時間帯は 07:36 ～ 15:16 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-jp-039-P02-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      144.2242,
+      43.5769
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.35 km and camera altitude 947.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [],
+   "access_notes_i18n": {
+    "zh-TW": "冬季道路閉鎖，僅約 5 月下旬至 10 月底開放通行；實際日期依年度公告。",
+    "en": "The pass road is closed in winter and open only from late May to the end of October; exact dates follow the annual notice.",
+    "ja": "冬季は道路閉鎖。5月下旬〜10月末のみ通行可。実際の日付は年度公告による。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+   },
+   "altitude_m": 947.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-jp-039-P02-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "津別峠から屈斜路湖と外輪山の昼景",
+    "en": "Daytime view of Tsubetsu Pass, Lake Kussharo and Mt. Wairin",
+    "ja": "昼の津別峠、屈斜路湖、和林山の眺め"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      144.2242,
+      43.5769
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.35 km and camera altitude 947.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-jp-039-P02-01",
+   "camera_context_id": "CZ-jp-039-P02-01",
+   "target_id": "SG-jp-039-P02-01",
+   "type": "foreground_background",
+   "geometry_mode": "static_verified",
+   "azimuth_deg": 57.6,
+   "elevation_deg": null,
+   "distance_m": 350.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.35 km, azimuth 57.6 deg; camera altitude 947.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-jp-039-P02-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 43.5769,
+   "lon": 144.2242,
+   "label_i18n": {
+    "zh-TW": "津別峠から屈斜路湖と外輪山の昼景",
+    "en": "Daytime view of Tsubetsu Pass, Lake Kussharo and Mt. Wairin",
+    "ja": "昼の津別峠、屈斜路湖、和林山の眺め"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-jp-039-P02-v1",
+  "status": "draft",
+  "genre_template": "overlook",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-jp-039-P02-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 1.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-039-P02-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥1 km：主體僅 0.35 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+     "en": "Visibility >= 1 km: The subject sits 0.35 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+     "ja": "視程 ≥1 km：主体は0.35 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+    }
+   },
+   {
+    "id": "C-jp-039-P02-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 60.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-039-P02-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤60%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 60%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤60%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-jp-039-P02-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "precipitation",
+    "operator": "lt",
+    "threshold": 0.2,
+    "unit": "mm/h",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-039-P02-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "降水 <0.2 mm/h：雨幕與雨滴破壞白晝細節。",
+     "en": "Precipitation < 0.2 mm/h: rain veils and drops destroy daylight detail.",
+     "ja": "降水 <0.2 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+    }
+   },
+   {
+    "id": "C-jp-039-P02-04",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-039-P02-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:36–15:16（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:36–15:16 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:36–15:16（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-jp-039-P02-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 1.0
+    },
+    {
+     "id": "C-jp-039-P02-02",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 60.0
+    },
+    {
+     "id": "C-jp-039-P02-03",
+     "metric": "precipitation",
+     "op": "lt",
+     "value": 0.2
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "jp-039-P02-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（附條件）。依據：峠海拔（GSI 5 m DEM 932.7 m／公称 947 m）・湖までの 8.2 km・道路閉鎖期は jp-profile と津別町／北海道道路情報；門檻重寫：主體視線 0.35 km（湖面 351 m まで 8.2 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。閉鎖期の實際日付は年度公告依存（11 月上旬〜5 月下旬）。"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/jp-039",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

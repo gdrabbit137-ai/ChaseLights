@@ -1,0 +1,303 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "jp-018-P03",
+ "place_id": "jp-018",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "名古屋城天守外観と内堀・石垣の昼景",
+  "en": "Day view of Nagoya Castle’s outer view, inner garden and stone wall",
+  "ja": "名古屋城の外景・中庭・石垣の昼景"
+ },
+ "description_i18n": {
+  "zh-TW": "名古屋城天守外観と内堀・石垣の昼景。機位與主體：本丸（6.3 m、DEM 5 m レーザ）、天守台石垣が更に約 14 m 抬升。主體まで 0.05 km・方位 355°。周邊 2 km に 100 m 超の建築はなく、西南 2.0 km の名駅超高層群だけが 8°–10° の仰角。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.05 km）、低雲 ≤50%、AOD 不設門檻（近景）、降水 <0.5 mm/h、RH925 ≤95% 為判據；建議取景時段 07:34–16:16（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "The daytime view of Nagoya Castle's outer view, inner garden and stone wall. Location and main body: Honmaru (6.3 m, DEM 5 m レーザ), Tenshudai Ishigaki Nosaragi approximately 14 m elevated. Main body is 0.05 km・azimuth 355°. Surrounding area is 2 km, 100 m super high-rise building, and 2.0 km southwest of the Ming Station super high-rise complex, with an elevation angle of 8°–10°. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.05 km), low clouds ≤50%, AOD without threshold (close-up view), precipitation <0.5 mm/h, RH925 ≤95%; recommended viewing period 07:34–16:16 (solar angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "名古屋城の外景、中庭、石垣の昼間の風景です。場所と本体：本丸（6.3m、DEM5mセラ）、天守台石垣野さらぎ 約14m高台。本体は0.05km・方位355°。周囲は明駅超高層複合施設から2km、高さ100mの超高層ビルで南西に2.0km、仰角8°～10°です。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.05 km)、低い雲 ≤50%、しきい値なしの AOD (クローズアップ ビュー)、降水量 < 0.5 mm/h、RH925 ≤95% です。推奨観察時間帯 07:34 ～ 16:16 (太陽角窓)。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-jp-018-P03-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "verified",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      136.89865,
+      35.185181
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.05 km and camera altitude 6.3 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [],
+   "access_notes_i18n": {
+    "zh-TW": "天守閣內部復原工程關閉，僅限本丸外圍拍攝外觀與石垣；開園 09:00–16:30（16:00 停止入場）。",
+    "en": "The castle keep interior is closed for restoration; shoot the exterior and stone walls from the Honmaru grounds only. Open 09:00–16:30 (last admission 16:00).",
+    "ja": "天守閣内部は復原工事のため閉鎖。本丸外周から外観と石垣のみ撮影可。開園09:00〜16:30（最終入場16:00）。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "廣場遊客多，腳架禮讓。",
+    "en": "Busy plaza - keep tripods clear of foot traffic.",
+    "ja": "広場は人が多い。三脚は人流に配慮。"
+   },
+   "altitude_m": 6.3
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-jp-018-P03-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "名古屋城天守外観と内堀・石垣の昼景",
+    "en": "Day view of Nagoya Castle’s outer view, inner garden and stone wall",
+    "ja": "名古屋城の外景・中庭・石垣の昼景"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "verified",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      136.89865,
+      35.185181
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.05 km and camera altitude 6.3 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-jp-018-P03-01",
+   "camera_context_id": "CZ-jp-018-P03-01",
+   "target_id": "SG-jp-018-P03-01",
+   "type": "foreground_background",
+   "geometry_mode": "static_verified",
+   "azimuth_deg": 355.0,
+   "elevation_deg": null,
+   "distance_m": 50.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.05 km, azimuth 355 deg; camera altitude 6.3 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-jp-018-P03-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 35.185181,
+   "lon": 136.89865,
+   "label_i18n": {
+    "zh-TW": "名古屋城天守外観と内堀・石垣の昼景",
+    "en": "Day view of Nagoya Castle’s outer view, inner garden and stone wall",
+    "ja": "名古屋城の外景・中庭・石垣の昼景"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-jp-018-P03-v1",
+  "status": "draft",
+  "genre_template": "general",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-jp-018-P03-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 1.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-018-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥1 km：主體僅 0.05 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+     "en": "Visibility >= 1 km: The subject sits 0.05 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+     "ja": "視程 ≥1 km：主体は0.05 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+    }
+   },
+   {
+    "id": "C-jp-018-P03-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 50.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-018-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤50%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 50%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤50%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-jp-018-P03-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "precipitation",
+    "operator": "lt",
+    "threshold": 0.5,
+    "unit": "mm/h",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-018-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "降水 <0.5 mm/h：雨幕與雨滴破壞白晝細節。",
+     "en": "Precipitation < 0.5 mm/h: rain veils and drops destroy daylight detail.",
+     "ja": "降水 <0.5 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+    }
+   },
+   {
+    "id": "C-jp-018-P03-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "relative_humidity_925hpa",
+    "operator": "lte",
+    "threshold": 95.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-018-P03-claim-01"
+    ],
+    "model_binding": "dataset:cwa_wrf3|field:relative_humidity_925hpa_percent|level:925hpa|role:SHORT_HQ",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "RH925 ≤95%：低層濕度過高代表雲霧罩谷，白晝細節被洗掉。",
+     "en": "RH925 <= 95%: excessive low-level humidity means cloud/fog filling the valley and washing out daylight detail.",
+     "ja": "RH925 ≤95%：下層湿度が高いと雲霧が谷を覆い昼景の細部が流れる。"
+    }
+   },
+   {
+    "id": "C-jp-018-P03-05",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-018-P03-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:34–16:16（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:34–16:16 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:34–16:16（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-jp-018-P03-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 1.0
+    },
+    {
+     "id": "C-jp-018-P03-02",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 50.0
+    },
+    {
+     "id": "C-jp-018-P03-03",
+     "metric": "precipitation",
+     "op": "lt",
+     "value": 0.5
+    },
+    {
+     "id": "C-jp-018-P03-04",
+     "metric": "relative_humidity_925hpa",
+     "op": "lte",
+     "value": 95.0
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "jp-018-P03-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（附條件）。依據：機位・本丸海拔・周邊建物高は jp-profile（DEM 5 m レーザ 6.3 m）。開園 9:00–16:30・天守入場不可は名古屋城公式；門檻重寫：主體視線 0.05 km（主體まで 0.05 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。天守は復原工事中で入場不可、外観の足場・覆いの有無は待查證。"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/jp-018",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

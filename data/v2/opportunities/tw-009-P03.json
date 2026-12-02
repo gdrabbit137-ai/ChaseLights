@@ -1,0 +1,274 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-009-P03",
+ "place_id": "tw-009",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "海崖谷地與外海島影白晝海景",
+  "en": "Sea cliff valley and outer island shadow daytime seascape",
+  "ja": "海食崖渓谷と外島影の昼間の海の風景"
+ },
+ "description_i18n": {
+  "zh-TW": "海崖谷地與外海島影白晝海景。機位與主體：望幽谷稜線步道（海拔未登錄）向東北：主體為海崖谷地與外海島影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥6 km（主體實測 5.3 km）、低雲 ≤42%、AOD550 ≤0.45 為判據；建議取景時段 08:08–15:15（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "Daytime seascape of sea cliff valley and outer islands. Camera position and subject: Wangyougu Ridge Trail (elevation not logged) to the northeast: the subject is the sea cliff valley and the shadow of the outer island. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥6 km (subject actual measurement 5.3 km), low cloud ≤42%, AOD550 ≤0.45; the recommended viewing period is 08:08–15:15 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "海食崖渓谷と離島の昼間の海の風景。カメラの位置と被写体: 北東の王佑谷尾根歩道 (標高未記録): 被写体は海食崖の谷と外島の影です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥6 km (被写体の実測値 5.3 km)、低雲 ≤42%、AOD550 ≤0.45 です。推奨観察時間帯は 08:08 ～ 15:15 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-009-P03-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.797514,
+      25.146003
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 5.3 km and camera altitude 44.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [
+    "e-d35-access-wangyougu-keelung"
+   ],
+   "access_notes_i18n": {
+    "zh-TW": "位於基隆市八斗子（基隆市政府官方景點頁，24小時開放）。交通依官方指南：台鐵東部幹線至瑞芳站轉平溪深澳線至八斗子站（或西部幹線直達八斗子站）步行前往；公車103路至八斗子站沿八斗街、環山路步行抵達。步道臨崖，夜間無照明，請勿越出步道範圍。",
+    "en": "In Badouzi, Keelung (official city attractions page; open 24 hours). Official access: TRA East main line to Ruifang, transfer to the Pingxi–Shen'ao line to Badouzi Station (or direct from the West main line), then walk; city bus 103 to Badouzi and follow Badou St / Huanshan Rd. The trail runs along cliffs and is unlit at night — stay on the path.",
+    "ja": "基隆市八斗子（基隆市政府公式景点ページ、24時間開放）。公式アクセス：台鉄東部幹線で瑞芳駅から平渓・深澳線に乗換、八斗子駅下車（西部幹線からは直行）後徒歩。バス103路で八斗子駅から八斗街・環山路を歩く。崖沿いの歩道で夜間照明はなく、道外に出ないこと。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動。",
+    "en": "Follow on-site safety guidance.",
+    "ja": "現地の安全指示に従ってください。"
+   },
+   "altitude_m": 44.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-009-P03-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "海崖谷地與外海島影白晝海景",
+    "en": "Sea cliff valley and outer island shadow daytime seascape",
+    "ja": "海食崖渓谷と外島影の昼間の海の風景"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.797514,
+      25.146003
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 5.3 km and camera altitude 44.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-009-P03-01",
+   "camera_context_id": "CZ-tw-009-P03-01",
+   "target_id": "SG-tw-009-P03-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": 5300.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 5.3 km; camera altitude 44.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-009-P03-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 25.146003,
+   "lon": 121.797514,
+   "label_i18n": {
+    "zh-TW": "海崖谷地與外海島影白晝海景",
+    "en": "Sea cliff valley and outer island shadow daytime seascape",
+    "ja": "海食崖渓谷と外島影の昼間の海の風景"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-009-P03-v1",
+  "status": "draft",
+  "genre_template": "overlook",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-009-P03-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 6.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-009-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥6 km：主體實測 5.3 km，能見度 6 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+     "en": "Visibility >= 6 km: The surveyed subject distance is 5.3 km; visibility 6 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+     "ja": "視程 ≥6 km：主体までの実測距離5.3 km。視程6 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+    }
+   },
+   {
+    "id": "C-tw-009-P03-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.45,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-009-P03-claim-01"
+    ],
+    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 5.3 km，氣膠厚度直接吃掉遠距對比。",
+     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 5.3 km the aerosol load directly eats long-range contrast.",
+     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで5.3 kmでエアロゾルが遠景コントラストを直接落とす。"
+    }
+   },
+   {
+    "id": "C-tw-009-P03-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 42.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-009-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤42%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 42%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤42%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-tw-009-P03-04",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-009-P03-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:08–15:15（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:08–15:15 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:08–15:15（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-009-P03-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 6.0
+    },
+    {
+     "id": "C-tw-009-P03-02",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.45
+    },
+    {
+     "id": "C-tw-009-P03-03",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 42.0
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-009-P03-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：僅有 P02 夕照；海拔與機位高程皆缺；門檻重寫：主體視線 5.3 km（OSM 基隆嶼 25.1925,121.7868 距機位 25.1460,121.7975 實測 5.3 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 6；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：44 m（SRTM30m 谷地節點實測，官方步道區間 8–101 m，來源：景點地理調查（https://www.travelerluxe.com/article/desc/230008983 | https://api.opentopodata.org/v1/srtm30m，查核日 2026-11-29））；東北角海面低雲常壓 300–600 m，故低雲門檻 40%"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/tw-009",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

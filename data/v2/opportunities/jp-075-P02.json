@@ -1,0 +1,303 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "jp-075-P02",
+ "place_id": "jp-075",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "美の山公園から秩父盆地と武甲山の昼景",
+  "en": "Midnight view of Minoyama Park, Chichibu Basin, and Mt. Buko",
+  "ja": "美の山公園、秩父盆地、武甲山の夜景"
+ },
+ "description_i18n": {
+  "zh-TW": "美の山公園から秩父盆地と武甲山の昼景。機位與主體：秩父盆地北東縁に孤立する美の山（蓑山 587 m）の山頂公園、展望廣場 572.5 m。南西の秩父市街と荒川河谷（約 200 m）まで 7.5 km・方位 202°、落差 370 m。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥8 km（主體實測 7.5 km）、低雲 ≤60%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:28–16:05（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "The day view of Minoyama Park, the Chichibu Basin, and Mt. Buko. Location and subject: Chichibu Basin Northeastern Isolated Mountain Park (Miyama 587 m), Observation Plaza 572.5 m. Nansai Chichibu City Street and Arakawa Valley (approximately 200 m) are 7.5 km, azimuth 202°, ​​height 370 m. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥8 km (7.5 km measured by the subject), low clouds ≤60%, AOD550 ≤0.45, and precipitation <0.2 mm/h; the recommended viewing period is 07:28–16:05 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "美の山公園、秩父盆地、武甲山の昼景。場所・被写体：秩父盆地東北孤立山公園（深山587m）、展望広場572.5m。南彩秩父市街と荒川渓谷（約200m）は7.5km、方位202°、高さ370m。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥8 km (被写体による測定で 7.5 km)、低い雲 ≤60%、AOD550 ≤0.45、および降水量 <0.2 mm/h です。推奨観察時間帯は 07:28 ～ 16:05 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-jp-075-P02-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "verified",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      139.11363,
+      36.05668
+     ]
+    },
+    "uncertainty_m": 30,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 7.5 km and camera altitude 572.5 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [],
+   "access_notes_i18n": {
+    "zh-TW": "山頂展望台俯瞰秩父盆地輻射霧如海（ja.wikipedia；秋冬晴天清晨）；與 jp-074 竹田城（城體主題）錯位——本點為純盆地霧海。（開放/營運狀態以現場公告為準。）",
+    "en": "From the summit deck the basin's radiation fog becomes a sea on clear cold mornings (ja.wikipedia); disjoint from jp-074 Takeda (castle-body subject) - here the pure basin fog sea. (Opening/operating status follows on-site notices.)",
+    "ja": "山頂展望台から秩父盆地の放射霧が海のように見える（ja.wikipedia；秋冬の晴天早朝）。城体が主題の竹田城とは異なる。（開放・営業状況は現地の案内に従う。）"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+   },
+   "altitude_m": 572.5
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-jp-075-P02-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "美の山公園から秩父盆地と武甲山の昼景",
+    "en": "Midnight view of Minoyama Park, Chichibu Basin, and Mt. Buko",
+    "ja": "美の山公園、秩父盆地、武甲山の夜景"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "verified",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      139.11363,
+      36.05668
+     ]
+    },
+    "uncertainty_m": 30,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 7.5 km and camera altitude 572.5 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-jp-075-P02-01",
+   "camera_context_id": "CZ-jp-075-P02-01",
+   "target_id": "SG-jp-075-P02-01",
+   "type": "foreground_background",
+   "geometry_mode": "static_verified",
+   "azimuth_deg": 202.0,
+   "elevation_deg": null,
+   "distance_m": 7500.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 7.5 km, azimuth 202 deg; camera altitude 572.5 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-jp-075-P02-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 36.05668,
+   "lon": 139.11363,
+   "label_i18n": {
+    "zh-TW": "美の山公園から秩父盆地と武甲山の昼景",
+    "en": "Midnight view of Minoyama Park, Chichibu Basin, and Mt. Buko",
+    "ja": "美の山公園、秩父盆地、武甲山の夜景"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-jp-075-P02-v1",
+  "status": "draft",
+  "genre_template": "overlook",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-jp-075-P02-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 8.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-075-P02-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥8 km：主體實測 7.5 km，能見度 8 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+     "en": "Visibility >= 8 km: The surveyed subject distance is 7.5 km; visibility 8 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+     "ja": "視程 ≥8 km：主体までの実測距離7.5 km。視程8 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+    }
+   },
+   {
+    "id": "C-jp-075-P02-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.45,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-075-P02-claim-01"
+    ],
+    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 7.5 km，氣膠厚度直接吃掉遠距對比。",
+     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 7.5 km the aerosol load directly eats long-range contrast.",
+     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで7.5 kmでエアロゾルが遠景コントラストを直接落とす。"
+    }
+   },
+   {
+    "id": "C-jp-075-P02-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 60.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-075-P02-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤60%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 60%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤60%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-jp-075-P02-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "precipitation",
+    "operator": "lt",
+    "threshold": 0.2,
+    "unit": "mm/h",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-075-P02-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "降水 <0.2 mm/h：雨幕與雨滴破壞白晝細節。",
+     "en": "Precipitation < 0.2 mm/h: rain veils and drops destroy daylight detail.",
+     "ja": "降水 <0.2 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+    }
+   },
+   {
+    "id": "C-jp-075-P02-05",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-075-P02-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:28–16:05（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:28–16:05 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:28–16:05（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-jp-075-P02-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 8.0
+    },
+    {
+     "id": "C-jp-075-P02-02",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.45
+    },
+    {
+     "id": "C-jp-075-P02-03",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 60.0
+    },
+    {
+     "id": "C-jp-075-P02-04",
+     "metric": "precipitation",
+     "op": "lt",
+     "value": 0.2
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "jp-075-P02-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：展望廣場海拔・盆地との落差 370 m・武甲山 12 km は jp-profile（DEM 572.5 m、地形遮蔽記述）；門檻重寫：主體視線 7.5 km（南西の秩父市街と荒川河谷まで 7.5 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 8；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。冬季の山頂市道は凍結時に通行規制（不定期除雪）。"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/jp-075",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

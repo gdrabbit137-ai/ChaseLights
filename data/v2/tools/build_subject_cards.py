@@ -121,6 +121,28 @@ STATUS_CLEAR = "clear"
 STATUS_FAILED = "failed"
 STATUS_NOT_EVALUABLE = "not_evaluable"
 
+# CL-PLAYABLE-160: owner-approved daylight subjects whose best possible verdict
+# is ○ 可拍. The cap is enforced HERE, in the single tier derivation, never in
+# copy: a day whose only qualifying subjects are PLAYABLE can never be 推薦.
+MAX_TIER_PLAYABLE = "PLAYABLE"
+
+
+def apply_max_tier_cap(tier, suitable):
+    """(tier, reason) after honouring per-subject max_tier caps.
+
+    A day reaches recommend only if at least one qualifying subject is
+    uncapped; when every qualifying subject carries max_tier=PLAYABLE the day
+    is demoted to shootable, with the subject's own name as the reason so the
+    card reads 「○ 可拍 · <name>」. No-op for every other tier.
+    """
+    entries = list(suitable or ())
+    if tier != "recommend" or not entries:
+        return tier, None
+    if any(e.get("max_tier") != MAX_TIER_PLAYABLE for e in entries):
+        return tier, None
+    name = entries[0].get("subject_short")
+    return "shootable", (dict(name) if isinstance(name, dict) else None)
+
 # CL-DATA-68 time-aware tier (owner-approved plan, single tier truth):
 # today rows judge the REMAINING period after the evaluation instant
 # (tier_evaluated_at = the bundle run), cross-day rows keep the full-day
@@ -602,12 +624,16 @@ def derive_place_days(bundle, genres, fails):
         by_date = {}
         for opp in place["opportunities"]:
             genre = opp.get("genre_template")
-            if genre == "general":
+            playable_cap = opp.get("max_tier") == MAX_TIER_PLAYABLE
+            if genre == "general" and not playable_cap:
                 # CL-UI-65 owner ruling: the general subject is never a curated
                 # chip — the mounted P99 general opportunity is superseded by
                 # the derived general_baseline/tier in this layer. Its days
                 # still anchor place-day rows (a general-only place keeps its
                 # date coverage); they contribute no chips and no votes.
+                # CL-PLAYABLE-160: an owner-approved PLAYABLE general subject
+                # is a named daylight subject, not the generic fallback, so it
+                # stays in the card pipeline (and is capped below).
                 for day in opp.get("days", []):
                     by_date.setdefault(day["local_date"], {
                         "status": STATUS_CLEAR, "suitable": [], "votes": {},
@@ -650,7 +676,12 @@ def derive_place_days(bundle, genres, fails):
                         # buckets can reference the artifact-level dictionary
                         # instead of duplicating trilingual dicts per hour.
                         "genre": genre,
-                        "subject_short": dict(genre_short),
+                        # CL-PLAYABLE-160: a PLAYABLE subject is capped below
+                        # ✓ 推薦; label it with its own contract name so the
+                        # capped verdict reads 「○ 可拍 · <name>」.
+                        "subject_short": (dict(opp.get("name_i18n") or genre_short)
+                                          if playable_cap else dict(genre_short)),
+                        "max_tier": opp.get("max_tier"),
                         "window": list(day["good_hours"]),
                         # CL-PHYS-05 §2: a window made ONLY of near-miss
                         # (marginal) hours is ○ 可拍, never ✓ 推薦 — the day
@@ -793,6 +824,12 @@ def derive_place_days(bundle, genres, fails):
                     and all(entry.get("marginal") for entry in row["suitable"])):
                 tier = "shootable"
                 tier_reason = dict(TIER_NOTE_MARGINAL)
+            # CL-PLAYABLE-160: the per-subject max_tier cap (owner-approved
+            # daylight subjects) sits on top of the same ladder, after every
+            # other tier rule: PLAYABLE can never emit ✓ 推薦.
+            tier, cap_reason = apply_max_tier_cap(tier, row["suitable"])
+            if cap_reason is not None:
+                tier_reason = cap_reason
             # CL-UI-73: hourly granularity — each weather hour of the day gets
             # its own general-floor verdict and its fitting-subject bucket
             # (a curated subject fits the hour when the hour is inside its

@@ -1,0 +1,279 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-026-P04",
+ "place_id": "tw-026",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "瓦盤鹽田格狀地景白晝",
+  "en": "Tile-pan salt field grid-like landscape at daytime",
+  "ja": "昼間の瓦版塩田格子状風景"
+ },
+ "description_i18n": {
+  "zh-TW": "瓦盤鹽田格狀地景白晝。機位與主體：鹽田埕邊步道（海拔未登錄）：主體為 20–200 m 的瓦盤格狀鹽池與小丘，白晝拍格線幾何與鹽晶反光。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.2 km）、低雲 ≤50%、AOD 不設門檻（近景）、風 ≤5 m/s 為判據；建議取景時段 09:06–14:31（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "The grid-like landscape of the tile-pan salt field is daytime. Camera location and subject: Yantian Chengbian Trail (elevation not registered): The subject is a tile grid-shaped salt pond and hillocks at 20-200 m. The geometry of the grid lines and the reflection of salt crystals were photographed during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.2 km), low clouds ≤50%, AOD without threshold (close-up view), wind ≤5 m/s; the recommended viewing period is 09:06–14:31 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "瓦版塩田の格子状の風景は昼間です。カメラの位置と被写体: 塩田城辺歩道 (標高未登録): 被写体は標高 20 ～ 200 m のタイル格子状の塩池と丘陵です。グリッド線の形状と塩の結晶の反射は日中に撮影されました。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測値 0.2 km)、低い雲 ≤50%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 5 m/s です。推奨観察時間帯は 09:06 ～ 14:31 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-026-P04-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "area",
+    "status": "derived",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.10757,
+      23.25883
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.2 km and camera altitude 1.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [
+    "e026a",
+    "e026b",
+    "e026d",
+    "e026f"
+   ],
+   "access_notes_i18n": {
+    "zh-TW": "一般遊客可合法拍攝的區域邊界尚未獨立核實；請依當日公告與現場規定選擇安全構圖。原瞭望台公告預計封閉至2026-11-30，須再次查證。",
+    "en": "The boundaries of areas where visitors may legally photograph have not been independently verified. Choose a safe composition in accordance with current notices and on-site rules. The original lookout was scheduled closed through 2026-11-30; recheck its current status.",
+    "ja": "一般来訪者が合法的に撮影できる区域の境界は独立に確認できていない。当日の告知と現地規則に従い、安全な場所で構図を決める。旧展望台は2026年11月30日まで閉鎖予定と告知されており、最新状況の再確認が必要。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "施工圍籬及管制區不可進入。",
+    "en": "Do not enter construction barriers or restricted areas.",
+    "ja": "工事柵や立入禁止区域に入らない。"
+   },
+   "altitude_m": 1.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-026-P04-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "瓦盤鹽田格狀地景白晝",
+    "en": "Tile-pan salt field grid-like landscape at daytime",
+    "ja": "昼間の瓦版塩田格子状風景"
+   },
+   "geometry": {
+    "kind": "area",
+    "status": "derived",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.10757,
+      23.25883
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.2 km and camera altitude 1.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-026-P04-01",
+   "camera_context_id": "CZ-tw-026-P04-01",
+   "target_id": "SG-tw-026-P04-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": 200.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.2 km; camera altitude 1.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-026-P04-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 23.25883,
+   "lon": 120.10757,
+   "label_i18n": {
+    "zh-TW": "瓦盤鹽田格狀地景白晝",
+    "en": "Tile-pan salt field grid-like landscape at daytime",
+    "ja": "昼間の瓦版塩田格子状風景"
+   },
+   "evidence_refs": [
+    "e026f"
+   ],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-026-P04-v1",
+  "status": "draft",
+  "genre_template": "geological_landform",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-026-P04-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 1.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-026-P04-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥1 km：主體僅 0.2 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+     "en": "Visibility >= 1 km: The subject sits 0.2 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+     "ja": "視程 ≥1 km：主体は0.2 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+    }
+   },
+   {
+    "id": "C-tw-026-P04-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 50.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-026-P04-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤50%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 50%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤50%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-tw-026-P04-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "wind_speed_10m",
+    "operator": "lte",
+    "threshold": 5.0,
+    "unit": "m/s",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-026-P04-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "風 ≤5 m/s：強風起浪／搖樹，破壞水面與枝葉的靜態細節。",
+     "en": "Wind <= 5 m/s: strong wind roughens water and shakes foliage, destroying static detail.",
+     "ja": "風 ≤5 m/s：強風は水面を荒らし樹葉を揺らし静的な細部を壊す。"
+    }
+   },
+   {
+    "id": "C-tw-026-P04-04",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-026-P04-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 09:06–14:31（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 09:06–14:31 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は09:06–14:31（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-026-P04-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 1.0
+    },
+    {
+     "id": "C-tw-026-P04-02",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 50.0
+    },
+    {
+     "id": "C-tw-026-P04-03",
+     "metric": "wind_speed_10m",
+     "op": "lte",
+     "value": 5.0
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-026-P04-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 明載可拍攝區域邊界未獨立核實、瞭望台整修封閉；門檻重寫：主體視線 0.2 km（主體為 20–200 m 的瓦盤格狀鹽池與小丘）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：1 m（潮間帶平坦鹽灘實地約 0–1 m；SRTM30m 內插 -3 m，來源：景點地理調查（https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/369 | https://www.tad.gov.tw/m1.aspx?sNo=0001016&id=A12-00023，查核日 2026-11-29））；可拍範圍邊界待核實；格線主體 200 m 內，能見度非瓶頸，瓶頸是雲量與鹽池積水"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/tw-026",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

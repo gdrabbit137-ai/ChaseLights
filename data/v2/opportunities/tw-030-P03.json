@@ -1,0 +1,274 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-030-P03",
+ "place_id": "tw-030",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "海灣與珊瑚礁台地白晝地景",
+  "en": "Daytime landscape of bay and coral reef mesa",
+  "ja": "湾とサンゴ礁メサの昼間の風景"
+ },
+ "description_i18n": {
+  "zh-TW": "海灣與珊瑚礁台地白晝地景。機位與主體：關山觀景平台（152 m）向西：主體為 1–8 km 的海灣曲線與礁岩台地，白晝拍海岸線幾何與水面色階。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥8 km（主體實測 8 km）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 08:29–15:03（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "Daytime landscape of bay and coral reef mesa. Camera position and subject: Guanshan viewing platform (152 m) to the west: the subject is the bay curve and reef platform of 1–8 km, taking photos of the geometry of the coastline and the color gradient of the water surface during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥8 km (subject actual measurement 8 km), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 08:29–15:03 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "湾とサンゴ礁メサの昼間の風景。カメラの位置と被写体: 西にある関山展望台 (152 m): 被写体は 1 ～ 8 km の湾曲線と岩礁台で、日中の海岸線の形状と水面の色のグラデーションを撮影します。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥8 km (被写体の実測値 8 km)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 08:29 ～ 15:03 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-030-P03-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.719517,
+      21.964933
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 8 km and camera altitude 152.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [
+    "e-d36-access-guanshan-kenting"
+   ],
+   "access_notes_i18n": {
+    "zh-TW": "位於屏東縣恆春鎮關山（又名高山巖），依墾丁國家公園官方主題網，海拔約152公尺，是園區內極佳的眺望與賞夕陽地點；山頂有以珊瑚礁岩建造的福德宮與飛來石。車行至關山高山巖福德宮旁即可步上觀景處，台灣西南海岸線與貓鼻頭方向夕照著名；廟宇與平台設施依現場公告使用。",
+    "en": "Guanshan (also called Gaoshanyan) in Hengchun Township, Pingtung County. Per the official Taiwan National Parks portal it rises about 152 m and is the park's premier lookout for the west-coast sunset; on the summit are the coral-rock Fude Temple and the Feilaishi rock. Drive up to the Gaoshanyan Fude Temple at Guanshan and the viewpoint is right there — the sunset over the southwestern coast toward Maobitou is the famous shot. Temple and platform use follows on-site notices.",
+    "ja": "屏東県恒春鎮の関山（別名・高山巖）。公式の台湾国家公園ポータルによると標高約152mで、園内でも夕日を望む最高の展望地。山頂にはサンゴ礁岩で建てられた福德宮と「飛来石」がある。車で関山の高山巖福德宮まで上がれば展望処に直結。台湾南西部の海岸線・猫鼻頭方面に沈む夕景が有名。宮と展望施設の利用は現地公告に従うこと。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動。",
+    "en": "Follow on-site safety guidance.",
+    "ja": "現地の安全指示に従ってください。"
+   },
+   "altitude_m": 152.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-030-P03-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "海灣與珊瑚礁台地白晝地景",
+    "en": "Daytime landscape of bay and coral reef mesa",
+    "ja": "湾とサンゴ礁メサの昼間の風景"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.719517,
+      21.964933
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 8 km and camera altitude 152.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-030-P03-01",
+   "camera_context_id": "CZ-tw-030-P03-01",
+   "target_id": "SG-tw-030-P03-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": 8000.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 8 km; camera altitude 152.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-030-P03-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 21.964933,
+   "lon": 120.719517,
+   "label_i18n": {
+    "zh-TW": "海灣與珊瑚礁台地白晝地景",
+    "en": "Daytime landscape of bay and coral reef mesa",
+    "ja": "湾とサンゴ礁メサの昼間の風景"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-030-P03-v1",
+  "status": "draft",
+  "genre_template": "overlook",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-030-P03-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 8.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-030-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥8 km：主體實測 8 km，能見度 8 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+     "en": "Visibility >= 8 km: The surveyed subject distance is 8 km; visibility 8 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+     "ja": "視程 ≥8 km：主体までの実測距離8 km。視程8 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+    }
+   },
+   {
+    "id": "C-tw-030-P03-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.45,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-030-P03-claim-01"
+    ],
+    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 8 km，氣膠厚度直接吃掉遠距對比。",
+     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 8 km the aerosol load directly eats long-range contrast.",
+     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで8 kmでエアロゾルが遠景コントラストを直接落とす。"
+    }
+   },
+   {
+    "id": "C-tw-030-P03-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 40.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-030-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-tw-030-P03-04",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-030-P03-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:29–15:03（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:29–15:03 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:29–15:03（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-030-P03-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 8.0
+    },
+    {
+     "id": "C-tw-030-P03-02",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.45
+    },
+    {
+     "id": "C-tw-030-P03-03",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 40.0
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-030-P03-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 皆夕照/晚霞，白晝海岸幾何未定義；門檻重寫：主體視線 8.0 km（主體為 1–8 km 的海灣曲線與礁岩台地）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 8；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；海灣在 8 km 內。"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/tw-030",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

@@ -4333,6 +4333,7 @@ def _run_evaluation():
                 "opportunity_id": oid,
                 "name_i18n": doc.get("name_i18n") or {},
                 "genre_template": contract.get("genre_template"),
+                "max_tier": doc.get("max_tier"),
                 "condition_contract_id": contract.get("contract_id"),
                 "condition_contract_sha256": contract_sha,
                 # CL-DATA-80: which evaluation engine produced this record.
@@ -4354,6 +4355,7 @@ def _run_evaluation():
                 "opportunity_id": oid,
                 "name_i18n": doc.get("name_i18n") or {},
                 "genre_template": contract.get("genre_template"),
+                "max_tier": doc.get("max_tier"),
                 # CL-PHYS-03 §1: which hour buckets were haze-capped (shootable
                 # but below 推薦). Exposed here — the details artifact is not
                 # schema-gated — so the cap is observable without re-deriving

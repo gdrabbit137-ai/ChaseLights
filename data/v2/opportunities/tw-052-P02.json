@@ -1,0 +1,272 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-052-P02",
+ "place_id": "tw-052",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "崗山之眼廊道與平原白晝",
+  "en": "Gangshan Eye Corridor and Plain Daytime",
+  "ja": "江山の眼回廊と平原の昼間"
+ },
+ "description_i18n": {
+  "zh-TW": "崗山之眼廊道與平原白晝。機位與主體：天空廊道（海拔未登錄）：主體為廊道結構 20–80 m 與 2–15 km 的水庫／平原交界，白晝拍結構線與水面色。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥15 km（主體實測 15 km）、低雲 ≤45%、AOD550 ≤0.45 為判據；建議取景時段 08:34–15:01（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "Gangshan Eye Corridor and Plain Day. Camera position and subject: Sky Corridor (elevation not logged in): The subject is the corridor structure 20–80 m and the reservoir/plain junction of 2–15 km. Photograph the structural lines and water color during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥15 km (subject actual measurement 15 km), low cloud ≤45%, AOD550 ≤0.45; the recommended viewing period is 08:34–15:01 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "江山眼廊と平原の日。カメラの位置と被写体: Sky Corridor (標高未ログイン): 被写体は 20 ～ 80 m の回廊構造と 2 ～ 15 km の貯水池/平地ジャンクションです。日中に構造線と水の色を写真に撮ります。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥15 km (被写体の実測値 15 km)、低雲 ≤45%、AOD550 ≤0.45 です。推奨観察時間帯は 08:34 ～ 15:01 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-052-P02-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "verified",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.33472,
+      22.81278
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 15 km and camera altitude 163.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [],
+   "access_notes_i18n": {
+    "zh-TW": "存取資訊尚未核實；請依現場公告與規定。",
+    "en": "Access information not yet verified; follow on-site notices and rules.",
+    "ja": "アクセス情報は未確認。現地の告知と規定に従ってください。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動。",
+    "en": "Follow on-site safety guidance.",
+    "ja": "現地の安全指示に従ってください。"
+   },
+   "altitude_m": 163.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-052-P02-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "崗山之眼廊道與平原白晝",
+    "en": "Gangshan Eye Corridor and Plain Daytime",
+    "ja": "江山の眼回廊と平原の昼間"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "verified",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.33472,
+      22.81278
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 15 km and camera altitude 163.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-052-P02-01",
+   "camera_context_id": "CZ-tw-052-P02-01",
+   "target_id": "SG-tw-052-P02-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": 15000.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 15 km; camera altitude 163.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-052-P02-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 22.8229,
+   "lon": 120.3497,
+   "label_i18n": {
+    "zh-TW": "崗山之眼廊道與平原白晝",
+    "en": "Gangshan Eye Corridor and Plain Daytime",
+    "ja": "江山の眼回廊と平原の昼間"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-052-P02-v1",
+  "status": "draft",
+  "genre_template": "overlook",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-052-P02-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 15.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-052-P02-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥15 km：主體實測 15 km，能見度 15 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+     "en": "Visibility >= 15 km: The surveyed subject distance is 15 km; visibility 15 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+     "ja": "視程 ≥15 km：主体までの実測距離15 km。視程15 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+    }
+   },
+   {
+    "id": "C-tw-052-P02-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.45,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-052-P02-claim-01"
+    ],
+    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 15 km，氣膠厚度直接吃掉遠距對比。",
+     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 15 km the aerosol load directly eats long-range contrast.",
+     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで15 kmでエアロゾルが遠景コントラストを直接落とす。"
+    }
+   },
+   {
+    "id": "C-tw-052-P02-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 45.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-052-P02-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-tw-052-P02-04",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-052-P02-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:34–15:01（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:34–15:01 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:34–15:01（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-052-P02-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 15.0
+    },
+    {
+     "id": "C-tw-052-P02-02",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.45
+    },
+    {
+     "id": "C-tw-052-P02-03",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 45.0
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-052-P02-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01（daylight）但門檻為通用克隆塊（vis 15／AOD 0.4／低雲 30）；門檻重寫：主體視線 15.0 km（主體為廊道結構 20–80 m 與 2–15 km 的水庫／平原交界）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 15；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：163 m（SRTM30m 園區平台；空廊標高約 250 m，來源：景點地理調查（https://twgeoref.gsmma.gov.tw/GipOpenWeb/wSite//ct?xItem=198515&ctNode=1407&mp=6 | https://zh.wikivoyage.org/zh-hk/%E9%AB%98%E9%9B%84/%E5%B2%A1%E5%B1%B1，查核日 2026-11-30））；廊道 80 m、平原 15 km，能見度 8 km 已足；南台灣午后對流雲是主變數"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/tw-052",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

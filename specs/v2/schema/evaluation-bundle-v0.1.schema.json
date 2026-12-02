@@ -96,6 +96,7 @@
                 "opportunity_id": {"type": "string", "pattern": "^[a-z]{2}-\\d{3}-P\\d{2}$"},
                 "name_i18n": {"type": "object"},
                 "genre_template": {"type": "string"},
+                "max_tier": {"type": ["string", "null"], "enum": ["PLAYABLE", null]},
                 "condition_contract_id": {"type": "string"},
                 "condition_contract_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
                 "live": {

@@ -1,0 +1,275 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-073-P02",
+ "place_id": "tw-073",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "綠石槽岩紋與潮溝（春季）",
+  "en": "Greenstone trough rock patterns and tidal gullies (spring)",
+  "ja": "グリーンストーントラフの岩模様と潮汐峡（春）"
+ },
+ "description_i18n": {
+  "zh-TW": "綠石槽岩紋與潮溝（春季）。機位與主體：老梅沙灘岩槽區（海拔未登錄）：主體為 20–300 m 的石槽帶與潮溝，白晝拍綠色藻膜與槽線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.3 km）、低雲 ≤50%、AOD 不設門檻（近景） 為判據；建議取景時段 08:38–14:47（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "Greenstone trough pattern and tidal trough (spring). Camera location and subject: Laomei Beach Rock Trough Area (elevation not logged in): The main body is the rock trough zone and tidal gully at 20-300 m, and the green algae film and trough lines were photographed during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.3 km), low clouds ≤50%, and AOD without threshold (close-up view); the recommended viewing period is 08:38–14:47 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "グリーンストーントラフパターンと潮汐トラフ（春）。カメラの位置と被写体:老美海岸岩谷エリア(標高未ログイン):本体は20〜300mの岩谷地帯と潮汐峡で、緑藻の膜と谷のラインは日中に撮影されました。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.3 km)、低い雲 ≤50%、およびしきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:38 ～ 14:47 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-073-P02-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.54446,
+      25.29242
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.3 km and camera altitude 0.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [
+    "e-d38-access-laomei-green-algae"
+   ],
+   "access_notes_i18n": {
+    "zh-TW": "綠藻景觀僅限春季 2–5 月；石槽須配合乾潮退潮露出（潮位站尚未接源，出發前請查中央氣象署潮汐預報）。",
+    "en": "Green algae appear in spring only (Feb–May); the slots must be exposed at low tide (no live tide feed — check the CWA tide forecast before leaving).",
+    "ja": "緑藻の景観は春季2〜5月のみ。石槽は干潮で露出する必要がある（潮位のライブ接続なし。出発前に中央気象署の潮汐予報を確認）。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動。",
+    "en": "Follow on-site safety guidance.",
+    "ja": "現地の安全指示に従ってください。"
+   },
+   "altitude_m": 0.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-073-P02-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "綠石槽岩紋與潮溝（春季）",
+    "en": "Greenstone trough rock patterns and tidal gullies (spring)",
+    "ja": "グリーンストーントラフの岩模様と潮汐峡（春）"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.54446,
+      25.29242
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.3 km and camera altitude 0.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-073-P02-01",
+   "camera_context_id": "CZ-tw-073-P02-01",
+   "target_id": "SG-tw-073-P02-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": 300.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.3 km; camera altitude 0.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-073-P02-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 25.29242,
+   "lon": 121.54446,
+   "label_i18n": {
+    "zh-TW": "綠石槽岩紋與潮溝（春季）",
+    "en": "Greenstone trough rock patterns and tidal gullies (spring)",
+    "ja": "グリーンストーントラフの岩模様と潮汐峡（春）"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-073-P02-v1",
+  "status": "draft",
+  "genre_template": "geological_landform",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-073-P02-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 1.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-073-P02-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥1 km：主體僅 0.3 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+     "en": "Visibility >= 1 km: The subject sits 0.3 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+     "ja": "視程 ≥1 km：主体は0.3 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+    }
+   },
+   {
+    "id": "C-tw-073-P02-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 50.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-073-P02-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤50%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 50%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤50%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-tw-073-P02-03",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-073-P02-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:38–14:47（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:38–14:47 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:38–14:47（季節に応じて再確認）。"
+    }
+   },
+   {
+    "id": "C-tw-073-P02-04",
+    "role": "REQUIRED",
+    "domain": "SEASON_TIME",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "seasonal_state",
+    "operator": "eq",
+    "threshold": "window_open",
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-073-P02-claim-season"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "季節窗：本題材只在 owner 核准的花季／藻季窗口內成立；窗外一律不推薦（seasonal-calendar.json）。",
+     "en": "Season window: this subject exists only inside the owner-approved bloom/algae window; outside it is never recommended (seasonal-calendar.json).",
+     "ja": "季節窓：本題材はオーナー承認の花季／藻季の窓内のみ成立。窓外は推薦しない（seasonal-calendar.json）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": "calendar"
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-073-P02-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 1.0
+    },
+    {
+     "id": "C-tw-073-P02-02",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 50.0
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-073-P02-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（附條件）。依據：catalog 僅 P01（春季綠石槽晨光）；潮位條件未資料化；視線 5 km ← 石槽帶 300 m 內（海拔未登錄）；門檻重寫：主體視線 0.3 km（主體為 20–300 m 的石槽帶與潮溝）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：0 m（SRTM30m 潮間帶海蝕平台，來源：景點地理調查（https://www.northguan-nsa.gov.tw/user/Article.aspx?Lang=1&SNo=04002497 | https://theme.northguan-nsa.gov.tw/volunteer/gov/VUE_2018_Article.aspx?Lang=1&SNo=04008948，查核日 2026-11-29））；潮位站未接源（石槽露出範圍待查證）；石槽 300 m 內，能見度 5 km 級；季節窗依 catalog 記載為春季綠藻期；露出需低潮（潮位未接源）"
+  },
+  {
+   "claim_id": "tw-073-P02-claim-season",
+   "claim_type": "seasonality",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner condition: 核准（附條件：綠藻景觀僅限春季 2–5 月，且須配合乾潮退潮露出）"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/tw-073",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

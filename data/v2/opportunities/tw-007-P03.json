@@ -1,0 +1,272 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-007-P03",
+ "place_id": "tw-007",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "碧潭潭面與對岸山壁白晝倒影",
+  "en": "The daytime reflection on the surface of Bitan and the mountain wall on the other side",
+  "ja": "昼間の碧潭の地表と反対側の山壁の反射"
+ },
+ "description_i18n": {
+  "zh-TW": "碧潭潭面與對岸山壁白晝倒影。機位與主體：碧潭吊橋下游潭岸（9 m）：主體潭面 0.3 km 與對岸山壁，白晝拍山壁倒影與潭水色階。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.3 km）、低雲 ≤35%、AOD 不設門檻（近景）、風 ≤4 m/s 為判據；建議取景時段 08:08–15:17（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "The daytime reflection on the surface of Bitan and the mountain wall on the other side. Camera position and subject: The pond bank downstream of Bitan Suspension Bridge (9 m): The main pond surface is 0.3 km away and the mountain wall on the other side. Take pictures of the reflection of the mountain wall and the color gradient of the pond water during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.3 km), low cloud ≤35%, AOD without threshold (close-up view), wind ≤4 m/s; the recommended viewing period is 08:08–15:17 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "昼間の碧潭の地表と反対側の山壁の反射。カメラの位置と被写体：碧潭吊橋（9m）下流の池堤：主な池面は0.3km離れており、その反対側の山壁。日中の山壁の反射と池の水の色のグラデーションを写真に撮ってみましょう。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測値 0.3 km)、低雲 ≤35%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 4 m/s です。推奨観察時間帯は 08:08 ～ 15:17 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-007-P03-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.5365,
+      24.95599
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.3 km and camera altitude 9.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [],
+   "access_notes_i18n": {
+    "zh-TW": "碧潭風景區開放空間；吊橋人行通行，東岸廣場與灣潭步道為主要拍攝點。",
+    "en": "Open public scenic area; the suspension bridge is walkable; the east-bank plaza and Wantan trail are the main shooting points.",
+    "ja": "碧潭風景区は開放空間。吊橋は歩行可能で、東岸広場と灣潭歩道が主な撮影点。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "夜間河岸濕滑、光雕時段人潮多，注意腳架與行人動線；水邊拍攝勿越過護欄。",
+    "en": "Wet riverbank at night and heavy crowds during light-show hours — mind tripod placement and pedestrians; do not cross railings at the water edge.",
+    "ja": "夜間の河岸は滑りやすく、光の演出時間帯は人出が多い。三脚と通行人の動線に注意し、水際の柵を越えない。"
+   },
+   "altitude_m": 9.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-007-P03-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "碧潭潭面與對岸山壁白晝倒影",
+    "en": "The daytime reflection on the surface of Bitan and the mountain wall on the other side",
+    "ja": "昼間の碧潭の地表と反対側の山壁の反射"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.5365,
+      24.95599
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.3 km and camera altitude 9.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-007-P03-01",
+   "camera_context_id": "CZ-tw-007-P03-01",
+   "target_id": "SG-tw-007-P03-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": 300.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.3 km; camera altitude 9.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-007-P03-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 24.95599,
+   "lon": 121.5365,
+   "label_i18n": {
+    "zh-TW": "碧潭潭面與對岸山壁白晝倒影",
+    "en": "The daytime reflection on the surface of Bitan and the mountain wall on the other side",
+    "ja": "昼間の碧潭の地表と反対側の山壁の反射"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-007-P03-v1",
+  "status": "draft",
+  "genre_template": "reflection",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-007-P03-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 1.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-007-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥1 km：主體僅 0.3 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+     "en": "Visibility >= 1 km: The subject sits 0.3 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+     "ja": "視程 ≥1 km：主体は0.3 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+    }
+   },
+   {
+    "id": "C-tw-007-P03-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 35.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-007-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤35%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 35%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤35%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-tw-007-P03-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "wind_speed_10m",
+    "operator": "lte",
+    "threshold": 4.0,
+    "unit": "m/s",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-007-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "風 ≤4 m/s：強風起浪／搖樹，破壞水面與枝葉的靜態細節。",
+     "en": "Wind <= 4 m/s: strong wind roughens water and shakes foliage, destroying static detail.",
+     "ja": "風 ≤4 m/s：強風は水面を荒らし樹葉を揺らし静的な細部を壊す。"
+    }
+   },
+   {
+    "id": "C-tw-007-P03-04",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-007-P03-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:08–15:17（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:08–15:17 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:08–15:17（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-007-P03-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 1.0
+    },
+    {
+     "id": "C-tw-007-P03-02",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 35.0
+    },
+    {
+     "id": "C-tw-007-P03-03",
+     "metric": "wind_speed_10m",
+     "op": "lte",
+     "value": 4.0
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-007-P03-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 為藍調與夜間光雕倒影；光雕非白晝主體，白晝改以山壁倒影為題；視線 10.7 km ；門檻重寫：主體視線 0.3 km（主體潭面 0.3 km 與對岸山壁）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE。"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/tw-007",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

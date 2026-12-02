@@ -1,0 +1,241 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-101-P02",
+ "place_id": "tw-101",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "惡地峽谷壁白晝紋理",
+  "en": "Badlands canyon wall daytime texture",
+  "ja": "バッドランズキャニオンの壁の昼間のテクスチャ"
+ },
+ "description_i18n": {
+  "zh-TW": "惡地峽谷壁白晝紋理。機位與主體：水牛坑坑底步道（50 m）：主體為 20–300 m 的紅土礫岩壁與侵蝕溝，白晝頂光拍礫石與溝紋。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.3 km）、低雲 ≤38%、AOD 不設門檻（近景） 為判據；建議取景時段 09:23–14:04（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "Badlands canyon wall daytime texture. Camera location and subject: Buffalo Pit Bottom Trail (50 m): The subject is 20–300 m laterite conglomerate walls and erosion gullies, top-light photography of gravels and grooves during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.3 km), low cloud ≤38%, and AOD without threshold (close-up view); the recommended viewing period is 09:23–14:04 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "バッドランズキャニオンの壁の昼間のテクスチャです。カメラの位置と被写体: バッファロー ピット ボトム トレイル (50 m): 被写体は 20 ～ 300 m のラテライト礫岩の壁と侵食溝、日中の砂利と溝のトップライト写真です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.3 km)、低雲 ≤38%、閾値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 09:23 ～ 14:04 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-101-P02-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.318558,
+      25.119684
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.3 km and camera altitude 50.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [],
+   "access_notes_i18n": {
+    "zh-TW": "紅惡地沖蝕溝直接臨海（zh.wikipedia）；與 tw-027 田寮月世界（內陸惡地，27.6km）同屬惡地但臨海光線與海平線構圖為本點唯一；與 tw-008 觀音山（8.8km，火山口遠眺）錯位。（開放/營運狀態以現場公告為準。）",
+    "en": "Eroded red badlands running straight to the sea (zh.wikipedia); unlike inland badlands tw-027 Tianliao 27.6 km, here badlands meet the horizon line; disjoint from tw-008 Guanyinshan 8.8 km. (Opening/operating status follows on-site notices.)",
+    "ja": "海に直接続く紅色の悪地（zh.wikipedia）。内陸の月世界（tw-027、27.6km）と異なり海平線と組める点が本点独自。（開放・営業状況は現地の案内に従う。）"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+   },
+   "altitude_m": 50.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-101-P02-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "惡地峽谷壁白晝紋理",
+    "en": "Badlands canyon wall daytime texture",
+    "ja": "バッドランズキャニオンの壁の昼間のテクスチャ"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.318558,
+      25.119684
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.3 km and camera altitude 50.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-101-P02-01",
+   "camera_context_id": "CZ-tw-101-P02-01",
+   "target_id": "SG-tw-101-P02-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": 300.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.3 km; camera altitude 50.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-101-P02-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 25.119684,
+   "lon": 121.318558,
+   "label_i18n": {
+    "zh-TW": "惡地峽谷壁白晝紋理",
+    "en": "Badlands canyon wall daytime texture",
+    "ja": "バッドランズキャニオンの壁の昼間のテクスチャ"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-101-P02-v1",
+  "status": "draft",
+  "genre_template": "geological_landform",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-101-P02-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 1.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-101-P02-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥1 km：主體僅 0.3 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+     "en": "Visibility >= 1 km: The subject sits 0.3 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+     "ja": "視程 ≥1 km：主体は0.3 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+    }
+   },
+   {
+    "id": "C-tw-101-P02-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 38.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-101-P02-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤38%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 38%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤38%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-tw-101-P02-03",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-101-P02-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 09:23–14:04（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 09:23–14:04 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は09:23–14:04（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-101-P02-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 1.0
+    },
+    {
+     "id": "C-tw-101-P02-02",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 38.0
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-101-P02-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01（惡地）；門檻重寫：主體視線 0.3 km（主體為 20–300 m 的紅土礫岩壁與侵蝕溝）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；谷壁 300 m 內，能見度 8 km 為礫石紋理可辨的值"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/tw-101",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

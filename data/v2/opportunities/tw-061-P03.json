@@ -1,0 +1,274 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-061-P03",
+ "place_id": "tw-061",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "西瀛虹橋與海灣白晝",
+  "en": "Western Hongqiao and Bay in daytime",
+  "ja": "昼間の虹橋西部と湾"
+ },
+ "description_i18n": {
+  "zh-TW": "西瀛虹橋與海灣白晝。機位與主體：觀音亭海堤（海拔未登錄）：主體為 100–400 m 的拱橋與內海灣，白晝拍橋拱與海堤石紋。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.4 km）、低雲 ≤50%、AOD 不設門檻（近景）、風 ≤6 m/s 為判據；建議取景時段 08:40–15:02（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "Western Hongqiao and the bay in daytime. Camera position and subject: Guanyinting Seawall (elevation not registered): The main body is the arch bridge and the inner bay at 100–400 m. Photograph the bridge arch and seawall stone pattern during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.4 km), low cloud ≤50%, AOD without threshold (close-up view), wind ≤6 m/s; the recommended viewing period is 08:40–15:02 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "虹橋西部と昼間の湾。カメラの位置と被写体: 観音亭防潮堤 (標高未登録): 主体はアーチ橋と標高 100 ～ 400 m の内湾です。日中に橋のアーチと護岸の石模様を撮影。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測値 0.4 km)、低雲 ≤50%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 6 m/s です。推奨観察時間帯は 08:40 ～ 15:02 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-061-P03-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      119.56243,
+      23.568645
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 9.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [
+    "e-d37-access-penghu-guanyinting"
+   ],
+   "access_notes_i18n": {
+    "zh-TW": "位於澎湖縣馬公市區海濱（澎湖國家風景區管理處旅遊資訊收錄）。觀音亭親水遊憩區為開放式海濱公園、免費入場，西側海岸面向台灣海峽，為官方推薦的黃昏談心賞景地點；堤岸與沙灘夜間僅基本照明，攝影請自備補光並注意漲潮與東北季風時段。",
+    "en": "On the Magong city waterfront, Penghu (listed in Penghu National Scenic Area HQ travel info). The Guanyinting waterfront park is an open seaside area, free to enter; its west-facing shore looks over the Taiwan Strait and is the official recommended spot for dusk strolls and scenery. Lighting at night is basic — bring fill lights and mind high tide and the northeast monsoon.",
+    "ja": "澎湖県馬公市街地の海浜（澎湖国家風景区管理処の観光情報掲載）。観音亭親水遊憩区は開放型の海浜公園で入場無料。西側の海岸は台湾海峡に面し、公式に夕暮れの散策・観景スポットとして推薦されている。夜間は基本照明のみ——ライトを携行し、満潮と東北季風に注意。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動。",
+    "en": "Follow on-site safety guidance.",
+    "ja": "現地の安全指示に従ってください。"
+   },
+   "altitude_m": 9.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-061-P03-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "西瀛虹橋與海灣白晝",
+    "en": "Western Hongqiao and Bay in daytime",
+    "ja": "昼間の虹橋西部と湾"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      119.56243,
+      23.568645
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 9.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-061-P03-01",
+   "camera_context_id": "CZ-tw-061-P03-01",
+   "target_id": "SG-tw-061-P03-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": 400.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.4 km; camera altitude 9.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-061-P03-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 23.568645,
+   "lon": 119.56243,
+   "label_i18n": {
+    "zh-TW": "西瀛虹橋與海灣白晝",
+    "en": "Western Hongqiao and Bay in daytime",
+    "ja": "昼間の虹橋西部と湾"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-061-P03-v1",
+  "status": "draft",
+  "genre_template": "overlook",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-061-P03-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 1.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-061-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥1 km：主體僅 0.4 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+     "en": "Visibility >= 1 km: The subject sits 0.4 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+     "ja": "視程 ≥1 km：主体は0.4 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+    }
+   },
+   {
+    "id": "C-tw-061-P03-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 50.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-061-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤50%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 50%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤50%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-tw-061-P03-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "wind_speed_10m",
+    "operator": "lte",
+    "threshold": 6.0,
+    "unit": "m/s",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-061-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "風 ≤6 m/s：強風起浪／搖樹，破壞水面與枝葉的靜態細節。",
+     "en": "Wind <= 6 m/s: strong wind roughens water and shakes foliage, destroying static detail.",
+     "ja": "風 ≤6 m/s：強風は水面を荒らし樹葉を揺らし静的な細部を壊す。"
+    }
+   },
+   {
+    "id": "C-tw-061-P03-04",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-061-P03-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:40–15:02（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:40–15:02 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:40–15:02（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-061-P03-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 1.0
+    },
+    {
+     "id": "C-tw-061-P03-02",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 50.0
+    },
+    {
+     "id": "C-tw-061-P03-03",
+     "metric": "wind_speed_10m",
+     "op": "lte",
+     "value": 6.0
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-061-P03-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 為落霞與藍調夜景；門檻重寫：主體視線 0.4 km（主體為 100–400 m 的拱橋與內海灣）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：9 m（SRTM30m 內插；海堤公園約 3–6 m，來源：景點地理調查（https://www.penghu-nsa.gov.tw/TravelInformationSceneryDetailC001200.aspx | https://penghutravel.com/TravelInformationSceneryDetailC000000.aspx，查核日 2026-11-29））；橋與灣 400 m 內，能見度 5 km 級；澎湖冬季風速常 >8 m/s，影響水面"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/tw-061",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}

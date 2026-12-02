@@ -1,0 +1,305 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "jp-032-P03",
+ "place_id": "jp-032",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "福岡城天守台石垣と博多湾の昼景",
+  "en": "Day view of Fukuoka Castle Castle Ishigaki and Hakata Bay",
+  "ja": "福岡城石垣と博多湾の昼景"
+ },
+ "description_i18n": {
+  "zh-TW": "福岡城天守台石垣と博多湾の昼景。機位與主體：福岡平野の獨立丘陵、天守台 28.8 m（DEM 1 m）。天守は現存せず石垣上が 360° の機位。西 3.2 km の博多湾と福岡タワー（234 m、仰角 4°）が背景。主體まで 0.1 km・方位 35°。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.1 km）、低雲 ≤50%、AOD 不設門檻（近景）、降水 <0.5 mm/h、RH925 ≤95% 為判據；建議取景時段 07:55–16:47（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "Daytime view of Fukuoka Castle's stone wall and Hakata Bay. Location and subject: Fukuoka Plains independent hills, castle tower 28.8 m (DEM 1 m). The castle's existing 360° camera is located on the stone wall. 3.2 km west of Hakata Bay and Fukuoka Bay (234 m, elevation 4°) in the background. Main body is 0.1 km・azimuth 35°. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.1 km), low clouds ≤50%, AOD without threshold (close-up view), precipitation <0.5 mm/h, RH925 ≤95%; the recommended viewing period is 07:55–16:47 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "昼間の福岡城の石垣と博多湾の眺め。撮影地・被写体：福岡平野独立丘陵、天守閣28.8m（DEM1m）。城の既存の 360° カメラは石垣に設置されています。博多湾から西へ3.2km、背景に福岡湾（234m、標高4°）。本体は0.1km・方位35°。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.1 km)、低い雲 ≤50%、しきい値なしの AOD (クローズアップ ビュー)、降水量 < 0.5 mm/h、RH925 ≤95% です。推奨観察時間帯は 07:55 ～ 16:47 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-jp-032-P03-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      130.3831,
+      33.5844
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.1 km and camera altitude 234.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [
+    "e-d35-access-fukuoka-castle-tenshudai"
+   ],
+   "access_notes_i18n": {
+    "zh-TW": "位於福岡市中央區（福岡市文化財官方頁）。依官方「福岡城天守台入場制限のお知らせ」（2026年）：天守台石垣目前實施入場限制（具體開放與否依官方最新公告），城跡公園整體（戶外）仍自由參觀；櫻花與季節花木題材以城跡公園與天守台石垣遠景為主，開放限制期間請勿靠近管制區。",
+    "en": "Chuo-ku, Fukuoka (official Fukuoka City Cultural Properties page). Per the official 'Fukuoka Castle Tenshudai Entry Restriction Notice' (2026): entry to the tenshudai stone-base is currently restricted (openings follow the latest official notices), while the castle-park grounds (outdoor) remain freely walkable. The four-seasons/flower subjects use the park and the stone-base view from outside — do not approach the restricted area while limits are in effect.",
+    "ja": "福岡市中央区（福岡市文化財公式ページ）。公式「福岡城天守台入場制限のお知らせ」（2026年）により、天守台石垣への入場は現在制限中（開放の有無は最新の公式告知による）だが、城跡公園全体（屋外）は自由に見学可。四季の花木題材は公園と石垣を外側から撮るもので、規制中は立入禁止区域に近づかないこと。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動。",
+    "en": "Follow on-site safety guidance.",
+    "ja": "現地の安全指示に従ってください。"
+   },
+   "altitude_m": 234.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-jp-032-P03-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "福岡城天守台石垣と博多湾の昼景",
+    "en": "Day view of Fukuoka Castle Castle Ishigaki and Hakata Bay",
+    "ja": "福岡城石垣と博多湾の昼景"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      130.3831,
+      33.5844
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.1 km and camera altitude 234.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-jp-032-P03-01",
+   "camera_context_id": "CZ-jp-032-P03-01",
+   "target_id": "SG-jp-032-P03-01",
+   "type": "foreground_background",
+   "geometry_mode": "static_verified",
+   "azimuth_deg": 35.0,
+   "elevation_deg": 4.0,
+   "distance_m": 100.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.1 km, azimuth 35 deg, elevation 4 deg; camera altitude 234.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-jp-032-P03-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 33.5844,
+   "lon": 130.3831,
+   "label_i18n": {
+    "zh-TW": "福岡城天守台石垣と博多湾の昼景",
+    "en": "Day view of Fukuoka Castle Castle Ishigaki and Hakata Bay",
+    "ja": "福岡城石垣と博多湾の昼景"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-jp-032-P03-v1",
+  "status": "draft",
+  "genre_template": "general",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-jp-032-P03-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 1.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-032-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥1 km：主體僅 0.1 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+     "en": "Visibility >= 1 km: The subject sits 0.1 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+     "ja": "視程 ≥1 km：主体は0.1 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+    }
+   },
+   {
+    "id": "C-jp-032-P03-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 50.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-032-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤50%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+     "en": "Low cloud <= 50%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+     "ja": "下層雲 ≤50%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+    }
+   },
+   {
+    "id": "C-jp-032-P03-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "precipitation",
+    "operator": "lt",
+    "threshold": 0.5,
+    "unit": "mm/h",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-032-P03-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "降水 <0.5 mm/h：雨幕與雨滴破壞白晝細節。",
+     "en": "Precipitation < 0.5 mm/h: rain veils and drops destroy daylight detail.",
+     "ja": "降水 <0.5 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+    }
+   },
+   {
+    "id": "C-jp-032-P03-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "relative_humidity_925hpa",
+    "operator": "lte",
+    "threshold": 95.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-032-P03-claim-01"
+    ],
+    "model_binding": "dataset:cwa_wrf3|field:relative_humidity_925hpa_percent|level:925hpa|role:SHORT_HQ",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "evidence_review",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "RH925 ≤95%：低層濕度過高代表雲霧罩谷，白晝細節被洗掉。",
+     "en": "RH925 <= 95%: excessive low-level humidity means cloud/fog filling the valley and washing out daylight detail.",
+     "ja": "RH925 ≤95%：下層湿度が高いと雲霧が谷を覆い昼景の細部が流れる。"
+    }
+   },
+   {
+    "id": "C-jp-032-P03-05",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "jp-032-P03-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:55–16:47（owner 實算日光角度窗），實際請依季節核對。",
+     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:55–16:47 (recompute for the season).",
+     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:55–16:47（季節に応じて再確認）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-jp-032-P03-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 1.0
+    },
+    {
+     "id": "C-jp-032-P03-02",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 50.0
+    },
+    {
+     "id": "C-jp-032-P03-03",
+     "metric": "precipitation",
+     "op": "lt",
+     "value": 0.5
+    },
+    {
+     "id": "C-jp-032-P03-04",
+     "metric": "relative_humidity_925hpa",
+     "op": "lte",
+     "value": 95.0
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "jp-032-P03-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位・天守台海拔・博多湾 3.2 km は jp-profile（DEM 1 m 28.8 m、地形遮蔽記述）；門檻重寫：主體視線 0.1 km（主體まで 0.1 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/jp-032",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "max_tier": "PLAYABLE"
+}
