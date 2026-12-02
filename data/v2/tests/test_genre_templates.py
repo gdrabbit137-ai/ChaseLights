@@ -323,5 +323,60 @@ class MergeTests(unittest.TestCase):
                 at.expand('sunset', 'tw-999-P99', p, None, Path(td) / 'o.json', None, False, merge=True)
 
 
+class ThresholdNullGuardTests(unittest.TestCase):
+    """A numeric operator must never carry a null threshold.
+
+    `metric lte null` expands to a bound of null and evaluates UNKNOWN on
+    every subject; 14 overlook contracts shipped that way (168/168 UNKNOWN).
+    The validator must reject it at template level.
+    """
+
+    def _mutated(self, template_id, mutate):
+        data = json.loads((TEMPLATES / f'{template_id}.json').read_text(encoding='utf-8'))
+        mutate(data)
+        return data
+
+    def test_numeric_operator_with_null_threshold_fails(self):
+        for op in ('lt', 'lte', 'gt', 'gte', 'between'):
+            with self.subTest(operator=op):
+                def mutate(t, op=op):
+                    for c in t['conditions']:
+                        if c.get('operator') in at.NUMERIC_OPERATORS:
+                            c['operator'] = op
+                            c['threshold'] = None
+                            return
+                    raise AssertionError('cloud_sea carries no numeric condition')
+                data = self._mutated('cloud_sea', mutate)
+                with tempfile.TemporaryDirectory() as td:
+                    path = Path(td) / 'cloud_sea.json'
+                    path.write_text(json.dumps(data), encoding='utf-8')
+                    with self.assertRaises(SystemExit) as ctx:
+                        at.validate_template(path, at.load_vocabulary())
+                msg = str(ctx.exception)
+                self.assertIn('cloud_sea', msg)
+                self.assertIn(op, msg)
+                self.assertRegex(msg, r'/[A-Za-z0-9_-]+:')  # names template_ref
+
+    def test_registry_has_no_null_numeric_thresholds(self):
+        # Guards the shipped tree itself, not just the validator code path.
+        for t in at.validate_registry():
+            for c in t['conditions']:
+                if c['operator'] in at.NUMERIC_OPERATORS:
+                    self.assertIsNotNone(
+                        c.get('threshold'),
+                        f'{t["template_id"]}/{c["template_ref"]}: {c["operator"]} threshold is null')
+
+    def test_none_operator_still_accepts_null(self):
+        data = self._mutated('cloud_sea', lambda t: self._set_null_none(t))
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / 'cloud_sea.json'
+            path.write_text(json.dumps(data), encoding='utf-8')
+            at.validate_template(path, at.load_vocabulary())  # must not raise
+
+    @staticmethod
+    def _set_null_none(t):
+        t['conditions'][0].update({'operator': 'none', 'threshold': None})
+
+
 if __name__ == '__main__':
     unittest.main()

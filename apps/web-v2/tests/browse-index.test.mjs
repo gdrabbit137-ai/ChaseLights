@@ -9,13 +9,28 @@ import {readPinned} from './pinned-worker2.mjs';
 const rawIndex=readFileSync(new URL('../browse-index.v2.json',import.meta.url));
 const rawCatalog=readFileSync(new URL('../catalog.v2.json',import.meta.url));
 const index=JSON.parse(rawIndex),source=JSON.parse(rawCatalog),catalog=importV21Catalog(source);
+const contracts=JSON.parse(readFileSync(new URL('../opportunity-contracts.json',import.meta.url),'utf8'));
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 const blob=bytes=>createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
-test('W2 index and canonical sources remain source pinned (CL-INT-212 merged regen: 459 places / 721 opportunities)',()=>{
-  assert.equal(sha256(rawIndex),'314c8aaff481a16a5f70d079ea987171fce525c26bb89d3da33e561be51df9ab'); // re-measured CL-DATA-125 (加羅湖/龍頭山/北大武山 camera corrections)
-  assert.equal(sha256(rawCatalog),'f673be65df91f857df4fbd2a9eb5de2e290001b5b5888fbd8a5cf43f48bf111f'); // re-measured CL-DATA-125 (bundle 459 places / 721 opportunities)
+// Library-size checks are cross-artifact agreements, not frozen counts: the
+// library is expected to grow, but catalog.v2.json, the browse index and
+// opportunity-contracts.json must always agree on how big it is.
+const contractedOpportunities=Object.keys(contracts.opportunities).length;
+const contractsSource='opportunity-contracts.json';
+const crossCheck=(label,actual,expected,aFile,bFile)=>{
+  assert.equal(actual,expected,
+    `${label} mismatch: ${aFile} says ${actual} but ${bFile} says ${expected}`);
+};
+test('W2 index and canonical sources remain source pinned',()=>{
+  assert.equal(sha256(rawIndex),'332c3d1dd87ebeeb1b8c0603f5572c2cd059e9b0d179cdbdeeee8ae8174c0f29',`browse-index.v2.json bytes changed; if the regeneration was intended, update this pin: ${sha256(rawIndex)}`);
+  assert.equal(sha256(rawCatalog),'78eaedc9d486aef90a0ab89e6734d4c41b2810ca019cf0ffee4edd8a6beef1fc',`catalog.v2.json catalog bytes changed; if the regeneration was intended, update this pin: ${sha256(rawCatalog)}`);
   assert.equal(validateBrowseIndex(index,catalog),index);
-  assert.equal(source.opportunities.length,721);assert.equal(source.places.length,459); // re-anchored CL-INT-212 (us-111 retired, jp-030-P01 evaluates with CL-DATA-77 geometry)
+  crossCheck('opportunity count',source.opportunities.length,index.place_index.opportunities.length,
+    'catalog.v2.json','browse-index.v2.json');
+  crossCheck('opportunity count',source.opportunities.length,contractedOpportunities,
+    'catalog.v2.json',contractsSource);
+  crossCheck('place count',source.places.length,index.place_index.places.length,
+    'catalog.v2.json','browse-index.v2.json');
   const pinnedOriginal=['tw-016-P01','tw-026-P01','tw-026-P02'];
   const reviewedTaskS=['tw-034-P02','tw-036-P01','tw-082-P01','jp-010-P01','us-071-P01'];
   // CL-DATA-72: owner-ruled contract evolution (sunset T3 QUALITY c9e65a2c1 +
@@ -58,7 +73,9 @@ test('partial multilingual name search and topic OR filter only matching opportu
   assert.equal(browse(index,catalog,{search:' OiShI '}).length,1);
   assert.equal(browse(index,catalog,{search:'井仔脚'}).length,1);
   assert.equal(browse(index,catalog,{search:'[.*]'}).length,0);
-  assert.equal(browse(index,catalog,{search:'  '}).length,459); // re-anchored CL-INT-212 (us-111 retired)
+  const allPlaces=browse(index,catalog,{search:'  '});
+  crossCheck('browse all-places count',allPlaces.length,catalog.places.length,
+    'browse-index.mjs result','catalog-loader.mjs catalog');
   const both=browse(index,catalog,{topicIds:['topic:sunset','topic:colorful-clouds']});
   assert.deepEqual(both.map(x=>x.place.place_id),['tw-148','tw-161','tw-150','us-155','tw-026','tw-162','tw-166','us-156','tw-137','tw-168','tw-138','tw-139','tw-169','tw-142','tw-143','tw-171','tw-153','us-121','tw-216','tw-178','tw-156','tw-186','tw-188','tw-191','tw-147','tw-006','tw-157','tw-194','tw-195','tw-159']); // re-anchored CL-DATA-66 wave7 (460 places; sunset OR colorful-clouds; wave7 adds no sunset/colorful-clouds contracts)
   assert.deepEqual(both[0].opportunities.map(x=>x.opportunity_id),['tw-148-P02']); // re-anchored CL-DATA-66 wave3 (tw-148 leads the sunset OR colorful-clouds list)
