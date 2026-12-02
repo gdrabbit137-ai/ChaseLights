@@ -125,7 +125,7 @@
     "capability": "CONDITIONS",
     "metric": "visibility",
     "operator": "gte",
-    "threshold": 20,
+    "threshold": 24,
     "unit": "km",
     "unknown_policy": "propagate_unknown",
     "claim_refs": [
@@ -137,9 +137,14 @@
     "threshold_source": "computed",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "能見度 ≥ min(眺望距離, 24 km)：遠景清晰度的直接代理。誠實標註：GFS/Open-Meteo 能見度欄位上限約 24 km，超過後此判據鈍化（報 24 km 不代表能看 100 km）——長距離眺望由 V2（AOD）承擔真實判別。",
-     "en": "Visibility >= min(view range, 24 km): the direct proxy for distant-layer clarity. Honest note: the GFS/Open-Meteo visibility field caps near 24 km, so beyond that this criterion saturates (24 km reported does not mean 100 km visible) - long-range discrimination is carried by V2 (AOD).",
-     "ja": "視程≥min(眺望距離, 24km)。遠景の鮮明さの直接的代理。GFS/Open-Meteoの視程は約24kmで飽和するため、長距離の判別はV2(AOD)が担う。"
+     "zh-TW": "能見度 ≥ 24 km：主體（奧林匹克山脈／Puget Sound 山海景，Mount Olympus 錨點）距 Discovery Park 98.9 km（camera→target 98,938 m，WGS84，CL-DATA-77）。依 1.25 規則此門檻應為 124 km，但 GFS/Open-Meteo 在此海面的能見度欄位飽和於 24.1 km（2026-12-02 七日樣本最大值＝24.1 km），寫 124 km 只會得到永不通過的假門檻——那是靜默的零，不是更嚴的判據。故門檻取來源上限 24 km：它只認證近場空氣乾淨到模式能表達的上限，不代表 99 km 的山海全景可見（能見度欄位無法回答這個問題）。長距離層次由 AOD ≤0.4 承擔，並在 notes 明示未經證實。",
+     "en": "Visibility >= 24 km: the subject (Olympics / Puget Sound panorama, anchored on Mount Olympus) lies 98.9 km from Discovery Park (camera->target 98,938 m, WGS84, CL-DATA-77). Under the 1.25 rule this gate would be 124 km, but the GFS/Open-Meteo visibility field over this water saturates at 24.1 km (7-day sample 2026-12-02, max = 24.1 km), so 124 km would be a gate that never passes - a silent zero, not a stricter test. The gate is therefore set to the source ceiling of 24 km: it certifies only that near-field air is as clean as the model can express, NOT that the 99 km panorama is visible (the field cannot answer that). Long-range layering is carried by AOD <= 0.4 and is documented as unverified in notes.",
+     "ja": "視程≥24 km：主體（オリンピック山脈／Puget Soundの山海景、Mount Olympusアンカー）はDiscovery Parkから98.9 km（camera→target 98,938 m、WGS84、CL-DATA-77）。1.25ルールなら閾値は124 kmだが、この海面上のGFS/Open-Meteo視程は24.1 kmで飽和する（2026-12-02の7日間サンプル最大＝24.1 km）。124 kmは決して通過しない偽の閾値——静かなゼロであって、より厳しい判定ではない。よって閾値はソース上限の24 kmとする：近場の空気がモデルで表現できる上限まで澄んでいることだけを保証し、99 kmの全景が見えることは意味しない（視程欄では答えられない）。長距離の層次はAOD≤0.4が担い、notesで未検証と明記する。"
+    },
+    "notes_i18n": {
+     "zh-TW": "視線限制（刻意不調高）：主體 98.9 km、門檻 24 km（＝此格點的模式視程上限），因此本 REQUIRED 判據可能在主體不可見時通過。這件事寫明而非隱藏：24 km 是欄位的飽和值、不是 99 km 清晰度的量測，且任何高於 24.1 km 的門檻在此永遠不會通過。產品誠實的上限是「近場空氣乾淨」；99 km 的層次全景只由 AOD 判據主張，仍屬未經證實的宣稱。若規則必須認證遠方主體，正確的判定是 NOT_OBSERVABLE，而不是捏造124 km 的門檻。",
+     "en": "Sightline limitation, deliberately NOT raised: subject 98.9 km, gate 24 km (= the modelled visibility ceiling at this cell), so this REQUIRED condition can pass while the subject is invisible. That is stated, not hidden: 24 km is the saturation value of the field, not a measurement of 99 km clarity, and no gate above 24.1 km can ever pass here. The honest limit of the product is 'near-field air clean'; the 99 km layered panorama is asserted only by the AOD condition and remains an unverified claim. If a rule must certify the far subject, the right verdict is NOT_OBSERVABLE, not a fabricated 124 km threshold.",
+     "ja": "視線の制約（意図的に引き上げない）：主體98.9 km、閾値24 km（＝このセルのモデル視程上限）。したがって本REQUIRED判定は主體が見えない時間にも通過し得る。これは隠さず明記する：24 kmは欄の飽和値であり99 kmの明瞭さの測定ではなく、24.1 kmを超える閾値はここでは決して通過しない。製品の正直な上限は「近場の空気が澄んでいる」こと。99 kmの層次全景はAOD判定だけが主張し、未検証の主張にとどまる。遠方主體を認証する規則が必要なら、正しい判定はNOT_OBSERVABLEであり、124 kmという捏造された閾値ではない。"
     }
    },
    {
@@ -265,7 +270,7 @@
      "id": "C-us-075-P01-01",
      "metric": "visibility",
      "op": "gte",
-     "value": 20
+     "value": 24
     },
     {
      "id": "C-us-075-P01-02",

@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -75.5213,
-      35.2113
+      -75.528031,
+      35.251065
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-53 admission web verification 2026-11-09 (NPS Cape Hatteras（美國最高的磚砌燈塔 198 呎；35°12′41″N 75°31′17″W）; source URLs: https://www.nps.gov/caha/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 20,
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): camera re-anchored to OSM way 295324027 'Interpretive Pavillion' centre on the Cape Hatteras Light Station grounds (https://www.openstreetmap.org/way/295324027), the paved assembly area 107 m NE of the tower at 35.251065,-75.528031. Supersedes the catalog point: the CL-DATA-53 point 35.2113,-75.5213 lies 4464 m S of this spot, in the Atlantic surf (EPQS 0.0 m); the tower itself stands at 35.2505,-75.5288 with the nearest mapped road 2754 m away. Ground elevation USGS 3DEP EPQS 1 m = 2.4 m at the new point.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "美國最高磚砌燈塔（198呎）的黑白螺旋條紋在灘外 (NPS)；與 us-126 藍嶺高架橋（內陸橋）錯位——本點為外灘燈塔。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 15.0
+   "altitude_m": 2.4
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -75.5213,
-      35.2113
+      -75.5288154,
+      35.2505355
      ]
     },
     "uncertainty_m": null,
-    "derivation_method": "CL-DATA-53 admission web verification 2026-11-09 (NPS Cape Hatteras（美國最高的磚砌燈塔 198 呎；35°12′41″N 75°31′17″W）; source URLs: https://www.nps.gov/caha/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): subject anchor = OSM way 295324032 'Cape Hatteras Light Station' tower footprint centre (https://www.openstreetmap.org/way/295324032) at 35.250535,-75.528815.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-us-156-P01-01",
    "target_id": "SG-us-156-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 230.4,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 92.4,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject, recomputed 2026-12-02 (CL-P0-COORDS): 92.4 m at 230.4 deg initial bearing from the corrected camera point 35.251065,-75.528031 to the lighthouse tower anchor 35.250535,-75.528815.",
+   "uncertainty_note": "Camera moved 4463.7 m from the catalog point. Straight-line distance, not walking distance; subject anchor is a mapped landmark centre, so bearings carry the anchor's own extent."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-us-156-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 35.2113,
-   "lon": -75.5213,
+   "lat": 35.251065,
+   "lon": -75.528031,
    "label_i18n": {
     "zh-TW": "Cape Hatteras Lighthouse",
     "en": "Cape Hatteras Lighthouse",

@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -149.69,
-      59.995
+      -149.706169,
+      60.180013
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-53 admission web verification 2026-11-09 (NPS Kenai Fjords（Harding Icefield Trail，Exit Glacier 上方冰原展望；座標 medium（trail viewpoint 推定））; source URLs: https://www.nps.gov/kefj/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 50,
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): camera re-anchored to OSM way 561120225 'Harding Icefield Trail' terminal node 5411189078 at 60.180013,-149.706169 (https://www.openstreetmap.org/node/5411189078), the trail-end overlook above Exit Glacier at 60.180013,-149.706169. Supersedes the catalog point: the CL-DATA-53 point 59.995,-149.69 lies 20592 m S of this spot on the icefield itself, where no road or trail reaches. Ground elevation USGS 3DEP EPQS 1 m = 1071.0 m at the new point.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "8.2 英里步道頂端俯瞰 700 平方哩冰原與冰河溢口（NPS；步道夏季開放——access 不計分）；與既有 us-041 迪納利（內陸山景）與 us-125 基石峽谷（瀑布）錯位——本點為冰原全景。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 1200.0
+   "altitude_m": 1071.0
   }
  ],
  "targets": [
@@ -59,7 +59,7 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
@@ -68,7 +68,7 @@
      ]
     },
     "uncertainty_m": null,
-    "derivation_method": "CL-DATA-53 admission web verification 2026-11-09 (NPS Kenai Fjords（Harding Icefield Trail，Exit Glacier 上方冰原展望；座標 medium（trail viewpoint 推定））; source URLs: https://www.nps.gov/kefj/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): subject anchor = Harding Icefield interior anchor 59.995,-149.69, the icefield point the catalog previously carried at 59.995000,-149.690000.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-us-158-P01-01",
    "target_id": "SG-us-158-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 177.5,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 20592.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject, recomputed 2026-12-02 (CL-P0-COORDS): 20592.0 m at 177.5 deg initial bearing from the corrected camera point 60.180013,-149.706169 to the icefield interior anchor 59.995000,-149.690000.",
+   "uncertainty_note": "Camera moved 20592.0 m from the catalog point. Straight-line distance, not walking distance; subject anchor is a mapped landmark centre, so bearings carry the anchor's own extent."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-us-158-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 59.995,
-   "lon": -149.69,
+   "lat": 60.180013,
+   "lon": -149.706169,
    "label_i18n": {
     "zh-TW": "Harding Icefield",
     "en": "Harding Icefield (Kenai Fjords)",

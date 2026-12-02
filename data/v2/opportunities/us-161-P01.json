@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -155.285,
-      19.4071
+      -155.284061,
+      19.423185
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-64 admission web verification 2026-11-10 (NPS Hawaiʻi Volcanoes NP / Wikipedia Kīlauea（基勞亞展望台，口緣 rim；山頂標高約 1,227 m 帶；座標 medium（展望台對位））; source URLs: https://www.nps.gov/havo/ ; https://en.wikipedia.org/wiki/K%C4%ABlauea).",
+    "uncertainty_m": 30,
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): camera re-anchored to OSM node 4357413492 tourism=viewpoint 'Kilauea Overlook' at 19.423185,-155.284061 (https://www.openstreetmap.org/node/4357413492), on the Crater Rim Trail outside the closed crater at 19.423185,-155.284061. Supersedes the catalog point: the CL-DATA-53 point 19.4071,-155.285 lies 1791 m S of this spot inside closed Halema'uma'u crater. Ground elevation USGS 3DEP EPQS 1 m = 1230.5 m at the new point.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "Hawaiʻi Volcanoes NP 全年 24 小時開放（Superintendent's Compendium；緊急封閉除外），夜間拍攝可行但需頭燈與結伴；開放/管制狀態以現場公告為準。 噴發期口緣區域可能依 HVO/NPS 公告管制。",
@@ -45,7 +45,7 @@
     "en": "Volcanic gas (SO2/vog) downwind can irritate airways - follow NPS air-quality and safety notices; the closed rim area is strictly off-limits during eruptive episodes; at night shoot in company with headlamps.",
     "ja": "火山ガス（SO2/vog）の風下は気道を刺激しうる——NPSの空気品質・安全告知に従う。噴火期の立入規制区域に立ち入らない。夜間は仲間と頭灯を持参。"
    },
-   "altitude_m": 1227.0
+   "altitude_m": 1230.5
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -155.287,
-      19.4092
+      -155.280471,
+      19.4056978
      ]
     },
     "uncertainty_m": null,
-    "derivation_method": "CL-DATA-64 admission web verification 2026-11-10 (NPS Hawaiʻi Volcanoes NP / Wikipedia Kīlauea（基勞亞展望台，口緣 rim；山頂標高約 1,227 m 帶；座標 medium（展望台對位））; source URLs: https://www.nps.gov/havo/ ; https://en.wikipedia.org/wiki/K%C4%ABlauea). subject separated from the viewpoint (owner-confirmed CL-DATA-64 semantics).",
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): subject anchor = OSM node 9488840277 'Halema'uma'u crater' at 19.405698,-155.280471 (https://www.openstreetmap.org/node/9488840277) at 19.405698,-155.280471.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-us-161-P01-01",
    "target_id": "SG-us-161-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 169.0,
    "elevation_deg": null,
-   "distance_m": 313.9,
+   "distance_m": 1980.6,
    "evidence_refs": [],
-   "derivation_method": "CL-DATA-64 admission: viewpoint(subject) separation derived from web-verified coordinates",
-   "uncertainty_note": "CL-DATA-64 admission reference; angles unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject, recomputed 2026-12-02 (CL-P0-COORDS): 1980.6 m at 169.0 deg initial bearing from the corrected camera point 19.423185,-155.284061 to the Halema'uma'u crater anchor 19.405698,-155.280471.",
+   "uncertainty_note": "Camera moved 1791.3 m from the catalog point. Straight-line distance, not walking distance; subject anchor is a mapped landmark centre, so bearings carry the anchor's own extent."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-us-161-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 19.4071,
-   "lon": -155.285,
+   "lat": 19.423185,
+   "lon": -155.284061,
    "label_i18n": {
     "zh-TW": "Kilauea Overlook",
     "en": "Kilauea crater lava-glow night (Kilauea Overlook)",

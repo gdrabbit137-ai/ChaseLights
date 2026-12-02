@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -148.90273,
-      63.73209
+      -149.252487,
+      63.738321
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-39 2026-11-09: geometry no-conflict — no conflicting authoritative coordinate found in this pass; provisional/derived geometry retained as-is (documented, batch5-progress.json)",
+    "uncertainty_m": 30,
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): camera re-anchored to OSM node 13141932627 tourism=viewpoint at 63.738321,-149.252487 (https://www.openstreetmap.org/node/13141932627), inside rest-area way 627804597 'Savage River & Mountain Vista' on the Denali Park Road at 63.738321,-149.252487. Supersedes the catalog point: the CL-DATA-39 point 63.73209,-148.90273 is the park entrance at Mile 1, 17224 m E of Mountain Vista (Mile 13), the vista this opportunity names. Ground elevation USGS 3DEP EPQS 1 m = 1190.6 m at the new point.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [
     "e-d39-access-denali-mountain-vista"
    ],
@@ -47,7 +47,7 @@
     "en": "Follow on-site safety guidance.",
     "ja": "現地の安全指示に従ってください。"
    },
-   "altitude_m": null
+   "altitude_m": 1190.6
   }
  ],
  "targets": [
@@ -61,16 +61,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -148.90273,
-      63.73209
+      -151.0074,
+      63.0695
      ]
     },
     "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference",
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): subject anchor = Denali summit 63.0695,-151.0074 (Wikipedia 'Denali', 63d04'10\"N 151d00'27\"W) at 63.069500,-151.007400.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -87,13 +87,13 @@
    "camera_context_id": "CZ-us-041-P01-01",
    "target_id": "SG-us-041-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 230.4,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 114723.4,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject, recomputed 2026-12-02 (CL-P0-COORDS): 114723.4 m at 230.4 deg initial bearing from the corrected camera point 63.738321,-149.252487 to the Denali summit anchor 63.069500,-151.007400.",
+   "uncertainty_note": "Camera moved 17224.1 m from the catalog point. Straight-line distance, not walking distance; subject anchor is a mapped landmark centre, so bearings carry the anchor's own extent."
   }
  ],
  "navigation_targets": [
@@ -101,8 +101,8 @@
    "id": "NAV-us-041-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 63.73209,
-   "lon": -148.90273,
+   "lat": 63.738321,
+   "lon": -149.252487,
    "label_i18n": {
     "zh-TW": "Denali・Mountain Vista",
     "en": "Denali · Mountain Vista",

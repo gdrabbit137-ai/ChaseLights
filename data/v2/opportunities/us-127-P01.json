@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -111.9043,
-      36.9561
+      -111.893647,
+      36.955041
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (BLM White Pocket Trailhead（36.955011,-111.893296）+ Wikipedia White Pocket（36°27′28″N 111°42′15″W 中心帶，6,100 ft 帶）; source URLs: https://www.blm.gov/ ; https://en.wikipedia.org/wiki/White_Pocket).",
+    "uncertainty_m": 30,
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): camera re-anchored to OSM way 520987734 'White Pocket Parking' centre at 36.955041,-111.893647 (https://www.openstreetmap.org/way/520987734), the end of the 4WD track to White Pocket at 36.955041,-111.893647. Supersedes the catalog point: the CL-DATA-52 point 36.9561,-111.9043 lies 954 m W of this spot on unmapped sand with no road or track within 500 m. Ground elevation USGS 3DEP EPQS 1 m = 1728.5 m at the new point.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "Na­vajo 砂岩扭皺的花椰菜狀紋理與白頂紅壁（BLM；無步道自由漫遊，深沙路需高底盤車——access 不計分）；與 us-119 波浪谷（12km，許可區波紋）題材同源但形態不同且免抽籤——兩點並存。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 1860.0
+   "altitude_m": 1728.5
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -111.9043,
-      36.9561
+      -111.897944,
+      36.957577
      ]
     },
     "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (BLM White Pocket Trailhead（36.955011,-111.893296）+ Wikipedia White Pocket（36°27′28″N 111°42′15″W 中心帶，6,100 ft 帶）; source URLs: https://www.blm.gov/ ; https://en.wikipedia.org/wiki/White_Pocket).",
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): subject anchor = OSM way 132087608 natural=bare_rock tourism=attraction 'White Pocket' centre (https://www.openstreetmap.org/way/132087608) at 36.957577,-111.897944.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-us-127-P01-01",
    "target_id": "SG-us-127-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 306.4,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 474.7,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-52 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject, recomputed 2026-12-02 (CL-P0-COORDS): 474.7 m at 306.4 deg initial bearing from the corrected camera point 36.955041,-111.893647 to the White Pocket rock anchor 36.957577,-111.897944.",
+   "uncertainty_note": "Camera moved 953.9 m from the catalog point. Straight-line distance, not walking distance; subject anchor is a mapped landmark centre, so bearings carry the anchor's own extent."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-us-127-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 36.9561,
-   "lon": -111.9043,
+   "lat": 36.955041,
+   "lon": -111.893647,
    "label_i18n": {
     "zh-TW": "White Pocket",
     "en": "White Pocket (Vermilion Cliffs NM)",

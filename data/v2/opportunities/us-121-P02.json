@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -121.9046,
-      36.0727
+      -121.902676,
+      36.372441
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-53 admission web verification 2026-11-09 (Wikipedia Bixby Creek Bridge（36°04′22″N 121°54′17″W，1932年拱橋橋面高約85 m；加州 Big Sur 海岸）; source URLs: https://en.wikipedia.org/wiki/Bixby_Creek_Bridge). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 15,
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): camera re-anchored to OSM node 3123173777 tourism=viewpoint 'Bixby Creek Bridge Viewpoint' (https://www.openstreetmap.org/node/3123173777), the CA-1 north-side pull-out beside parking way 906042225 at 36.372441,-121.902676. Supersedes the catalog point: the CL-DATA-53 point 36.0727,-121.9046 lies 33330 m SSE of this spot, offshore in the Pacific (ETOPO1 -1105 m; nearest mapped road 20102 m). Ground elevation USGS 3DEP EPQS 1 m = 85.0 m at the new point.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "1932年開通的開拱橋橫跨峽谷崖岸，太平洋夕照為加州最著名公路定番之一（Wikipedia；橋面約85m）；與 us-122 麥克威瀑布（14km 南，瀑布體主題）題材錯位——本點為橋＋海岸線。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 80.0
+   "altitude_m": 85.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -121.9046,
-      36.0727
+      -121.90209,
+      36.371493
      ]
     },
     "uncertainty_m": null,
-    "derivation_method": "CL-DATA-53 admission web verification 2026-11-09 (Wikipedia Bixby Creek Bridge（36°04′22″N 121°54′17″W，1932年拱橋橋面高約85 m；加州 Big Sur 海岸）; source URLs: https://en.wikipedia.org/wiki/Bixby_Creek_Bridge). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): subject anchor = OSM way 120270844 'Bixby Creek Bridge' centre (https://www.openstreetmap.org/way/120270844) at 36.371493,-121.902090.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-us-121-P02-01",
    "target_id": "SG-us-121-P02-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 153.5,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 117.7,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Subject-specific angles/distance not re-verified in CL-DATA-74 (same viewpoint geometry as the sibling subject)."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject, recomputed 2026-12-02 (CL-P0-COORDS): 117.7 m at 153.5 deg initial bearing from the corrected camera point 36.372441,-121.902676 to the bridge centre anchor 36.371493,-121.902090.",
+   "uncertainty_note": "Camera moved 33330.1 m from the catalog point. Straight-line distance, not walking distance; subject anchor is a mapped landmark centre, so bearings carry the anchor's own extent."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-us-121-P02-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 36.0727,
-   "lon": -121.9046,
+   "lat": 36.372441,
+   "lon": -121.902676,
    "label_i18n": {
     "zh-TW": "Bixby Creek Bridge",
     "en": "Bixby Creek Bridge (Big Sur)",
