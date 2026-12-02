@@ -1,7 +1,7 @@
 """Anti-clone linter for overlook `cloud_cover_low` rationales.
 
 The overlook template's owner-correction prose was copied verbatim into every
-contract instantiated from it, so 95 contracts shipped the identical sentence in
+contract instantiated from it, so 94 contracts shipped the identical sentence in
 all three languages: a rationale that told a reviewer nothing about the place it
 governed. This guard fails the build if any two live overlook contracts again
 share a byte-identical `cloud_cover_low` rationale, if a translation is missing

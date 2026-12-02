@@ -135,6 +135,17 @@ class ResearchIndexTests(unittest.TestCase):
             # CL-DATA-134 merged-tree re-pin (altitudes + the three city_night
             # additions) — the merge gate re-pins to the merged tree.
             'e6ceb0cb210e0f611e4e7849e8e22f01fb76e3fc',
+            # Superseded holders, recorded rather than deleted (2026-12-03).
+            # These three once held records and no longer hold any:
+            # no canonical record in source-lock.json pins to any of them (0/738).
+            # 4b77207ed re-pinned their records to the CL-CLONE+SIGHTLINE
+            # contract-edit commit below, whose tree carries the identical
+            # bytes (blob+sha256 per record verified above), so they cannot
+            # appear in this set - but the ownership lineage stays on the
+            # record:
+            #   405466719  CL-UX-01 Part A  -> tw-082-P01
+            #   a4ecd5ba0  auto-sync pin    -> tw-002-P03
+            #   58c66054a  CL-CI-143 merge  -> jp-069/070/071/073/074-P01
             # P0 coordinate repair (79f8b5451) holds seven records and had
             # landed without re-anchoring this set (blob+sha256 identity per
             # record verified above).

@@ -8,7 +8,12 @@ data/v2/staging/genre_review/photos/
 data/v2/staging/genre_review/sheets/
 data/v2/staging/genre_review/archive/
 exports/
+# Bytecode is a build artifact: CPython rewrites it on every import (and the
+# 3.11 / 3.14 runs here produce different bytes), so tracking it only ever
+# produced binary churn. Untracked repo-wide 2026-12-03.
 __pycache__/
+*.pyc
+*.pyo
 
 # CL-CI-31: build outputs are never committed (build_static refuses a non-empty output dir)
 .ci/v2-public-candidate/

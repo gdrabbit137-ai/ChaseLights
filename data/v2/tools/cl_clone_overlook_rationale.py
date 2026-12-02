@@ -2,7 +2,7 @@
 
 Background: the overlook template's owner-correction prose (2026-10-26, "low
 cloud replaces total cloud") was copied verbatim into every contract
-instantiated from the template, so 95 of the 97 overlook contracts carrying
+instantiated from the template, so 94 of the 96 overlook contracts carrying
 `cloud_cover_low <= 30` shipped a byte-identical rationale in all three
 languages — a clone that no longer said anything about the place it governed.
 
