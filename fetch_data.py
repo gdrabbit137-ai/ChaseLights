@@ -2289,6 +2289,63 @@ def _build_spatial_open_meteo_url(plan):
     return "https://api.open-meteo.com/v1/forecast?" + "&".join(params)
 
 
+def _build_spatial_visibility_url(plan):
+    """Visibility-only URL for the spatial samples; no `models=` (best_match)."""
+    points = plan.get("points", []) if plan else []
+    if not points:
+        return None
+    latitudes = ",".join(f"{float(p['lat']):.6f}" for p in points)
+    longitudes = ",".join(f"{float(p['lon']):.6f}" for p in points)
+    params = [
+        f"latitude={latitudes}",
+        f"longitude={longitudes}",
+        f"hourly={VISIBILITY_HOURLY_VARIABLES}",
+        "past_hours=24",
+        f"forecast_hours={FORECAST_HOURS}",
+        "timezone=auto",
+        "timeformat=unixtime",
+        "cell_selection=land",
+    ]
+    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params)
+
+
+_SPATIAL_VISIBILITY_CACHE = {}
+
+
+def _fetch_spatial_visibility_index(plan):
+    """{point_id: {unix timestamp: metres}} for the spatial plan points."""
+    points = plan.get("points") or []
+    key = tuple((round(float(p["lat"]), 5), round(float(p["lon"]), 5)) for p in points)
+    if key in _SPATIAL_VISIBILITY_CACHE:
+        return _SPATIAL_VISIBILITY_CACHE[key]
+    raw = _request_json(_build_spatial_visibility_url(plan))
+    rows = raw if isinstance(raw, list) else [raw]
+    if len(rows) != len(points):
+        raise ValueError(
+            f"spatial visibility returned {len(rows)} location(s) for {len(points)} requested"
+        )
+    index = {}
+    for point, row in zip(points, rows):
+        if isinstance(row, dict):
+            index[point["point_id"]] = _index_visibility_series(row)
+    _SPATIAL_VISIBILITY_CACHE[key] = index
+    return index
+
+
+def _merge_spatial_visibility(indexed, visibility_index):
+    """Replace each spatial sample's gfs visibility with the provider value."""
+    merged = 0
+    for point_id, series in (visibility_index or {}).items():
+        by_time = ((indexed.get("series") or {}).get(point_id) or {}).get("by_time") or {}
+        for ts, metres in series.items():
+            sample = by_time.get(ts)
+            if sample is None:
+                continue
+            sample["visibility"] = metres
+            merged += 1
+    return merged
+
+
 def _fetch_spatial_weather_bundle(spot):
     """Return request plan + raw provider payload + indexed spatial weather.
 
@@ -2317,11 +2374,29 @@ def _fetch_spatial_weather_bundle(spot):
         }
     raw = _request_json(_build_spatial_open_meteo_url(plan))
     indexed = index_spatial_response(plan, raw)
+    # CL-VIS-UNCAPPED: the directional visibility text ("weakest elevated
+    # visibility is about X km") is fed by these samples, and the gfs payload
+    # clamps them at 24 140 m. One visibility-only (best_match) request per
+    # spatial Place replaces them with real values. A failure keeps gfs and is
+    # recorded; it never fails the Place.
+    visibility = {"model": VISIBILITY_PROVIDER, "status": "ok", "reason": None, "samples": 0}
+    try:
+        visibility["samples"] = _merge_spatial_visibility(
+            indexed, _fetch_spatial_visibility_index(plan)
+        )
+        if not visibility["samples"]:
+            visibility["status"] = "unavailable"
+            visibility["reason"] = "provider returned no matching spatial hours"
+    except Exception as exc:  # noqa: BLE001 — supplementary leg is never fatal
+        visibility["status"] = "unavailable"
+        visibility["reason"] = str(exc)
+        print(f"  ↳ spatial visibility request failed for {spot.get('spot_id')}: {exc}")
     bundle = {
         "_field_snapshot_bundle": True,
         "plan": plan,
         "raw": raw,
         "indexed": indexed,
+        "visibility": visibility,
     }
     _SPATIAL_WEATHER_RESPONSE_CACHE[key] = bundle
     return bundle
