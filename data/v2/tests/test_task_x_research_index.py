@@ -147,6 +147,13 @@ class ResearchIndexTests(unittest.TestCase):
             # CL-DATA-134 merged-tree re-pin (altitudes + the three city_night
             # additions) — the merge gate re-pins to the merged tree.
             'e6ceb0cb210e0f611e4e7849e8e22f01fb76e3fc',
+            # CL-CLONE+SIGHTLINE re-anchor: the blue_tears sightline edits and
+            # the per-place overlook rationales re-pinned 101 records, and
+            # repin_canonical now also re-points 15 records whose pinned commit
+            # did not actually contain the pinned blob (stale provenance left by
+            # earlier tickets). All 116 hold at the contract-edit commit;
+            # blob+sha256 identity is verified per record above.
+            '6440183ec3060ce03886314178abe6bdaf37cab5',
         }, {p['commit_sha'] for p in self.lock['canonical_records']})
         p01=next(p for p in self.lock['canonical_records'] if p['opportunity_id']=='tw-026-P01')
         # CL-DATA-72: tw-026-P01 canonical evolved past the 2026-11-02 owner
