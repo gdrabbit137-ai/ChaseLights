@@ -681,7 +681,12 @@ def derive_place_days(bundle, genres, fails):
                         # capped verdict reads 「○ 可拍 · <name>」.
                         "subject_short": (dict(opp.get("name_i18n") or genre_short)
                                           if playable_cap else dict(genre_short)),
-                        "max_tier": opp.get("max_tier"),
+                        # CL-PLAYABLE-160: the cap rides along only when it is
+                        # actually set — an absent key (not max_tier: null)
+                        # keeps every uncapped row byte-identical to the
+                        # pre-cohort artifact, so the determinism tests and
+                        # the committed card layer stay unchanged.
+                        **({"max_tier": opp["max_tier"]} if playable_cap else {}),
                         "window": list(day["good_hours"]),
                         # CL-PHYS-05 §2: a window made ONLY of near-miss
                         # (marginal) hours is ○ 可拍, never ✓ 推薦 — the day

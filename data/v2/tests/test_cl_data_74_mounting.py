@@ -154,7 +154,9 @@ class CurationTests(unittest.TestCase):
         self.assertEqual(len(all_mounts), len(set(all_mounts)))
         # ids must not collide with any existing canonical doc
         on_disk = {p.stem for p in OPPS.glob("*.json")}
-        self.assertEqual(len(on_disk), 738)  # CL-DATA-134 re-anchor: 735 -> 738 (tw-020-P05 / tw-022-P05 / tw-023-P04 city_night join the canonical set)
+        # CL-PLAYABLE-160 re-anchor: 738 -> 898 (the 160 new contracts join the
+        # canonical mounted set; 898 = every contract file, retired included).
+        self.assertEqual(len(on_disk), 898)
 
 
 class CopyLayerTests(unittest.TestCase):

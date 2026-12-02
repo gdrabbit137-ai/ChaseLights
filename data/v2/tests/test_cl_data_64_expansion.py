@@ -235,7 +235,9 @@ class TestRuntime(unittest.TestCase):
     def test_web_catalog_regenerated(self):
         cat = load("apps/web-v2/catalog.v2.json")
         self.assertEqual(len(cat["places"]), 459)  # CL-DATA-76 re-anchor: 460 − us-111 retired = 459 places
-        self.assertEqual(len(cat["opportunities"]), 724)  # CL-DATA-134 re-anchor: 721 -> 724 (tw-020-P05 / tw-022-P05 / tw-023-P04 city_night added)
+        # CL-PLAYABLE-160 re-anchor: 724 -> 884 (+160 owner-approved daylight
+        # PLAYABLE subjects over the existing 459 places).
+        self.assertEqual(len(cat["opportunities"]), 884)
         oids = {o["opportunity_id"] for o in cat["opportunities"]}
         self.assertTrue(set(NEW_CONTRACTS) <= oids)
 

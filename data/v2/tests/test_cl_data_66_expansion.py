@@ -277,15 +277,15 @@ class TestContracts(unittest.TestCase):
         self._validate(WAVE1_CONTRACTS)
 
     def test_all_wave2_contracts_exist_and_validate(self):
-        self.assertEqual(len(WAVE2_CONTRACTS), 23)  # CL-INT-192 re-anchor: 22 -> 23 (tw-151-P02 firefly + the renumbered tw-151-P03 misty mount both ride the wave2 range on the merged tree)
+        self.assertEqual(len(WAVE2_CONTRACTS), 27)  # CL-PLAYABLE-160 re-anchor: 23 -> 27 (+4 cohort subjects inside the tw-147..161 place range)
         self._validate(WAVE2_CONTRACTS)
 
     def test_all_wave3_contracts_exist_and_validate(self):
-        self.assertEqual(len(WAVE3_CONTRACTS), 15)
+        self.assertEqual(len(WAVE3_CONTRACTS), 19)  # CL-PLAYABLE-160 re-anchor: 15 -> 19 (+4 cohort subjects in tw-162..173)
         self._validate(WAVE3_CONTRACTS)
 
     def test_all_wave4_contracts_exist_and_validate(self):
-        self.assertEqual(len(WAVE4_CONTRACTS), 17)  # CL-DATA-73 re-anchor: 16 -> 17 (tw-177-P02 特富野古道 misty_forest mount rides the wave4 range)
+        self.assertEqual(len(WAVE4_CONTRACTS), 18)  # CL-DATA-73 re-anchor: 16 -> 17 (tw-177-P02 misty mount); CL-PLAYABLE-160: 17 -> 18
         self._validate(WAVE4_CONTRACTS)
 
     def test_unique_condition_ids(self):
@@ -330,7 +330,13 @@ class TestContracts(unittest.TestCase):
                 # ride inside the wave ranges and carry no web-evidence refs
                 # by design (honest no-evidence-yet, owner ticket directive) —
                 # require the honest marker instead of a fabricated citation.
-                self.assertIn("CL-DATA-73", claim.get("scope_note", ""), oid)
+                note = claim.get("scope_note", "")
+                # CL-DATA-73: misty_forest mounts ship an honest no-evidence
+                # marker. CL-PLAYABLE-160: the cohort's owner-sheet approvals
+                # are the same class of honest provenance (audit_status
+                # UNKNOWN, zero evidence_refs, no fabricated citation), so the
+                # owner-sheet marker is accepted alongside CL-DATA-73.
+                self.assertTrue("CL-DATA-73" in note or "Owner sheet" in note, oid)
                 continue
             refs = claim["evidence_refs"]
             self.assertTrue(refs and refs[0] in ids, refs)
@@ -519,7 +525,9 @@ class TestRuntime(unittest.TestCase):
     def test_web_catalog_regenerated(self):
         cat = load("apps/web-v2/catalog.v2.json")
         self.assertEqual(len(cat["places"]), 459)  # CL-DATA-76 re-anchor: 460 − us-111 retired = 459
-        self.assertEqual(len(cat["opportunities"]), 724)  # CL-DATA-134 re-anchor: 721 -> 724 (tw-020-P05 / tw-022-P05 / tw-023-P04 city_night added)
+        # CL-PLAYABLE-160 re-anchor: 724 -> 884 (+160 owner-approved daylight
+        # PLAYABLE subjects over the existing 459 places).
+        self.assertEqual(len(cat["opportunities"]), 884)
         oids = {o["opportunity_id"] for o in cat["opportunities"]}
         self.assertTrue(set(WAVE1_CONTRACTS) <= oids)
         self.assertTrue(set(WAVE2_CONTRACTS) <= oids)

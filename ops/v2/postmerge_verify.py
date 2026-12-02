@@ -455,7 +455,14 @@ def main():
             ("w5-postmerge-catalog", ["ops/v2/tests", "test_postmerge_catalog_projection.py"],
                 None, True, False, {"min_tests": 3}),
             ("w3-evaluator-and-hourly-source", ["packages/core-v2/tests", "test_*.py"], None, True, False,  # CL-UX-01: 365 -> growth-tolerant floor (CL-CI-37 pattern) after +7 reflection light-window cases
-                {"min_tests": 372}),  # CL-INT-192 re-anchor 279->328. CL-INT-215 re-anchor 328->365 (CL-DATA-80 added 12 quality_engine unit tests + 25 migration-gate/schema tests; measured on the merged tree c74d8794d: 365 pass / 0 fail after the evaluation-bundle v0.2.0 const re-anchor) (CL-DATA-74 five-genre engine suites merged; measured on the merged tree: 328 pass / 0 fail, Windows python 3.14, no skip; prior: CL-INT-188 279)
+                {"min_tests": 372,
+                 # CL-PLAYABLE-160: the 180s default only fits CI ubuntu. On the
+                 # Windows-local tree the suite now also validates the ~15 MB
+                 # evaluations-latest.json, and group-timeout at 180s was the
+                 # only red. Raised per the CL-INT-78 / CL-INT-215 local-timeout
+                 # class (w2 suite 1200s, w4-node 1800s); the global default is
+                 # unchanged for every other group.
+                 "timeout": 900}),  # CL-INT-192 re-anchor 279->328. CL-INT-215 re-anchor 328->365 (CL-DATA-80 added 12 quality_engine unit tests + 25 migration-gate/schema tests; measured on the merged tree c74d8794d: 365 pass / 0 fail after the evaluation-bundle v0.2.0 const re-anchor) (CL-DATA-74 five-genre engine suites merged; measured on the merged tree: 328 pass / 0 fail, Windows python 3.14, no skip; prior: CL-INT-188 279)
             ("w3-solar-model", ["packages/models-v2/tests", "test_*.py"], 24, True, False),  # CL-DATA-68: +9 minute-window module tests (test_cl_data_68_minute_windows.py), 24 pass / 0 fail measured on task/CL-DATA-68 (Windows python 3.14)
             ("w2-crosswalk-schema-index-and-hourly-binding", ["data/v2/tests", "test_*.py"], None, True, False,  # CL-CI-22 re-anchor 71->109 (CL-DATA-25..28 suites); CL-CI-33 re-anchor 135->184; CL-DATA-66 merged re-anchor 217->253; CL-DATA-68 re-anchor 253->325 (measured on task/CL-DATA-68: 325 pass / 0 fail — +13 time-aware-tier cases + research_index suite 17 newly-running under the pinned W1 #489 root, Windows python 3.14)
                 {"timeout": 1200,  # CL-INT-78: 600s covers the Windows-local w2 suite duration (~380-600s under load); CI ubuntu is well under; CL-CI-33 raised to 900s for local verification headroom; CL-INT-188 raised to 1200s (measured Windows-local 328-case suite under load exceeded 900s)
@@ -463,9 +470,14 @@ def main():
                  # data/test-adding merge (observed 312 on the CL-UI-73 tree);
                  # growth-tolerant floor keeps the unregistered-drop protection.
                  "min_tests": 325}),
-            ("w2-real-records", [sys.executable, "specs/v2/tests/validate_contract.py",
-                *[str(p.relative_to(root)) for p in sorted((root / "data/v2/opportunities").glob("*.json"))]],
-                None, False, False),
+            ("w2-real-records", [sys.executable, "ops/v2/validate_all_contracts.py",
+                "--dir", "data/v2/opportunities"],
+                None, False, False),  # CL-PLAYABLE-160: the gate used to pass all
+                # 884 contract paths on one command line; Windows caps a command
+                # line at 32767 chars, so it died with WinError 206 as the tree
+                # grew past ~800 files (CI ubuntu ARG_MAX ~2 MB was unaffected).
+                # ops/v2/validate_all_contracts.py enumerates the directory and
+                # calls the same pinned W1 validator, so the W1 specs are untouched.
             ("schema-valid-fixture", [sys.executable, "specs/v2/tests/validate_contract.py"], None, False, False),
             ("w3-compile", [sys.executable, "-m", "py_compile",
                 "packages/core-v2/evaluator.py", "packages/core-v2/adapters/source_observation.py",

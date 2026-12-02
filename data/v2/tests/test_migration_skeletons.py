@@ -39,7 +39,8 @@ class MigrationSkeletonTests(unittest.TestCase):
         # snapshot and stays pinned at 217 covered places / 28 evolved docs.
         self.assertEqual((472, 725), (len(spots), opps))  # CL-DATA-76 re-anchor: wave7 473/726 − us-111 retired = 472/725
         canonical = sorted((ROOT / "data/v2/opportunities").glob("*.json"))
-        self.assertEqual(738, len(canonical))  # CL-DATA-134 re-anchor: 735 -> 738 (+3 city_night: tw-020-P05 / tw-022-P05 / tw-023-P04)
+        # CL-PLAYABLE-160 re-anchor: 738 -> 898 (the 160 new contracts).
+        self.assertEqual(898, len(canonical))
         self.assertEqual(len(admitted), 28)
         # R0 inventory is a frozen snapshot (live catalog grew with CL-DATA-25/25R admissions)
         self.assertEqual(self.inventory["first_pass"]["places_first_pass_covered"], 217)

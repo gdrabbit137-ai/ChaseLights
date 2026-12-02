@@ -377,15 +377,20 @@ class VenueHoursTests(unittest.TestCase):
         self.assertEqual(
             eb.policy_gates_for("jp-072-P01", {}, {"jp-018-P01": self.HOURS}), [])
 
-    def test_shipped_table_covers_nagoya_castle_only(self):
+    def test_shipped_table_covers_owner_asserted_venues_only(self):
         venues = eb.load_venue_hours()
         # CL-PHYS-04 added the owner-asserted 內洞 (tw-151) window for all
         # THREE opportunities at the place (P01 waterfall, P02 firefly,
         # P03 misty_forest) — one park window, three rows.
-        self.assertEqual(sorted(venues), ["jp-018-P01", "tw-151-P01",
+        # CL-PLAYABLE-160 added two more owner-asserted venue windows carried
+        # by the 13 conditional subjects: the second Nagoya Castle day subject
+        # (jp-018-P03) and the 鍋瀑布 moccasin-bush subject (jp-081-P02). The
+        # table still holds one row per gated opportunity, nothing invented.
+        self.assertEqual(sorted(venues), ["jp-018-P01", "jp-018-P03",
+                                          "jp-081-P02", "tw-151-P01",
                                           "tw-151-P02", "tw-151-P03"])
         self.assertEqual({v["place_id"] for v in venues.values()},
-                         {"jp-018", "tw-151"})
+                         {"jp-018", "jp-081", "tw-151"})
         gate = eb.policy_gates_for("jp-018-P01", {}, venues)[0]
         self.assertEqual(
             eb.phys_gate_verdict(gate, {}, local_start_min=3 * 60)[0], "FAIL")
