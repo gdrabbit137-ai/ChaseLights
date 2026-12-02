@@ -44,9 +44,8 @@
         "note": "RARE badge (owner ruling 2026-12-01): stricter than the objective class — the ✦ is for crystal-clear days only: strict aerosol purity + full visibility (≥24 km, the source ceiling in TW/JP).",
         "requires": [
           {"metric": "pm_2_5", "lte": 8.0},
-          {"metric": "aod_550nm", "lte": 0.08},
-          {"metric": "dust", "lte": 15.0},
-          {"metric": "visibility", "gte": 24.0}
+          {"metric": "aod_550nm", "lte": 0.06},
+          {"metric": "dust", "lte": 15.0}
         ]
       }
     },
@@ -65,7 +64,7 @@
           "badge": {
             "class": "EXTREME_CLEAR",
             "note": "RARE badge (owner ruling 2026-12-01): same rare thresholds as A.",
-            "requires": [{"metric": "pm_2_5", "lte": 8.0}, {"metric": "aod_550nm", "lte": 0.08}, {"metric": "dust", "lte": 15.0}, {"metric": "visibility", "gte": 24.0}]
+            "requires": [{"metric": "pm_2_5", "lte": 8.0}, {"metric": "aod_550nm", "lte": 0.06}, {"metric": "dust", "lte": 15.0}]
           }
         },
         {
@@ -83,7 +82,7 @@
           "badge": {
             "class": "EXTREME_CLEAR",
             "note": "RARE badge (owner ruling 2026-12-01): same rare thresholds as A.",
-            "requires": [{"metric": "pm_2_5", "lte": 8.0}, {"metric": "aod_550nm", "lte": 0.08}, {"metric": "dust", "lte": 15.0}, {"metric": "visibility", "gte": 24.0}]
+            "requires": [{"metric": "pm_2_5", "lte": 8.0}, {"metric": "aod_550nm", "lte": 0.06}, {"metric": "dust", "lte": 15.0}]
           }
         }
       ]
