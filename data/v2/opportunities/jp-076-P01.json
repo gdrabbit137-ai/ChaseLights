@@ -123,7 +123,7 @@
     "capability": "CONDITIONS",
     "metric": "visibility",
     "operator": "gte",
-    "threshold": 8,
+    "threshold": 17,
     "unit": "km",
     "unknown_policy": "propagate_unknown",
     "claim_refs": [
@@ -135,9 +135,14 @@
     "threshold_source": "computed",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "能見度 ≥ min(眺望距離, 24 km)：遠景清晰度的直接代理。誠實標註：GFS/Open-Meteo 能見度欄位上限約 24 km，超過後此判據鈍化（報 24 km 不代表能看 100 km）——長距離眺望由 V2（AOD）承擔真實判別。",
-     "en": "Visibility >= min(view range, 24 km): the direct proxy for distant-layer clarity. Honest note: the GFS/Open-Meteo visibility field caps near 24 km, so beyond that this criterion saturates (24 km reported does not mean 100 km visible) - long-range discrimination is carried by V2 (AOD).",
-     "ja": "視程≥min(眺望距離, 24km)。遠景の鮮明さの直接的代理。GFS/Open-Meteoの視程は約24kmで飽和するため、長距離の判別はV2(AOD)が担う。"
+     "zh-TW": "能見度 ≥ 17 km：主體阿蘇五岳（高岳）距大観峰 12.9 km（camera→subject 12,864 m，WGS84 Vincenty，CL-DATA-132）。門檻＝1.25 × 主體距離向上取整：氣象能見度是目標對比降至約 2% 的距離（Koschmieder），距離＝能見度時主體恰在偵測極限，25% 餘裕讓主體真正可辨而非僅「勉強看得到」。GFS/Open-Meteo 在此點 7 日樣本最高約 54 km，門檻可達（此點不受 24 km 飽和限制）。",
+     "en": "Visibility >= 17 km: the subject (the Aso five peaks (Takadake)) lies 12.9 km from Daikanbo (camera->subject 12,864 m, WGS84 Vincenty, CL-DATA-132). Gate = 1.25 x subject distance, rounded up: meteorological visibility is the range at which a target's contrast falls to about 2 % (Koschmieder), so at range = visibility the subject sits exactly on the detection limit; a 25 % margin keeps it resolved rather than merely 'just visible'. The 7-day Open-Meteo sample at this point peaks near 54 km, so the gate is reachable (this cell is not pinned at the 24 km saturation value).",
+     "ja": "視程≥17 km：主體（阿蘇五岳（高岳））は大観峰から12.9 km（camera→subject 12,864 m、WGS84 Vincenty、CL-DATA-132）。閾値＝1.25 × 主体距離の切り上げ：気象視程は対象のコントラストが約2%まで低下する距離（Koschmieder）であり、距離＝視程のとき主体は検知限界にある。25%の余裕で「かろうじて見える」ではなく判別可能に保つ。GFS/Open-Meteoのこの地点の7日間サンプルは最大約54 kmで、閾値は到達可能（24 km飽和の影響なし）。"
+    },
+    "notes_i18n": {
+     "zh-TW": "P0 契約修復（2026-12-02）：主體距離取自 observation_relations 的 camera→subject 12,864 m，未重新猜測；門檻＝ceil(1.25 × 12.9 km)＝17 km（餘裕 +4.1 km）。選 1.25 的理由：見 rationale（Koschmieder 2% 對比門檻＋吸收兩個距離來源之間 30–40 m 的差異）。此契約原本共用 overlook 模板的 8 km（範本殘留，非客製化），主體在 8 km 外時閘門可在主體不可見時通過。",
+     "en": "P0 contract repair (2026-12-02): subject distance taken from observation_relations (camera->subject 12,864 m), not re-guessed; gate = ceil(1.25 x 12.9 km) = 17 km (margin +4.1 km). Why 1.25: see rationale (Koschmieder 2 % contrast limit plus absorption of the 30-40 m spread between the two recorded distance sources). The contract previously carried the shared overlook template value of 8 km (template residue, not customisation); with the subject 12.9 km away the gate could pass while the subject was invisible.",
+     "ja": "P0契約修復（2026-12-02）：主體距離は observation_relations の camera→subject 12,864 m をそのまま採用（再推定なし）。閾値＝ceil(1.25 × 12.9 km)＝17 km（余裕 +4.1 km）。1.25の根拠は rationale 参照（Koschmieder 2%コントラスト限界＋2つの距離ソース間の30–40 m差の吸収）。従来は overlook テンプレート共有の8 km（テンプレート残留）で、主体が8 km以遠にあると見えないまま通過し得た。"
     }
    },
    {
@@ -263,7 +268,7 @@
      "id": "C-jp-076-P01-01",
      "metric": "visibility",
      "op": "gte",
-     "value": 8
+     "value": 17
     },
     {
      "id": "C-jp-076-P01-02",
