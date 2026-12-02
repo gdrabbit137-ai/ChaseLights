@@ -1938,6 +1938,169 @@ def prefetch_weather_batches(spots, chunk_size=None, log=print):
     return stats
 
 
+# --- CL-VIS-UNCAPPED visibility-only request --------------------------------
+# `gfs_seamless` clamps its visibility field at 24 140 m (15 statute miles): on
+# the live shards no hour ever exceeds it, so the legacy modal printed
+# 「≥ 24 km（資料上限）」 while the V2 card (best_match, tw-023) quoted 56.9 km
+# for the same hour. Every OTHER field must stay on gfs_seamless — switching
+# the whole payload moves cloud cover by 17.6-27.8 pp and temperature by up to
+# 7 °C and would rewrite every score. So visibility ALONE gets one extra
+# visibility-only request with NO `models=` parameter (provider best_match).
+#
+# The request mirrors the V2 adapter's request identity (no `models`, no
+# `elevation`, cell_selection=land) so both surfaces quote the same provider
+# number for the same hour. It is batched one request per chunk exactly like
+# the forecast leg, and a failure is NEVER fatal: the gfs value is kept for
+# that Place and labelled as the capped fallback.
+#
+# Honesty rules: the published value is the provider's own number. A 25.0 km
+# provider hour stays 25.0; a 24.1 that came from gfs is never relabelled as
+# decapped — it keeps `visibility_source = "gfs_seamless"`.
+VISIBILITY_PROVIDER = "best_match"  # provider default when `models` is omitted
+VISIBILITY_HOURLY_VARIABLES = "visibility"
+_VISIBILITY_RESPONSE_CACHE = {}
+
+
+def _visibility_cache_key(spot):
+    return (round(float(spot.get("lat")), 6), round(float(spot.get("lon")), 6))
+
+
+def _build_visibility_url(spot):
+    lat = spot.get("lat")
+    lon = spot.get("lon")
+    params = [
+        f"latitude={lat}",
+        f"longitude={lon}",
+        f"hourly={VISIBILITY_HOURLY_VARIABLES}",
+        "past_hours=24",
+        f"forecast_hours={FORECAST_HOURS}",
+        "timezone=auto",
+        "timeformat=unixtime",
+        "cell_selection=land",
+    ]
+    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params)
+
+
+def build_batched_visibility_url(spots):
+    """One visibility-only URL for N Places; deliberately no `models=`."""
+    if not spots:
+        raise ValueError("batched visibility request needs at least one spot")
+    latitudes = ",".join(f"{float(s['lat']):.6f}" for s in spots)
+    longitudes = ",".join(f"{float(s['lon']):.6f}" for s in spots)
+    params = [
+        f"latitude={latitudes}",
+        f"longitude={longitudes}",
+        f"hourly={VISIBILITY_HOURLY_VARIABLES}",
+        "past_hours=24",
+        f"forecast_hours={FORECAST_HOURS}",
+        "timezone=auto",
+        "timeformat=unixtime",
+        "cell_selection=land",
+    ]
+    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params)
+
+
+def _index_visibility_series(raw):
+    """{unix timestamp: metres} from one visibility-only response."""
+    hourly = (raw or {}).get("hourly") or {}
+    times = hourly.get("time") or []
+    values = hourly.get("visibility") or []
+    series = {}
+    for i, ts in enumerate(times):
+        if i >= len(values) or values[i] is None:
+            continue
+        try:
+            series[int(ts)] = float(values[i])
+        except (TypeError, ValueError):
+            continue
+    return series
+
+
+def _split_batched_visibility_response(spots, payload):
+    """Map a multi-location visibility answer back to {cache_key: series}.
+
+    Same index-mapping contract as the forecast splitter: N coordinates -> N
+    array entries in order; an entry echoing a coordinate too far away is
+    dropped rather than attributed to a neighbour.
+    """
+    if isinstance(payload, dict):
+        rows = [payload]
+    elif isinstance(payload, list):
+        rows = list(payload)
+    else:
+        raise ValueError(f"unexpected visibility payload type {type(payload).__name__}")
+    if len(rows) != len(spots):
+        raise ValueError(
+            f"batched visibility returned {len(rows)} location(s) for {len(spots)} requested"
+        )
+    mapped = {}
+    for spot, row in zip(spots, rows):
+        if not isinstance(row, dict) or not isinstance(row.get("hourly"), dict):
+            continue
+        echoed_lat = row.get("latitude")
+        echoed_lon = row.get("longitude")
+        if echoed_lat is not None and echoed_lon is not None:
+            drift = max(
+                abs(float(echoed_lat) - float(spot["lat"])),
+                abs(float(echoed_lon) - float(spot["lon"])),
+            )
+            if drift > BATCH_COORDINATE_TOLERANCE_DEG:
+                print(
+                    f"  ↳ visibility response for {spot.get('spot_id')} is {drift:.2f}° "
+                    "away from the requested coordinate; skipping it"
+                )
+                continue
+        mapped[_visibility_cache_key(spot)] = _index_visibility_series(row)
+    return mapped
+
+
+def prefetch_visibility_batches(spots, chunk_size=None, log=print):
+    """Warm _VISIBILITY_RESPONSE_CACHE with batched visibility-only calls.
+
+    Returns a stats dict: places, requests, cached, failed_spot_ids. A failed
+    chunk keeps the gfs visibility for its Places and is reported; the run
+    continues.
+    """
+    size = max(1, int(chunk_size or WEATHER_BATCH_SIZE or 1))
+    pending = [s for s in spots if s.get("lat") is not None and s.get("lon") is not None]
+    stats = {"places": len(pending), "requests": 0, "cached": 0, "failed_spot_ids": []}
+    for start in range(0, len(pending), size):
+        chunk = pending[start:start + size]
+        todo = [s for s in chunk if _visibility_cache_key(s) not in _VISIBILITY_RESPONSE_CACHE]
+        if not todo:
+            continue
+        stats["requests"] += 1
+        try:
+            payload = _request_json(build_batched_visibility_url(todo))
+            mapped = _split_batched_visibility_response(todo, payload)
+        except Exception as exc:  # noqa: BLE001 — supplementary leg is never fatal
+            log(f"  ↳ visibility request failed for {len(todo)} place(s): {exc}")
+            stats["failed_spot_ids"].extend(s.get("spot_id") for s in todo)
+            continue
+        missing = []
+        for spot in todo:
+            series = mapped.get(_visibility_cache_key(spot))
+            if not series:
+                missing.append(spot.get("spot_id"))
+                continue
+            _VISIBILITY_RESPONSE_CACHE[_visibility_cache_key(spot)] = series
+            stats["cached"] += 1
+        stats["failed_spot_ids"].extend(missing)
+        log(f"  ↳ visibility batch {stats['requests']}: "
+            f"{len(todo) - len(missing)}/{len(todo)} place(s)")
+    return stats
+
+
+def _visibility_series_for_spot(spot):
+    """{unix timestamp: metres} from the visibility-only (best_match) request."""
+    key = _visibility_cache_key(spot)
+    if key in _VISIBILITY_RESPONSE_CACHE:
+        return _VISIBILITY_RESPONSE_CACHE[key]
+    raw = _request_json(_build_visibility_url(spot))
+    series = _index_visibility_series(raw)
+    _VISIBILITY_RESPONSE_CACHE[key] = series
+    return series
+
 
 # --- CL-PHYS-08 air-quality fetch (AOD + PM2.5 + dust) ----------------------
 # The V2 evaluator already carries AOD from the air-quality API, but the
@@ -2316,6 +2479,22 @@ def fetch_weather_for_spot(spot, lang="zh-TW", kp_rows=None, snapshot_sink=None)
         hourly_forecast = []
         viirs_sample = _sample_viirs_environment_for_location(lat, lon)
 
+        # CL-VIS-UNCAPPED: the visibility-only (best_match) series for this
+        # Place. The gfs series stays the fallback and every fallback hour is
+        # labelled, so a capped 24.1 is never shown as a measurement.
+        visibility_series = None
+        visibility_status = "unavailable"
+        visibility_reason = None
+        try:
+            visibility_series = _visibility_series_for_spot(spot) or {}
+            visibility_status = "ok" if visibility_series else "unavailable"
+        except Exception as vis_error:  # noqa: BLE001 — never fatal
+            visibility_reason = str(vis_error)
+            print(f"Visibility fetch error for {spot.get('spot_id')}: {vis_error}")
+        gfs_vis_series = hourly.get("visibility") or []
+        vis_best_hours = 0
+        vis_gfs_hours = 0
+
         for i, ts in enumerate(timestamps):
             utc_dt = datetime.fromtimestamp(int(ts), timezone.utc)
             local_dt = utc_dt.astimezone(tz)
@@ -2363,6 +2542,23 @@ def fetch_weather_for_spot(spot, lang="zh-TW", kp_rows=None, snapshot_sink=None)
             # ceiling or a provider gap leaves it unavailable).
             air_quality_hour = (air_quality or {}).get(int(ts)) or {}
 
+            # CL-VIS-UNCAPPED: take the provider's own visibility when the
+            # supplementary leg answered this hour; otherwise keep gfs AND
+            # label it. Never rescaled, never lifted — 25.0 stays 25.0.
+            gfs_vis_m = gfs_vis_series[i] if i < len(gfs_vis_series) else None
+            best_vis_m = (visibility_series or {}).get(int(ts))
+            if best_vis_m is not None:
+                vis_m = float(best_vis_m)
+                vis_source = VISIBILITY_PROVIDER
+                vis_best_hours += 1
+            elif gfs_vis_m is not None:
+                vis_m = float(gfs_vis_m)
+                vis_source = OPEN_METEO_WEATHER_MODEL
+                vis_gfs_hours += 1
+            else:
+                vis_m = 10000.0
+                vis_source = None
+
             item_data = {
                 "spot_id": spot.get("spot_id"),
                 "timestamp": int(ts),
@@ -2381,8 +2577,9 @@ def fetch_weather_for_spot(spot, lang="zh-TW", kp_rows=None, snapshot_sink=None)
                 "direct_normal_irradiance": hv("direct_normal_irradiance", i, None),
                 "weather_code": hv("weather_code", i, None),
                 "weather_code_available": hv("weather_code", i, None) is not None,
-                "vis": hv("visibility", i, 10000),
-                "vis_available": hv("visibility", i, None) is not None,
+                "vis": vis_m,
+                "vis_available": vis_source is not None,
+                "vis_source": vis_source,
                 # CL-PHYS-08: air-quality numbers for this hour, published so
                 # the card layer needs no second call.
                 "pm_2_5": air_quality_hour.get("pm_2_5"),
@@ -2579,7 +2776,11 @@ def fetch_weather_for_spot(spot, lang="zh-TW", kp_rows=None, snapshot_sink=None)
                 "weather_code": item_data["weather_code"],
                 "marine_forecast": item_data["marine_forecast"],
                 "tide_forecast": item_data["tide_forecast"],
-                "visibility": round(float(item_data["vis"]) / 1000, 1),
+                "visibility": round(float(vis_m) / 1000, 1),
+                # CL-VIS-UNCAPPED: which provider produced this hour's number
+                # ("best_match" = unclamped provider value, "gfs_seamless" =
+                # capped-model fallback, null = no value at all).
+                "visibility_source": vis_source,
                 # CL-PHYS-08: per-hour air quality — PM2.5 / dust in µg/m³,
                 # AOD dimensionless. None when unavailable (never 0).
                 "pm_2_5": item_data["pm_2_5"],
@@ -2607,6 +2808,21 @@ def fetch_weather_for_spot(spot, lang="zh-TW", kp_rows=None, snapshot_sink=None)
         search_pool = future_items if future_items else hourly_forecast
         best_item = max(search_pool, key=lambda x: x["score"]) if search_pool else {}
 
+        # CL-VIS-UNCAPPED provenance: which provider this Place's displayed
+        # visibility actually came from. "mixed"/"gfs_seamless" is never
+        # rounded up to "best_match" — the frontend keeps the cap label for
+        # every hour whose visibility_source is not best_match.
+        if vis_best_hours and not vis_gfs_hours:
+            visibility_model = VISIBILITY_PROVIDER
+        elif vis_best_hours:
+            visibility_model = "mixed"
+        elif vis_gfs_hours:
+            visibility_model = OPEN_METEO_WEATHER_MODEL
+        else:
+            visibility_model = "unavailable"
+        if visibility_model == "unavailable" and visibility_status == "ok":
+            visibility_reason = visibility_reason or "provider returned no visibility hours"
+
         return {
             "score": best_item.get("score", 50),
             "best_theme": best_item.get("best_theme", best_item.get("best_tag")),
@@ -2626,6 +2842,22 @@ def fetch_weather_for_spot(spot, lang="zh-TW", kp_rows=None, snapshot_sink=None)
             "view_tolerance": view_tolerance if view_azimuth is not None else None,
             "access_mode": spot.get("access_mode"),
             "access_note_i18n": spot.get("access_note_i18n"),
+            # CL-VIS-UNCAPPED: provenance for the shard's visibility column.
+            # `visibility_model` is the provider actually used for display
+            # (best_match = unclamped, gfs_seamless = capped fallback, mixed =
+            # some hours fell back); `visibility_status`/`reason` say why a
+            # fallback happened. A consumer must never present a gfs hour's
+            # 24.1 as a measurement.
+            "visibility_model": visibility_model,
+            "visibility_status": (
+                "ok" if visibility_model == VISIBILITY_PROVIDER
+                else ("partial" if visibility_model == "mixed" else "unavailable")
+            ),
+            "visibility_reason": visibility_reason,
+            "visibility_hours": {
+                "best_match": vis_best_hours,
+                "gfs_seamless": vis_gfs_hours,
+            },
             "hourly_forecast": hourly_forecast,
         }
     except Exception as e:
