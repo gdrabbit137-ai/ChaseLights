@@ -23,6 +23,54 @@ def git(root, *args):
     ).strip()
 
 
+CATALOG_PATH = "apps/web-v2/catalog.v2.json"
+PLACE_INDEX_PATH = "data/v2/indexes/research/place-index.json"
+
+
+def verify_catalog_projection(catalog, place_index, index_manifest, browse_source):
+    """The shipped catalog must be exactly the admitted W2 index projection.
+
+    CL-CI-149: both sides of every comparison are computed from the artifacts
+    under test — the catalog that ships in apps/web-v2 and the W2 research
+    index — instead of comparing the catalog against frozen world-size
+    literals. The old 459/721 equality turned every legitimate catalog growth
+    into a permanently-red gate (the gate blocked two P0 branches whose data
+    was correct). Counts, ID sets and source pointers must still agree with
+    the index; a disagreement of even ONE record still fails.
+    """
+    catalog_places = [row.get("place_id") for row in catalog.get("places", [])]
+    catalog_opps = [row.get("opportunity_id") for row in catalog.get("opportunities", [])]
+    index_places = [row.get("place_id") for row in place_index.get("places", [])]
+    index_opps = [row.get("opportunity_id") for row in place_index.get("opportunities", [])]
+    problems = []
+    if catalog.get("source_index_revision") != index_manifest.get("index_revision"):
+        problems.append(
+            f"source_index_revision {catalog.get('source_index_revision')} ({CATALOG_PATH})"
+            f" != index_revision {index_manifest.get('index_revision')}"
+            " (data/v2/indexes/research/manifest.json)")
+    if catalog.get("source_index_commit_sha") != browse_source:
+        problems.append(
+            f"source_index_commit_sha {catalog.get('source_index_commit_sha')} ({CATALOG_PATH})"
+            f" != browse_index_source_sha {browse_source} (ops/v2/integration-sources.json)")
+    if (len(catalog_places), len(catalog_opps)) != (len(index_places), len(index_opps)):
+        problems.append(
+            f"catalog {len(catalog_places)} places/{len(catalog_opps)} opportunities"
+            f" ({CATALOG_PATH}) != W2 index {len(index_places)} places/"
+            f"{len(index_opps)} opportunities ({PLACE_INDEX_PATH})")
+    else:
+        for label, have, want in (("place", catalog_places, index_places),
+                                  ("opportunity", catalog_opps, index_opps)):
+            extra = sorted(set(have) - set(want))
+            missing = sorted(set(want) - set(have))
+            if len(have) != len(set(have)) or extra or missing:
+                problems.append(
+                    f"catalog {label} IDs differ from the W2 index ({CATALOG_PATH} vs"
+                    f" {PLACE_INDEX_PATH}): {len(extra)} only in catalog {extra[:5]},"
+                    f" {len(missing)} only in index {missing[:5]}")
+    if problems:
+        raise ValueError("W4 catalog is not the admitted W2 index: " + "; ".join(problems))
+
+
 def verify_main(root, lock):
     """All shipped owner trees must exactly equal the tested owner heads."""
     out = {"repository_head": git(root, "rev-parse", "HEAD"), "owner_trees": {}}
@@ -321,18 +369,18 @@ def verify_main(root, lock):
             raise ValueError("W2 browse index digest mismatch: " + name)
         if bundle.get(field) != json.loads(raw):
             raise ValueError("W4 browse index differs from W2: " + name)
-    # No-review gate decision (2026-10-22): the admitted breadth catalog is
-    # re-anchored to the CL-DATA-25..28 catalog regen waves (measured on the
-    # merged tree at CL-CI-22, 2026-11-08):
-    # 232 Places / 420 Opportunities (aurora-only opportunities removed (218/406 pre-CL-DATA-32; re-anchored 218/406 -> 232/420 CL-INT-101 on the CL-DATA-32 merged tree)
-    # 2026-10-26; 197/374 re-pinned CL-DATA-20; CL-DATA-25..28 growth
-    # 197/374 ->218/406 re-pinned CL-CI-22), all
-    # byte-pinned to their W2 sources.
-    if (catalog.get("source_index_revision") != index_manifest["index_revision"] or
-            catalog.get("source_index_commit_sha") != browse_source or
-            len(catalog.get("places", [])) != 459
-            or len(catalog.get("opportunities", [])) != 721):  # CL-DATA-84C added tw-001-P04 (city night) on the merged tree: 459/720 -> 459/721. CL-INT-192 merged re-anchor: 460/692 -> 460/721 (CL-DATA-73 misty_forest 12 + CL-DATA-74 five-genre 17 mounts + merged-tree regen a6b3c0e68, measured on the merged tree; prior: CL-INT-139 460/692). CL-INT-215 re-anchor: 460/721 -> 459/720 (measured on the merged tree cb2362185 AND on pristine origin/main — the catalog world legitimately moved to 459 places / 720 opportunities before this merge; stale-count class per CL-CI-37).
-        raise ValueError("W4 catalog is not the admitted W2 index")
+    # No-review gate decision (2026-10-22): the admitted breadth catalog must
+    # be exactly the W2 research-index projection, byte-pinned to its source.
+    # CL-CI-149: the world-size check compares catalog.v2.json against
+    # data/v2/indexes/research/place-index.json — both computed from the
+    # artifacts under test. The frozen 459/721 literals red-lit clean main
+    # whenever the catalog legitimately grew (the tree is at 724 now), which
+    # gated nothing and blocked two correct P0 branches.
+    verify_catalog_projection(
+        catalog,
+        json.loads((index_dir / "place-index.json").read_text()),
+        index_manifest,
+        browse_source)
     for row in catalog["opportunities"]:
         oid = row["opportunity_id"]
         path = f"data/v2/opportunities/{oid}.json"
@@ -401,6 +449,11 @@ def main():
             ("w5-task-r-release-tools", ["ops/v2/tests", "test_task_r_release_tools.py"], 12, True, False),
             ("w5-task-v-integration", ["ops/v2/tests", "test_task_v_integration.py"], 11, True, False),
             ("w5-pin-sync", ["ops/v2/tests", "test_pin_sync.py"], 7, True, False),
+            # CL-CI-149: regression cover for the catalog-vs-index count gate —
+            # equal counts that are not the old frozen literal must pass, and a
+            # single extra catalog opportunity must still fail.
+            ("w5-postmerge-catalog", ["ops/v2/tests", "test_postmerge_catalog_projection.py"],
+                None, True, False, {"min_tests": 3}),
             ("w3-evaluator-and-hourly-source", ["packages/core-v2/tests", "test_*.py"], None, True, False,  # CL-UX-01: 365 -> growth-tolerant floor (CL-CI-37 pattern) after +7 reflection light-window cases
                 {"min_tests": 372}),  # CL-INT-192 re-anchor 279->328. CL-INT-215 re-anchor 328->365 (CL-DATA-80 added 12 quality_engine unit tests + 25 migration-gate/schema tests; measured on the merged tree c74d8794d: 365 pass / 0 fail after the evaluation-bundle v0.2.0 const re-anchor) (CL-DATA-74 five-genre engine suites merged; measured on the merged tree: 328 pass / 0 fail, Windows python 3.14, no skip; prior: CL-INT-188 279)
             ("w3-solar-model", ["packages/models-v2/tests", "test_*.py"], 24, True, False),  # CL-DATA-68: +9 minute-window module tests (test_cl_data_68_minute_windows.py), 24 pass / 0 fail measured on task/CL-DATA-68 (Windows python 3.14)
