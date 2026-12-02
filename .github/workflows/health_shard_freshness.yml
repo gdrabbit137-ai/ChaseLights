@@ -13,12 +13,9 @@ on:
   schedule:
     - cron: '15 */3 * * *'
   workflow_dispatch:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'ops/monitoring/shard_freshness.py'
-      - 'ops/monitoring/tests/test_shard_freshness.py'
-      - '.github/workflows/health_shard_freshness.yml'
+  # No pull_request trigger: a health check that pages the owner every time
+  # somebody opens a PR is noise, not a signal. The tests still run in CI's
+  # normal test jobs; only the schedule may alert.
 
 concurrency:
   group: chaselights-shard-freshness
