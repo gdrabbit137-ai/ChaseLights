@@ -87,11 +87,6 @@ class ResearchIndexTests(unittest.TestCase):
             # the 51 touched records to 280b12cbd, so the CL-DATA-84 (6df0e93f9)
             # and CL-DATA-84C (5820c6e14) holders no longer hold any record.
             '280b12cbd0ae1d911c314c9e5dc186235bf61a76',  # CL-DATA-85 conditions_v2 required resync (blob+sha256 identity verified above)
-            # CL-UX-01 Part A re-anchor: tw-082-P01 gains the REQUIRED civil
-            # light_window (a reflection subject must not qualify at night) and
-            # is re-pinned to 405466719 (blob+sha256 identity per record
-            # verified above), so the new holder joins the set.
-            '405466719bbe11cf25bb4f2a50879913d51a0e94',
             # CL-DATA-121 re-anchor: the canonical rename of five 夜景 records
             # re-pinned those five records to the rename commit (blob+sha256
             # identity per record verified above), so the rename holder joins
@@ -102,10 +97,6 @@ class ResearchIndexTests(unittest.TestCase):
             # identity per record verified above); this holder had landed
             # without re-anchoring this set.
             '2b81a39468f3f72f201e2232ff987d6b75177b0a',
-            # Auto-sync holder: the [skip ci] owner-tree pin sync re-pinned one
-            # record to a4ecd5ba0 (blob+sha256 identity per record verified
-            # above); landed without re-anchoring this set.
-            'a4ecd5ba0dd3b87bd580b666efa73371ce7306ec',
             # CL-DATA-125 re-anchor: the 加羅湖 / 龍頭山 / 北大武山 camera
             # correction re-pinned those six records to the correction commit
             # (blob+sha256 identity per record verified above).
@@ -141,12 +132,13 @@ class ResearchIndexTests(unittest.TestCase):
             # after the access-evidence declaration (blob+sha256 identity per
             # record verified above).
             'b5e2b2380640f3d929ad3ae79af4bf5cfa9b4826',
-            # CL-CI-143 merge re-anchor: the evaluation batcher landed on main
-            # and the merge gate re-pinned the records it touched.
-            '58c66054a5b44640650bf16d9e015718dd16c79d',
             # CL-DATA-134 merged-tree re-pin (altitudes + the three city_night
             # additions) — the merge gate re-pins to the merged tree.
             'e6ceb0cb210e0f611e4e7849e8e22f01fb76e3fc',
+            # P0 coordinate repair (79f8b5451) holds seven records and had
+            # landed without re-anchoring this set (blob+sha256 identity per
+            # record verified above).
+            '79f8b545120ccf470b3f2aa61a9d0ca27298e13f',
             # CL-CLONE+SIGHTLINE re-anchor: the blue_tears sightline edits and
             # the per-place overlook rationales re-pinned 101 records, and
             # repin_canonical now also re-points 15 records whose pinned commit
