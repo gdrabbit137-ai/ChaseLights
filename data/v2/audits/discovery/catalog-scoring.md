@@ -2,11 +2,11 @@
 
 評分範圍：466 places × 738 opportunities（全數來自庫內契約；唯讀分析）。
 Rubric 權重（v2）：subject 25 / weather_light 20 / verifiability 20 / differentiation 15 / scenic_beauty 20（CL-DATA-26 owner ruling 2026-11-07：safe_access 移除、scenic_beauty 20）。
-輸入指紋：`f8dc6e732f5eebe7…`（重跑可驗證確定性）。
+輸入指紋：`f69096102383ec19…`（重跑可驗證確定性）。
 
-- 全庫加權均分：**3.97 / 5**；中位數：**4.0 / 5**（僅計 scenic_beauty 有庫內證據的景點；scenic_beauty 無證據者誠實標 unknown＝**284** 個，不虛構分數）。
+- 全庫加權均分：**3.98 / 5**；中位數：**4.03 / 5**（僅計 scenic_beauty 有庫內證據的景點；scenic_beauty 無證據者誠實標 unknown＝**284** 個，不虛構分數）。
 - 區域分布：jp=94, tw=222, us=150
-- 弱點清單筆數：低 weather_light **7**、低 verifiability **8**、5km 群聚 **49**。
+- 弱點清單筆數：低 weather_light **7**、低 verifiability **8**、5km 群聚 **50**。
 
 ## 五維判定規則（機械、可重跑）
 
@@ -30,8 +30,8 @@ Rubric 權重（v2）：subject 25 / weather_light 20 / verifiability 20 / diffe
 | 4 | `tw-108` | 龍頭山／多納環流丘 | tw | 1 | **4.5** | 5/5/4.5/5/3 |
 | 5 | `jp-042` | 森吉山樹氷平（阿仁スキー場） | jp | 2 | **4.47** | 4.5/5/4.0/5/4 |
 | 6 | `tw-109` | 七股鹽山／潟湖 | tw | 1 | **4.45** | 5/5/4.0/4/4 |
-| 7 | `us-107` | 出口冰河・冰河舌谷景 | us | 1 | **4.45** | 5/5/5.0/4/3 |
-| 8 | `jp-051` | 嚴島神社・宮島大鳥居 | jp | 1 | **4.4** | 5/5/3.0/5/4 |
+| 7 | `jp-037` | 雲海テラス（トマム） | jp | 2 | **4.4** | 5/5/4.0/5/3 |
+| 8 | `jp-084` | 隱岐蠟燭島 | jp | 1 | **4.4** | 5/5/4.0/5/3 |
 | 9 | `tw-146` | 藤枝國家森林遊樂區 | tw | 1 | **4.4** | 5/5/4.0/5/3 |
 | 10 | `us-055` | 威朗格利-聖埃利亞斯國家公園 | us | 2 | **4.4** | 5/5/4.0/5/3 |
 | 11 | `us-086` | 里亞爾托海灘／牆中洞 | us | 1 | **4.4** | 5/5/4.0/5/3 |
@@ -41,9 +41,9 @@ Rubric 權重（v2）：subject 25 / weather_light 20 / verifiability 20 / diffe
 | 15 | `us-102` | 摩特諾瑪瀑布 | us | 1 | **4.4** | 5/5/4.0/5/3 |
 | 16 | `us-103` | 干草堆岩・坎農海灘 | us | 1 | **4.4** | 5/5/4.0/5/3 |
 | 17 | `us-106` | 大彎國家公園・聖埃倫娜峽谷 | us | 2 | **4.4** | 5/5/4.0/5/3 |
-| 18 | `tw-023` | 頂石棹 | tw | 4 | **4.39** | 4.75/5/5.0/4/3 |
-| 19 | `jp-048` | 北山崎（三陸断崖） | jp | 2 | **4.38** | 4.5/5/2.5/5/5 |
-| 20 | `us-014` | 死亡谷國家公園 | us | 3 | **4.37** | 5/5/3.83/5/3 |
+| 18 | `us-140` | 冰湖盆地 | us | 1 | **4.4** | 5/5/4.0/5/3 |
+| 19 | `tw-023` | 頂石棹 | tw | 4 | **4.39** | 4.75/5/5.0/4/3 |
+| 20 | `jp-048` | 北山崎（三陸断崖） | jp | 2 | **4.38** | 4.5/5/2.5/5/5 |
 
 ### Bottom 20
 
@@ -52,13 +52,13 @@ Rubric 權重（v2）：subject 25 / weather_light 20 / verifiability 20 / diffe
 | 447 | `us-116` | 威皮歐山谷晨光 | us | 1 | **None** | 4/5/5.0/5/unknown | us-115 (42.04) |
 | 448 | `us-117` | 馬卡普燈塔日出 | us | 1 | **None** | 5/5/4.0/5/unknown | us-118 (57.44) |
 | 449 | `us-118` | 邦載管道夕照 | us | 1 | **None** | 5/5/5.0/5/unknown | us-117 (57.44) |
-| 450 | `us-121` | 比克斯比溪橋（大瑟爾） | us | 2 | **None** | 4.5/5/2.5/5/unknown | us-122 (32.43) |
+| 450 | `us-121` | 比克斯比溪橋（大瑟爾） | us | 2 | **None** | 4.5/5/4.0/5/unknown | us-122 (31.33) |
 | 451 | `us-124` | 瓦爾迪茲基石峽谷瀑布 | us | 1 | **None** | 5/5/3.0/5/unknown | us-110 (29.04) |
 | 452 | `us-132` | 太浩湖盆景岩 | us | 1 | **None** | 5/5/2.5/5/unknown | us-008 (153.1) |
 | 453 | `us-134` | 使徒群島海蝕洞（冰洞） | us | 1 | **None** | 4/5/2.5/5/unknown | us-105 (340.6) |
 | 454 | `us-135` | 卡多湖（西班牙苔蘚） | us | 1 | **None** | 5/5/2.5/5/unknown | us-035 (298.72) |
 | 455 | `us-138` | 斯帕克斯小巷（凱德斯谷） | us | 1 | **None** | 5/5/2.5/5/unknown | us-038 (35.64) |
-| 456 | `us-141` | 特柳賴德（Last Dollar Road） | us | 1 | **None** | 4/5/2.5/5/unknown | us-140 (20.55) |
+| 456 | `us-141` | 特柳賴德（Last Dollar Road） | us | 1 | **None** | 4/5/2.5/5/unknown | us-140 (19.03) |
 | 457 | `us-144` | 阿比奎瀑布 | us | 1 | **None** | 5/5/3.0/5/unknown | us-143 (50.48) |
 | 458 | `us-145` | 普羅克斯瀑布 | us | 1 | **None** | 5/5/3.0/5/unknown | us-144 (90.3) |
 | 459 | `us-146` | 彩繪山（約翰戴化石床） | us | 1 | **None** | 5/5/3.0/5/unknown | us-143 (144.71) |
@@ -66,9 +66,9 @@ Rubric 權重（v2）：subject 25 / weather_light 20 / verifiability 20 / diffe
 | 461 | `us-151` | 拉森火山（彩繪沙丘） | us | 1 | **None** | 4/5/2.5/5/unknown | us-132 (192.76) |
 | 462 | `us-152` | 愛達荷暗夜保護區（愛麗絲湖） | us | 1 | **None** | 5/5/2.5/5/unknown | us-027 (22.27) |
 | 463 | `us-153` | 月球火山紀念地 | us | 1 | **None** | 5/5/2.5/5/unknown | us-154 (105.11) |
-| 464 | `us-156` | 哈特拉斯角燈塔 | us | 1 | **None** | 5/5/2.5/5/unknown | us-157 (312.06) |
+| 464 | `us-156` | 哈特拉斯角燈塔 | us | 1 | **None** | 5/5/4.0/5/unknown | us-157 (307.69) |
 | 465 | `us-157` | 阿薩蒂格島野馬 | us | 1 | **None** | 5/5/2.5/5/unknown | us-099 (278.4) |
-| 466 | `us-158` | 哈丁冰原（奇奈峽灣） | us | 1 | **None** | 4/5/2.5/5/unknown | us-045 (18.59) |
+| 466 | `us-158` | 哈丁冰原（奇奈峽灣） | us | 1 | **None** | 4/5/4.0/1/unknown | us-107 (3.14) |
 
 ## 弱點清單 A：低 weather_light（模型幫不上忙的景點 → 建議改題材）
 
@@ -86,8 +86,8 @@ Rubric 權重（v2）：subject 25 / weather_light 20 / verifiability 20 / diffe
 
 | opportunity | place | 分數 | 缺口 |
 |---|---|---|---|
-| `tw-059-P01` | tw-059 | 2.0 | geometry_not_verified, targets_missing_evidence_refs, access_note_placeholder |
-| `tw-078-P01` | tw-078 | 2.0 | geometry_not_verified, targets_missing_evidence_refs, access_note_placeholder |
+| `tw-059-P01` | tw-059 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, access_note_placeholder |
+| `tw-078-P01` | tw-078 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, access_note_placeholder |
 | `us-075-P01` | us-075 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, access_note_placeholder |
 | `us-075-P02` | us-075 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, access_note_placeholder |
 | `us-076-P01` | us-076 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, access_note_placeholder |
@@ -97,13 +97,13 @@ Rubric 權重（v2）：subject 25 / weather_light 20 / verifiability 20 / diffe
 
 ## 弱點清單 C：高重叠區（5km 群聚 → 檢討差異化/候選裁撤，僅建議）
 
+- 磐梯山（jp-009，最近 2.93 km）、五色沼（毘沙門沼）（jp-079，最近 2.93 km）
 - 東京鐵塔（jp-011，最近 2.37 km）、皇居外苑二重橋（jp-015，最近 2.37 km）
 - 橫濱山下公園（jp-016，最近 0.36 km）、橫濱港未來21（jp-020，最近 0.36 km）
 - 新穗高・西穗高口展望台（jp-021，最近 3.76 km）、上高地大正池／河童橋（jp-067，最近 3.76 km）
 - 福岡城跡（jp-032，最近 3.09 km）、福岡塔（jp-035，最近 3.09 km）
 - 長崎哥拉巴園（jp-034，最近 2.8 km）、稻佐山夜景（jp-057，最近 2.8 km）
 - 蔵王樹氷（蔵王ロープウェイ・山形側）（jp-038，最近 2.6 km）、蔵王御釜（五色湖）（jp-049，最近 2.6 km）
-- 阿蘇山・草千里ヶ浜（jp-059，最近 3.38 km）、大觀峰（阿蘇五嶽）（jp-076，最近 3.38 km）
 - 別府海地獄（jp-092，最近 1.5 km）、別府血池地獄（jp-093，最近 1.5 km）
 - 淡水漁人碼頭（tw-003，最近 4.84 km）、關渡大橋（tw-006，最近 3.31 km）、觀音山硬漢嶺（tw-008，最近 0.83 km）、八里崁頭里・淡江大橋觀景點（tw-086，最近 0.83 km）
 - 不厭亭（tw-004，最近 2.98 km）、南雅奇岩（tw-072，最近 1.16 km）、南子吝步道（tw-085，最近 1.16 km）、報時山觀景台（tw-137，最近 2.36 km）
@@ -144,7 +144,8 @@ Rubric 權重（v2）：subject 25 / weather_light 20 / verifiability 20 / diffe
 - 西雅圖太空針塔（us-024，最近 0.88 km）、西雅圖派克市場（us-026，最近 1.33 km）、Kerry Park（us-071，最近 1.1 km）、金色花園公園（us-072，最近 4.06 km）、阿爾基海灘公園（us-073，最近 2.04 km）、煤氣廠公園（us-074，最近 2.6 km）、us-075（us-075，最近 4.06 km）、us-076（us-076，最近 2.04 km）、us-077（us-077，最近 2.61 km）、默特爾・愛德華茲公園（us-078，最近 0.88 km）
 - 卡特邁國家公園（us-059，最近 0.04 km）、us-111（us-111，最近 0.04 km）
 - 藝術家角（us-092，最近 2.65 km）、畫湖（us-093，最近 2.65 km）
-- 哈雷茂茂火山口夜空（us-112，最近 0.38 km）、基勞亞口熔岩紅光夜拍（基勞亞展望台）（us-161，最近 0.38 km）、那胡庫熔岩管（瑟斯頓熔岩洞）（us-162，最近 0.41 km）、基勞亞伊奇火山口熔岩地表（us-163，最近 0.41 km）
+- 出口冰河・冰河舌谷景（us-107，最近 3.14 km）、哈丁冰原（奇奈峽灣）（us-158，最近 3.14 km）
+- 哈雷茂茂火山口夜空（us-112，最近 2.0 km）、基勞亞口熔岩紅光夜拍（基勞亞展望台）（us-161，最近 2.0 km）、那胡庫熔岩管（瑟斯頓熔岩洞）（us-162，最近 0.41 km）、基勞亞伊奇火山口熔岩地表（us-163，最近 0.41 km）
 - 老忠實間歇泉（黃石）（us-159，最近 2.03 km）、牽牛花溫泉池（黃石上間歇泉盆地）（us-160，最近 2.03 km）
 
 > Rubric v2（CL-DATA-25R 重跑）：safe_access 權重移除、scenic_beauty 權重 20，由庫內證據機械判定；scenic_beauty 無證據的景點誠實標 unknown，其加權總分留空（不虛構）。季節窗/封閉期資訊仍保留於 dossier 與契約。

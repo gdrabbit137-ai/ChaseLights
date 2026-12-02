@@ -1,9 +1,9 @@
 # 候選景點 dossier：觀霧榛山步道觀景點（Guanwu Zhenshan Trail Viewpoint）
 
 - region: tw | slug: `tw-guanwu-zhenshan`
-- 座標：24.507, 121.087（海拔 2100 m）
+- 座標：24.490653, 121.114228（海拔 2294 m）
 - 擬設 subjects：mountain, cloud_sea, forest
-- 差異化剔除檢查（機械）：最近既有景點 觀霧榛山步道觀景點，距離 2.7 km
+- 差異化剔除檢查（機械）：最近既有景點 觀霧榛山步道觀景點，距離 0.0 km
 - **rubric v3 景色優美單維度：3.0 / 5（納入線 ≥ 3.8）**
 - 合成式：視覺2.0＋認證校正1＋社群0｜認證：tier 4（雪霸國家公園觀霧遊憩區（榛山步道））｜社群：0（無標章、瀏覽量普通或資料不完整（不負向校正））
 
@@ -38,6 +38,6 @@
 
 ## ⛔ 差異化剔除（不進短名單）
 
-- geographic conflict: 觀霧榛山步道觀景點 at 2.7 km (<= 5.0 km), tag overlap ['cloud_sea', 'mountain']
+- geographic conflict: 觀霧榛山步道觀景點 at 0.0 km (<= 5.0 km), tag overlap ['cloud_sea', 'mountain']
 
 > 本 dossier 僅為候選建議；清單成員是 owner 產品決策。座標標註「近似」者入選前須 Maps 定位驗證。

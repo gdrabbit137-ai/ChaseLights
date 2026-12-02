@@ -9,14 +9,14 @@
   "differentiation": 15,
   "scenic_beauty": 20
  },
- "inputs_fingerprint_sha256": "f8dc6e732f5eebe7793875cd9312bbe29f304d2009836ef11b55f6f87435e69c",
+ "inputs_fingerprint_sha256": "f69096102383ec19487e9f519a2729d40728b4131cc64c051ec76358e85c41f3",
  "summary": {
   "places": 466,
   "opportunities": 738,
   "canonical_locked_opportunities": 738,
   "places_with_unknown_scenic_beauty": 284,
-  "mean_weighted_total": 3.97,
-  "median_weighted_total": 4.0,
+  "mean_weighted_total": 3.98,
+  "median_weighted_total": 4.03,
   "mean_basis": "places with evidenced scenic_beauty only (rubric v2 honest-unknown rule)",
   "region_counts": {
    "jp": 94,
@@ -26,7 +26,7 @@
   "weakness_counts": {
    "low_weather_light_opportunities": 7,
    "low_verifiability_opportunities": 8,
-   "clusters_within_5km": 49
+   "clusters_within_5km": 50
   }
  },
  "ranking": [
@@ -124,7 +124,7 @@
    },
    "weighted_total": 4.5,
    "nearest_place": "jp-047",
-   "nearest_km": 72.76,
+   "nearest_km": 74.92,
    "coords": [
     40.5603,
     139.9844
@@ -189,8 +189,8 @@
     ]
    },
    "weighted_total": 4.47,
-   "nearest_place": "jp-071",
-   "nearest_km": 31.86,
+   "nearest_place": "jp-007",
+   "nearest_km": 59.21,
    "coords": [
     39.976117,
     140.522491
@@ -230,65 +230,70 @@
    ]
   },
   {
-   "place_id": "us-107",
-   "name_zh": "出口冰河・冰河舌谷景",
-   "region": "us",
-   "n_opportunities": 1,
+   "place_id": "jp-037",
+   "name_zh": "雲海テラス（トマム）",
+   "region": "jp",
+   "n_opportunities": 2,
    "opportunity_ids": [
-    "us-107-P01"
+    "jp-037-P01",
+    "jp-037-P02"
    ],
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 5.0,
-    "differentiation": 4,
+    "verifiability": 4.0,
+    "differentiation": 5,
     "scenic_beauty": 3
    },
    "scenic_beauty_evidence": {
     "s1": 0,
-    "s2": 1,
-    "s3": 0,
+    "s2": 0,
+    "s3": 1,
     "top": 0,
-    "distinct_evidence_hosts": []
+    "distinct_evidence_hosts": [
+     "ja.wikipedia.org",
+     "www.snowtomamu.jp"
+    ]
    },
-   "weighted_total": 4.45,
-   "nearest_place": "us-045",
-   "nearest_km": 14.54,
+   "weighted_total": 4.4,
+   "nearest_place": "jp-043",
+   "nearest_km": 40.48,
    "coords": [
-    60.1782633,
-    -149.6494389
+    43.07712,
+    142.598886
    ]
   },
   {
-   "place_id": "jp-051",
-   "name_zh": "嚴島神社・宮島大鳥居",
+   "place_id": "jp-084",
+   "name_zh": "隱岐蠟燭島",
    "region": "jp",
    "n_opportunities": 1,
    "opportunity_ids": [
-    "jp-051-P01"
+    "jp-084-P01"
    ],
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 3.0,
+    "verifiability": 4.0,
     "differentiation": 5,
-    "scenic_beauty": 4
+    "scenic_beauty": 3
    },
    "scenic_beauty_evidence": {
     "s1": 0,
-    "s2": 1,
-    "s3": 0,
-    "top": 1,
+    "s2": 0,
+    "s3": 1,
+    "top": 0,
     "distinct_evidence_hosts": [
-     "ja.wikipedia.org"
+     "www.japan.travel",
+     "www.kankou-shimane.com"
     ]
    },
    "weighted_total": 4.4,
-   "nearest_place": "jp-061",
-   "nearest_km": 19.32,
+   "nearest_place": "jp-056",
+   "nearest_km": 109.11,
    "coords": [
-    34.29602,
-    132.31989
+    36.312361,
+    133.2045
    ]
   },
   {
@@ -569,6 +574,39 @@
    ]
   },
   {
+   "place_id": "us-140",
+   "name_zh": "冰湖盆地",
+   "region": "us",
+   "n_opportunities": 1,
+   "opportunity_ids": [
+    "us-140-P01"
+   ],
+   "rubric": {
+    "subject_strength": 5,
+    "weather_light_dependency": 5,
+    "verifiability": 4.0,
+    "differentiation": 5,
+    "scenic_beauty": 3
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 0,
+    "s3": 1,
+    "top": 0,
+    "distinct_evidence_hosts": [
+     "www.coloradolakes.org",
+     "www.fs.usda.gov"
+    ]
+   },
+   "weighted_total": 4.4,
+   "nearest_place": "us-141",
+   "nearest_km": 19.03,
+   "coords": [
+    37.812902,
+    -107.807918
+   ]
+  },
+  {
    "place_id": "tw-023",
    "name_zh": "頂石棹",
    "region": "tw",
@@ -628,8 +666,8 @@
     ]
    },
    "weighted_total": 4.38,
-   "nearest_place": "jp-070",
-   "nearest_km": 85.66,
+   "nearest_place": "jp-007",
+   "nearest_km": 102.74,
    "coords": [
     39.97934,
     141.953
@@ -668,6 +706,102 @@
    ]
   },
   {
+   "place_id": "us-041",
+   "name_zh": "迪納利國家公園",
+   "region": "us",
+   "n_opportunities": 1,
+   "opportunity_ids": [
+    "us-041-P01"
+   ],
+   "rubric": {
+    "subject_strength": 4,
+    "weather_light_dependency": 5,
+    "verifiability": 5.0,
+    "differentiation": 5,
+    "scenic_beauty": 3
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 1,
+    "s3": 0,
+    "top": 0,
+    "distinct_evidence_hosts": []
+   },
+   "weighted_total": 4.35,
+   "nearest_place": "us-108",
+   "nearest_km": 141.72,
+   "coords": [
+    63.738321,
+    -149.252487
+   ]
+  },
+  {
+   "place_id": "us-119",
+   "name_zh": "波浪谷（The Wave）",
+   "region": "us",
+   "n_opportunities": 1,
+   "opportunity_ids": [
+    "us-119-P01"
+   ],
+   "rubric": {
+    "subject_strength": 5,
+    "weather_light_dependency": 5,
+    "verifiability": 4.5,
+    "differentiation": 4,
+    "scenic_beauty": 3
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 0,
+    "s3": 1,
+    "top": 0,
+    "distinct_evidence_hosts": [
+     "www.blm.gov",
+     "www.recreation.gov"
+    ]
+   },
+   "weighted_total": 4.35,
+   "nearest_place": "us-127",
+   "nearest_km": 11.1,
+   "coords": [
+    36.998224,
+    -112.006259
+   ]
+  },
+  {
+   "place_id": "us-127",
+   "name_zh": "白口袋（朱紅斷崖國家紀念地）",
+   "region": "us",
+   "n_opportunities": 1,
+   "opportunity_ids": [
+    "us-127-P01"
+   ],
+   "rubric": {
+    "subject_strength": 5,
+    "weather_light_dependency": 5,
+    "verifiability": 4.5,
+    "differentiation": 4,
+    "scenic_beauty": 3
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 0,
+    "s3": 1,
+    "top": 0,
+    "distinct_evidence_hosts": [
+     "en.wikipedia.org",
+     "www.blm.gov"
+    ]
+   },
+   "weighted_total": 4.35,
+   "nearest_place": "us-119",
+   "nearest_km": 11.1,
+   "coords": [
+    36.955041,
+    -111.893647
+   ]
+  },
+  {
    "place_id": "jp-002",
    "name_zh": "旭岳",
    "region": "jp",
@@ -690,11 +824,43 @@
     "distinct_evidence_hosts": []
    },
    "weighted_total": 4.3,
-   "nearest_place": "jp-069",
-   "nearest_km": 20.75,
+   "nearest_place": "jp-001",
+   "nearest_km": 25.29,
    "coords": [
     43.6620489,
     142.8250911
+   ]
+  },
+  {
+   "place_id": "jp-051",
+   "name_zh": "嚴島神社・宮島大鳥居",
+   "region": "jp",
+   "n_opportunities": 1,
+   "opportunity_ids": [
+    "jp-051-P01"
+   ],
+   "rubric": {
+    "subject_strength": 5,
+    "weather_light_dependency": 5,
+    "verifiability": 2.5,
+    "differentiation": 5,
+    "scenic_beauty": 4
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 1,
+    "s3": 0,
+    "top": 1,
+    "distinct_evidence_hosts": [
+     "ja.wikipedia.org"
+    ]
+   },
+   "weighted_total": 4.3,
+   "nearest_place": "jp-061",
+   "nearest_km": 19.32,
+   "coords": [
+    34.29602,
+    132.31989
    ]
   },
   {
@@ -1104,6 +1270,40 @@
    ]
   },
   {
+   "place_id": "jp-068",
+   "name_zh": "立山みくりが池／雪之大谷",
+   "region": "jp",
+   "n_opportunities": 2,
+   "opportunity_ids": [
+    "jp-068-P01",
+    "jp-068-P02"
+   ],
+   "rubric": {
+    "subject_strength": 4.5,
+    "weather_light_dependency": 5,
+    "verifiability": 4.0,
+    "differentiation": 5,
+    "scenic_beauty": 3
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 0,
+    "s3": 1,
+    "top": 0,
+    "distinct_evidence_hosts": [
+     "ja.wikipedia.org",
+     "www.alpen-route.co.jp"
+    ]
+   },
+   "weighted_total": 4.28,
+   "nearest_place": "jp-021",
+   "nearest_km": 34.72,
+   "coords": [
+    36.580556,
+    137.597222
+   ]
+  },
+  {
    "place_id": "us-098",
    "name_zh": "阿卡迪亞國家公園・卡迪山",
    "region": "us",
@@ -1199,6 +1399,39 @@
    ]
   },
   {
+   "place_id": "us-123",
+   "name_zh": "褐鈴山（馬倫湖倒影）",
+   "region": "us",
+   "n_opportunities": 1,
+   "opportunity_ids": [
+    "us-123-P01"
+   ],
+   "rubric": {
+    "subject_strength": 5,
+    "weather_light_dependency": 5,
+    "verifiability": 4.0,
+    "differentiation": 4,
+    "scenic_beauty": 3
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 0,
+    "s3": 1,
+    "top": 0,
+    "distinct_evidence_hosts": [
+     "en.wikipedia.org",
+     "www.fs.usda.gov"
+    ]
+   },
+   "weighted_total": 4.25,
+   "nearest_place": "us-139",
+   "nearest_km": 14.22,
+   "coords": [
+    39.09717,
+    -106.946726
+   ]
+  },
+  {
    "place_id": "us-001",
    "name_zh": "大峽谷國家公園",
    "region": "us",
@@ -1223,8 +1456,8 @@
     "distinct_evidence_hosts": []
    },
    "weighted_total": 4.22,
-   "nearest_place": "us-119",
-   "nearest_km": 92.67,
+   "nearest_place": "us-130",
+   "nearest_km": 95.47,
    "coords": [
     36.0616,
     -112.108
@@ -1254,11 +1487,44 @@
     "distinct_evidence_hosts": []
    },
    "weighted_total": 4.22,
-   "nearest_place": "us-119",
-   "nearest_km": 62.0,
+   "nearest_place": "us-006",
+   "nearest_km": 82.69,
    "coords": [
     37.2133,
     -112.9401
+   ]
+  },
+  {
+   "place_id": "jp-047",
+   "name_zh": "八甲田山樹氷（八甲田ロープウェー）",
+   "region": "jp",
+   "n_opportunities": 1,
+   "opportunity_ids": [
+    "jp-047-P01"
+   ],
+   "rubric": {
+    "subject_strength": 4,
+    "weather_light_dependency": 5,
+    "verifiability": 4.0,
+    "differentiation": 4,
+    "scenic_beauty": 4
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 1,
+    "s3": 1,
+    "top": 0,
+    "distinct_evidence_hosts": [
+     "hakkoda-ropeway.jp",
+     "ja.wikipedia.org"
+    ]
+   },
+   "weighted_total": 4.2,
+   "nearest_place": "jp-071",
+   "nearest_km": 11.36,
+   "coords": [
+    40.675856,
+    140.858858
    ]
   },
   {
@@ -1292,72 +1558,6 @@
    "coords": [
     24.031426,
     121.62717
-   ]
-  },
-  {
-   "place_id": "us-119",
-   "name_zh": "波浪谷（The Wave）",
-   "region": "us",
-   "n_opportunities": 1,
-   "opportunity_ids": [
-    "us-119-P01"
-   ],
-   "rubric": {
-    "subject_strength": 5,
-    "weather_light_dependency": 5,
-    "verifiability": 3.0,
-    "differentiation": 5,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 0,
-    "s3": 1,
-    "top": 0,
-    "distinct_evidence_hosts": [
-     "www.blm.gov",
-     "www.recreation.gov"
-    ]
-   },
-   "weighted_total": 4.2,
-   "nearest_place": "us-127",
-   "nearest_km": 45.13,
-   "coords": [
-    36.8617,
-    -112.398
-   ]
-  },
-  {
-   "place_id": "us-127",
-   "name_zh": "白口袋（朱紅斷崖國家紀念地）",
-   "region": "us",
-   "n_opportunities": 1,
-   "opportunity_ids": [
-    "us-127-P01"
-   ],
-   "rubric": {
-    "subject_strength": 5,
-    "weather_light_dependency": 5,
-    "verifiability": 3.0,
-    "differentiation": 5,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 0,
-    "s3": 1,
-    "top": 0,
-    "distinct_evidence_hosts": [
-     "en.wikipedia.org",
-     "www.blm.gov"
-    ]
-   },
-   "weighted_total": 4.2,
-   "nearest_place": "us-002",
-   "nearest_km": 36.09,
-   "coords": [
-    36.9561,
-    -111.9043
    ]
   },
   {
@@ -1518,7 +1718,7 @@
    },
    "weighted_total": 4.2,
    "nearest_place": "us-123",
-   "nearest_km": 193.76,
+   "nearest_km": 191.36,
    "coords": [
     37.781,
     -105.531
@@ -1624,6 +1824,38 @@
    ]
   },
   {
+   "place_id": "tw-060",
+   "name_zh": "七美雙心石滬",
+   "region": "tw",
+   "n_opportunities": 3,
+   "opportunity_ids": [
+    "tw-060-P01",
+    "tw-060-P02",
+    "tw-060-P03"
+   ],
+   "rubric": {
+    "subject_strength": 4.67,
+    "weather_light_dependency": 5,
+    "verifiability": 3.33,
+    "differentiation": 5,
+    "scenic_beauty": 3
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 1,
+    "s3": 0,
+    "top": 0,
+    "distinct_evidence_hosts": []
+   },
+   "weighted_total": 4.18,
+   "nearest_place": "tw-117",
+   "nearest_km": 33.27,
+   "coords": [
+    23.2194319,
+    119.4465494
+   ]
+  },
+  {
    "place_id": "jp-045",
    "name_zh": "地球岬展望台",
    "region": "jp",
@@ -1655,38 +1887,6 @@
    "coords": [
     42.30272,
     141.00067
-   ]
-  },
-  {
-   "place_id": "tw-026",
-   "name_zh": "井仔腳瓦盤鹽田",
-   "region": "tw",
-   "n_opportunities": 3,
-   "opportunity_ids": [
-    "tw-026-P01",
-    "tw-026-P02",
-    "tw-026-P03"
-   ],
-   "rubric": {
-    "subject_strength": 5,
-    "weather_light_dependency": 5,
-    "verifiability": 4.33,
-    "differentiation": 3,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 1,
-    "s3": 0,
-    "top": 0,
-    "distinct_evidence_hosts": []
-   },
-   "weighted_total": 4.17,
-   "nearest_place": "tw-157",
-   "nearest_km": 5.2,
-   "coords": [
-    23.25883,
-    120.10757
    ]
   },
   {
@@ -1786,33 +1986,37 @@
    ]
   },
   {
-   "place_id": "jp-009",
-   "name_zh": "磐梯山",
+   "place_id": "jp-087",
+   "name_zh": "常陸海濱公園",
    "region": "jp",
-   "n_opportunities": 1,
+   "n_opportunities": 2,
    "opportunity_ids": [
-    "jp-009-P01"
+    "jp-087-P01",
+    "jp-087-P02"
    ],
    "rubric": {
-    "subject_strength": 5,
+    "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 3.5,
-    "differentiation": 4,
+    "verifiability": 4.0,
+    "differentiation": 5,
     "scenic_beauty": 3
    },
    "scenic_beauty_evidence": {
     "s1": 0,
-    "s2": 1,
-    "s3": 0,
+    "s2": 0,
+    "s3": 1,
     "top": 0,
-    "distinct_evidence_hosts": []
+    "distinct_evidence_hosts": [
+     "hitachinaka-park.jp",
+     "ja.wikipedia.org"
+    ]
    },
    "weighted_total": 4.15,
-   "nearest_place": "jp-079",
-   "nearest_km": 9.66,
+   "nearest_place": "jp-015",
+   "nearest_km": 111.03,
    "coords": [
-    37.6727759,
-    140.0689901
+    36.40634,
+    140.60029
    ]
   },
   {
@@ -1971,6 +2175,104 @@
    ]
   },
   {
+   "place_id": "us-122",
+   "name_zh": "麥克威瀑布（朱莉婭·菲佛州立公園）",
+   "region": "us",
+   "n_opportunities": 1,
+   "opportunity_ids": [
+    "us-122-P01"
+   ],
+   "rubric": {
+    "subject_strength": 4,
+    "weather_light_dependency": 5,
+    "verifiability": 4.0,
+    "differentiation": 5,
+    "scenic_beauty": 3
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 0,
+    "s3": 1,
+    "top": 0,
+    "distinct_evidence_hosts": [
+     "en.wikipedia.org",
+     "www.parks.ca.gov"
+    ]
+   },
+   "weighted_total": 4.15,
+   "nearest_place": "us-121",
+   "nearest_km": 31.33,
+   "coords": [
+    36.159919,
+    -121.673307
+   ]
+  },
+  {
+   "place_id": "us-128",
+   "name_zh": "反射峽谷（鮑威爾湖）",
+   "region": "us",
+   "n_opportunities": 1,
+   "opportunity_ids": [
+    "us-128-P01"
+   ],
+   "rubric": {
+    "subject_strength": 4,
+    "weather_light_dependency": 5,
+    "verifiability": 4.0,
+    "differentiation": 5,
+    "scenic_beauty": 3
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 0,
+    "s3": 1,
+    "top": 0,
+    "distinct_evidence_hosts": [
+     "www.nps.gov",
+     "www.whatdoyousea.com"
+    ]
+   },
+   "weighted_total": 4.15,
+   "nearest_place": "us-003",
+   "nearest_km": 54.26,
+   "coords": [
+    37.187579,
+    -110.919085
+   ]
+  },
+  {
+   "place_id": "tw-026",
+   "name_zh": "井仔腳瓦盤鹽田",
+   "region": "tw",
+   "n_opportunities": 3,
+   "opportunity_ids": [
+    "tw-026-P01",
+    "tw-026-P02",
+    "tw-026-P03"
+   ],
+   "rubric": {
+    "subject_strength": 5,
+    "weather_light_dependency": 5,
+    "verifiability": 4.17,
+    "differentiation": 3,
+    "scenic_beauty": 3
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 1,
+    "s3": 0,
+    "top": 0,
+    "distinct_evidence_hosts": []
+   },
+   "weighted_total": 4.13,
+   "nearest_place": "tw-157",
+   "nearest_km": 5.2,
+   "coords": [
+    23.25883,
+    120.10757
+   ]
+  },
+  {
    "place_id": "tw-034",
    "name_zh": "崇德",
    "region": "tw",
@@ -2000,72 +2302,6 @@
    "coords": [
     24.191966,
     121.661332
-   ]
-  },
-  {
-   "place_id": "tw-060",
-   "name_zh": "七美雙心石滬",
-   "region": "tw",
-   "n_opportunities": 3,
-   "opportunity_ids": [
-    "tw-060-P01",
-    "tw-060-P02",
-    "tw-060-P03"
-   ],
-   "rubric": {
-    "subject_strength": 4.33,
-    "weather_light_dependency": 5,
-    "verifiability": 3.5,
-    "differentiation": 5,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 1,
-    "s3": 0,
-    "top": 0,
-    "distinct_evidence_hosts": []
-   },
-   "weighted_total": 4.13,
-   "nearest_place": "tw-117",
-   "nearest_km": 33.27,
-   "coords": [
-    23.2194319,
-    119.4465494
-   ]
-  },
-  {
-   "place_id": "jp-037",
-   "name_zh": "雲海テラス（トマム）",
-   "region": "jp",
-   "n_opportunities": 2,
-   "opportunity_ids": [
-    "jp-037-P01",
-    "jp-037-P02"
-   ],
-   "rubric": {
-    "subject_strength": 5,
-    "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 5,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 0,
-    "s3": 1,
-    "top": 0,
-    "distinct_evidence_hosts": [
-     "ja.wikipedia.org",
-     "www.snowtomamu.jp"
-    ]
-   },
-   "weighted_total": 4.1,
-   "nearest_place": "jp-043",
-   "nearest_km": 42.78,
-   "coords": [
-    43.0617,
-    142.6228
    ]
   },
   {
@@ -2112,8 +2348,8 @@
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 5,
+    "verifiability": 4.0,
+    "differentiation": 3,
     "scenic_beauty": 3
    },
    "scenic_beauty_evidence": {
@@ -2127,44 +2363,11 @@
     ]
    },
    "weighted_total": 4.1,
-   "nearest_place": "jp-094",
-   "nearest_km": 27.95,
+   "nearest_place": "jp-095",
+   "nearest_km": 5.04,
    "coords": [
-    36.7236,
-    138.8837
-   ]
-  },
-  {
-   "place_id": "jp-084",
-   "name_zh": "隱岐蠟燭島",
-   "region": "jp",
-   "n_opportunities": 1,
-   "opportunity_ids": [
-    "jp-084-P01"
-   ],
-   "rubric": {
-    "subject_strength": 5,
-    "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 5,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 0,
-    "s3": 1,
-    "top": 0,
-    "distinct_evidence_hosts": [
-     "www.japan.travel",
-     "www.kankou-shimane.com"
-    ]
-   },
-   "weighted_total": 4.1,
-   "nearest_place": "jp-026",
-   "nearest_km": 96.31,
-   "coords": [
-    36.24,
-    132.956
+    36.77623,
+    138.47904
    ]
   },
   {
@@ -2266,39 +2469,6 @@
    "coords": [
     24.510806,
     121.012426
-   ]
-  },
-  {
-   "place_id": "us-140",
-   "name_zh": "冰湖盆地",
-   "region": "us",
-   "n_opportunities": 1,
-   "opportunity_ids": [
-    "us-140-P01"
-   ],
-   "rubric": {
-    "subject_strength": 5,
-    "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 5,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 0,
-    "s3": 1,
-    "top": 0,
-    "distinct_evidence_hosts": [
-     "www.coloradolakes.org",
-     "www.fs.usda.gov"
-    ]
-   },
-   "weighted_total": 4.1,
-   "nearest_place": "us-141",
-   "nearest_km": 20.55,
-   "coords": [
-    37.8114,
-    -107.7899
    ]
   },
   {
@@ -2535,39 +2705,6 @@
    "coords": [
     43.0980769,
     144.4492556
-   ]
-  },
-  {
-   "place_id": "jp-047",
-   "name_zh": "八甲田山樹氷（八甲田ロープウェー）",
-   "region": "jp",
-   "n_opportunities": 1,
-   "opportunity_ids": [
-    "jp-047-P01"
-   ],
-   "rubric": {
-    "subject_strength": 4,
-    "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 5,
-    "scenic_beauty": 4
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 1,
-    "s3": 1,
-    "top": 0,
-    "distinct_evidence_hosts": [
-     "hakkoda-ropeway.jp",
-     "ja.wikipedia.org"
-    ]
-   },
-   "weighted_total": 4.05,
-   "nearest_place": "jp-007",
-   "nearest_km": 28.76,
-   "coords": [
-    40.6808,
-    140.8317
    ]
   },
   {
@@ -2816,36 +2953,6 @@
    ]
   },
   {
-   "place_id": "us-041",
-   "name_zh": "迪納利國家公園",
-   "region": "us",
-   "n_opportunities": 1,
-   "opportunity_ids": [
-    "us-041-P01"
-   ],
-   "rubric": {
-    "subject_strength": 4,
-    "weather_light_dependency": 5,
-    "verifiability": 3.5,
-    "differentiation": 5,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 1,
-    "s3": 0,
-    "top": 0,
-    "distinct_evidence_hosts": []
-   },
-   "weighted_total": 4.05,
-   "nearest_place": "us-108",
-   "nearest_km": 138.22,
-   "coords": [
-    63.73209,
-    -148.90273
-   ]
-  },
-  {
    "place_id": "tw-008",
    "name_zh": "觀音山硬漢嶺",
    "region": "tw",
@@ -3071,6 +3178,36 @@
    ]
   },
   {
+   "place_id": "us-107",
+   "name_zh": "出口冰河・冰河舌谷景",
+   "region": "us",
+   "n_opportunities": 1,
+   "opportunity_ids": [
+    "us-107-P01"
+   ],
+   "rubric": {
+    "subject_strength": 5,
+    "weather_light_dependency": 5,
+    "verifiability": 5.0,
+    "differentiation": 1,
+    "scenic_beauty": 3
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 1,
+    "s3": 0,
+    "top": 0,
+    "distinct_evidence_hosts": []
+   },
+   "weighted_total": 4.0,
+   "nearest_place": "us-158",
+   "nearest_km": 3.14,
+   "coords": [
+    60.1782633,
+    -149.6494389
+   ]
+  },
+  {
    "place_id": "us-112",
    "name_zh": "哈雷茂茂火山口夜空",
    "region": "us",
@@ -3094,44 +3231,10 @@
    },
    "weighted_total": 4.0,
    "nearest_place": "us-161",
-   "nearest_km": 0.38,
+   "nearest_km": 2.0,
    "coords": [
     19.40527778,
     -155.28194444
-   ]
-  },
-  {
-   "place_id": "jp-068",
-   "name_zh": "立山みくりが池／雪之大谷",
-   "region": "jp",
-   "n_opportunities": 2,
-   "opportunity_ids": [
-    "jp-068-P01",
-    "jp-068-P02"
-   ],
-   "rubric": {
-    "subject_strength": 4.5,
-    "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 5,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 0,
-    "s3": 1,
-    "top": 0,
-    "distinct_evidence_hosts": [
-     "ja.wikipedia.org",
-     "www.alpen-route.co.jp"
-    ]
-   },
-   "weighted_total": 3.98,
-   "nearest_place": "jp-021",
-   "nearest_km": 33.57,
-   "coords": [
-    36.5702,
-    137.5964
    ]
   },
   {
@@ -3396,39 +3499,6 @@
    "coords": [
     23.1062397,
     120.0383364
-   ]
-  },
-  {
-   "place_id": "us-123",
-   "name_zh": "褐鈴山（馬倫湖倒影）",
-   "region": "us",
-   "n_opportunities": 1,
-   "opportunity_ids": [
-    "us-123-P01"
-   ],
-   "rubric": {
-    "subject_strength": 5,
-    "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 4,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 0,
-    "s3": 1,
-    "top": 0,
-    "distinct_evidence_hosts": [
-     "en.wikipedia.org",
-     "www.fs.usda.gov"
-    ]
-   },
-   "weighted_total": 3.95,
-   "nearest_place": "us-139",
-   "nearest_km": 10.84,
-   "coords": [
-    39.0975,
-    -106.9886
    ]
   },
   {
@@ -3781,44 +3851,10 @@
    },
    "weighted_total": 3.85,
    "nearest_place": "jp-078",
-   "nearest_km": 53.47,
+   "nearest_km": 38.9,
    "coords": [
     33.87528,
     133.83528
-   ]
-  },
-  {
-   "place_id": "jp-087",
-   "name_zh": "常陸海濱公園",
-   "region": "jp",
-   "n_opportunities": 2,
-   "opportunity_ids": [
-    "jp-087-P01",
-    "jp-087-P02"
-   ],
-   "rubric": {
-    "subject_strength": 4,
-    "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 5,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 0,
-    "s3": 1,
-    "top": 0,
-    "distinct_evidence_hosts": [
-     "hitachinaka-park.jp",
-     "ja.wikipedia.org"
-    ]
-   },
-   "weighted_total": 3.85,
-   "nearest_place": "jp-015",
-   "nearest_km": 83.91,
-   "coords": [
-    36.0608,
-    140.5578
    ]
   },
   {
@@ -3886,39 +3922,6 @@
    ]
   },
   {
-   "place_id": "us-122",
-   "name_zh": "麥克威瀑布（朱莉婭·菲佛州立公園）",
-   "region": "us",
-   "n_opportunities": 1,
-   "opportunity_ids": [
-    "us-122-P01"
-   ],
-   "rubric": {
-    "subject_strength": 4,
-    "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 5,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 0,
-    "s3": 1,
-    "top": 0,
-    "distinct_evidence_hosts": [
-     "en.wikipedia.org",
-     "www.parks.ca.gov"
-    ]
-   },
-   "weighted_total": 3.85,
-   "nearest_place": "us-121",
-   "nearest_km": 32.43,
-   "coords": [
-    36.3586,
-    -121.9762
-   ]
-  },
-  {
    "place_id": "us-125",
    "name_zh": "白山坎坎瑪格斯公路",
    "region": "us",
@@ -3982,39 +3985,6 @@
    "coords": [
     36.0897,
     -81.7994
-   ]
-  },
-  {
-   "place_id": "us-128",
-   "name_zh": "反射峽谷（鮑威爾湖）",
-   "region": "us",
-   "n_opportunities": 1,
-   "opportunity_ids": [
-    "us-128-P01"
-   ],
-   "rubric": {
-    "subject_strength": 4,
-    "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 5,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 0,
-    "s3": 1,
-    "top": 0,
-    "distinct_evidence_hosts": [
-     "www.nps.gov",
-     "www.whatdoyousea.com"
-    ]
-   },
-   "weighted_total": 3.85,
-   "nearest_place": "us-003",
-   "nearest_km": 54.35,
-   "coords": [
-    37.1746,
-    -110.9038
    ]
   },
   {
@@ -4282,39 +4252,6 @@
    ]
   },
   {
-   "place_id": "us-161",
-   "name_zh": "基勞亞口熔岩紅光夜拍（基勞亞展望台）",
-   "region": "us",
-   "n_opportunities": 1,
-   "opportunity_ids": [
-    "us-161-P01"
-   ],
-   "rubric": {
-    "subject_strength": 5,
-    "weather_light_dependency": 5,
-    "verifiability": 3.0,
-    "differentiation": 1,
-    "scenic_beauty": 4
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 1,
-    "s3": 1,
-    "top": 0,
-    "distinct_evidence_hosts": [
-     "en.wikipedia.org",
-     "www.nps.gov"
-    ]
-   },
-   "weighted_total": 3.8,
-   "nearest_place": "us-112",
-   "nearest_km": 0.38,
-   "coords": [
-    19.4071,
-    -155.285
-   ]
-  },
-  {
    "place_id": "tw-083",
    "name_zh": "tw-083",
    "region": "tw",
@@ -4467,6 +4404,69 @@
    "coords": [
     58.55476,
     -155.79193
+   ]
+  },
+  {
+   "place_id": "us-161",
+   "name_zh": "基勞亞口熔岩紅光夜拍（基勞亞展望台）",
+   "region": "us",
+   "n_opportunities": 1,
+   "opportunity_ids": [
+    "us-161-P01"
+   ],
+   "rubric": {
+    "subject_strength": 4,
+    "weather_light_dependency": 5,
+    "verifiability": 4.0,
+    "differentiation": 1,
+    "scenic_beauty": 4
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 1,
+    "s3": 1,
+    "top": 0,
+    "distinct_evidence_hosts": [
+     "en.wikipedia.org",
+     "www.nps.gov"
+    ]
+   },
+   "weighted_total": 3.75,
+   "nearest_place": "us-112",
+   "nearest_km": 2.0,
+   "coords": [
+    19.423185,
+    -155.284061
+   ]
+  },
+  {
+   "place_id": "jp-009",
+   "name_zh": "磐梯山",
+   "region": "jp",
+   "n_opportunities": 1,
+   "opportunity_ids": [
+    "jp-009-P01"
+   ],
+   "rubric": {
+    "subject_strength": 5,
+    "weather_light_dependency": 5,
+    "verifiability": 3.5,
+    "differentiation": 1,
+    "scenic_beauty": 3
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 1,
+    "s3": 0,
+    "top": 0,
+    "distinct_evidence_hosts": []
+   },
+   "weighted_total": 3.7,
+   "nearest_place": "jp-079",
+   "nearest_km": 2.93,
+   "coords": [
+    37.6727759,
+    140.0689901
    ]
   },
   {
@@ -4806,7 +4806,7 @@
    },
    "weighted_total": 3.7,
    "nearest_place": "us-123",
-   "nearest_km": 10.84,
+   "nearest_km": 14.22,
    "coords": [
     39.05889,
     -107.10389
@@ -6011,7 +6011,7 @@
     "subject_strength": 5,
     "weather_light_dependency": 5,
     "verifiability": 3.5,
-    "differentiation": 5,
+    "differentiation": 4,
     "scenic_beauty": "unknown"
    },
    "scenic_beauty_evidence": {
@@ -6023,8 +6023,8 @@
     "distinct_evidence_hosts": []
    },
    "weighted_total": null,
-   "nearest_place": "jp-047",
-   "nearest_km": 28.76,
+   "nearest_place": "jp-070",
+   "nearest_km": 12.89,
    "coords": [
     40.426538,
     140.894325
@@ -6074,7 +6074,7 @@
     "subject_strength": 4.5,
     "weather_light_dependency": 5,
     "verifiability": 4.0,
-    "differentiation": 5,
+    "differentiation": 3,
     "scenic_beauty": "unknown"
    },
    "scenic_beauty_evidence": {
@@ -6086,8 +6086,8 @@
     "distinct_evidence_hosts": []
    },
    "weighted_total": null,
-   "nearest_place": "jp-065",
-   "nearest_km": 18.14,
+   "nearest_place": "jp-066",
+   "nearest_km": 5.55,
    "coords": [
     35.5230652,
     138.7461483
@@ -6340,8 +6340,8 @@
     "distinct_evidence_hosts": []
    },
    "weighted_total": null,
-   "nearest_place": "jp-077",
-   "nearest_km": 77.77,
+   "nearest_place": "jp-089",
+   "nearest_km": 79.93,
    "coords": [
     35.185181,
     136.89865
@@ -6467,8 +6467,8 @@
     "distinct_evidence_hosts": []
    },
    "weighted_total": null,
-   "nearest_place": "jp-083",
-   "nearest_km": 98.49,
+   "nearest_place": "jp-073",
+   "nearest_km": 107.9,
    "coords": [
     37.710125,
     138.809994
@@ -6498,8 +6498,8 @@
     "distinct_evidence_hosts": []
    },
    "weighted_total": null,
-   "nearest_place": "jp-029",
-   "nearest_km": 39.91,
+   "nearest_place": "jp-077",
+   "nearest_km": 37.27,
    "coords": [
     34.994444,
     135.785556
@@ -6978,7 +6978,7 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-074",
-   "nearest_km": 61.69,
+   "nearest_km": 62.33,
    "coords": [
     35.5425,
     134.23028
@@ -7044,7 +7044,7 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-085",
-   "nearest_km": 81.83,
+   "nearest_km": 83.72,
    "coords": [
     31.5915,
     130.6299
@@ -7062,7 +7062,7 @@
     "subject_strength": 5,
     "weather_light_dependency": 5,
     "verifiability": 4.0,
-    "differentiation": 1,
+    "differentiation": 4,
     "scenic_beauty": "unknown"
    },
    "scenic_beauty_evidence": {
@@ -7077,7 +7077,7 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-076",
-   "nearest_km": 3.38,
+   "nearest_km": 12.76,
    "coords": [
     32.881466,
     131.053547
@@ -7176,7 +7176,7 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-082",
-   "nearest_km": 26.63,
+   "nearest_km": 46.21,
    "coords": [
     33.84554,
     132.76572
@@ -7229,7 +7229,7 @@
     "subject_strength": 4,
     "weather_light_dependency": 5,
     "verifiability": 2.5,
-    "differentiation": 3,
+    "differentiation": 5,
     "scenic_beauty": "unknown"
    },
    "scenic_beauty_evidence": {
@@ -7243,8 +7243,8 @@
     ]
    },
    "weighted_total": null,
-   "nearest_place": "jp-066",
-   "nearest_km": 5.28,
+   "nearest_place": "jp-080",
+   "nearest_km": 15.06,
    "coords": [
     35.3606,
     138.7274
@@ -7261,7 +7261,7 @@
    "rubric": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
+    "verifiability": 4.0,
     "differentiation": 3,
     "scenic_beauty": "unknown"
    },
@@ -7276,11 +7276,11 @@
     ]
    },
    "weighted_total": null,
-   "nearest_place": "jp-065",
-   "nearest_km": 5.28,
+   "nearest_place": "jp-010",
+   "nearest_km": 5.55,
    "coords": [
-    35.3631,
-    138.6692
+    35.501287,
+    138.801356
    ]
   },
   {
@@ -7327,7 +7327,7 @@
    "rubric": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
+    "verifiability": 4.0,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -7343,10 +7343,10 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-001",
-   "nearest_km": 17.63,
+   "nearest_km": 17.75,
    "coords": [
-    43.6486,
-    142.5678
+    43.6052,
+    142.45661
    ]
   },
   {
@@ -7360,8 +7360,8 @@
    "rubric": {
     "subject_strength": 4,
     "weather_light_dependency": 2,
-    "verifiability": 3.0,
-    "differentiation": 5,
+    "verifiability": 4.5,
+    "differentiation": 4,
     "scenic_beauty": "unknown"
    },
    "scenic_beauty_evidence": {
@@ -7376,10 +7376,10 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-071",
-   "nearest_km": 20.96,
+   "nearest_km": 8.69,
    "coords": [
-    39.7221,
-    141.0071
+    40.52484,
+    140.9752
    ]
   },
   {
@@ -7393,8 +7393,8 @@
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 5,
+    "verifiability": 4.0,
+    "differentiation": 4,
     "scenic_beauty": "unknown"
    },
    "scenic_beauty_evidence": {
@@ -7409,10 +7409,10 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-070",
-   "nearest_km": 20.96,
+   "nearest_km": 8.69,
    "coords": [
-    39.8808,
-    140.8748
+    40.60061,
+    140.9499
    ]
   },
   {
@@ -7426,7 +7426,7 @@
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
+    "verifiability": 4.0,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -7442,10 +7442,10 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-053",
-   "nearest_km": 44.19,
+   "nearest_km": 44.78,
    "coords": [
-    35.2945,
-    134.8392
+    35.28524,
+    134.84135
    ]
   },
   {
@@ -7459,7 +7459,7 @@
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
+    "verifiability": 4.0,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -7474,11 +7474,11 @@
     ]
    },
    "weighted_total": null,
-   "nearest_place": "jp-010",
-   "nearest_km": 59.07,
+   "nearest_place": "jp-066",
+   "nearest_km": 67.88,
    "coords": [
-    36.0288,
-    138.9467
+    36.05668,
+    139.11363
    ]
   },
   {
@@ -7492,8 +7492,8 @@
    "rubric": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 1,
+    "verifiability": 4.0,
+    "differentiation": 4,
     "scenic_beauty": "unknown"
    },
    "scenic_beauty_evidence": {
@@ -7508,10 +7508,10 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-059",
-   "nearest_km": 3.38,
+   "nearest_km": 12.76,
    "coords": [
-    32.9056,
-    131.0756
+    32.99566,
+    131.06709
    ]
   },
   {
@@ -7525,7 +7525,7 @@
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
+    "verifiability": 4.0,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -7541,10 +7541,10 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-023",
-   "nearest_km": 62.36,
+   "nearest_km": 37.27,
    "coords": [
-    35.4829,
-    136.1229
+    35.2744,
+    136.011
    ]
   },
   {
@@ -7558,7 +7558,7 @@
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 3.0,
+    "verifiability": 4.5,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -7573,11 +7573,11 @@
     ]
    },
    "weighted_total": null,
-   "nearest_place": "jp-082",
-   "nearest_km": 22.38,
+   "nearest_place": "jp-062",
+   "nearest_km": 38.9,
    "coords": [
-    33.8072,
-    133.2622
+    34.18831,
+    133.64683
    ]
   },
   {
@@ -7591,8 +7591,8 @@
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 4,
+    "verifiability": 4.0,
+    "differentiation": 1,
     "scenic_beauty": "unknown"
    },
    "scenic_beauty_evidence": {
@@ -7607,10 +7607,10 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-009",
-   "nearest_km": 9.66,
+   "nearest_km": 2.93,
    "coords": [
-    37.7553,
-    140.1032
+    37.65164,
+    140.08895
    ]
   },
   {
@@ -7624,8 +7624,8 @@
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 4,
+    "verifiability": 4.0,
+    "differentiation": 5,
     "scenic_beauty": "unknown"
    },
    "scenic_beauty_evidence": {
@@ -7639,11 +7639,11 @@
     ]
    },
    "weighted_total": null,
-   "nearest_place": "jp-088",
-   "nearest_km": 10.26,
+   "nearest_place": "jp-065",
+   "nearest_km": 15.06,
    "coords": [
-    35.2192,
-    138.5594
+    35.343,
+    138.5628
    ]
   },
   {
@@ -7673,7 +7673,7 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-076",
-   "nearest_km": 26.03,
+   "nearest_km": 16.02,
    "coords": [
     33.1373,
     131.0357
@@ -7690,7 +7690,7 @@
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
+    "verifiability": 4.0,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -7705,11 +7705,11 @@
     ]
    },
    "weighted_total": null,
-   "nearest_place": "jp-078",
-   "nearest_km": 22.38,
+   "nearest_place": "jp-063",
+   "nearest_km": 46.21,
    "coords": [
-    33.75,
-    133.03
+    33.561,
+    133.12973
    ]
   },
   {
@@ -7723,7 +7723,7 @@
    "rubric": {
     "subject_strength": 4,
     "weather_light_dependency": 2,
-    "verifiability": 3.0,
+    "verifiability": 4.5,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -7738,11 +7738,11 @@
     ]
    },
    "weighted_total": null,
-   "nearest_place": "jp-073",
-   "nearest_km": 42.69,
+   "nearest_place": "jp-094",
+   "nearest_km": 55.16,
    "coords": [
-    36.9146,
-    139.2997
+    36.70205,
+    139.20705
    ]
   },
   {
@@ -7756,7 +7756,7 @@
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 3.0,
+    "verifiability": 4.5,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -7772,10 +7772,10 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-058",
-   "nearest_km": 81.83,
+   "nearest_km": 83.72,
    "coords": [
-    31.8106,
-    131.4556
+    31.80508,
+    131.47846
    ]
   },
   {
@@ -7789,7 +7789,7 @@
    "rubric": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
+    "verifiability": 4.0,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -7804,11 +7804,11 @@
     ]
    },
    "weighted_total": null,
-   "nearest_place": "jp-057",
-   "nearest_km": 39.32,
+   "nearest_place": "jp-033",
+   "nearest_km": 44.48,
    "coords": [
-    33.0324,
-    129.5906
+    33.13233,
+    129.69292
    ]
   },
   {
@@ -7822,8 +7822,8 @@
    "rubric": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 4,
+    "verifiability": 4.0,
+    "differentiation": 5,
     "scenic_beauty": "unknown"
    },
    "scenic_beauty_evidence": {
@@ -7837,11 +7837,11 @@
     ]
    },
    "weighted_total": null,
-   "nearest_place": "jp-080",
-   "nearest_km": 10.26,
+   "nearest_place": "jp-065",
+   "nearest_km": 15.91,
    "coords": [
-    35.129,
-    138.583
+    35.2197,
+    138.69722
    ]
   },
   {
@@ -7855,7 +7855,7 @@
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
+    "verifiability": 4.0,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -7871,10 +7871,10 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-013",
-   "nearest_km": 65.67,
+   "nearest_km": 75.92,
    "coords": [
-    35.5066,
-    137.8474
+    35.45626,
+    137.7146
    ]
   },
   {
@@ -7888,7 +7888,7 @@
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
+    "verifiability": 4.0,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -7904,10 +7904,10 @@
    },
    "weighted_total": null,
    "nearest_place": "tw-210",
-   "nearest_km": 193.61,
+   "nearest_km": 202.87,
    "coords": [
-    24.2337,
-    123.7583
+    24.04993,
+    123.80522
    ]
   },
   {
@@ -7921,7 +7921,7 @@
    "rubric": {
     "subject_strength": 4,
     "weather_light_dependency": 2,
-    "verifiability": 3.0,
+    "verifiability": 4.5,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -7937,10 +7937,10 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-058",
-   "nearest_km": 133.81,
+   "nearest_km": 134.75,
    "coords": [
-    30.3883,
-    130.6064
+    30.38058,
+    130.57499
    ]
   },
   {
@@ -8054,7 +8054,7 @@
     "subject_strength": 5,
     "weather_light_dependency": 5,
     "verifiability": 3.0,
-    "differentiation": 5,
+    "differentiation": 3,
     "scenic_beauty": "unknown"
    },
    "scenic_beauty_evidence": {
@@ -8068,8 +8068,8 @@
     ]
    },
    "weighted_total": null,
-   "nearest_place": "jp-094",
-   "nearest_km": 17.1,
+   "nearest_place": "jp-073",
+   "nearest_km": 5.04,
    "coords": [
     36.732806,
     138.462694
@@ -8475,7 +8475,7 @@
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 3.75,
+    "verifiability": 3.5,
     "differentiation": 3,
     "scenic_beauty": "unknown"
    },
@@ -9185,9 +9185,9 @@
     "tw-059-P01"
    ],
    "rubric": {
-    "subject_strength": 3,
+    "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.0,
+    "verifiability": 1.5,
     "differentiation": 4,
     "scenic_beauty": "unknown"
    },
@@ -9498,9 +9498,9 @@
     "tw-078-P01"
    ],
    "rubric": {
-    "subject_strength": 3,
+    "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.0,
+    "verifiability": 1.5,
     "differentiation": 1,
     "scenic_beauty": "unknown"
    },
@@ -12506,7 +12506,7 @@
    },
    "weighted_total": null,
    "nearest_place": "us-128",
-   "nearest_km": 73.41,
+   "nearest_km": 75.12,
    "coords": [
     36.982436,
     -110.112158
@@ -12568,8 +12568,8 @@
     "distinct_evidence_hosts": []
    },
    "weighted_total": null,
-   "nearest_place": "us-122",
-   "nearest_km": 169.44,
+   "nearest_place": "us-121",
+   "nearest_km": 169.81,
    "coords": [
     37.82802,
     -122.48187
@@ -13260,7 +13260,7 @@
    },
    "weighted_total": null,
    "nearest_place": "us-158",
-   "nearest_km": 107.13,
+   "nearest_km": 115.69,
    "coords": [
     59.62,
     -151.45472
@@ -14139,7 +14139,7 @@
    },
    "weighted_total": null,
    "nearest_place": "us-041",
-   "nearest_km": 138.22,
+   "nearest_km": 141.72,
    "coords": [
     64.9525,
     -148.3569444
@@ -14293,8 +14293,8 @@
     "distinct_evidence_hosts": []
    },
    "weighted_total": null,
-   "nearest_place": "us-116",
-   "nearest_km": 42.04,
+   "nearest_place": "us-161",
+   "nearest_km": 41.48,
    "coords": [
     19.75917,
     -155.45611
@@ -14405,7 +14405,7 @@
    "rubric": {
     "subject_strength": 4.5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
+    "verifiability": 4.0,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -14421,10 +14421,10 @@
    },
    "weighted_total": null,
    "nearest_place": "us-122",
-   "nearest_km": 32.43,
+   "nearest_km": 31.33,
    "coords": [
-    36.0727,
-    -121.9046
+    36.372441,
+    -121.902676
    ]
   },
   {
@@ -14619,7 +14619,7 @@
    },
    "weighted_total": null,
    "nearest_place": "us-140",
-   "nearest_km": 20.55,
+   "nearest_km": 19.03,
    "coords": [
     37.8836,
     -108.0053
@@ -14867,7 +14867,7 @@
    "rubric": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
+    "verifiability": 4.0,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -14883,10 +14883,10 @@
    },
    "weighted_total": null,
    "nearest_place": "us-157",
-   "nearest_km": 312.06,
+   "nearest_km": 307.69,
    "coords": [
-    35.2113,
-    -75.5213
+    35.251065,
+    -75.528031
    ]
   },
   {
@@ -14933,8 +14933,8 @@
    "rubric": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5,
-    "differentiation": 5,
+    "verifiability": 4.0,
+    "differentiation": 1,
     "scenic_beauty": "unknown"
    },
    "scenic_beauty_evidence": {
@@ -14948,11 +14948,11 @@
     ]
    },
    "weighted_total": null,
-   "nearest_place": "us-045",
-   "nearest_km": 18.59,
+   "nearest_place": "us-107",
+   "nearest_km": 3.14,
    "coords": [
-    59.995,
-    -149.69
+    60.180013,
+    -149.706169
    ]
   }
  ],
@@ -15748,10 +15748,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -15763,10 +15762,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -15967,10 +15965,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16027,7 +16024,7 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 3.0
+    "verifiability": 2.5
    },
    "verif_gaps": [
     "geometry_not_verified",
@@ -16280,10 +16277,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16310,10 +16306,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16325,10 +16320,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16340,10 +16334,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16355,10 +16348,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 2,
-    "verifiability": 3.0
+    "verifiability": 4.5
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16370,10 +16362,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16400,10 +16391,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16415,10 +16405,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16430,10 +16419,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16445,10 +16433,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16460,10 +16447,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16475,10 +16461,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 3.0
+    "verifiability": 4.5
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16490,10 +16475,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16505,10 +16489,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16535,10 +16518,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16550,10 +16532,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 2,
-    "verifiability": 3.0
+    "verifiability": 4.5
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16565,10 +16546,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16580,10 +16560,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 3.0
+    "verifiability": 4.5
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16595,10 +16574,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16610,10 +16588,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16625,10 +16602,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16640,10 +16616,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16655,10 +16630,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16670,10 +16644,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16685,10 +16658,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 2,
-    "verifiability": 3.0
+    "verifiability": 4.5
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -17256,7 +17228,7 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 4.0
+    "verifiability": 3.5
    },
    "verif_gaps": [
     "geometry_not_verified"
@@ -17799,7 +17771,7 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 4.0
+    "verifiability": 3.5
    },
    "verif_gaps": [
     "geometry_not_verified"
@@ -19145,9 +19117,9 @@
    "opportunity_id": "tw-059-P01",
    "place_id": "tw-059",
    "scores": {
-    "subject_strength": 3,
+    "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.0
+    "verifiability": 1.5
    },
    "verif_gaps": [
     "geometry_not_verified",
@@ -19161,9 +19133,9 @@
    "opportunity_id": "tw-060-P01",
    "place_id": "tw-060",
    "scores": {
-    "subject_strength": 3,
+    "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 3.5
+    "verifiability": 3.0
    },
    "verif_gaps": [
     "targets_missing_evidence_refs",
@@ -19528,9 +19500,9 @@
    "opportunity_id": "tw-078-P01",
    "place_id": "tw-078",
    "scores": {
-    "subject_strength": 3,
+    "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.0
+    "verifiability": 1.5
    },
    "verif_gaps": [
     "geometry_not_verified",
@@ -23554,11 +23526,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 3.5
+    "verifiability": 5.0
    },
-   "verif_gaps": [
-    "geometry_not_verified"
-   ],
+   "verif_gaps": [],
    "canonical_locked": true,
    "lifecycle_status": "draft"
   },
@@ -24819,10 +24789,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 3.0
+    "verifiability": 4.5
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -24849,10 +24818,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -24864,10 +24832,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -24879,10 +24846,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -24894,10 +24860,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -24954,10 +24919,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 3.0
+    "verifiability": 4.5
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -24969,10 +24933,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -25149,10 +25112,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -25404,10 +25366,9 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -25434,10 +25395,9 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 2.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -25477,12 +25437,11 @@
    "opportunity_id": "us-161-P01",
    "place_id": "us-161",
    "scores": {
-    "subject_strength": 5,
+    "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 3.0
+    "verifiability": 4.0
    },
    "verif_gaps": [
-    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -25568,7 +25527,7 @@
    {
     "opportunity_id": "tw-059-P01",
     "place_id": "tw-059",
-    "score": 2.0,
+    "score": 1.5,
     "gaps": [
      "geometry_not_verified",
      "targets_missing_evidence_refs",
@@ -25579,7 +25538,7 @@
    {
     "opportunity_id": "tw-078-P01",
     "place_id": "tw-078",
-    "score": 2.0,
+    "score": 1.5,
     "gaps": [
      "geometry_not_verified",
      "targets_missing_evidence_refs",
@@ -25655,6 +25614,21 @@
    }
   ],
   "clusters_within_5km": [
+   {
+    "members": [
+     {
+      "place_id": "jp-009",
+      "name_zh": "磐梯山",
+      "nearest_km": 2.93
+     },
+     {
+      "place_id": "jp-079",
+      "name_zh": "五色沼（毘沙門沼）",
+      "nearest_km": 2.93
+     }
+    ],
+    "recommendation": "高重叠區：檢討題材差異化或候選裁撤（評估合併/裁撤，僅建議）"
+   },
    {
     "members": [
      {
@@ -25741,21 +25715,6 @@
       "place_id": "jp-049",
       "name_zh": "蔵王御釜（五色湖）",
       "nearest_km": 2.6
-     }
-    ],
-    "recommendation": "高重叠區：檢討題材差異化或候選裁撤（評估合併/裁撤，僅建議）"
-   },
-   {
-    "members": [
-     {
-      "place_id": "jp-059",
-      "name_zh": "阿蘇山・草千里ヶ浜",
-      "nearest_km": 3.38
-     },
-     {
-      "place_id": "jp-076",
-      "name_zh": "大觀峰（阿蘇五嶽）",
-      "nearest_km": 3.38
      }
     ],
     "recommendation": "高重叠區：檢討題材差異化或候選裁撤（評估合併/裁撤，僅建議）"
@@ -26533,14 +26492,29 @@
    {
     "members": [
      {
+      "place_id": "us-107",
+      "name_zh": "出口冰河・冰河舌谷景",
+      "nearest_km": 3.14
+     },
+     {
+      "place_id": "us-158",
+      "name_zh": "哈丁冰原（奇奈峽灣）",
+      "nearest_km": 3.14
+     }
+    ],
+    "recommendation": "高重叠區：檢討題材差異化或候選裁撤（評估合併/裁撤，僅建議）"
+   },
+   {
+    "members": [
+     {
       "place_id": "us-112",
       "name_zh": "哈雷茂茂火山口夜空",
-      "nearest_km": 0.38
+      "nearest_km": 2.0
      },
      {
       "place_id": "us-161",
       "name_zh": "基勞亞口熔岩紅光夜拍（基勞亞展望台）",
-      "nearest_km": 0.38
+      "nearest_km": 2.0
      },
      {
       "place_id": "us-162",

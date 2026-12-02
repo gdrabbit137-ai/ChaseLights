@@ -1,0 +1,125 @@
+name: ChaseLights Weather Shard Freshness
+
+# CL-CI-150: the 3-hourly update_weather.yml can stop firing without anyone
+# noticing until the now-sidecar refuses to publish and every card falls back
+# to the day chip. This heartbeat runs 15 minutes after each weather slot, reads
+# the updated_at stamp of ~20 shards spread across the regions, and tells the
+# owner on Telegram when the NEWEST one is older than 6 h (two missed slots).
+#
+# Offset on purpose: update_weather.yml fires at :00 */3, this at :15 */3, so the
+# probe never races the refresh and always sees its output (or its absence).
+
+on:
+  schedule:
+    - cron: '15 */3 * * *'
+  workflow_dispatch:
+  # No pull_request trigger: a health check that pages the owner every time
+  # somebody opens a PR is noise, not a signal. The tests still run in CI's
+  # normal test jobs; only the schedule may alert.
+
+concurrency:
+  group: chaselights-shard-freshness
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # Two 3-hour schedule periods. Override per-run with --max-age-hours or by
+  # setting SHARD_FRESHNESS_MAX_AGE_HOURS in the step env.
+  SHARD_FRESHNESS_MAX_AGE_HOURS: '6'
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: python -m pip install --quiet 'boto3>=1.34' pytest
+
+      - name: Offline unit tests (no network)
+        run: python -m pytest ops/monitoring/tests/test_shard_freshness.py -q
+
+      - name: Probe shard freshness
+        id: probe
+        # continue-on-error keeps the log and the alert step reachable; the last
+        # step re-raises so the run itself still goes red.
+        continue-on-error: true
+        env:
+          # Same R2 credentials and bucket as update_weather.yml / r2_pull.py.
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: chaselights-data
+          R2_ENDPOINT: https://218303e56b40f3bc72f70bcc975fda64.r2.cloudflarestorage.com
+        run: |
+          set +e
+          python ops/monitoring/shard_freshness.py 2>&1 | tee shard_freshness.log
+          code=${PIPESTATUS[0]}
+          echo "exit_code=${code}" >> "$GITHUB_OUTPUT"
+          echo "--- verdict ---"
+          tail -5 shard_freshness.log
+          exit "${code}"
+
+      # Telegram: the SAME bot and Bot API call the notify worker already uses
+      # (workers/api/src/notify.js sendTelegram → POST
+      # https://api.telegram.org/bot<TG_BOT_TOKEN>/sendMessage {chat_id, text}).
+      # TG_BOT_TOKEN is the existing @chaselights_cm_bot secret; TG_CHAT_ID is
+      # the owner chat bound to that bot. Tokens are never printed.
+      - name: Alert owner on Telegram
+        if: steps.probe.outcome == 'failure'
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TG_BOT_TOKEN:-}" ] || [ -z "${TG_CHAT_ID:-}" ]; then
+            echo "::error::Telegram alerting is not configured (TG_BOT_TOKEN / TG_CHAT_ID)."
+            exit 1
+          fi
+          {
+            echo "🚨 ChaseLights weather shards are STALE"
+            grep -E 'SHARD_FRESHNESS_(STALE|NO_SAMPLE)' shard_freshness.log | tail -1 || tail -3 shard_freshness.log
+            echo ""
+            echo "The 3-hourly weather refresh is not producing fresh shards;"
+            echo "cards will drop to the day chip once the now-sidecar fails closed."
+            echo ""
+            echo "Run: ${RUN_URL}"
+          } > alert.txt
+          # Telegram caps a message at 4096 chars; keep the head.
+          head -c 3500 alert.txt > alert.trimmed.txt
+          python - "$TG_CHAT_ID" <<'PY'
+          import json, sys
+          chat = sys.argv[1]
+          with open("alert.trimmed.txt", encoding="utf-8") as fh:
+              text = fh.read()
+          with open("payload.json", "w", encoding="utf-8") as fh:
+              json.dump({"chat_id": chat, "text": text}, fh)
+          PY
+          curl -sS --fail-with-body --max-time 20 \
+            -H 'Content-Type: application/json' \
+            --data @payload.json \
+            "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage"
+          rm -f payload.json alert.trimmed.txt
+
+      - name: Fail the run when the heartbeat fired
+        if: steps.probe.outcome == 'failure'
+        run: |
+          echo "::error::Weather shards look stale (see the probe log above)."
+          exit 1
+
+      - name: Store probe log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-freshness-log
+          path: shard_freshness.log
+          if-no-files-found: ignore
+          retention-days: 14

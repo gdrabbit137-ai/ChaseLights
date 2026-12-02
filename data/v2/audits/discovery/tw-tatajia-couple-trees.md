@@ -3,7 +3,7 @@
 - region: tw | slug: `tw-tatajia-couple-trees`
 - 座標：23.478, 120.886（海拔 2610 m）
 - 擬設 subjects：mountain, starlight, cloud_sea
-- 差異化剔除檢查（機械）：最近既有景點 塔塔加夫妻樹／鹿林山觀景點，距離 1.2 km
+- 差異化剔除檢查（機械）：最近既有景點 塔塔加夫妻樹／鹿林山觀景點，距離 3.9 km
 - **rubric v3 景色優美單維度：4.0 / 5（納入線 ≥ 3.8）**
 - 合成式：視覺3.25＋認證校正0.75＋社群0｜認證：tier 4（玉山國家公園塔塔加遊憩區（夫妻樹/鹿林山））｜社群：0（無標章、瀏覽量普通或資料不完整（不負向校正））
 
@@ -39,6 +39,6 @@
 
 ## ⛔ 差異化剔除（不進短名單）
 
-- geographic conflict: 塔塔加夫妻樹／鹿林山觀景點 at 1.2 km (<= 5.0 km), tag overlap ['mountain', 'starlight']
+- geographic conflict: 塔塔加夫妻樹／鹿林山觀景點 at 3.9 km (<= 5.0 km), tag overlap ['mountain', 'starlight']
 
 > 本 dossier 僅為候選建議；清單成員是 owner 產品決策。座標標註「近似」者入選前須 Maps 定位驗證。

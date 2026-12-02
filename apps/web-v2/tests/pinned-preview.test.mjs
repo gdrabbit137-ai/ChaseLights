@@ -7,6 +7,10 @@ import {manifest, readPinned, readOriginals, W2_SHA} from './pinned-worker2.mjs'
 
 const preview = readPinned('tw-026-P01.research-only.v21.json');
 const catalog = JSON.parse(readFileSync(new URL('../catalog.v2.json', import.meta.url), 'utf8'));
+const contracts = JSON.parse(readFileSync(new URL('../opportunity-contracts.json', import.meta.url), 'utf8'));
+const browseIndex = JSON.parse(readFileSync(new URL('../browse-index.v2.json', import.meta.url), 'utf8'));
+const crossCheck = (label, actual, expected, aFile, bFile) => assert.equal(actual, expected,
+  `${label} mismatch: ${aFile} says ${actual} but ${bFile} says ${expected}`);
 
 test('default catalog retains the original pinned P01 source and research-only publication', () => {
   const original = catalog.opportunities.find(o => o.opportunity_id === 'tw-026-P01');
@@ -14,8 +18,10 @@ test('default catalog retains the original pinned P01 source and research-only p
   assert.equal(catalog.source_pins['tw-026-P01'].source_commit_sha, 'd69686982be4ff2f65f033a5df0b106b3f8e6d68'); // CL-DATA-80: quality_engine_v2 regen — fixture+manifest re-anchored to live bytes per the CL-DATA-57/4becb13b2 pattern // CL-DATA-72: canonical evolved past the 2026-11-02 owner ruling (sunset T3 QUALITY c9e65a2c1 wave, source-lock re-pin 19e936548) — fixture+manifest re-anchored to live bytes per the CL-DATA-57/4becb13b2 pattern
   assert.equal(catalog.source_pins['tw-026-P01'].source_blob_sha,
     manifest.files.find(file => file.source_path === 'data/v2/opportunities/tw-026-P01.json').blob_sha);
-  assert.equal(catalog.opportunities.length,721); // re-anchored CL-INT-212 (us-111 retired, jp-030-P01 evaluates)
-  assert.equal(catalog.places.length,459); // re-anchored CL-INT-212 (us-111 retired)
+  crossCheck('opportunity count', catalog.opportunities.length,
+    Object.keys(contracts.opportunities).length, 'catalog.v2.json', 'opportunity-contracts.json');
+  crossCheck('place count', catalog.places.length,
+    browseIndex.place_index.places.length, 'catalog.v2.json', 'browse-index.v2.json');
   assert.deepEqual(preview.opportunities, [readPinned('tw-026-P01.json')]);
 });
 

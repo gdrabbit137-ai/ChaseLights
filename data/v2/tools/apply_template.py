@@ -36,6 +36,9 @@ VOCAB = TEMPLATES / 'metric-vocabulary.json'
 ROLES = {'SHORT_HQ', 'MID', 'LONG', 'AEROSOL', 'OBS', 'SUBJECT_STATE'}  # SUBJECT_STATE per W1-pinned opportunity-v2.1.schema (CL-DATA-64 volcanic_activity)
 BIND_KEYS = {'dataset', 'field', 'level', 'role', 'sector'}
 OPERATORS = {'gte', 'lte', 'gt', 'lt', 'between', 'none', 'eq'}
+# Operators whose threshold is a bound; these must never carry null, because
+# `metric op null` evaluates UNKNOWN for every subject (silently, at runtime).
+NUMERIC_OPERATORS = {'gte', 'lte', 'gt', 'lt', 'between'}
 
 
 def _load_json(path: Path):
@@ -155,6 +158,13 @@ def validate_template(path: Path, vocab: dict):
         if c.get('operator') not in OPERATORS:
             _fail(f'{tid}/{c.get("template_ref")}: operator {c.get("operator")!r} not allowed')
         thr = c.get('threshold')
+        # A numeric operator with a null threshold expands to `op null`, which
+        # evaluates UNKNOWN for every subject (CL-DATA guard: 14 overlook
+        # contracts shipped as `cloud_cover_low lte null` -> 168/168 UNKNOWN).
+        # Only `none` may carry null; numeric ops must state a bound.
+        if c['operator'] in NUMERIC_OPERATORS and thr is None:
+            _fail(f'{tid}/{c["template_ref"]}: operator {c["operator"]!r} requires a '
+                  f'non-null threshold (null evaluates UNKNOWN on every subject)')
         if c['operator'] == 'none' and thr is not None:
             _fail(f'{tid}/{c["template_ref"]}: operator none requires threshold null')
         if c['operator'] == 'between':

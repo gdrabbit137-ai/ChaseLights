@@ -1,7 +1,7 @@
 # 候選景點 dossier：大雪山森林遊樂區43K觀景台（Daxueshan 43K Cloud-sea Viewpoint）
 
 - region: tw | slug: `tw-dashan-43k-cloudsea`
-- 座標：24.1833, 121.0167（海拔 2450 m）
+- 座標：24.25528, 121.00826（海拔 2269 m）
 - 擬設 subjects：mountain, cloud_sea, forest
 - 差異化剔除檢查（機械）：最近既有景點 大雪山森林遊樂區43K觀景台，距離 0.0 km
 - **rubric v3 景色優美單維度：2.62 / 5（納入線 ≥ 3.8）**
@@ -37,5 +37,6 @@
 ## ⛔ 差異化剔除（不進短名單）
 
 - geographic conflict: 大雪山森林遊樂區43K觀景台 at 0.0 km (<= 5.0 km), tag overlap ['cloud_sea', 'mountain']
+- geographic conflict: 大雪山48K啞口 at 2.7 km (<= 5.0 km), tag overlap ['forest', 'mountain']
 
 > 本 dossier 僅為候選建議；清單成員是 owner 產品決策。座標標註「近似」者入選前須 Maps 定位驗證。

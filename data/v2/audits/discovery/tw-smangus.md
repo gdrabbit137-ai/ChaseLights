@@ -1,7 +1,7 @@
 # 候選景點 dossier：司馬庫斯部落觀景點（Smangus, Jianshi）
 
 - region: tw | slug: `tw-smangus`
-- 座標：24.5976, 121.3246（海拔 1600 m）
+- 座標：24.579507, 121.33237（海拔 1591 m）
 - 擬設 subjects：mountain, forest, cloud_sea, starlight
 - 差異化剔除檢查（機械）：最近既有景點 司馬庫斯部落觀景點，距離 0.0 km
 - **rubric v3 景色優美單維度：unscored（須補評） / 5（納入線 ≥ 3.8）**
@@ -27,6 +27,5 @@
 ## ⛔ 差異化剔除（不進短名單）
 
 - geographic conflict: 司馬庫斯部落觀景點 at 0.0 km (<= 5.0 km), tag overlap ['mountain', 'starlight']
-- geographic conflict: 秀巒軍艦岩／控溪吊橋 at 4.6 km (<= 5.0 km), tag overlap ['forest', 'mountain']
 
 > 本 dossier 僅為候選建議；清單成員是 owner 產品決策。座標標註「近似」者入選前須 Maps 定位驗證。
