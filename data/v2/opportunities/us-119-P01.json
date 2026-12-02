@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -112.398,
-      36.8617
+      -112.006259,
+      36.998224
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (BLM/recreation.gov Coyote Buttes North（The Wave，Vermilion Cliffs NM，亞利桑那側；Coyote Buttes 北區約5,700 ft 帶）；座標 medium（波浪窪地中心推定）; source URLs: https://www.recreation.gov/permits/4251909 ; https://www.blm.gov/programs/recreation/permits-and-passes/lotteries-and-permit-systems/arizona).",
+    "uncertainty_m": 25,
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): camera re-anchored to OSM way 191946470 'The Wave Trail via Wire Pass' terminal node 8070683863 at 36.998224,-112.006259 (https://www.openstreetmap.org/node/8070683863), the mapped walking approach into the Wave amphitheatre at 36.998224,-112.006259. Supersedes the catalog point: the CL-DATA-52 point 36.8617,-112.398 lies 37986 m WSW of this spot in open desert west of Coyote Buttes North. Ground elevation USGS 3DEP EPQS 1 m = 1554.7 m at the new point.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "許可制：每日最多64人/16組，全部經 recreation.gov 抽籤（進階抽籤4個月前、現地地理圍欄每日抽籤兩天前），不可越權進入；波浪谷周邊路段需高底盤車與步行導航能力。開放狀態依 BLM 當期公告。",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 1745.0
+   "altitude_m": 1554.7
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -112.398,
-      36.8617
+      -112.0063318,
+      36.9959611
      ]
     },
     "uncertainty_m": null,
-    "derivation_method": "CL-DATA-52 admission web verification 2026-11-09 (BLM/recreation.gov Coyote Buttes North（The Wave，Vermilion Cliffs NM，亞利桑那側；Coyote Buttes 北區約5,700 ft 帶）；座標 medium（波浪窪地中心推定）; source URLs: https://www.recreation.gov/permits/4251909 ; https://www.blm.gov/programs/recreation/permits-and-passes/lotteries-and-permit-systems/arizona).",
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): subject anchor = OSM node 821389089 tourism=attraction 'The Wave' (https://www.openstreetmap.org/node/821389089) at 36.995961,-112.006332.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-us-119-P01-01",
    "target_id": "SG-us-119-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 181.5,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 251.7,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-52 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject, recomputed 2026-12-02 (CL-P0-COORDS): 251.7 m at 181.5 deg initial bearing from the corrected camera point 36.998224,-112.006259 to the The Wave anchor 36.995961,-112.006332.",
+   "uncertainty_note": "Camera moved 37985.6 m from the catalog point. Straight-line distance, not walking distance; subject anchor is a mapped landmark centre, so bearings carry the anchor's own extent."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-us-119-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 36.8617,
-   "lon": -112.398,
+   "lat": 36.998224,
+   "lon": -112.006259,
    "label_i18n": {
     "zh-TW": "The Wave",
     "en": "The Wave (Coyote Buttes North)",
