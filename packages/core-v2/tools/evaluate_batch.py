@@ -723,16 +723,21 @@ def hour_status(roles, verdicts, marginal=None):
 # Applies to night_sky contracts and to the blue_tears copies of the same
 # moon set (template-less genre); a contract without a moon_altitude anchor is
 # evaluated flat, exactly as before.
+MOON_BRIGHTNESS_METRICS = ("moon_illumination_fraction",
+                           "moon_illuminance_proxy")
 MOON_ALTERNATION_DEPENDENTS = ("moon_target_separation_deg",
-                               "moon_illuminance_proxy")
+                               ) + MOON_BRIGHTNESS_METRICS
 
 
 def moon_alternation(conditions):
-    """Return (anchor_condition_id, [dependent_condition_id, ...]) or None.
+    """Return (anchor_condition_id, dependent_ids, brightness_ids) or None.
 
     The anchor is the contract's moon_altitude condition with operator lt and
     threshold <= 0 (the M2 semantics); dependents are the M3/M5 metrics that
-    templates declare activate_when M2 when_not_met.
+    templates declare activate_when M2 when_not_met. `brightness_ids` names the
+    subset that actually judges moonlight (illumination / illuminance proxy) —
+    without one of those the alternation has no second track to stand in for
+    the anchor, so its FAIL must not be neutralized.
     """
     anchor = next((c for c in conditions
                    if c.get("metric") == "moon_altitude"
@@ -744,7 +749,9 @@ def moon_alternation(conditions):
         return None
     deps = [c["id"] for c in conditions
             if c.get("metric") in MOON_ALTERNATION_DEPENDENTS]
-    return (anchor["id"], deps)
+    brightness = [c["id"] for c in conditions
+                  if c.get("metric") in MOON_BRIGHTNESS_METRICS]
+    return (anchor["id"], deps, brightness)
 
 
 def apply_moon_alternation(states, alternation):
@@ -753,19 +760,30 @@ def apply_moon_alternation(states, alternation):
     anchor PASS (moon below horizon): the moon-constraint set is satisfied —
     dependents stand down to PASS (moon 999 separation sentinel is never
     judged on those hours). anchor FAIL (moon up): the anchor was only the
-    selector, so its own FAIL is neutralized and the dependents' real verdicts
-    (separation / illuminance proxy) gate instead. anchor UNKNOWN propagates.
+    selector, so its FAIL may be neutralized ONLY when the contract carries a
+    moon-brightness condition AND that whole second track passes (dim moon,
+    far from the target). With a bright moon — or with no brightness
+    condition at all — the anchor stays FAIL: the gate must never report PASS
+    on a moonlit hour (P1 dead-gate audit: 38 night-sky contracts passed at
+    +74.3 deg because the FAIL was unconditionally rewritten). anchor UNKNOWN
+    propagates.
     """
     if not alternation:
         return
-    anchor_id, deps = alternation
+    anchor_id, deps, brightness = alternation
     anchor_state = states.get(anchor_id)
     if anchor_state == "PASS":
         for dep in deps:
             states[dep] = "PASS"
     elif anchor_state == "FAIL":
-        states[anchor_id] = "PASS"
-        # dependents keep their own evaluated verdicts
+        if not brightness:
+            pass  # no moonlight track: the anchor is the only gate
+        elif all(states.get(dep) == "PASS" for dep in deps):
+            states[anchor_id] = "PASS"
+        elif any(states.get(dep) == "FAIL" for dep in deps):
+            pass  # the moon is up and the second track failed: anchor FAILs
+        else:
+            states[anchor_id] = "UNKNOWN"  # track unverifiable: abstain
     elif anchor_state == "UNKNOWN":
         for dep in deps:
             states[dep] = "UNKNOWN"
