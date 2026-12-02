@@ -185,9 +185,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "The Taoyuan Valley grassland runs about 3 km along a 616 m ridge, the sightline dropping over grass to Guishan island and the Pacific (contract: 616 m, same point, 0 m). Winter low cloud on the northeast coast is a monsoon deck that routinely sits right at 616 m: <=30% means the ridge is still above it and sea and island read - the same number separates 'grassland above the cloud sea' from 'grassland in fog'.",
+     "ja": "桃源谷の草原は616mの稜線に約3km続き、視線は草坡を越えて亀山島と太平洋へ落ちる（契約は616m・同一点・距離0m）。東北角の冬季の下層雲は北東モンスーンの雲幕で、しばしば616mちょうどに蓋をする。≤30%なら稜線はその上にあり海と島が見える。この数値が「雲海の上の草原」と「霧の草原」を分ける。",
+     "zh-TW": "桃源谷草原在 616 m 的稜線上鋪開約 3 km，視線越過草坡直落龜山島與太平洋（契約記錄 616 m、相機與被攝點同位、距離 0 m）。東北角冬季的低雲是東北季風帶來的低層雲幕，常整片壓在 616 m 之上：≤30% 代表稜線仍在雲上、海與島看得到；這也是此地「雲海之上」與「霧裡草原」的分界。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

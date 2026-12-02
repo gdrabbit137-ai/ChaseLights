@@ -189,9 +189,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "The Juneau waterfront sits on Gastineau Channel, the sightline crossing to Mt. Juneau and the coastal wall (same point, 0 m). Fjord low cloud is stratus running on the water and the nimbostratus bases that southeast Alaska specialises in: <=30% is what keeps the snowline on the far wall and the channel surface; the waterfront is low, and low cloud turns it into a harbour in the rain.",
+     "ja": "ジュノー海岸はGastineau海峡に面し、視線は海峡を越えてMt. Juneauと沿岸の山壁を取る（同一点、距離0m）。フィヨルドの下層雲は水面を走る層雲と南東アラスカ特有の乱層雲底で、≤30%なら対岸の雪線と海峡の水面が残る。海岸は低く、下層雲が出れば「雨の港」になる。",
+     "zh-TW": "朱諾海濱在 Gastineau 海峽邊，視線跨過海峽取 Mt. Juneau 與沿岸山壁（契約相機與被攝點同位、距離 0 m）。峽灣的低雲是貼著水面走的層雲與東南阿拉斯加常見的雨層雲底：≤30% 才看得到對岸山壁的雪線與海峽水面；海濱高度低，低雲一起就是「雨中的港口」。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-06 CL-DATA-12 全面稽查（batch g）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

@@ -185,9 +185,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "The Amagase park deck sits at about 18 m, looking across the Amase-seto channel at the 1,780 m arc of Tsunoshima bridge (contract: 18 m, same point, 0 m). Low cloud here is Sea-of-Japan stratocumulus running low over the water: <=30% is what keeps the bridge deck and the channel's curved skyline out of the cloud base. At 18 m there is no margin - a base that drops at all cuts straight through the sightline.",
+     "ja": "海士ヶ瀬公園の展望は約18m、海士ヶ瀬戸を隔てて1,780mの角島大橋の弧を見る（契約は18m・同一点・距離0m）。下層雲は日本海側の層積雲が水面すれすれに流れるもので、≤30%で橋面と海峡の曲線のスカイラインが雲底に食われない。18mに余裕はなく、雲底が下がれば視線をそのまま横切る。",
+     "zh-TW": "海士ヶ瀬公園展望點約 18 m，隔著海士ヶ瀬戶水道看 1,780 m 的角島大橋弧線（契約記錄 18 m、相機與被攝點同點、距離 0 m）。低雲在此是日本海側的層積雲貼著水面走：低雲 ≤30% 才保證橋面與海峽的弧形天際線沒被雲腳吃掉。18 m 沒有高度餘裕，雲底一壓低就直接穿過視線。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

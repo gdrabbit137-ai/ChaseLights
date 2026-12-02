@@ -190,9 +190,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "Obuchi Sasaba at 326.5 m looks 16.2 km over tea terraces to Fuji (contract measures 16 171 m) - one of the few wire-free tea-field Fuji compositions. Low cloud is the belt on Fuji's flank fed by Suruga Bay moisture: <=30% keeps the 16.2 km sightline continuous through tea rows, flank and summit; cirrus is only gauze over the sky and never touches the terrace lines, which is why only low cloud is judged.",
+     "ja": "大淵笹場326.5mは茶畑越しに16.2km先の富士を見る（契約は16,171mを実測）。数少ない電線のない茶畑富士の構図。下層雲は駿河湾の水気が供給する富士山腹の雲帯で、≤30%なら16.2kmの視線が茶畦・山腹・山頂まで連続する。巻雲は空の紗にすぎず畦の線に触れないため、下層雲だけを判定する。",
+     "zh-TW": "大淵笹場 326.5 m，隔 16.2 km 越過茶田看富士（契約實測：相機→被攝 16 171 m）——少數沒有電線的茶田富士構圖。低雲是富士山麓的雲帶與駿河灣水氣：低雲 ≤30% 才保證這 16.2 km 上茶畦、山麓、峰頂三段連續；高卷雲只是天空的紗，不影響茶田線條，故只判低雲。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

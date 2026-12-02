@@ -185,9 +185,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "Shuangliu forest recreation area sits where the Shuangliu and Fenggang creeks meet, the banyan trail and waterfall outlook the subject (camera and subject inside the park; elevation honestly empty; 0 m). Low cloud is creek fog pooling at the confluence: <=30% is what keeps the waterfall line and the banyan's aerial roots visible; fog arrives fast in a valley, so 30% here is already 'half a valley of white' and the gate is tight in practice.",
+     "ja": "雙流国家森林遊楽区は雙流渓と楓港渓の合流点に広がり、白榕歩道と瀑布の展望が主題（カメラと被写体は園内、標高は空欄、距離0m）。下層雲は合流点に溜まる渓霧で、≤30%なら瀑布の水線と白榕の気根が見える。谷では霧が早く、30%でも既に「谷の半分が白」で実質的に厳しい。",
+     "zh-TW": "雙流國家森林遊樂區沿雙流溪與楓港溪匯流處展開，白榕步道與瀑布展望是主體（契約相機與被攝點同在園區、海拔誠實留空，距離 0 m）。低雲是溪谷霧在匯流口堆積：≤30% 才看得到瀑布水線與白榕氣根；谷地裡霧來得快，30% 在此已經是「半谷白」，門檻實際偏緊。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

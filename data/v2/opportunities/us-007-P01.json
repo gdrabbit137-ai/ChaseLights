@@ -189,9 +189,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "Zion Canyon Overlook sits on the east rim, the sightline crossing about 1.6 km of canyon to the white Navajo sandstone wall (same point, 0 m). Canyon low cloud is inversion fog inside the gorge: <=30% is what keeps the cross-bedded streaks on the far wall and the road on the floor; the canyon is only 1.6 km wide, so once fog forms there is no escape and the gap fills completely.",
+     "ja": "ザイオン峡谷のOverlookは東縁の崖にあり、視線は約1.6kmの峡谷を越えて白いNavajo砂岩壁を取る（同一点、距離0m）。峡谷の下層雲は谷内の逆転霧で、≤30%なら対岸の斜交層理と谷底の道路が読める。峡谷は幅1.6kmしかなく、霧が出れば逃げ場はなく両壁の間が埋まる。",
+     "zh-TW": "Zion Canyon Overlook 在東緣崖壁上，視線橫越約 1.6 km 的峽谷取西側的白色 Navajo 砂岩壁（契約相機與被攝點同位、距離 0 m）。峽谷低雲是谷內逆溫霧：≤30% 才看得到對岸岩壁的細流紋與谷底公路；峽谷只 1.6 km 寬，霧一起就沒有退路，兩壁之間全部填滿。"
     },
     "notes_i18n": {
      "zh-TW": "2026-12-02 P1 死閘修復：門檻補回 30%（模板 overlook V3 的 owner 修正值），原為 null 導致 168 小時全 UNKNOWN。",

@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-122-P01-01",
    "target_id": "SG-tw-122-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 31.3,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-64 admission reference; angles unknown pending field survey."
+   "derivation_method": "OSM flooded-tunnel distance, measured 2026-12-03: the nearest point of the tunnel=flooded canal inside Beihai Tunnel (way 829334484) lies 31.3 m from the mapped tunnel-mouth camera point (26.143015, 119.92881); the flooded canal segments 829334484/485/486/829340596/829343346/829343347 total 482.6 m of navigable water (WGS84 haversine on the Overpass geometry).",
+   "uncertainty_note": "The glow water is the flooded tunnel itself: from the tunnel mouth the water starts 31 m in, but the raft is on that water, so once aboard the lit surface is 1-3 m away. Recorded value is mouth-to-water; boat distance is smaller, never larger."
   }
  ],
  "navigation_targets": [

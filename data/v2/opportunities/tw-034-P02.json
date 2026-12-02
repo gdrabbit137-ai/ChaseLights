@@ -201,9 +201,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "The Chongde trail runs above the Qingshui cliff, the sightline following a near-1,000 m drop north along the wall to the Pacific (same point, 0 m). Low cloud on this coast is Pacific moisture forced up the cliff face: <=30% is what lets the sea at the foot and the ridge at the top read at once; the wall is itself a cloud factory, so the gate is harder to meet here than on a plain.",
+     "ja": "崇徳歩道は清水断崖の上を走り、視線は約1,000mの落差の崖壁を北へ辿って太平洋を取る（同一点・距離0m）。この海岸の下層雲は太平洋の湿気が崖壁を駆け上がってできる雲帯で、≤30%で初めて崖脚の海と崖上の稜線が同時に成立する。崖壁自体が雲の発生装置であり、平地より閾値達成が難しい。",
+     "zh-TW": "崇德步道貼著清水斷崖上方，視線沿近 1,000 m 落差的崖壁北上，取的是崖線與太平洋（契約相機與被攝點同位、距離 0 m）。花蓮海岸的低雲是太平洋水氣撞上崖壁抬升成的雲帶：≤30% 才看得到崖腳的海與崖頂的稜線同時成立；這條崖壁本身就是造雲機，所以門檻在此比在平原更難達到。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-02 owner（Richard）裁決覆寫 worker2 人審 gate，改採審查修訂條件（provisional，未校準）；原人審研究契約見 git 歷史 34cb70f39 之前版本。 2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

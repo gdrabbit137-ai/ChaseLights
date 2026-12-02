@@ -199,9 +199,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "Jianqing sits in the saddle between the Xueshan range and the Holy Ridge, the sightline falling east onto the Lanyang plain (same point, 0 m). The Lanyang is a northeast-monsoon basin where low cloud piles into a solid cloud sea: <=30% is what leaves the plain and coast visible; but the saddle is often already above the deck, so the real question here is cloud-top height versus saddle height, and the low-cloud fraction is the proxy for that comparison.",
+     "ja": "見晴は雪山山脈と聖稜線の間の鞍部に立ち、視線は東の蘭陽平原へ落ちる（同一点・距離0m）。蘭陽平原は北東モンスーンの盆地で下層雲が一面の雲海になりやすい。≤30%で平原と海岸線が見えるが、鞍部はしばしば既に雲の上にある。したがって本当の判定は「雲頂高度と鞍部高度の比較」であり、下層雲量はその代理指標である。",
+     "zh-TW": "見晴步道站在雪山山脈與聖稜線之間的鞍部，視線向東落到蘭陽平原（契約相機與被攝點同位、距離 0 m）。蘭陽平原是東北季風的迎風盆地，低雲極易在平原上堆成整片雲海：≤30% 才看得到平原與海岸線；但鞍部本身常已在雲上，所以這裡真正的判讀是「雲頂高度 vs 鞍部高度」，低雲量就是這個比較的代理。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-01 manager 依既有已審模板訂立，未校準。 2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

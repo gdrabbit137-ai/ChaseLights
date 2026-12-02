@@ -185,9 +185,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "The Baqi lookout hangs high on the Hualien coast road, the sightline folding through Jiqi bay and the Xinshe sea cliffs in layers (same point; elevation honestly empty; 0 m). East-coast low cloud is Pacific moisture forced up the cliffs: <=30% is what reveals the cliff layering and the bay curve; the lookout's height exists to clear the first cliff, and a lowered base cancels exactly that advantage.",
+     "ja": "芭崎瞭望台は花蓮海岸公路の高所に懸かり、視線は磯崎湾と新社海崖を層状に畳み込む（同一点、標高は空欄、距離0m）。東岸の下層雲は太平洋の湿気が海崖に当たって持ち上がる雲帯で、≤30%なら海崖の層と湾の弧が見える。瞭望台の高さは最初の崖を越えるためのもので、雲底が下がればその優位は相殺される。",
+     "zh-TW": "芭崎瞭望台懸在花蓮海岸公路的高位上，視線沿磯崎灣與新社海崖層層收進（契約相機與被攝點同位、海拔誠實留空，距離 0 m）。東岸低雲是太平洋水氣撞上海崖抬升的雲帶：≤30% 才看得到海崖的層疊與灣弧；瞭望台的高度是為了越過第一道崖，雲底一低就把這個高度優勢抵銷。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",
