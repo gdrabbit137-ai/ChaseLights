@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -110.9038,
-      37.1746
+      -110.919085,
+      37.187579
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-53 admission web verification 2026-11-09 (Glen Canyon NRA 產業級徒步記錄（Reflection Canyon overlook，peak 約4,466 ft/1,361 m；座標 medium（展望台推定））; source URLs: https://www.nps.gov/glca/ ; https://www.whatdoyousea.com/reflection-canyon/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 20,
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): camera re-anchored to OSM way 653666585 'Reflection Canyon Trail' terminal node 11362783770 (tourism=viewpoint) at 37.187579,-110.919085 (https://www.openstreetmap.org/node/11362783770), the rim overlook 71 m above Lake Powell at 37.187579,-110.919085. Supersedes the catalog point: the CL-DATA-53 point 37.1746,-110.9038 lies 1979 m SE of this spot on the lake surface inside the canyon, not on a mapped path. Ground elevation USGS 3DEP EPQS 1 m = 1202.8 m at the new point.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "格蘭峽谷國家遊憩區內 Navajo 砂岩 S 形灣俯視鮑威爾湖（NPS；無步道、約16–18 英里越野徒步，座標為展望台推定——access 不計分，列入誠實標註）；與既有 us 亞利桑那峽谷點題材錯位——本點為湖灣 S 形。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 1330.0
+   "altitude_m": 1202.8
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -110.9038,
-      37.1746
+      -110.91484,
+      37.18666
      ]
     },
     "uncertainty_m": null,
-    "derivation_method": "CL-DATA-53 admission web verification 2026-11-09 (Glen Canyon NRA 產業級徒步記錄（Reflection Canyon overlook，peak 約4,466 ft/1,361 m；座標 medium（展望台推定））; source URLs: https://www.nps.gov/glca/ ; https://www.whatdoyousea.com/reflection-canyon/). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): subject anchor = Reflection Canyon watercourse S-bend, OSM way 653666591 node 6125810083 at 37.186660,-110.914840 (https://www.openstreetmap.org/node/6125810083) at 37.186660,-110.914840.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-us-128-P01-01",
    "target_id": "SG-us-128-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 105.2,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 389.7,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject, recomputed 2026-12-02 (CL-P0-COORDS): 389.7 m at 105.2 deg initial bearing from the corrected camera point 37.187579,-110.919085 to the S-bend anchor 37.186660,-110.914840.",
+   "uncertainty_note": "Camera moved 1979.0 m from the catalog point. Straight-line distance, not walking distance; subject anchor is a mapped landmark centre, so bearings carry the anchor's own extent."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-us-128-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 37.1746,
-   "lon": -110.9038,
+   "lat": 37.187579,
+   "lon": -110.919085,
    "label_i18n": {
     "zh-TW": "Reflection Canyon",
     "en": "Reflection Canyon (Lake Powell)",

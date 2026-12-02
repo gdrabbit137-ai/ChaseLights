@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -107.7899,
-      37.8114
+      -107.807918,
+      37.812902
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-53 admission web verification 2026-11-09 (USFS/Colorado Lakes（Ice Lake 約12,260 ft/3,735 m；trailhead 37.8119,-107.7925；San Juan NF）; source URLs: https://www.fs.usda.gov/wildflowers/regions/Rocky_Mountain/IceLakes/index.shtml ; https://www.coloradolakes.org/lakes/san-juan-county/ice-lake). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 20,
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): camera re-anchored to OSM way 233929295 'Ice Lakes Trail' node 2574665138 at 37.812902,-107.807918 (https://www.openstreetmap.org/node/2574665138), on the trail 34 m from the Ice Lake shoreline at 37.812902,-107.807918. Supersedes the catalog point: the CL-DATA-53 point 37.8114,-107.7899 lies 1592 m E of this spot at 3432 m ground on the basin floor, not at Ice Lake. Ground elevation USGS 3DEP EPQS 1 m = 3745.0 m at the new point.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "3,735 m 冰斗湖映 13,000 呎峰牆，湖水礦物藍（USFS；步道約8英里爬升2,900呎——access 不計分）；與 us-123 褐鈴山（含氧紅岩湖鏡）題材錯位——本點為高山碧藍湖。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 3735.0
+   "altitude_m": 3745.0
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -107.7899,
-      37.8114
+      -107.808938,
+      37.8136738
      ]
     },
     "uncertainty_m": null,
-    "derivation_method": "CL-DATA-53 admission web verification 2026-11-09 (USFS/Colorado Lakes（Ice Lake 約12,260 ft/3,735 m；trailhead 37.8119,-107.7925；San Juan NF）; source URLs: https://www.fs.usda.gov/wildflowers/regions/Rocky_Mountain/IceLakes/index.shtml ; https://www.coloradolakes.org/lakes/san-juan-county/ice-lake). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): subject anchor = Ice Lake polygon centre, OSM way 202409359 natural=water name='Ice Lake' (https://www.openstreetmap.org/way/202409359) at 37.813674,-107.808938.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-us-140-P01-01",
    "target_id": "SG-us-140-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 313.8,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 124.1,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject, recomputed 2026-12-02 (CL-P0-COORDS): 124.1 m at 313.8 deg initial bearing from the corrected camera point 37.812902,-107.807918 to the Ice Lake anchor 37.813674,-107.808938.",
+   "uncertainty_note": "Camera moved 1591.6 m from the catalog point. Straight-line distance, not walking distance; subject anchor is a mapped landmark centre, so bearings carry the anchor's own extent."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-us-140-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 37.8114,
-   "lon": -107.7899,
+   "lat": 37.812902,
+   "lon": -107.807918,
    "label_i18n": {
     "zh-TW": "Ice Lake",
     "en": "Ice Lakes Basin",

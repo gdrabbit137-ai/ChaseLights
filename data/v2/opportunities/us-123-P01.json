@@ -20,20 +20,20 @@
    "kind": "area",
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -106.9886,
-      39.0975
+      -106.946726,
+      39.09717
      ]
     },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-53 admission web verification 2026-11-09 (USGS/USFS White River NF（Maroon Lake 約2,884 m；北峰4,317 m/南峰4,270 m；39°05′51″N 106°59′15″W 對位）; source URLs: https://www.fs.usda.gov/whiteriver ; https://en.wikipedia.org/wiki/Maroon_Bells). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "uncertainty_m": 15,
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): camera re-anchored to OSM node 5013212206 tourism=viewpoint 'Beaver Dam', on the north shore of Maroon Lake at the outlet on the Scenic Loop Trail (https://www.openstreetmap.org/node/5013212206) at 39.097170,-106.946726. Supersedes the catalog point: the CL-DATA-53 point 39.0975,-106.9886 lies 3614 m W of this spot and 686 m above the lake (EPQS 3606 m there), on the cirque wall rather than in Maroon Lake (OSM way 40061231, surface 2920 m). Ground elevation USGS 3DEP EPQS 1 m = 2920.8 m at the new point.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
-   "verification_status": "provisional",
+   "verification_status": "verified",
    "evidence_refs": [],
    "access_notes_i18n": {
     "zh-TW": "北美最常上鏡的山景之一：紅岩雙峰映平靜湖面（USFS；清晨無風才有鏡面）；與既有 us 科州點（丹佛都市、大沙丘）題材錯位——本點為雙峰湖鏡。（開放/營運狀態以現場公告為準。）",
@@ -45,7 +45,7 @@
     "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
     "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
    },
-   "altitude_m": 2884.0
+   "altitude_m": 2920.8
   }
  ],
  "targets": [
@@ -59,16 +59,16 @@
    },
    "geometry": {
     "kind": "point",
-    "status": "provisional",
+    "status": "verified",
     "geojson": {
      "type": "Point",
      "coordinates": [
-      -106.9886,
-      39.0975
+      -106.9889921,
+      39.0708492
      ]
     },
     "uncertainty_m": null,
-    "derivation_method": "CL-DATA-53 admission web verification 2026-11-09 (USGS/USFS White River NF（Maroon Lake 約2,884 m；北峰4,317 m/南峰4,270 m；39°05′51″N 106°59′15″W 對位）; source URLs: https://www.fs.usda.gov/whiteriver ; https://en.wikipedia.org/wiki/Maroon_Bells). CL-DATA-23 dossier coordinate was approx - corrected/confirmed as stated.",
+    "derivation_method": "P0 coordinate repair 2026-12-02 (CL-P0-COORDS): subject anchor = Maroon Peak 39.0708492,-106.9889921 (Wikipedia 'Maroon Bells', 39d04'15\"N 106d59'20\"W, https://en.wikipedia.org/wiki/Maroon_Bells) at 39.070849,-106.988992.",
     "source_geometry_revision": null,
     "reason_if_absent": null
    },
@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-us-123-P01-01",
    "target_id": "SG-us-123-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
+   "geometry_mode": "static_derived",
+   "azimuth_deg": 231.3,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 4677.0,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-25 admission reference; angles and distance unknown pending field survey."
+   "derivation_method": "WGS84 Vincenty inverse camera->subject, recomputed 2026-12-02 (CL-P0-COORDS): 4677.0 m at 231.3 deg initial bearing from the corrected camera point 39.097170,-106.946726 to the Maroon Peak anchor 39.070849,-106.988992.",
+   "uncertainty_note": "Camera moved 3613.7 m from the catalog point. Straight-line distance, not walking distance; subject anchor is a mapped landmark centre, so bearings carry the anchor's own extent."
   }
  ],
  "navigation_targets": [
@@ -97,8 +97,8 @@
    "id": "NAV-us-123-P01-01",
    "status": "needs_review",
    "target_type": "other",
-   "lat": 39.0975,
-   "lon": -106.9886,
+   "lat": 39.09717,
+   "lon": -106.946726,
    "label_i18n": {
     "zh-TW": "Maroon Bells",
     "en": "Maroon Bells (Maroon Lake mirror)",
