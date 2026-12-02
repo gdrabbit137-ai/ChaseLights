@@ -1,274 +1,271 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-046-P04",
- "place_id": "tw-046",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "大霸峰體與霸基白晝",
-  "en": "Da Ba Feng Body and Ba Ji Bai Ri",
-  "ja": "Da Ba Feng BodyとBa Ji Bai Ri"
- },
- "description_i18n": {
-  "zh-TW": "大霸峰體與霸基白晝。機位與主體：霸基（海拔未登錄）：主體為 0.2–2 km 的大霸岩塔峰體與小霸肩部，白晝拍垂直岩壁節理。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥2 km（主體實測 2 km）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 08:36–14:51（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Da Ba Feng Body and Ba Ji Bai Ri. Camera position and subject: Baji (elevation not logged in): The main body is the 0.2–2 km Daba Rock Tower peak and Xiaoba shoulder, taking pictures of vertical rock wall joints during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥2 km (subject actual measurement 2 km), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 08:36–14:51 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "Da Ba Feng BodyとBa Ji Bai Ri。カメラの位置と被写体：八極（標高未ログイン）：本体は0.2～2kmの大巴岩塔の頂上と小巴肩で、日中に垂直な岩壁の継ぎ目を撮影します。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥2 km (被写体の実測値 2 km)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 08:36 ～ 14:51 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-046-P04-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.258157,
-      24.458196
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 2 km and camera altitude 3492.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d37-access-dabajianshan"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於雪霸國家公園生態保護區（大霸尖山，觀霧登山口進入）。依雪管處規定：大霸線等登山路線須事先辦理入園證及入山證（一站式服務網），登山口查驗後進入；雪季（1–3月）另有雪攀裝備自我檢查表要求。大霸線為多日縱走路線，夜間攝影僅於核准宿營行程內進行，須留意九九山莊至霸基段之斷崖地形與天候。",
-    "en": "In Shei-Pa National Park's ecological protection area (Dabajianshan, via the Guanwu trailhead). Per park HQ: the Daba route requires advance park-entry and mountain-entry permits (one-stop system), checked at the trailhead; snow season (Jan–Mar) adds the ice-equipment self-check. Multi-day traverse — night photography only within the approved lodging itinerary; note the cliff terrain between Jiujiu Lodge and the peak's base and weather.",
-    "ja": "雪覇国家公園生態保護区（大霸尖山、観霧登山口から）。管理処規定：大霸線などは一括サービス網で入園証・入山証を事前取得し登山口で確認。雪期（1〜3月）は雪面部装備セルフチェックが追加。複数日縦走路線のため夜間撮影は承認宿営行程内のみ。九九山荘〜霸基間の断崖地形と天候に注意。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 3492.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-046-P04-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-046-P04",
+  "place_id": "tw-046",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "大霸峰體與霸基白晝",
     "en": "Da Ba Feng Body and Ba Ji Bai Ri",
     "ja": "Da Ba Feng BodyとBa Ji Bai Ri"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.258157,
-      24.458196
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 2 km and camera altitude 3492.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-046-P04-01",
-   "camera_context_id": "CZ-tw-046-P04-01",
-   "target_id": "SG-tw-046-P04-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 2000.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 2 km; camera altitude 3492.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-046-P04-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 24.458196,
-   "lon": 121.258157,
-   "label_i18n": {
-    "zh-TW": "大霸峰體與霸基白晝",
-    "en": "Da Ba Feng Body and Ba Ji Bai Ri",
-    "ja": "Da Ba Feng BodyとBa Ji Bai Ri"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-046-P04-v1",
-  "status": "draft",
-  "genre_template": "mountain_view",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-046-P04-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 2.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-046-P04-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥2 km：主體實測 2 km，能見度 2 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-     "en": "Visibility >= 2 km: The surveyed subject distance is 2 km; visibility 2 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-     "ja": "視程 ≥2 km：主体までの実測距離2 km。視程2 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
-    }
-   },
-   {
-    "id": "C-tw-046-P04-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "aod_550nm",
-    "operator": "lte",
-    "threshold": 0.45,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-046-P04-claim-01"
-    ],
-    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 2 km，氣膠厚度直接吃掉遠距對比。",
-     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 2 km the aerosol load directly eats long-range contrast.",
-     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで2 kmでエアロゾルが遠景コントラストを直接落とす。"
-    }
-   },
-   {
-    "id": "C-tw-046-P04-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 40.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-046-P04-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-046-P04-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-046-P04-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:36–14:51（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:36–14:51 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:36–14:51（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "大霸峰體與霸基白晝。機位與主體：霸基（海拔未登錄）：主體為 0.2–2 km 的大霸岩塔峰體與小霸肩部，白晝拍垂直岩壁節理。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥2 km（主體實測 2 km）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 08:36–14:51（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Da Ba Feng Body and Ba Ji Bai Ri. Camera position and subject: Baji (elevation not logged in): The main body is the 0.2–2 km Daba Rock Tower peak and Xiaoba shoulder, taking pictures of vertical rock wall joints during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥2 km (subject actual measurement 2 km), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 08:36–14:51 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "Da Ba Feng BodyとBa Ji Bai Ri。カメラの位置と被写体：八極（標高未ログイン）：本体は0.2～2kmの大巴岩塔の頂上と小巴肩で、日中に垂直な岩壁の継ぎ目を撮影します。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥2 km (被写体の実測値 2 km)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 08:36 ～ 14:51 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-046-P04-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 2.0
-    },
-    {
-     "id": "C-tw-046-P04-02",
-     "metric": "aod_550nm",
-     "op": "lte",
-     "value": 0.45
-    },
-    {
-     "id": "C-tw-046-P04-03",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 40.0
+      "id": "CZ-tw-046-P04-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.258157,
+            24.458196
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 2 km and camera altitude 3492.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於雪霸國家公園生態保護區（大霸尖山，觀霧登山口進入）。依雪管處規定：大霸線等登山路線須事先辦理入園證及入山證（一站式服務網），登山口查驗後進入；雪季（1–3月）另有雪攀裝備自我檢查表要求。大霸線為多日縱走路線，夜間攝影僅於核准宿營行程內進行，須留意九九山莊至霸基段之斷崖地形與天候。",
+        "en": "In Shei-Pa National Park's ecological protection area (Dabajianshan, via the Guanwu trailhead). Per park HQ: the Daba route requires advance park-entry and mountain-entry permits (one-stop system), checked at the trailhead; snow season (Jan–Mar) adds the ice-equipment self-check. Multi-day traverse — night photography only within the approved lodging itinerary; note the cliff terrain between Jiujiu Lodge and the peak's base and weather.",
+        "ja": "雪覇国家公園生態保護区（大霸尖山、観霧登山口から）。管理処規定：大霸線などは一括サービス網で入園証・入山証を事前取得し登山口で確認。雪期（1〜3月）は雪面部装備セルフチェックが追加。複数日縦走路線のため夜間撮影は承認宿営行程内のみ。九九山荘〜霸基間の断崖地形と天候に注意。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 3492.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-046-P04-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "大霸峰體與霸基白晝",
+        "en": "Da Ba Feng Body and Ba Ji Bai Ri",
+        "ja": "Da Ba Feng BodyとBa Ji Bai Ri"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.258157,
+            24.458196
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 2 km and camera altitude 3492.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-046-P04-01",
+      "camera_context_id": "CZ-tw-046-P04-01",
+      "target_id": "SG-tw-046-P04-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 2000.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 2 km; camera altitude 3492.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-046-P04-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 24.458196,
+      "lon": 121.258157,
+      "label_i18n": {
+        "zh-TW": "大霸峰體與霸基白晝",
+        "en": "Da Ba Feng Body and Ba Ji Bai Ri",
+        "ja": "Da Ba Feng BodyとBa Ji Bai Ri"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-046-P04-v1",
+    "status": "draft",
+    "genre_template": "mountain_view",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-046-P04-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 2.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-046-P04-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥2 km：主體實測 2 km，能見度 2 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 2 km: The surveyed subject distance is 2 km; visibility 2 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥2 km：主体までの実測距離2 km。視程2 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+        }
+      },
+      {
+        "id": "C-tw-046-P04-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "aod_550nm",
+        "operator": "lte",
+        "threshold": 0.45,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-046-P04-claim-01"
+        ],
+        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 2 km，氣膠厚度直接吃掉遠距對比。",
+          "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 2 km the aerosol load directly eats long-range contrast.",
+          "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで2 kmでエアロゾルが遠景コントラストを直接落とす。"
+        }
+      },
+      {
+        "id": "C-tw-046-P04-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 40.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-046-P04-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-046-P04-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-046-P04-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:36–14:51（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:36–14:51 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:36–14:51（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-046-P04-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 2.0
+        },
+        {
+          "id": "C-tw-046-P04-02",
+          "metric": "aod_550nm",
+          "op": "lte",
+          "value": 0.45
+        },
+        {
+          "id": "C-tw-046-P04-03",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 40.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-046-P04-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P03 為遠眺/霸基/日照金山；白晝峰體未定義；視線 5 km ← 海拔未登錄；峰體 2 km 內；門檻重寫：主體視線 2.0 km（主體為 0.2–2 km 的大霸岩塔峰體與小霸肩部）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 2；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3,492 m（峰頂三角點標高，來源：景點地理調查（https://zh.wikipedia.org/zh-tw/大霸尖山 | https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376440000a_000438，查核日 2026-11-29））；峰體 2 km 內，岩壁節理需 25–60° 側頂光才出立體感"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-046",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-046-P04-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P03 為遠眺/霸基/日照金山；白晝峰體未定義；視線 5 km ← 海拔未登錄；峰體 2 km 內；門檻重寫：主體視線 2.0 km（主體為 0.2–2 km 的大霸岩塔峰體與小霸肩部）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 2；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3,492 m（峰頂三角點標高，來源：景點地理調查（https://zh.wikipedia.org/zh-tw/大霸尖山 | https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376440000a_000438，查核日 2026-11-29））；峰體 2 km 內，岩壁節理需 25–60° 側頂光才出立體感"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-046",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

@@ -1,274 +1,271 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-041-P07",
- "place_id": "tw-041",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "一號圈谷與主稜岩壁白晝地形",
-  "en": "Daytime topography of Circle Valley No. 1 and main prism rock wall",
-  "ja": "サークルバレーNo.1の昼の地形と主柱岩壁"
- },
- "description_i18n": {
-  "zh-TW": "一號圈谷與主稜岩壁白晝地形。機位與主體：主峰鞍部至圈谷緣（海拔未登錄，catalog 缺）：主體為 0.3–2 km 的圈谷冰斗壁與主稜岩層，白晝拍斗壁陰影與碎石坡。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥2 km（主體實測 2 km）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 08:36–14:52（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "The daytime terrain of Circle Valley No. 1 and the main prism rock wall. Camera position and main body: from the saddle of the main peak to the edge of the ring valley (the altitude has not been registered, and the catalog is missing): the main body is the 0.3–2 km round valley cirque wall and the main prism layer, and the shadow of the cirque wall and the gravel slope were taken during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥2 km (subject actual measurement 2 km), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 08:36–14:52 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "サークルバレーNo.1の昼の地形と主角柱岩壁。カメラ位置と本体：主峰鞍部から輪谷端まで（標高未登録、カタログ欠落）：本体は0.3～2kmの谷カール壁と主プリズム層、カール壁の影と砂利斜面は日中に撮影。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥2 km (被写体の実測値 2 km)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 08:36 ～ 14:52 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-041-P07-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.231754,
-      24.383401
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 2 km and camera altitude 3886.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d37-access-xueshan-main-peak"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於雪霸國家公園生態保護區（武陵登山口進入）。依雪管處規定：雪東線等登山路線須事先辦理入園證及入山證（一站式服務網），登山口查驗後進入；雪山登山口至七卡山莊單日健行每日09:00–16:30開放登記（14:30後不再登記，每日限額80人，現場隨到隨辦）。116年雪季（1–3月）進入生態保護區須檢附雪攀裝備及技術自我檢查表。夜間攝影行程一律為申請行程之一部分，以主峰往復或多日行程辦理。",
-    "en": "In Shei-Pa National Park's ecological protection area (Wuling trailhead). Per park HQ: routes such as the Xue east line require advance park-entry and mountain-entry permits (one-stop system) checked at the trailhead; day hiking from the trailhead to Qika Lodge is registered 09:00–16:30 daily (no registrations after 14:30, cap 80/day, walk-in). In the snow season (Jan–Mar) an ice-equipment/technique self-check sheet must accompany ecological-area applications. Night photography must be part of an approved multi-day or summit itinerary.",
-    "ja": "雪覇国家公園の生態保護区内（武陵登山口から）。管理処規定：雪東線など登山路線は事前に入園証・入山証（一括サービス網）を取得し、登山口で確認。登山口〜七卡山荘の日帰りハイキングは毎日09:00〜16:30に登記受付（14:30以降不可、1日80人、随時受付）。雪期（1〜3月）は雪面部装備・技術セルフチェック表の添付が必要。夜間撮影は必ず承認済みの複数日行程または登頂行程の一部として行う。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 3886.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-041-P07-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-041-P07",
+  "place_id": "tw-041",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "一號圈谷與主稜岩壁白晝地形",
     "en": "Daytime topography of Circle Valley No. 1 and main prism rock wall",
     "ja": "サークルバレーNo.1の昼の地形と主柱岩壁"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.231754,
-      24.383401
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 2 km and camera altitude 3886.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-041-P07-01",
-   "camera_context_id": "CZ-tw-041-P07-01",
-   "target_id": "SG-tw-041-P07-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 2000.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 2 km; camera altitude 3886.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-041-P07-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 24.383401,
-   "lon": 121.231754,
-   "label_i18n": {
-    "zh-TW": "一號圈谷與主稜岩壁白晝地形",
-    "en": "Daytime topography of Circle Valley No. 1 and main prism rock wall",
-    "ja": "サークルバレーNo.1の昼の地形と主柱岩壁"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-041-P07-v1",
-  "status": "draft",
-  "genre_template": "mountain_view",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-041-P07-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 2.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-041-P07-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥2 km：主體實測 2 km，能見度 2 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-     "en": "Visibility >= 2 km: The surveyed subject distance is 2 km; visibility 2 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-     "ja": "視程 ≥2 km：主体までの実測距離2 km。視程2 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
-    }
-   },
-   {
-    "id": "C-tw-041-P07-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "aod_550nm",
-    "operator": "lte",
-    "threshold": 0.45,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-041-P07-claim-01"
-    ],
-    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 2 km，氣膠厚度直接吃掉遠距對比。",
-     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 2 km the aerosol load directly eats long-range contrast.",
-     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで2 kmでエアロゾルが遠景コントラストを直接落とす。"
-    }
-   },
-   {
-    "id": "C-tw-041-P07-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 40.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-041-P07-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-041-P07-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-041-P07-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:36–14:52（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:36–14:52 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:36–14:52（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "一號圈谷與主稜岩壁白晝地形。機位與主體：主峰鞍部至圈谷緣（海拔未登錄，catalog 缺）：主體為 0.3–2 km 的圈谷冰斗壁與主稜岩層，白晝拍斗壁陰影與碎石坡。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥2 km（主體實測 2 km）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 08:36–14:52（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The daytime terrain of Circle Valley No. 1 and the main prism rock wall. Camera position and main body: from the saddle of the main peak to the edge of the ring valley (the altitude has not been registered, and the catalog is missing): the main body is the 0.3–2 km round valley cirque wall and the main prism layer, and the shadow of the cirque wall and the gravel slope were taken during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥2 km (subject actual measurement 2 km), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 08:36–14:52 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "サークルバレーNo.1の昼の地形と主角柱岩壁。カメラ位置と本体：主峰鞍部から輪谷端まで（標高未登録、カタログ欠落）：本体は0.3～2kmの谷カール壁と主プリズム層、カール壁の影と砂利斜面は日中に撮影。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥2 km (被写体の実測値 2 km)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 08:36 ～ 14:52 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-041-P07-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 2.0
-    },
-    {
-     "id": "C-tw-041-P07-02",
-     "metric": "aod_550nm",
-     "op": "lte",
-     "value": 0.45
-    },
-    {
-     "id": "C-tw-041-P07-03",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 40.0
+      "id": "CZ-tw-041-P07-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.231754,
+            24.383401
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 2 km and camera altitude 3886.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於雪霸國家公園生態保護區（武陵登山口進入）。依雪管處規定：雪東線等登山路線須事先辦理入園證及入山證（一站式服務網），登山口查驗後進入；雪山登山口至七卡山莊單日健行每日09:00–16:30開放登記（14:30後不再登記，每日限額80人，現場隨到隨辦）。116年雪季（1–3月）進入生態保護區須檢附雪攀裝備及技術自我檢查表。夜間攝影行程一律為申請行程之一部分，以主峰往復或多日行程辦理。",
+        "en": "In Shei-Pa National Park's ecological protection area (Wuling trailhead). Per park HQ: routes such as the Xue east line require advance park-entry and mountain-entry permits (one-stop system) checked at the trailhead; day hiking from the trailhead to Qika Lodge is registered 09:00–16:30 daily (no registrations after 14:30, cap 80/day, walk-in). In the snow season (Jan–Mar) an ice-equipment/technique self-check sheet must accompany ecological-area applications. Night photography must be part of an approved multi-day or summit itinerary.",
+        "ja": "雪覇国家公園の生態保護区内（武陵登山口から）。管理処規定：雪東線など登山路線は事前に入園証・入山証（一括サービス網）を取得し、登山口で確認。登山口〜七卡山荘の日帰りハイキングは毎日09:00〜16:30に登記受付（14:30以降不可、1日80人、随時受付）。雪期（1〜3月）は雪面部装備・技術セルフチェック表の添付が必要。夜間撮影は必ず承認済みの複数日行程または登頂行程の一部として行う。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 3886.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-041-P07-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "一號圈谷與主稜岩壁白晝地形",
+        "en": "Daytime topography of Circle Valley No. 1 and main prism rock wall",
+        "ja": "サークルバレーNo.1の昼の地形と主柱岩壁"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.231754,
+            24.383401
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 2 km and camera altitude 3886.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-041-P07-01",
+      "camera_context_id": "CZ-tw-041-P07-01",
+      "target_id": "SG-tw-041-P07-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 2000.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 2 km; camera altitude 3886.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-041-P07-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 24.383401,
+      "lon": 121.231754,
+      "label_i18n": {
+        "zh-TW": "一號圈谷與主稜岩壁白晝地形",
+        "en": "Daytime topography of Circle Valley No. 1 and main prism rock wall",
+        "ja": "サークルバレーNo.1の昼の地形と主柱岩壁"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-041-P07-v1",
+    "status": "draft",
+    "genre_template": "mountain_view",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-041-P07-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 2.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-041-P07-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥2 km：主體實測 2 km，能見度 2 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 2 km: The surveyed subject distance is 2 km; visibility 2 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥2 km：主体までの実測距離2 km。視程2 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+        }
+      },
+      {
+        "id": "C-tw-041-P07-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "aod_550nm",
+        "operator": "lte",
+        "threshold": 0.45,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-041-P07-claim-01"
+        ],
+        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 2 km，氣膠厚度直接吃掉遠距對比。",
+          "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 2 km the aerosol load directly eats long-range contrast.",
+          "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで2 kmでエアロゾルが遠景コントラストを直接落とす。"
+        }
+      },
+      {
+        "id": "C-tw-041-P07-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 40.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-041-P07-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-041-P07-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-041-P07-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:36–14:52（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:36–14:52 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:36–14:52（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-041-P07-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 2.0
+        },
+        {
+          "id": "C-tw-041-P07-02",
+          "metric": "aod_550nm",
+          "op": "lte",
+          "value": 0.45
+        },
+        {
+          "id": "C-tw-041-P07-03",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 40.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-041-P07-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P06 為全景/日出/圈谷/雪景/日照金山；白晝圈谷地形未定義；視線 5 km ← 海拔未登錄；暫以 2 m 視高 5 km 作下限（主體 2 km 內）；門檻重寫：主體視線 2.0 km（主體為 0.3–2 km 的圈谷冰斗壁與主稜岩層）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 2；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3,886 m（臺灣第二高峰，維基/OSM 一致，來源：景點地理調查（https://zh.wikipedia.org/wiki/雪山_(台灣) | https://hike.taiwan.gov.tw/，查核日 2026-11-29））；圈谷主體 2 km 內，視線需求低，門檻改以岩壁反差為主"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-041",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-041-P07-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P06 為全景/日出/圈谷/雪景/日照金山；白晝圈谷地形未定義；視線 5 km ← 海拔未登錄；暫以 2 m 視高 5 km 作下限（主體 2 km 內）；門檻重寫：主體視線 2.0 km（主體為 0.3–2 km 的圈谷冰斗壁與主稜岩層）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 2；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3,886 m（臺灣第二高峰，維基/OSM 一致，來源：景點地理調查（https://zh.wikipedia.org/wiki/雪山_(台灣) | https://hike.taiwan.gov.tw/，查核日 2026-11-29））；圈谷主體 2 km 內，視線需求低，門檻改以岩壁反差為主"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-041",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

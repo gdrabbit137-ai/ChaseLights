@@ -1,274 +1,271 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-049-P04",
- "place_id": "tw-049",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "桃山頂四向稜線白晝",
-  "en": "Four-way ridgeline on the top of Taoshan Mountain in daytime",
-  "ja": "昼間の桃山山頂の四方の稜線"
- },
- "description_i18n": {
-  "zh-TW": "桃山頂四向稜線白晝。機位與主體：桃山頂（海拔未登錄）環景：主體為 0.5–5 km 的武陵四秀稜線與 10–50 km 的雪山—大霸連線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥24 km（主體實測 50 km）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 08:36–14:51（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "The four ridges on the top of Taoshan Mountain are bright in daylight. Camera position and subject: Taoshan Mountain (elevation not registered) Surrounding scenery: The subject is the Wuling Sixiu Ridgeline of 0.5–5 km and the Snow Mountain-Daba connection of 10–50 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥24 km (subject actual measurement 50 km), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 08:36–14:51 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "桃山の頂上にある 4 つの尾根は、日光の下では明るいです。カメラ位置と被写体：桃山山（標高未登録） 周囲の風景：武陵四秀稜線0.5～5kmと雪山～大婆連峰10～50kmを被写体としています。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥24 km (被写体の実測距離 50 km)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 08:36 ～ 14:51 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-049-P04-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.305,
-      24.4325
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 50 km and camera altitude 3325.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d37-access-taoshan"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於雪霸國家公園（武陵農場範圍內之桃山）。依雪管處：進入武陵遊憩區（含桃山瀑布步道）不需入園證或入山證，但登山路線（四秀線等）須事先辦理入園證及入山證（一站式服務網）並於登山口查驗；櫻花季車輛管制同四秀規定。夜間攝影登頂行程須於核准之宿營行程內辦理。",
-    "en": "In Shei-Pa National Park (Taoshan, within Wuling Farm). Per park HQ: entering the Wuling recreation area (including the Taoshan waterfall trail) needs no permits, but climbing routes (e.g. the Si-siou line) require advance park-entry and mountain-entry permits (one-stop system) checked at the trailhead; cherry-season vehicle rules as for the Si-siou line. Summit night photography must follow an approved lodging itinerary.",
-    "ja": "雪覇国家公園（武陵農場内の桃山）。管理処：武陵遊憩区（桃山瀑布歩道含む）へは入園証・入山証不要だが、登山路線（四秀線など）は一括サービス網で事前申請し登山口で確認。桜シーズンの車両規制は四秀線に準ずる。登頂の夜間撮影は承認宿営行程内で行うこと。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 3325.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-049-P04-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-049-P04",
+  "place_id": "tw-049",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "桃山頂四向稜線白晝",
     "en": "Four-way ridgeline on the top of Taoshan Mountain in daytime",
     "ja": "昼間の桃山山頂の四方の稜線"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.305,
-      24.4325
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 50 km and camera altitude 3325.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-049-P04-01",
-   "camera_context_id": "CZ-tw-049-P04-01",
-   "target_id": "SG-tw-049-P04-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 50000.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 50 km; camera altitude 3325.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-049-P04-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 24.4325,
-   "lon": 121.305,
-   "label_i18n": {
-    "zh-TW": "桃山頂四向稜線白晝",
-    "en": "Four-way ridgeline on the top of Taoshan Mountain in daytime",
-    "ja": "昼間の桃山山頂の四方の稜線"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-049-P04-v1",
-  "status": "draft",
-  "genre_template": "mountain_view",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-049-P04-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 24.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-049-P04-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥24 km：主體實測 50 km，能見度 24 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-     "en": "Visibility >= 24 km: The surveyed subject distance is 50 km; visibility 24 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-     "ja": "視程 ≥24 km：主体までの実測距離50 km。視程24 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
-    }
-   },
-   {
-    "id": "C-tw-049-P04-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "aod_550nm",
-    "operator": "lte",
-    "threshold": 0.45,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-049-P04-claim-01"
-    ],
-    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 50 km，氣膠厚度直接吃掉遠距對比。",
-     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 50 km the aerosol load directly eats long-range contrast.",
-     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで50 kmでエアロゾルが遠景コントラストを直接落とす。"
-    }
-   },
-   {
-    "id": "C-tw-049-P04-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 40.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-049-P04-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-049-P04-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-049-P04-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:36–14:51（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:36–14:51 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:36–14:51（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "桃山頂四向稜線白晝。機位與主體：桃山頂（海拔未登錄）環景：主體為 0.5–5 km 的武陵四秀稜線與 10–50 km 的雪山—大霸連線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥24 km（主體實測 50 km）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 08:36–14:51（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The four ridges on the top of Taoshan Mountain are bright in daylight. Camera position and subject: Taoshan Mountain (elevation not registered) Surrounding scenery: The subject is the Wuling Sixiu Ridgeline of 0.5–5 km and the Snow Mountain-Daba connection of 10–50 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥24 km (subject actual measurement 50 km), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 08:36–14:51 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "桃山の頂上にある 4 つの尾根は、日光の下では明るいです。カメラ位置と被写体：桃山山（標高未登録） 周囲の風景：武陵四秀稜線0.5～5kmと雪山～大婆連峰10～50kmを被写体としています。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥24 km (被写体の実測距離 50 km)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 08:36 ～ 14:51 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-049-P04-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 24.0
-    },
-    {
-     "id": "C-tw-049-P04-02",
-     "metric": "aod_550nm",
-     "op": "lte",
-     "value": 0.45
-    },
-    {
-     "id": "C-tw-049-P04-03",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 40.0
+      "id": "CZ-tw-049-P04-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.305,
+            24.4325
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 50 km and camera altitude 3325.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於雪霸國家公園（武陵農場範圍內之桃山）。依雪管處：進入武陵遊憩區（含桃山瀑布步道）不需入園證或入山證，但登山路線（四秀線等）須事先辦理入園證及入山證（一站式服務網）並於登山口查驗；櫻花季車輛管制同四秀規定。夜間攝影登頂行程須於核准之宿營行程內辦理。",
+        "en": "In Shei-Pa National Park (Taoshan, within Wuling Farm). Per park HQ: entering the Wuling recreation area (including the Taoshan waterfall trail) needs no permits, but climbing routes (e.g. the Si-siou line) require advance park-entry and mountain-entry permits (one-stop system) checked at the trailhead; cherry-season vehicle rules as for the Si-siou line. Summit night photography must follow an approved lodging itinerary.",
+        "ja": "雪覇国家公園（武陵農場内の桃山）。管理処：武陵遊憩区（桃山瀑布歩道含む）へは入園証・入山証不要だが、登山路線（四秀線など）は一括サービス網で事前申請し登山口で確認。桜シーズンの車両規制は四秀線に準ずる。登頂の夜間撮影は承認宿営行程内で行うこと。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 3325.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-049-P04-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "桃山頂四向稜線白晝",
+        "en": "Four-way ridgeline on the top of Taoshan Mountain in daytime",
+        "ja": "昼間の桃山山頂の四方の稜線"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.305,
+            24.4325
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 50 km and camera altitude 3325.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-049-P04-01",
+      "camera_context_id": "CZ-tw-049-P04-01",
+      "target_id": "SG-tw-049-P04-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 50000.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 50 km; camera altitude 3325.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-049-P04-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 24.4325,
+      "lon": 121.305,
+      "label_i18n": {
+        "zh-TW": "桃山頂四向稜線白晝",
+        "en": "Four-way ridgeline on the top of Taoshan Mountain in daytime",
+        "ja": "昼間の桃山山頂の四方の稜線"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-049-P04-v1",
+    "status": "draft",
+    "genre_template": "mountain_view",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-049-P04-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 24.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-049-P04-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥24 km：主體實測 50 km，能見度 24 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 24 km: The surveyed subject distance is 50 km; visibility 24 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥24 km：主体までの実測距離50 km。視程24 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+        }
+      },
+      {
+        "id": "C-tw-049-P04-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "aod_550nm",
+        "operator": "lte",
+        "threshold": 0.45,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-049-P04-claim-01"
+        ],
+        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 50 km，氣膠厚度直接吃掉遠距對比。",
+          "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 50 km the aerosol load directly eats long-range contrast.",
+          "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで50 kmでエアロゾルが遠景コントラストを直接落とす。"
+        }
+      },
+      {
+        "id": "C-tw-049-P04-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 40.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-049-P04-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-049-P04-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-049-P04-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:36–14:51（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:36–14:51 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:36–14:51（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-049-P04-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 24.0
+        },
+        {
+          "id": "C-tw-049-P04-02",
+          "metric": "aod_550nm",
+          "op": "lte",
+          "value": 0.45
+        },
+        {
+          "id": "C-tw-049-P04-03",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 40.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-049-P04-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P03 為四向全景/日出/雲海；白晝稜線未定義；視線 5 km ← 海拔未登錄；稜線 5 km、遠景連線 50 km；門檻重寫：主體視線 50.0 km（主體為 0.5–5 km 的武陵四秀稜線與 10–50 km 的雪山—大霸連線）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 24.0；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3,325 m（官方/OSM 標高，來源：景點地理調查（https://zh.wikipedia.org/wiki/桃山_(臺灣) | https://www.peakstw.com/mountain/tao-shan，查核日 2026-11-29））；四向稜線 5 km 內，遠景連線 50 km，能見度取 15 km；山頂風大影響長曝但白晝單張不受限"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-049",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-049-P04-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P03 為四向全景/日出/雲海；白晝稜線未定義；視線 5 km ← 海拔未登錄；稜線 5 km、遠景連線 50 km；門檻重寫：主體視線 50.0 km（主體為 0.5–5 km 的武陵四秀稜線與 10–50 km 的雪山—大霸連線）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 24.0；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3,325 m（官方/OSM 標高，來源：景點地理調查（https://zh.wikipedia.org/wiki/桃山_(臺灣) | https://www.peakstw.com/mountain/tao-shan，查核日 2026-11-29））；四向稜線 5 km 內，遠景連線 50 km，能見度取 15 km；山頂風大影響長曝但白晝單張不受限"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-049",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

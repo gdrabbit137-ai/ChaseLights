@@ -1,243 +1,240 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-076-P03",
- "place_id": "tw-076",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "草原與崩崖海岸白晝",
-  "en": "Grassland and cliff coast daytime",
-  "ja": "草原と崖の海岸の昼間"
- },
- "description_i18n": {
-  "zh-TW": "草原與崩崖海岸白晝。機位與主體：龍磐草原步道（海拔未登錄）：主體為 50–600 m 的石灰岩崩崖與草原，背景 5–12 km 的海階與海面。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.6 km）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:29–15:02（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Grassland and cliff coast during daytime. Camera location and subject: Longpan Grassland Trail (elevation not logged in): The main body is limestone cliffs and grasslands of 50–600 m, with sea steps and sea surface of 5–12 km in the background. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.6 km), low cloud ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:29–15:02 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "昼間は草原と崖の海岸。カメラの位置と被写体: Longpan Grassland Trail (標高未ログイン): 本体は 50 ～ 600 m の石灰岩の崖と草原で、背景には 5 ～ 12 km の海段と海面があります。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 1 km (被写体の実測値 0.6 km)、下層雲 45% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:29 ～ 15:02 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-076-P03-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      120.848,
-      21.929
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.6 km and camera altitude 51.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d38-access-longpan-park"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於屏東縣恆春鎮佳鵝公路（鵝鑾鼻與風吹砂之間），屬墾丁國家公園轄區，全天開放免費。公路南北兩側各有一處停車場，下車步行約3分鐘即達草原眺望點；佳鵝公路電線桿已地下化，視野無遮蔽，是園區內熱門觀星與迎曙光地點。注意：草原邊緣即崩崖地形，夜間與強風時切勿接近崖邊，離開步道地表濕滑。跨年迎曙光活動時段有交通管制與大量人車，需提早抵達；一般時段無公車直達，以租（汽）機車前往為主。",
-    "en": "On the Jia'e Highway between Eluanbi and Fengchuisha, Hengchun Township, Pingtung — inside Kenting National Park, open 24 h, free. There is one parking lot on each side (north and south); a ~3-minute walk reaches the grassland lookout. Utility poles on the road have been buried, so the view is unobstructed — the park's popular stargazing and first-dawn site. Caution: the grass edge is a collapsed-cliff (崩崖) landform — stay away from the cliff edge at night and in strong wind; off-trail ground is slick. Around New Year's first-dawn events expect traffic control and large crowds; at other times no direct bus serves the site — come by rental car/scooter.",
-    "ja": "屏東県恒春鎮の佳鵝公路沿い（鵝鑾鼻と風吹砂の間）、墾丁国家公園内。終日開放・無料。道路の南北に駐車場が各1か所あり、下車後徒歩約3分で草原の展望地点。佳鵝公路の電柱は地中化され視界が遮られず、園内屈指の星空・初日の出スポット。注意：草原の縁は崩崖地形で、夜間や強風時は崖際に近づかないこと。歩道外は足元が滑る。年末年始の初日の出イベント時は交通規制と人出があるため早めに；通常時は直行バスがなくレンタカー/スクーター利用が主。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 51.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-076-P03-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-076-P03",
+  "place_id": "tw-076",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "草原與崩崖海岸白晝",
     "en": "Grassland and cliff coast daytime",
     "ja": "草原と崖の海岸の昼間"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      120.848,
-      21.929
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.6 km and camera altitude 51.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-076-P03-01",
-   "camera_context_id": "CZ-tw-076-P03-01",
-   "target_id": "SG-tw-076-P03-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 600.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.6 km; camera altitude 51.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-076-P03-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 21.929,
-   "lon": 120.848,
-   "label_i18n": {
-    "zh-TW": "草原與崩崖海岸白晝",
-    "en": "Grassland and cliff coast daytime",
-    "ja": "草原と崖の海岸の昼間"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-076-P03-v1",
-  "status": "draft",
-  "genre_template": "geological_landform",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-076-P03-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-076-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體僅 0.6 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-     "en": "Visibility >= 1 km: The subject sits 0.6 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-     "ja": "視程 ≥1 km：主体は0.6 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
-    }
-   },
-   {
-    "id": "C-tw-076-P03-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 45.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-076-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-076-P03-03",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-076-P03-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:29–15:02（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:29–15:02 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:29–15:02（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "草原與崩崖海岸白晝。機位與主體：龍磐草原步道（海拔未登錄）：主體為 50–600 m 的石灰岩崩崖與草原，背景 5–12 km 的海階與海面。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.6 km）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:29–15:02（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Grassland and cliff coast during daytime. Camera location and subject: Longpan Grassland Trail (elevation not logged in): The main body is limestone cliffs and grasslands of 50–600 m, with sea steps and sea surface of 5–12 km in the background. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.6 km), low cloud ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:29–15:02 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "昼間は草原と崖の海岸。カメラの位置と被写体: Longpan Grassland Trail (標高未ログイン): 本体は 50 ～ 600 m の石灰岩の崖と草原で、背景には 5 ～ 12 km の海段と海面があります。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 1 km (被写体の実測値 0.6 km)、下層雲 45% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:29 ～ 15:02 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-076-P03-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-tw-076-P03-02",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 45.0
+      "id": "CZ-tw-076-P03-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            120.848,
+            21.929
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.6 km and camera altitude 51.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於屏東縣恆春鎮佳鵝公路（鵝鑾鼻與風吹砂之間），屬墾丁國家公園轄區，全天開放免費。公路南北兩側各有一處停車場，下車步行約3分鐘即達草原眺望點；佳鵝公路電線桿已地下化，視野無遮蔽，是園區內熱門觀星與迎曙光地點。注意：草原邊緣即崩崖地形，夜間與強風時切勿接近崖邊，離開步道地表濕滑。跨年迎曙光活動時段有交通管制與大量人車，需提早抵達；一般時段無公車直達，以租（汽）機車前往為主。",
+        "en": "On the Jia'e Highway between Eluanbi and Fengchuisha, Hengchun Township, Pingtung — inside Kenting National Park, open 24 h, free. There is one parking lot on each side (north and south); a ~3-minute walk reaches the grassland lookout. Utility poles on the road have been buried, so the view is unobstructed — the park's popular stargazing and first-dawn site. Caution: the grass edge is a collapsed-cliff (崩崖) landform — stay away from the cliff edge at night and in strong wind; off-trail ground is slick. Around New Year's first-dawn events expect traffic control and large crowds; at other times no direct bus serves the site — come by rental car/scooter.",
+        "ja": "屏東県恒春鎮の佳鵝公路沿い（鵝鑾鼻と風吹砂の間）、墾丁国家公園内。終日開放・無料。道路の南北に駐車場が各1か所あり、下車後徒歩約3分で草原の展望地点。佳鵝公路の電柱は地中化され視界が遮られず、園内屈指の星空・初日の出スポット。注意：草原の縁は崩崖地形で、夜間や強風時は崖際に近づかないこと。歩道外は足元が滑る。年末年始の初日の出イベント時は交通規制と人出があるため早めに；通常時は直行バスがなくレンタカー/スクーター利用が主。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 51.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-076-P03-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "草原與崩崖海岸白晝",
+        "en": "Grassland and cliff coast daytime",
+        "ja": "草原と崖の海岸の昼間"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            120.848,
+            21.929
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.6 km and camera altitude 51.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-076-P03-01",
+      "camera_context_id": "CZ-tw-076-P03-01",
+      "target_id": "SG-tw-076-P03-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 600.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.6 km; camera altitude 51.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-076-P03-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 21.929,
+      "lon": 120.848,
+      "label_i18n": {
+        "zh-TW": "草原與崩崖海岸白晝",
+        "en": "Grassland and cliff coast daytime",
+        "ja": "草原と崖の海岸の昼間"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-076-P03-v1",
+    "status": "draft",
+    "genre_template": "geological_landform",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-076-P03-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-076-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體僅 0.6 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: The subject sits 0.6 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.6 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+        }
+      },
+      {
+        "id": "C-tw-076-P03-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 45.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-076-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-076-P03-03",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-076-P03-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:29–15:02（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:29–15:02 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:29–15:02（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-076-P03-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-tw-076-P03-02",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 45.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-076-P03-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 為日出與銀河；門檻重寫：主體視線 0.6 km（主體為 50–600 m 的石灰岩崩崖與草原）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：51 m（SRTM30m 珊瑚礁台地邊緣，來源：景點地理調查（https://nominatim.openstreetmap.org | https://api.opentopodata.org/v1/srtm30m，查核日 2026-11-29））；崩崖 600 m 內，海面 12 km，能見度 8 km；墾丁 10–4 月落山風強，粉塵影響遠景"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-076",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-076-P03-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 為日出與銀河；門檻重寫：主體視線 0.6 km（主體為 50–600 m 的石灰岩崩崖與草原）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：51 m（SRTM30m 珊瑚礁台地邊緣，來源：景點地理調查（https://nominatim.openstreetmap.org | https://api.opentopodata.org/v1/srtm30m，查核日 2026-11-29））；崩崖 600 m 內，海面 12 km，能見度 8 km；墾丁 10–4 月落山風強，粉塵影響遠景"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-076",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

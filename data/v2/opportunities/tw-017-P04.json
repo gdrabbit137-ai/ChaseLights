@@ -1,305 +1,302 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-017-P04",
- "place_id": "tw-017",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "漁港與燈塔白晝結構",
-  "en": "Fishing port and lighthouse daytime structure",
-  "ja": "漁港と灯台の昼間の構造"
- },
- "description_i18n": {
-  "zh-TW": "漁港與燈塔白晝結構。機位與主體：王功漁港堤岸／生態景觀橋（海拔未登錄）：主體為燈塔 0.3–1 km 與後港溪潮汐濕地灘面，白晝拍燈塔幾何與灘地紋理。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 1 km）、低雲 ≤46%、AOD550 ≤0.45、風 ≤6 m/s 為判據；建議取景時段 08:38–14:57（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Fishing port and lighthouse daytime structure. Camera position and subject: Wanggong Fishing Port Embankment/Ecological Landscape Bridge (elevation not registered): The subject is the lighthouse 0.3–1 km and the tidal wetland beach of Hougang Creek. The geometry of the lighthouse and the texture of the beach were photographed during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 1 km), low cloud ≤46%, AOD550 ≤0.45, wind ≤6 m/s; the recommended viewing period is 08:38–14:57 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "漁港と灯台の昼間の構造。カメラの位置と被写体: 王公漁港堤防/生態景観橋 (標高未登録): 被写体は 0.3 ～ 1 km の灯台と後港渓の干潮湿地ビーチです。灯台の形状とビーチの質感は日中に撮影されました。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 1 km)、低雲 ≤46%、AOD550 ≤0.45、風 ≤6 m/s です。推奨観察時間帯は 08:38 ～ 14:57 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-017-P04-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      120.326592,
-      23.969796
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 1 km and camera altitude 5.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d35-access-wanggong-fangyuan"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於彰化縣芳苑鄉王功漁港（彰化縣政府旅遊網官方景點）。港區與漁港路沿線24小時可達、免費停車；芳苑燈塔為交通部航港局管轄之國際燈塔（1978年建，黑白直條紋，燈高35.7公尺，每10秒明暗），塔區並未對外開放登塔，從堤岸外側與生態景觀橋拍攝。潮汐潮差大，夕照潮溝構圖隨潮汐變化。",
-    "en": "At Wanggong Fishing Harbor, Fangyuan, Changhua (official county tourism page). Harbor and Yugang Rd are reachable 24h with free parking; Fangyuan Lighthouse is an international light under the Maritime and Port Bureau (built 1978, black-white stripes, light height 35.7 m, 10-second cycle) — the tower itself is not open for climbing; shoot from the embankment and the eco-bridge. Large tidal range changes the tidal-channel compositions through the day.",
-    "ja": "彰化県芳苑郷の王功漁港（県公式観光ページ）。港区と漁港路は24時間アクセス可、無料駐車あり。芳苑灯台は交通部航港局管轄の国際灯台（1978年建、白黒縞模様、灯高35.7 m、10秒周期）で塔内への登塔は不可、堤防外側と生態景観橋から撮影。潮差が大きく、干潟構図は潮位で変化する。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 5.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-017-P04-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-017-P04",
+  "place_id": "tw-017",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "漁港與燈塔白晝結構",
     "en": "Fishing port and lighthouse daytime structure",
     "ja": "漁港と灯台の昼間の構造"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      120.326592,
-      23.969796
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 1 km and camera altitude 5.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-017-P04-01",
-   "camera_context_id": "CZ-tw-017-P04-01",
-   "target_id": "SG-tw-017-P04-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 1000.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 1 km; camera altitude 5.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-017-P04-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 23.969796,
-   "lon": 120.326592,
-   "label_i18n": {
-    "zh-TW": "漁港與燈塔白晝結構",
-    "en": "Fishing port and lighthouse daytime structure",
-    "ja": "漁港と灯台の昼間の構造"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-017-P04-v1",
-  "status": "draft",
-  "genre_template": "overlook",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-017-P04-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-017-P04-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體實測 1 km，能見度 1 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-     "en": "Visibility >= 1 km: The surveyed subject distance is 1 km; visibility 1 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-     "ja": "視程 ≥1 km：主体までの実測距離1 km。視程1 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
-    }
-   },
-   {
-    "id": "C-tw-017-P04-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "aod_550nm",
-    "operator": "lte",
-    "threshold": 0.45,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-017-P04-claim-01"
-    ],
-    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 1 km，氣膠厚度直接吃掉遠距對比。",
-     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 1 km the aerosol load directly eats long-range contrast.",
-     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで1 kmでエアロゾルが遠景コントラストを直接落とす。"
-    }
-   },
-   {
-    "id": "C-tw-017-P04-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 46.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-017-P04-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤46%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 46%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤46%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-017-P04-04",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "wind_speed_10m",
-    "operator": "lte",
-    "threshold": 6.0,
-    "unit": "m/s",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-017-P04-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "風 ≤6 m/s：強風起浪／搖樹，破壞水面與枝葉的靜態細節。",
-     "en": "Wind <= 6 m/s: strong wind roughens water and shakes foliage, destroying static detail.",
-     "ja": "風 ≤6 m/s：強風は水面を荒らし樹葉を揺らし静的な細部を壊す。"
-    }
-   },
-   {
-    "id": "C-tw-017-P04-05",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-017-P04-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:38–14:57（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:38–14:57 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:38–14:57（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "漁港與燈塔白晝結構。機位與主體：王功漁港堤岸／生態景觀橋（海拔未登錄）：主體為燈塔 0.3–1 km 與後港溪潮汐濕地灘面，白晝拍燈塔幾何與灘地紋理。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 1 km）、低雲 ≤46%、AOD550 ≤0.45、風 ≤6 m/s 為判據；建議取景時段 08:38–14:57（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Fishing port and lighthouse daytime structure. Camera position and subject: Wanggong Fishing Port Embankment/Ecological Landscape Bridge (elevation not registered): The subject is the lighthouse 0.3–1 km and the tidal wetland beach of Hougang Creek. The geometry of the lighthouse and the texture of the beach were photographed during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 1 km), low cloud ≤46%, AOD550 ≤0.45, wind ≤6 m/s; the recommended viewing period is 08:38–14:57 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "漁港と灯台の昼間の構造。カメラの位置と被写体: 王公漁港堤防/生態景観橋 (標高未登録): 被写体は 0.3 ～ 1 km の灯台と後港渓の干潮湿地ビーチです。灯台の形状とビーチの質感は日中に撮影されました。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 1 km)、低雲 ≤46%、AOD550 ≤0.45、風 ≤6 m/s です。推奨観察時間帯は 08:38 ～ 14:57 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-017-P04-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-tw-017-P04-02",
-     "metric": "aod_550nm",
-     "op": "lte",
-     "value": 0.45
-    },
-    {
-     "id": "C-tw-017-P04-03",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 46.0
-    },
-    {
-     "id": "C-tw-017-P04-04",
-     "metric": "wind_speed_10m",
-     "op": "lte",
-     "value": 6.0
+      "id": "CZ-tw-017-P04-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            120.326592,
+            23.969796
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 1 km and camera altitude 5.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於彰化縣芳苑鄉王功漁港（彰化縣政府旅遊網官方景點）。港區與漁港路沿線24小時可達、免費停車；芳苑燈塔為交通部航港局管轄之國際燈塔（1978年建，黑白直條紋，燈高35.7公尺，每10秒明暗），塔區並未對外開放登塔，從堤岸外側與生態景觀橋拍攝。潮汐潮差大，夕照潮溝構圖隨潮汐變化。",
+        "en": "At Wanggong Fishing Harbor, Fangyuan, Changhua (official county tourism page). Harbor and Yugang Rd are reachable 24h with free parking; Fangyuan Lighthouse is an international light under the Maritime and Port Bureau (built 1978, black-white stripes, light height 35.7 m, 10-second cycle) — the tower itself is not open for climbing; shoot from the embankment and the eco-bridge. Large tidal range changes the tidal-channel compositions through the day.",
+        "ja": "彰化県芳苑郷の王功漁港（県公式観光ページ）。港区と漁港路は24時間アクセス可、無料駐車あり。芳苑灯台は交通部航港局管轄の国際灯台（1978年建、白黒縞模様、灯高35.7 m、10秒周期）で塔内への登塔は不可、堤防外側と生態景観橋から撮影。潮差が大きく、干潟構図は潮位で変化する。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 5.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-017-P04-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "漁港與燈塔白晝結構",
+        "en": "Fishing port and lighthouse daytime structure",
+        "ja": "漁港と灯台の昼間の構造"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            120.326592,
+            23.969796
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 1 km and camera altitude 5.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-017-P04-01",
+      "camera_context_id": "CZ-tw-017-P04-01",
+      "target_id": "SG-tw-017-P04-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 1000.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 1 km; camera altitude 5.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-017-P04-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 23.969796,
+      "lon": 120.326592,
+      "label_i18n": {
+        "zh-TW": "漁港與燈塔白晝結構",
+        "en": "Fishing port and lighthouse daytime structure",
+        "ja": "漁港と灯台の昼間の構造"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-017-P04-v1",
+    "status": "draft",
+    "genre_template": "overlook",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-017-P04-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-017-P04-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體實測 1 km，能見度 1 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 1 km: The surveyed subject distance is 1 km; visibility 1 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥1 km：主体までの実測距離1 km。視程1 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+        }
+      },
+      {
+        "id": "C-tw-017-P04-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "aod_550nm",
+        "operator": "lte",
+        "threshold": 0.45,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-017-P04-claim-01"
+        ],
+        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 1 km，氣膠厚度直接吃掉遠距對比。",
+          "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 1 km the aerosol load directly eats long-range contrast.",
+          "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで1 kmでエアロゾルが遠景コントラストを直接落とす。"
+        }
+      },
+      {
+        "id": "C-tw-017-P04-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 46.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-017-P04-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤46%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 46%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤46%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-017-P04-04",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "wind_speed_10m",
+        "operator": "lte",
+        "threshold": 6.0,
+        "unit": "m/s",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-017-P04-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "風 ≤6 m/s：強風起浪／搖樹，破壞水面與枝葉的靜態細節。",
+          "en": "Wind <= 6 m/s: strong wind roughens water and shakes foliage, destroying static detail.",
+          "ja": "風 ≤6 m/s：強風は水面を荒らし樹葉を揺らし静的な細部を壊す。"
+        }
+      },
+      {
+        "id": "C-tw-017-P04-05",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-017-P04-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:38–14:57（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:38–14:57 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:38–14:57（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-017-P04-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-tw-017-P04-02",
+          "metric": "aod_550nm",
+          "op": "lte",
+          "value": 0.45
+        },
+        {
+          "id": "C-tw-017-P04-03",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 46.0
+        },
+        {
+          "id": "C-tw-017-P04-04",
+          "metric": "wind_speed_10m",
+          "op": "lte",
+          "value": 6.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-017-P04-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P03 皆夕陽對位、潮汐濕地與暮色；燈塔白晝結構未定義；潮位未接源；門檻重寫：主體視線 1.0 km（主體為燈塔 0.3–1 km 與後港溪潮汐濕地灘面）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：5 m（SRTM30m 堤防與碼頭面 3–6 m，來源：景點地理調查（OpenStreetMap (OSM)，查核日 2026-11-30））；潮位站未接源；燈塔與港池在 1 km 內，灘地紋理需退潮但非必要條件（燈塔/港構為替代主體）"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-017",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-017-P04-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P03 皆夕陽對位、潮汐濕地與暮色；燈塔白晝結構未定義；潮位未接源；門檻重寫：主體視線 1.0 km（主體為燈塔 0.3–1 km 與後港溪潮汐濕地灘面）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：5 m（SRTM30m 堤防與碼頭面 3–6 m，來源：景點地理調查（OpenStreetMap (OSM)，查核日 2026-11-30））；潮位站未接源；燈塔與港池在 1 km 內，灘地紋理需退潮但非必要條件（燈塔/港構為替代主體）"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-017",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

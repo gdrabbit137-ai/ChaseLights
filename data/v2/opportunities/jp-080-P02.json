@@ -1,303 +1,302 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "jp-080-P02",
- "place_id": "jp-080",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "田貫湖東岸から富士山と逆さ富士の昼景",
-  "en": "The daytime view of Mt. Fuji on the east shore of Lake Tanuki",
-  "ja": "田貫湖東岸の富士山の昼景"
- },
- "description_i18n": {
-  "zh-TW": "田貫湖東岸から富士山と逆さ富士の昼景。機位與主體：富士山西麓の堰止湖（湖面 660 m）、東岸遊步道 665 m。富士山頂（3,776 m）まで 15.4 km・方位 82°、仰角 12° 弱。南〜西の天子山地（毛無山 1,964 m）が 8 km で朝日を遮るが、北東の富士方向は完全開放。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥16 km（主體實測 15.4 km）、低雲 ≤30%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:28–16:09（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "The daytime view of Mount Fuji and Mount Fuji on the east bank of Lake Tanuki. Location and main body: the Weir Lake at the western foot of Mount Fuji (the lake surface is 660 m), and the east coast trail is 665 m. Mount Fuji (3,776 m) is 15.4 km, azimuth 82°, elevation 12° weak. The Tenko Mountain Range (Momu Mountain 1,964 m) from the south to the west is 8 km away and is fully open in the direction of Asahi Higurashi and Tohoku Fuji. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥16 km (subject actual measurement 15.4 km), low clouds ≤30%, AOD550 ≤0.45, precipitation <0.2 mm/h; the recommended viewing period is 07:28–16:09 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "昼の富士山と田貫湖東岸の富士山。場所と本体：富士山西麓の堰湖（湖面660m）、東海岸トレイルは665m。富士山（3,776m）は15.4km、方位82°、仰角12°弱です。南から西に天子山系（百武山1,964m）が8kmの距離にあり、朝日ひぐらしや東北富士方面に大きく開けています。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥16 km (被写体の実測値 15.4 km)、低い雲 ≤30%、AOD550 ≤0.45、降水量 <0.2 mm/h です。推奨観察時間帯は 07:28 ～ 16:09 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-jp-080-P02-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      138.5628,
-      35.343
-     ]
-    },
-    "uncertainty_m": 30,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 15.4 km and camera altitude 3776.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [],
-   "access_notes_i18n": {
-    "zh-TW": "春分前後清晨太陽落於富士山頂、湖畔對望「鑽石富士」（富士市官方；春季窗 4/10–4/25，秋季 8 月下旬另有第二窗——契約以春季窗為主，秋季窗寫入 rationale）；湖面鏡射為加分非必要。（開放/營運狀態以現場公告為準。）",
-    "en": "On mid-April dawns the rising sun sits on Fuji's summit as seen from the lake - Diamond Fuji (Fuji city official; spring window 4/10-4/25, with a second late-August window noted in the rationale); the lake mirror is a bonus, not required. (Opening/operating status follows on-site notices.)",
-    "ja": "4月中旬の明け方、富士山頂に朝日が乗る「ダイヤモンド富士」（富士市公式；春4/10〜4/25。8月下旬にも第2の窓があり rationale に記載）。湖面の鏡写しは加点で必須ではない。（開放・営業状況は現地の案内に従う。）"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
-    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
-    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
-   },
-   "altitude_m": 3776.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-jp-080-P02-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "jp-080-P02",
+  "place_id": "jp-080",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "田貫湖東岸から富士山と逆さ富士の昼景",
     "en": "The daytime view of Mt. Fuji on the east shore of Lake Tanuki",
     "ja": "田貫湖東岸の富士山の昼景"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      138.5628,
-      35.343
-     ]
-    },
-    "uncertainty_m": 30,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 15.4 km and camera altitude 3776.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-jp-080-P02-01",
-   "camera_context_id": "CZ-jp-080-P02-01",
-   "target_id": "SG-jp-080-P02-01",
-   "type": "foreground_background",
-   "geometry_mode": "static_verified",
-   "azimuth_deg": 82.0,
-   "elevation_deg": 12.0,
-   "distance_m": 15400.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 15.4 km, azimuth 82 deg, elevation 12 deg; camera altitude 3776.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-jp-080-P02-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 35.343,
-   "lon": 138.5628,
-   "label_i18n": {
-    "zh-TW": "田貫湖東岸から富士山と逆さ富士の昼景",
-    "en": "The daytime view of Mt. Fuji on the east shore of Lake Tanuki",
-    "ja": "田貫湖東岸の富士山の昼景"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-jp-080-P02-v1",
-  "status": "draft",
-  "genre_template": "overlook",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-jp-080-P02-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 16.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-080-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥16 km：主體實測 15.4 km，能見度 16 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-     "en": "Visibility >= 16 km: The surveyed subject distance is 15.4 km; visibility 16 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-     "ja": "視程 ≥16 km：主体までの実測距離15.4 km。視程16 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
-    }
-   },
-   {
-    "id": "C-jp-080-P02-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "aod_550nm",
-    "operator": "lte",
-    "threshold": 0.45,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-080-P02-claim-01"
-    ],
-    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 15.4 km，氣膠厚度直接吃掉遠距對比。",
-     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 15.4 km the aerosol load directly eats long-range contrast.",
-     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで15.4 kmでエアロゾルが遠景コントラストを直接落とす。"
-    }
-   },
-   {
-    "id": "C-jp-080-P02-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 30.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-080-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤30%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 30%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤30%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-jp-080-P02-04",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "precipitation",
-    "operator": "lt",
-    "threshold": 0.2,
-    "unit": "mm/h",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-080-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "降水 <0.2 mm/h：雨幕與雨滴破壞白晝細節。",
-     "en": "Precipitation < 0.2 mm/h: rain veils and drops destroy daylight detail.",
-     "ja": "降水 <0.2 mm/h：雨幕と雨粒が昼景の細部を壊す。"
-    }
-   },
-   {
-    "id": "C-jp-080-P02-05",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-080-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:28–16:09（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:28–16:09 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:28–16:09（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "田貫湖東岸から富士山と逆さ富士の昼景。機位與主體：富士山西麓の堰止湖（湖面 660 m）、東岸遊步道 665 m。富士山頂（3,776 m）まで 15.4 km・方位 82°、仰角 12° 弱。南〜西の天子山地（毛無山 1,964 m）が 8 km で朝日を遮るが、北東の富士方向は完全開放。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥16 km（主體實測 15.4 km）、低雲 ≤30%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:28–16:09（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The daytime view of Mount Fuji and Mount Fuji on the east bank of Lake Tanuki. Location and main body: the Weir Lake at the western foot of Mount Fuji (the lake surface is 660 m), and the east coast trail is 665 m. Mount Fuji (3,776 m) is 15.4 km, azimuth 82°, elevation 12° weak. The Tenko Mountain Range (Momu Mountain 1,964 m) from the south to the west is 8 km away and is fully open in the direction of Asahi Higurashi and Tohoku Fuji. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥16 km (subject actual measurement 15.4 km), low clouds ≤30%, AOD550 ≤0.45, precipitation <0.2 mm/h; the recommended viewing period is 07:28–16:09 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "昼の富士山と田貫湖東岸の富士山。場所と本体：富士山西麓の堰湖（湖面660m）、東海岸トレイルは665m。富士山（3,776m）は15.4km、方位82°、仰角12°弱です。南から西に天子山系（百武山1,964m）が8kmの距離にあり、朝日ひぐらしや東北富士方面に大きく開けています。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥16 km (被写体の実測値 15.4 km)、低い雲 ≤30%、AOD550 ≤0.45、降水量 <0.2 mm/h です。推奨観察時間帯は 07:28 ～ 16:09 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-jp-080-P02-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 16.0
-    },
-    {
-     "id": "C-jp-080-P02-02",
-     "metric": "aod_550nm",
-     "op": "lte",
-     "value": 0.45
-    },
-    {
-     "id": "C-jp-080-P02-03",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 30.0
-    },
-    {
-     "id": "C-jp-080-P02-04",
-     "metric": "precipitation",
-     "op": "lt",
-     "value": 0.2
+      "id": "CZ-jp-080-P02-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            138.5628,
+            35.343
+          ]
+        },
+        "uncertainty_m": 30,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 15.4 km and camera altitude 3776.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "春分前後清晨太陽落於富士山頂、湖畔對望「鑽石富士」（富士市官方；春季窗 4/10–4/25，秋季 8 月下旬另有第二窗——契約以春季窗為主，秋季窗寫入 rationale）；湖面鏡射為加分非必要。（開放/營運狀態以現場公告為準。）",
+        "en": "On mid-April dawns the rising sun sits on Fuji's summit as seen from the lake - Diamond Fuji (Fuji city official; spring window 4/10-4/25, with a second late-August window noted in the rationale); the lake mirror is a bonus, not required. (Opening/operating status follows on-site notices.)",
+        "ja": "4月中旬の明け方、富士山頂に朝日が乗る「ダイヤモンド富士」（富士市公式；春4/10〜4/25。8月下旬にも第2の窓があり rationale に記載）。湖面の鏡写しは加点で必須ではない。（開放・営業状況は現地の案内に従う。）"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+        "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+        "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+      },
+      "altitude_m": 3776.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-jp-080-P02-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "田貫湖東岸から富士山と逆さ富士の昼景",
+        "en": "The daytime view of Mt. Fuji on the east shore of Lake Tanuki",
+        "ja": "田貫湖東岸の富士山の昼景"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            138.5628,
+            35.343
+          ]
+        },
+        "uncertainty_m": 30,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 15.4 km and camera altitude 3776.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-jp-080-P02-01",
+      "camera_context_id": "CZ-jp-080-P02-01",
+      "target_id": "SG-jp-080-P02-01",
+      "type": "foreground_background",
+      "geometry_mode": "static_verified",
+      "azimuth_deg": 82.0,
+      "elevation_deg": 12.0,
+      "distance_m": 15400.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 15.4 km, azimuth 82 deg, elevation 12 deg; camera altitude 3776.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-jp-080-P02-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 35.343,
+      "lon": 138.5628,
+      "label_i18n": {
+        "zh-TW": "田貫湖東岸から富士山と逆さ富士の昼景",
+        "en": "The daytime view of Mt. Fuji on the east shore of Lake Tanuki",
+        "ja": "田貫湖東岸の富士山の昼景"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-jp-080-P02-v1",
+    "status": "draft",
+    "genre_template": "overlook",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-jp-080-P02-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 16.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-080-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥16 km：主體實測 15.4 km，能見度 16 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 16 km: The surveyed subject distance is 15.4 km; visibility 16 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥16 km：主体までの実測距離15.4 km。視程16 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+        }
+      },
+      {
+        "id": "C-jp-080-P02-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "aod_550nm",
+        "operator": "lte",
+        "threshold": 0.45,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-080-P02-claim-01"
+        ],
+        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 15.4 km，氣膠厚度直接吃掉遠距對比。",
+          "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 15.4 km the aerosol load directly eats long-range contrast.",
+          "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで15.4 kmでエアロゾルが遠景コントラストを直接落とす。"
+        }
+      },
+      {
+        "id": "C-jp-080-P02-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 30.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-080-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤30%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 30%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤30%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-jp-080-P02-04",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "precipitation",
+        "operator": "lt",
+        "threshold": 0.2,
+        "unit": "mm/h",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-080-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "降水 <0.2 mm/h：雨幕與雨滴破壞白晝細節。",
+          "en": "Precipitation < 0.2 mm/h: rain veils and drops destroy daylight detail.",
+          "ja": "降水 <0.2 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+        }
+      },
+      {
+        "id": "C-jp-080-P02-05",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-080-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:28–16:09（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:28–16:09 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:28–16:09（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-jp-080-P02-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 16.0
+        },
+        {
+          "id": "C-jp-080-P02-02",
+          "metric": "aod_550nm",
+          "op": "lte",
+          "value": 0.45
+        },
+        {
+          "id": "C-jp-080-P02-03",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 30.0
+        },
+        {
+          "id": "C-jp-080-P02-04",
+          "metric": "precipitation",
+          "op": "lt",
+          "value": 0.2
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "jp-080-P02-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：湖面・機位海拔・富士 15.4 km と仰角は jp-profile（DEM 665 m、地形遮蔽記述）；門檻重寫：主體視線 15.4 km（富士山頂まで 15.4 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 16；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。逆さ富士の鏡面成立（風速 <2 m/s）は加分要素。"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/jp-080",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "jp-080-P02-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：湖面・機位海拔・富士 15.4 km と仰角は jp-profile（DEM 665 m、地形遮蔽記述）；門檻重寫：主體視線 15.4 km（富士山頂まで 15.4 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 16；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。逆さ富士の鏡面成立（風速 <2 m/s）は加分要素。"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/jp-080",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

@@ -1,303 +1,302 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-167-P02",
- "place_id": "tw-167",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "塔曼山稜線雲霧森林展望（日間）",
-  "en": "Outlook of the cloud forest on the ridge of Mount Taman (daytime)",
-  "ja": "タマン山の尾根にある雲霧林の展望（昼間）"
- },
- "description_i18n": {
-  "zh-TW": "塔曼山稜線雲霧森林展望（日間）。機位與主體：機位：塔曼山稜線展望點（海拔 2,128 m，插天自然保留區邊緣）。主體：霧林帶稜線的檜木/扁柏樹形與層疊山稜。視線：多向、俯角 3–6°，可及 20 km 以上。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥20 km（主體實測 20 km）、低雲 ≤37%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 06:50–17:15（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Outlook of the cloud forest on the ridge of Mount Taman (daytime). Camera location and subject: Camera location: Taman Mountain ridge outlook point (elevation 2,128 m, edge of the Tiantian Natural Reserve). Main subject: ridged juniper/hinoki tree shape and cascading mountain edges in the foggy forest. Line of sight: multi-directional, depression angle 3–6°, reach over 20 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥20 km (subject actual measurement 20 km), low clouds ≤37%, AOD550 ≤0.45, and precipitation <0.2 mm/h; the recommended viewing period is 06:50–17:15 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "タマン山の尾根にある雲霧林の展望（昼間）。カメラの位置と被写体: カメラの位置: 塔満山尾根展望台 (標高 2,128 m、天天自然保護区の端)。主要な主題: 霧の森の尾根のあるジュニパー/ヒノキの木の形と滝状の山の端。見通し線: 多方向、俯角 3 ～ 6°、到達距離は 20 km 以上。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥20 km (被写体の実測値 20 km)、低い雲 ≤37%、AOD550 ≤0.45、および降水量 <0.2 mm/h です。推奨観察時間帯は 06:50 ～ 17:15 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-167-P02-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.450417,
-      24.706
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 20 km and camera altitude 2127.9 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [],
-   "access_notes_i18n": {
-    "zh-TW": "塔曼山（2,127.9m，新北市最高山，插天山自然保留區邊緣）魔幻森林步道稜線展望雲霧森林（zh.wikipedia 海拔/座標）；與既有 tw-056 松蘿湖（湖泊）題材錯位——本點為塔魔巴稜線森林。（開放/營運狀態以現場公告為準。）",
-    "en": "Ridge outlook through the 'magic forest' on Taman Mountain (2,127.9 m, New Taipei's highest; zh.wikipedia elevation/coordinates, NLSC 1/5000 base map); disjoint from Songluo Lake's lake subject. (Opening/operating status follows on-site notices.)",
-    "ja": "標高2,127.9mのタマン山（新北市最高峰）の魔幻の森と稜線の展望。松蘿湖とは題材が別。（開放・営業状況は現地の案内に従う。）"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
-    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
-    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
-   },
-   "altitude_m": 2127.9
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-167-P02-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-167-P02",
+  "place_id": "tw-167",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "塔曼山稜線雲霧森林展望（日間）",
     "en": "Outlook of the cloud forest on the ridge of Mount Taman (daytime)",
     "ja": "タマン山の尾根にある雲霧林の展望（昼間）"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.450417,
-      24.706
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 20 km and camera altitude 2127.9 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-167-P02-01",
-   "camera_context_id": "CZ-tw-167-P02-01",
-   "target_id": "SG-tw-167-P02-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 20000.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 20 km; camera altitude 2127.9 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-167-P02-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 24.706,
-   "lon": 121.450417,
-   "label_i18n": {
-    "zh-TW": "塔曼山稜線雲霧森林展望（日間）",
-    "en": "Outlook of the cloud forest on the ridge of Mount Taman (daytime)",
-    "ja": "タマン山の尾根にある雲霧林の展望（昼間）"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-167-P02-v1",
-  "status": "draft",
-  "genre_template": "mountain_view",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-167-P02-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 20.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-167-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥20 km：主體實測 20 km，能見度 20 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-     "en": "Visibility >= 20 km: The surveyed subject distance is 20 km; visibility 20 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-     "ja": "視程 ≥20 km：主体までの実測距離20 km。視程20 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
-    }
-   },
-   {
-    "id": "C-tw-167-P02-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "aod_550nm",
-    "operator": "lte",
-    "threshold": 0.45,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-167-P02-claim-01"
-    ],
-    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 20 km，氣膠厚度直接吃掉遠距對比。",
-     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 20 km the aerosol load directly eats long-range contrast.",
-     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで20 kmでエアロゾルが遠景コントラストを直接落とす。"
-    }
-   },
-   {
-    "id": "C-tw-167-P02-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 37.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-167-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤37%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 37%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤37%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-167-P02-04",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "precipitation",
-    "operator": "lt",
-    "threshold": 0.2,
-    "unit": "mm/h",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-167-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "降水 <0.2 mm/h：雨幕與雨滴破壞白晝細節。",
-     "en": "Precipitation < 0.2 mm/h: rain veils and drops destroy daylight detail.",
-     "ja": "降水 <0.2 mm/h：雨幕と雨粒が昼景の細部を壊す。"
-    }
-   },
-   {
-    "id": "C-tw-167-P02-05",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-167-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 06:50–17:15（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 06:50–17:15 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は06:50–17:15（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "塔曼山稜線雲霧森林展望（日間）。機位與主體：機位：塔曼山稜線展望點（海拔 2,128 m，插天自然保留區邊緣）。主體：霧林帶稜線的檜木/扁柏樹形與層疊山稜。視線：多向、俯角 3–6°，可及 20 km 以上。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥20 km（主體實測 20 km）、低雲 ≤37%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 06:50–17:15（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Outlook of the cloud forest on the ridge of Mount Taman (daytime). Camera location and subject: Camera location: Taman Mountain ridge outlook point (elevation 2,128 m, edge of the Tiantian Natural Reserve). Main subject: ridged juniper/hinoki tree shape and cascading mountain edges in the foggy forest. Line of sight: multi-directional, depression angle 3–6°, reach over 20 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥20 km (subject actual measurement 20 km), low clouds ≤37%, AOD550 ≤0.45, and precipitation <0.2 mm/h; the recommended viewing period is 06:50–17:15 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "タマン山の尾根にある雲霧林の展望（昼間）。カメラの位置と被写体: カメラの位置: 塔満山尾根展望台 (標高 2,128 m、天天自然保護区の端)。主要な主題: 霧の森の尾根のあるジュニパー/ヒノキの木の形と滝状の山の端。見通し線: 多方向、俯角 3 ～ 6°、到達距離は 20 km 以上。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥20 km (被写体の実測値 20 km)、低い雲 ≤37%、AOD550 ≤0.45、および降水量 <0.2 mm/h です。推奨観察時間帯は 06:50 ～ 17:15 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-167-P02-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 20.0
-    },
-    {
-     "id": "C-tw-167-P02-02",
-     "metric": "aod_550nm",
-     "op": "lte",
-     "value": 0.45
-    },
-    {
-     "id": "C-tw-167-P02-03",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 37.0
-    },
-    {
-     "id": "C-tw-167-P02-04",
-     "metric": "precipitation",
-     "op": "lt",
-     "value": 0.2
+      "id": "CZ-tw-167-P02-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.450417,
+            24.706
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 20 km and camera altitude 2127.9 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "塔曼山（2,127.9m，新北市最高山，插天山自然保留區邊緣）魔幻森林步道稜線展望雲霧森林（zh.wikipedia 海拔/座標）；與既有 tw-056 松蘿湖（湖泊）題材錯位——本點為塔魔巴稜線森林。（開放/營運狀態以現場公告為準。）",
+        "en": "Ridge outlook through the 'magic forest' on Taman Mountain (2,127.9 m, New Taipei's highest; zh.wikipedia elevation/coordinates, NLSC 1/5000 base map); disjoint from Songluo Lake's lake subject. (Opening/operating status follows on-site notices.)",
+        "ja": "標高2,127.9mのタマン山（新北市最高峰）の魔幻の森と稜線の展望。松蘿湖とは題材が別。（開放・営業状況は現地の案内に従う。）"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+        "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+        "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+      },
+      "altitude_m": 2127.9
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-167-P02-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "塔曼山稜線雲霧森林展望（日間）",
+        "en": "Outlook of the cloud forest on the ridge of Mount Taman (daytime)",
+        "ja": "タマン山の尾根にある雲霧林の展望（昼間）"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.450417,
+            24.706
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 20 km and camera altitude 2127.9 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-167-P02-01",
+      "camera_context_id": "CZ-tw-167-P02-01",
+      "target_id": "SG-tw-167-P02-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 20000.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 20 km; camera altitude 2127.9 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-167-P02-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 24.706,
+      "lon": 121.450417,
+      "label_i18n": {
+        "zh-TW": "塔曼山稜線雲霧森林展望（日間）",
+        "en": "Outlook of the cloud forest on the ridge of Mount Taman (daytime)",
+        "ja": "タマン山の尾根にある雲霧林の展望（昼間）"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-167-P02-v1",
+    "status": "draft",
+    "genre_template": "mountain_view",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-167-P02-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 20.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-167-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥20 km：主體實測 20 km，能見度 20 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 20 km: The surveyed subject distance is 20 km; visibility 20 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥20 km：主体までの実測距離20 km。視程20 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+        }
+      },
+      {
+        "id": "C-tw-167-P02-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "aod_550nm",
+        "operator": "lte",
+        "threshold": 0.45,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-167-P02-claim-01"
+        ],
+        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 20 km，氣膠厚度直接吃掉遠距對比。",
+          "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 20 km the aerosol load directly eats long-range contrast.",
+          "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで20 kmでエアロゾルが遠景コントラストを直接落とす。"
+        }
+      },
+      {
+        "id": "C-tw-167-P02-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 37.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-167-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤37%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 37%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤37%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-167-P02-04",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "precipitation",
+        "operator": "lt",
+        "threshold": 0.2,
+        "unit": "mm/h",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-167-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "降水 <0.2 mm/h：雨幕與雨滴破壞白晝細節。",
+          "en": "Precipitation < 0.2 mm/h: rain veils and drops destroy daylight detail.",
+          "ja": "降水 <0.2 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+        }
+      },
+      {
+        "id": "C-tw-167-P02-05",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-167-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 06:50–17:15（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 06:50–17:15 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は06:50–17:15（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-167-P02-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 20.0
+        },
+        {
+          "id": "C-tw-167-P02-02",
+          "metric": "aod_550nm",
+          "op": "lte",
+          "value": 0.45
+        },
+        {
+          "id": "C-tw-167-P02-03",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 37.0
+        },
+        {
+          "id": "C-tw-167-P02-04",
+          "metric": "precipitation",
+          "op": "lt",
+          "value": 0.2
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-167-P02-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位座標 24.70600,121.45042（provisional）；機位海拔 2128 m（catalog 登錄值）。既有契約 tw-167-P01 含正午排除窗（sunset_window），故晴天正午落在建議時段外——本列補的正是這個缺口；門檻重寫：主體視線 20.0 km（可及 20 km 以上）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 20；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：海拔 2,127.9 m（zh.wikipedia／國土測繪中心）provisional；方位未登錄（稜線多向）；max_tier 建議 PLAYABLE（本列不進 catalog）"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-167",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-167-P02-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位座標 24.70600,121.45042（provisional）；機位海拔 2128 m（catalog 登錄值）。既有契約 tw-167-P01 含正午排除窗（sunset_window），故晴天正午落在建議時段外——本列補的正是這個缺口；門檻重寫：主體視線 20.0 km（可及 20 km 以上）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 20；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：海拔 2,127.9 m（zh.wikipedia／國土測繪中心）provisional；方位未登錄（稜線多向）；max_tier 建議 PLAYABLE（本列不進 catalog）"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-167",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

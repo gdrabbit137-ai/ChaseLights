@@ -29,11 +29,15 @@ CONDITIONAL = {"tw-010", "tw-034", "tw-035", "tw-038", "tw-073", "jp-018",
 
 
 def load():
-    docs = [json.loads(p.read_text(encoding="utf-8"))
-            for p in sorted(OPP.glob("*.json"))]
-    cohort = [d for d in docs if d.get("max_tier") == "PLAYABLE"]
-    active = [d for d in docs if d.get("lifecycle_status") != "retired"]
-    return docs, cohort, active
+    docs = {json.loads(p.read_text(encoding="utf-8"))["opportunity_id"]:
+            json.loads(p.read_text(encoding="utf-8"))
+            for p in sorted(OPP.glob("*.json"))}
+    caps = json.loads((ROOT / "data/v2/policy/max-tier-caps.json")
+                      .read_text(encoding="utf-8"))["caps"]
+    cohort = [docs[oid] for oid, cap in caps.items()
+              if cap == "PLAYABLE" and oid in docs]
+    active = [d for d in docs.values() if d.get("lifecycle_status") != "retired"]
+    return list(docs.values()), cohort, active
 
 
 class PlayableCohortTests(unittest.TestCase):

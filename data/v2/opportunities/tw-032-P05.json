@@ -1,274 +1,271 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-032-P05",
- "place_id": "tw-032",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "蘭陽平原與聖稜線白晝遠眺",
-  "en": "Lanyang Plain and Holy Ridge viewed from afar during daytime",
-  "ja": "昼間に遠くから見た蘭陽平原と聖嶺"
- },
- "description_i18n": {
-  "zh-TW": "蘭陽平原與聖稜線白晝遠眺。機位與主體：見晴懷古步道觀景處（海拔未登錄）：主體為鐵道遺構 20–100 m 與 10–40 km 的蘭陽平原／聖稜線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥24 km（主體實測 40 km）、低雲 ≤35%、AOD550 ≤0.45 為判據；建議取景時段 08:07–15:18（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Lanyang Plain and the Holy Ridge are seen in the distance during the day. Camera location and subject: Jianqing Huaigu Trail Viewing Point (elevation not registered): The subject is the railway ruins 20–100 m and the 10–40 km Lanyang Plain/Holy Ridge Line. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥24 km (subject actual measurement 40 km), low cloud ≤35%, AOD550 ≤0.45; the recommended viewing period is 08:07–15:18 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "日中は蘭陽平原と聖嶺が遠くに見えます。カメラの位置と被写体: 建清懐古歩道展望台 (標高未登録): 被写体は 20 ～ 100 m の鉄道跡と 10 ～ 40 km の蘭陽平原/聖稜線です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥24 km (被写体の実測距離 40 km)、低雲 ≤35%、AOD550 ≤0.45 です。推奨観察時間帯は 08:07 ～ 15:18 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-032-P05-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.525794,
-      24.505468
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 40 km and camera altitude 1930.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d36-access-jianqing-trail"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於宜蘭縣大同鄉太平山國家森林遊樂區內。依林業及自然保育署宜蘭分署官網，見晴懷古步道無入山管制；太平山園區須購票入園（門票與開放依林業及自然保育署公告），自羅東沿台7線經宜專1公路上山，園區內設有停車場。步道沿舊鐵道林間，晨間常有雲霧，木棧道濕滑請注意。",
-    "en": "Inside Taiping Mountain National Forest Recreation Area, Datong Township, Yilan. Per the Yilan Branch of the Forestry and Nature Conservation Agency, the Jianqing Old Trail needs no entry permit; the recreation area itself requires an admission ticket (fees and hours per the agency's notices) and is reached from Luodong via Highway 7 onto the Yi-zhuan-1 road, with parking inside the area. The trail follows an old forest railway through mossy woods — the boardwalk is slick with morning fog and dew.",
-    "ja": "宜蘭県大同郷の太平山国家森林遊楽区内。林業及び自然保育署宜蘭分署の公式サイトによると、見晴懐古歩道に入山管制はないが、遊楽区自体は入園券が必要（料金・開放状況は同署の公告による）。羅東から台7線・宜専1公路で上山し、園区内に駐車場がある。歩道は旧森林鉄道沿いの苔むした林道で、朝霧と露で木道が滑りやすい。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 1930.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-032-P05-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-032-P05",
+  "place_id": "tw-032",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "蘭陽平原與聖稜線白晝遠眺",
     "en": "Lanyang Plain and Holy Ridge viewed from afar during daytime",
     "ja": "昼間に遠くから見た蘭陽平原と聖嶺"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.525794,
-      24.505468
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 40 km and camera altitude 1930.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-032-P05-01",
-   "camera_context_id": "CZ-tw-032-P05-01",
-   "target_id": "SG-tw-032-P05-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 40000.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 40 km; camera altitude 1930.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-032-P05-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 24.505468,
-   "lon": 121.525794,
-   "label_i18n": {
-    "zh-TW": "蘭陽平原與聖稜線白晝遠眺",
-    "en": "Lanyang Plain and Holy Ridge viewed from afar during daytime",
-    "ja": "昼間に遠くから見た蘭陽平原と聖嶺"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-032-P05-v1",
-  "status": "draft",
-  "genre_template": "overlook",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-032-P05-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 24.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-032-P05-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥24 km：主體實測 40 km，能見度 24 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-     "en": "Visibility >= 24 km: The surveyed subject distance is 40 km; visibility 24 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-     "ja": "視程 ≥24 km：主体までの実測距離40 km。視程24 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
-    }
-   },
-   {
-    "id": "C-tw-032-P05-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "aod_550nm",
-    "operator": "lte",
-    "threshold": 0.45,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-032-P05-claim-01"
-    ],
-    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 40 km，氣膠厚度直接吃掉遠距對比。",
-     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 40 km the aerosol load directly eats long-range contrast.",
-     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで40 kmでエアロゾルが遠景コントラストを直接落とす。"
-    }
-   },
-   {
-    "id": "C-tw-032-P05-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 35.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-032-P05-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤35%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 35%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤35%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-032-P05-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-032-P05-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:07–15:18（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:07–15:18 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:07–15:18（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "蘭陽平原與聖稜線白晝遠眺。機位與主體：見晴懷古步道觀景處（海拔未登錄）：主體為鐵道遺構 20–100 m 與 10–40 km 的蘭陽平原／聖稜線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥24 km（主體實測 40 km）、低雲 ≤35%、AOD550 ≤0.45 為判據；建議取景時段 08:07–15:18（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Lanyang Plain and the Holy Ridge are seen in the distance during the day. Camera location and subject: Jianqing Huaigu Trail Viewing Point (elevation not registered): The subject is the railway ruins 20–100 m and the 10–40 km Lanyang Plain/Holy Ridge Line. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥24 km (subject actual measurement 40 km), low cloud ≤35%, AOD550 ≤0.45; the recommended viewing period is 08:07–15:18 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "日中は蘭陽平原と聖嶺が遠くに見えます。カメラの位置と被写体: 建清懐古歩道展望台 (標高未登録): 被写体は 20 ～ 100 m の鉄道跡と 10 ～ 40 km の蘭陽平原/聖稜線です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥24 km (被写体の実測距離 40 km)、低雲 ≤35%、AOD550 ≤0.45 です。推奨観察時間帯は 08:07 ～ 15:18 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-032-P05-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 24.0
-    },
-    {
-     "id": "C-tw-032-P05-02",
-     "metric": "aod_550nm",
-     "op": "lte",
-     "value": 0.45
-    },
-    {
-     "id": "C-tw-032-P05-03",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 35.0
+      "id": "CZ-tw-032-P05-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.525794,
+            24.505468
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 40 km and camera altitude 1930.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於宜蘭縣大同鄉太平山國家森林遊樂區內。依林業及自然保育署宜蘭分署官網，見晴懷古步道無入山管制；太平山園區須購票入園（門票與開放依林業及自然保育署公告），自羅東沿台7線經宜專1公路上山，園區內設有停車場。步道沿舊鐵道林間，晨間常有雲霧，木棧道濕滑請注意。",
+        "en": "Inside Taiping Mountain National Forest Recreation Area, Datong Township, Yilan. Per the Yilan Branch of the Forestry and Nature Conservation Agency, the Jianqing Old Trail needs no entry permit; the recreation area itself requires an admission ticket (fees and hours per the agency's notices) and is reached from Luodong via Highway 7 onto the Yi-zhuan-1 road, with parking inside the area. The trail follows an old forest railway through mossy woods — the boardwalk is slick with morning fog and dew.",
+        "ja": "宜蘭県大同郷の太平山国家森林遊楽区内。林業及び自然保育署宜蘭分署の公式サイトによると、見晴懐古歩道に入山管制はないが、遊楽区自体は入園券が必要（料金・開放状況は同署の公告による）。羅東から台7線・宜専1公路で上山し、園区内に駐車場がある。歩道は旧森林鉄道沿いの苔むした林道で、朝霧と露で木道が滑りやすい。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 1930.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-032-P05-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "蘭陽平原與聖稜線白晝遠眺",
+        "en": "Lanyang Plain and Holy Ridge viewed from afar during daytime",
+        "ja": "昼間に遠くから見た蘭陽平原と聖嶺"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.525794,
+            24.505468
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 40 km and camera altitude 1930.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-032-P05-01",
+      "camera_context_id": "CZ-tw-032-P05-01",
+      "target_id": "SG-tw-032-P05-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 40000.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 40 km; camera altitude 1930.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-032-P05-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 24.505468,
+      "lon": 121.525794,
+      "label_i18n": {
+        "zh-TW": "蘭陽平原與聖稜線白晝遠眺",
+        "en": "Lanyang Plain and Holy Ridge viewed from afar during daytime",
+        "ja": "昼間に遠くから見た蘭陽平原と聖嶺"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-032-P05-v1",
+    "status": "draft",
+    "genre_template": "overlook",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-032-P05-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 24.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-032-P05-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥24 km：主體實測 40 km，能見度 24 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 24 km: The surveyed subject distance is 40 km; visibility 24 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥24 km：主体までの実測距離40 km。視程24 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+        }
+      },
+      {
+        "id": "C-tw-032-P05-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "aod_550nm",
+        "operator": "lte",
+        "threshold": 0.45,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-032-P05-claim-01"
+        ],
+        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 40 km，氣膠厚度直接吃掉遠距對比。",
+          "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 40 km the aerosol load directly eats long-range contrast.",
+          "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで40 kmでエアロゾルが遠景コントラストを直接落とす。"
+        }
+      },
+      {
+        "id": "C-tw-032-P05-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 35.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-032-P05-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤35%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 35%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤35%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-032-P05-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-032-P05-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:07–15:18（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:07–15:18 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:07–15:18（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-032-P05-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 24.0
+        },
+        {
+          "id": "C-tw-032-P05-02",
+          "metric": "aod_550nm",
+          "op": "lte",
+          "value": 0.45
+        },
+        {
+          "id": "C-tw-032-P05-03",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 35.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-032-P05-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P04 含遠眺/雲海/鐵道遺構/迷霧；海拔與機位高程缺；視線暫以稜線 15 km 需求代）；門檻重寫：主體視線 40.0 km（主體為鐵道遺構 20–100 m 與 10–40 km 的蘭陽平原／聖稜線）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 24.0；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：1,930 m（SRTM30m 步道節點實測，來源：景點地理調查（https://tps.forest.gov.tw/TPSWeb/wSite/ct?xItem=2964&ctNode=280 | https://tps.forest.gov.tw/TPSWeb/wSite/ct?xItem=2953&ctNode=268，查核日 2026-11-29））；先以平原 10–40 km 的保守 15 km 能見度暫訂，待補海拔後重算"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-032",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-032-P05-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P04 含遠眺/雲海/鐵道遺構/迷霧；海拔與機位高程缺；視線暫以稜線 15 km 需求代）；門檻重寫：主體視線 40.0 km（主體為鐵道遺構 20–100 m 與 10–40 km 的蘭陽平原／聖稜線）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 24.0；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：1,930 m（SRTM30m 步道節點實測，來源：景點地理調查（https://tps.forest.gov.tw/TPSWeb/wSite/ct?xItem=2964&ctNode=280 | https://tps.forest.gov.tw/TPSWeb/wSite/ct?xItem=2953&ctNode=268，查核日 2026-11-29））；先以平原 10–40 km 的保守 15 km 能見度暫訂，待補海拔後重算"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-032",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

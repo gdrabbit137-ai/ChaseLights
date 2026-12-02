@@ -1,274 +1,271 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-004-P05",
- "place_id": "tw-004",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "瑞芳－雙溪稜線白晝層巒",
-  "en": "Ruifang-Shuangxi ridgeline daytime layers of mountains",
-  "ja": "瑞芳-双渓の稜線の昼間の山の層"
- },
- "description_i18n": {
-  "zh-TW": "瑞芳－雙溪稜線白晝層巒。機位與主體：不厭亭路側平台（531 m）向南俯視 102 線稜線與瑞芳方向山列：主體為 3–20 km 內的多層山脊。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥20 km（主體實測 20 km）、低雲 ≤30%、AOD550 ≤0.45 為判據；建議取景時段 07:57–15:26（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "The Ruifang-Shuangxi ridge line is full of mountains during the day. Camera location and main body: Buyiting roadside platform (531 m) looking southward at the 102 line and the mountain range in the direction of Ruifang: the main body is a multi-layered ridge within 3–20 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥20 km (subject actual measurement 20 km), low cloud ≤30%, AOD550 ≤0.45; the recommended viewing period is 07:57–15:26 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "瑞芳～双渓の稜線は日中は山々がいっぱいです。カメラの位置と本体: 購入する沿道プラットフォーム (531 m) 102 号線と瑞芳方向の山並みを南に望む: 本体は 3 ～ 20 km 以内の多層尾根です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥20 km (被写体の実測値 20 km)、低雲 ≤30%、AOD550 ≤0.45 です。推奨観察時間帯は 07:57 ～ 15:26 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-004-P05-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.84752,
-      25.08923
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 20 km and camera altitude 531.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d35-access-buyanting-newtaipei"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於新北市102號縣道（瑞雙公路）上、雙溪與九份交界山脊（新北市官方觀光網收錄景點）。車輛沿台102線自撰天?上山或自九份方向抵達，涼亭旁路肩可短暫停車，無專用大型停車場，連假易壅塞；夜間無照明，往返請備燈並注意公路車流。",
-    "en": "On Provincial Highway 102 (Rui-Shuang Road) on the ridge between Shuangxi and Jiufen, New Taipei (listed on the official New Taipei tourism site). Approach by road either from Ruifang side or Jiufen side; the paved shoulder by the pavilion allows short stops — there is no dedicated large parking lot and holiday congestion is common. The site is unlit at night; bring lights and watch traffic.",
-    "ja": "新北市道102号（瑞双公路）上、双渓と九份の境界尾根にある（新北市公式観光サイト掲載）。瑞芳側または九份側から車で到達。あずまや脇の路肩に短時間駐車可だが専用大型駐車場はなく、連休は混雑しやすい。夜間は照明がなく、ライト携行と交通への注意が必要。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 531.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-004-P05-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-004-P05",
+  "place_id": "tw-004",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "瑞芳－雙溪稜線白晝層巒",
     "en": "Ruifang-Shuangxi ridgeline daytime layers of mountains",
     "ja": "瑞芳-双渓の稜線の昼間の山の層"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.84752,
-      25.08923
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 20 km and camera altitude 531.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-004-P05-01",
-   "camera_context_id": "CZ-tw-004-P05-01",
-   "target_id": "SG-tw-004-P05-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 20000.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 20 km; camera altitude 531.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-004-P05-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 25.08923,
-   "lon": 121.84752,
-   "label_i18n": {
-    "zh-TW": "瑞芳－雙溪稜線白晝層巒",
-    "en": "Ruifang-Shuangxi ridgeline daytime layers of mountains",
-    "ja": "瑞芳-双渓の稜線の昼間の山の層"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-004-P05-v1",
-  "status": "draft",
-  "genre_template": "mountain_view",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-004-P05-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 20.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-004-P05-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥20 km：主體實測 20 km，能見度 20 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-     "en": "Visibility >= 20 km: The surveyed subject distance is 20 km; visibility 20 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-     "ja": "視程 ≥20 km：主体までの実測距離20 km。視程20 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
-    }
-   },
-   {
-    "id": "C-tw-004-P05-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "aod_550nm",
-    "operator": "lte",
-    "threshold": 0.45,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-004-P05-claim-01"
-    ],
-    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 20 km，氣膠厚度直接吃掉遠距對比。",
-     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 20 km the aerosol load directly eats long-range contrast.",
-     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで20 kmでエアロゾルが遠景コントラストを直接落とす。"
-    }
-   },
-   {
-    "id": "C-tw-004-P05-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 30.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-004-P05-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤30%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 30%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤30%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-004-P05-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-004-P05-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:57–15:26（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:57–15:26 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:57–15:26（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "瑞芳－雙溪稜線白晝層巒。機位與主體：不厭亭路側平台（531 m）向南俯視 102 線稜線與瑞芳方向山列：主體為 3–20 km 內的多層山脊。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥20 km（主體實測 20 km）、低雲 ≤30%、AOD550 ≤0.45 為判據；建議取景時段 07:57–15:26（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The Ruifang-Shuangxi ridge line is full of mountains during the day. Camera location and main body: Buyiting roadside platform (531 m) looking southward at the 102 line and the mountain range in the direction of Ruifang: the main body is a multi-layered ridge within 3–20 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥20 km (subject actual measurement 20 km), low cloud ≤30%, AOD550 ≤0.45; the recommended viewing period is 07:57–15:26 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "瑞芳～双渓の稜線は日中は山々がいっぱいです。カメラの位置と本体: 購入する沿道プラットフォーム (531 m) 102 号線と瑞芳方向の山並みを南に望む: 本体は 3 ～ 20 km 以内の多層尾根です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥20 km (被写体の実測値 20 km)、低雲 ≤30%、AOD550 ≤0.45 です。推奨観察時間帯は 07:57 ～ 15:26 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-004-P05-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 20.0
-    },
-    {
-     "id": "C-tw-004-P05-02",
-     "metric": "aod_550nm",
-     "op": "lte",
-     "value": 0.45
-    },
-    {
-     "id": "C-tw-004-P05-03",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 30.0
+      "id": "CZ-tw-004-P05-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.84752,
+            25.08923
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 20 km and camera altitude 531.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於新北市102號縣道（瑞雙公路）上、雙溪與九份交界山脊（新北市官方觀光網收錄景點）。車輛沿台102線自撰天?上山或自九份方向抵達，涼亭旁路肩可短暫停車，無專用大型停車場，連假易壅塞；夜間無照明，往返請備燈並注意公路車流。",
+        "en": "On Provincial Highway 102 (Rui-Shuang Road) on the ridge between Shuangxi and Jiufen, New Taipei (listed on the official New Taipei tourism site). Approach by road either from Ruifang side or Jiufen side; the paved shoulder by the pavilion allows short stops — there is no dedicated large parking lot and holiday congestion is common. The site is unlit at night; bring lights and watch traffic.",
+        "ja": "新北市道102号（瑞双公路）上、双渓と九份の境界尾根にある（新北市公式観光サイト掲載）。瑞芳側または九份側から車で到達。あずまや脇の路肩に短時間駐車可だが専用大型駐車場はなく、連休は混雑しやすい。夜間は照明がなく、ライト携行と交通への注意が必要。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 531.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-004-P05-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "瑞芳－雙溪稜線白晝層巒",
+        "en": "Ruifang-Shuangxi ridgeline daytime layers of mountains",
+        "ja": "瑞芳-双渓の稜線の昼間の山の層"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.84752,
+            25.08923
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 20 km and camera altitude 531.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-004-P05-01",
+      "camera_context_id": "CZ-tw-004-P05-01",
+      "target_id": "SG-tw-004-P05-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 20000.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 20 km; camera altitude 531.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-004-P05-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 25.08923,
+      "lon": 121.84752,
+      "label_i18n": {
+        "zh-TW": "瑞芳－雙溪稜線白晝層巒",
+        "en": "Ruifang-Shuangxi ridgeline daytime layers of mountains",
+        "ja": "瑞芳-双渓の稜線の昼間の山の層"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-004-P05-v1",
+    "status": "draft",
+    "genre_template": "mountain_view",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-004-P05-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 20.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-004-P05-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥20 km：主體實測 20 km，能見度 20 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 20 km: The surveyed subject distance is 20 km; visibility 20 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥20 km：主体までの実測距離20 km。視程20 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+        }
+      },
+      {
+        "id": "C-tw-004-P05-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "aod_550nm",
+        "operator": "lte",
+        "threshold": 0.45,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-004-P05-claim-01"
+        ],
+        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 20 km，氣膠厚度直接吃掉遠距對比。",
+          "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 20 km the aerosol load directly eats long-range contrast.",
+          "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで20 kmでエアロゾルが遠景コントラストを直接落とす。"
+        }
+      },
+      {
+        "id": "C-tw-004-P05-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 30.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-004-P05-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤30%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 30%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤30%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-004-P05-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-004-P05-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:57–15:26（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:57–15:26 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:57–15:26（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-004-P05-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 20.0
+        },
+        {
+          "id": "C-tw-004-P05-02",
+          "metric": "aod_550nm",
+          "op": "lte",
+          "value": 0.45
+        },
+        {
+          "id": "C-tw-004-P05-03",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 30.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-004-P05-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog tw-004-P01 現有門檻是通用克隆塊（AOD 0.6／vis 15 km／mid 雲 30–60），未隨 531 m 視線調整；門檻重寫：主體視線 20.0 km（主體為 3–20 km 內的多層山脊）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 20；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；站點海拔 531 m 為 catalog 值；東北角 10–4 月受東北季風，晴朗窗集中在 11–3 月冷鋒後；低雲 30% 為稜線被低雲抹平的上限"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-004",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-004-P05-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog tw-004-P01 現有門檻是通用克隆塊（AOD 0.6／vis 15 km／mid 雲 30–60），未隨 531 m 視線調整；門檻重寫：主體視線 20.0 km（主體為 3–20 km 內的多層山脊）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 20；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；站點海拔 531 m 為 catalog 值；東北角 10–4 月受東北季風，晴朗窗集中在 11–3 月冷鋒後；低雲 30% 為稜線被低雲抹平的上限"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-004",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

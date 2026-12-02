@@ -1,278 +1,271 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-082-P10",
- "place_id": "tw-082",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "湖面與環潭山影白晝",
-  "en": "Lake surface and mountain shadows around the pond during daytime",
-  "ja": "昼間の湖面と池周辺の山陰"
- },
- "description_i18n": {
-  "zh-TW": "湖面與環潭山影白晝。機位與主體：環潭步道北岸（海拔未登錄）：主體為 200–800 m 的湖面與環潭山影，白晝拍山影倒影與水色。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.8 km）、低雲 ≤45%、AOD 不設門檻（近景）、風 ≤4 m/s 為判據；建議取景時段 08:33–14:52（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "The lake surface and the mountains surrounding the pond are shadowed in daylight. Camera position and subject: North bank of the Huantan Trail (elevation not logged in): The main subject is the lake surface and the shadow of the Huantan Mountain at 200-800 m. Take pictures of the reflection of the mountain shadow and the water color during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.8 km), low cloud ≤45%, AOD without threshold (close-up view), wind ≤4 m/s; the recommended viewing period is 08:33–14:52 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "湖面と池を囲む山々は日光の下で影になります。カメラの位置と被写体: 環潭歩道の北岸 (標高未ログイン): 主な被写体は湖面と標高 200 ～ 800 m の環潭山の影です。日中に映る山の影や水の色を写真に撮ってみましょう。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測値 0.8 km)、低雲 ≤45%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 4 m/s です。推奨観察時間帯は 08:33 ～ 14:52 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-082-P10-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "area",
-    "status": "derived",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.50803,
-      23.93493
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.8 km and camera altitude 137.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "b04-tw082-a",
-    "b04c-tw082",
-    "b04-tw082-b"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "湖岸、碼頭及步道的實際開放範圍須依當日公告；官方視角不證明所有岸線可進入。",
-    "en": "Follow current lakeside, wharf and path access notices; an official viewpoint does not establish open access along the entire shore.",
-    "ja": "湖岸・桟橋・遊歩道の当日の案内を確認する。公式撮影視点は湖岸全域の開放を示すものではない。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "停留在允許的水岸與步道，勿進入水域或管制區。",
-    "en": "Stay on permitted shore paths; do not enter water or restricted areas.",
-    "ja": "許可された湖岸や歩道を利用し、水域や立入制限区域には入らない。"
-   },
-   "altitude_m": 137.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-082-P10-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-082-P10",
+  "place_id": "tw-082",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "湖面與環潭山影白晝",
     "en": "Lake surface and mountain shadows around the pond during daytime",
     "ja": "昼間の湖面と池周辺の山陰"
-   },
-   "geometry": {
-    "kind": "area",
-    "status": "derived",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.50803,
-      23.93493
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.8 km and camera altitude 137.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-082-P10-01",
-   "camera_context_id": "CZ-tw-082-P10-01",
-   "target_id": "SG-tw-082-P10-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 800.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.8 km; camera altitude 137.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-082-P10-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 23.93493,
-   "lon": 121.50803,
-   "label_i18n": {
-    "zh-TW": "湖面與環潭山影白晝",
-    "en": "Lake surface and mountain shadows around the pond during daytime",
-    "ja": "昼間の湖面と池周辺の山陰"
-   },
-   "evidence_refs": [
-    "b04c-tw082"
-   ],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-082-P10-v1",
-  "status": "draft",
-  "genre_template": "reflection",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-082-P10-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-082-P10-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體僅 0.8 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-     "en": "Visibility >= 1 km: The subject sits 0.8 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-     "ja": "視程 ≥1 km：主体は0.8 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
-    }
-   },
-   {
-    "id": "C-tw-082-P10-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 45.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-082-P10-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-082-P10-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "wind_speed_10m",
-    "operator": "lte",
-    "threshold": 4.0,
-    "unit": "m/s",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-082-P10-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "風 ≤4 m/s：強風起浪／搖樹，破壞水面與枝葉的靜態細節。",
-     "en": "Wind <= 4 m/s: strong wind roughens water and shakes foliage, destroying static detail.",
-     "ja": "風 ≤4 m/s：強風は水面を荒らし樹葉を揺らし静的な細部を壊す。"
-    }
-   },
-   {
-    "id": "C-tw-082-P10-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-082-P10-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:33–14:52（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:33–14:52 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:33–14:52（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "湖面與環潭山影白晝。機位與主體：環潭步道北岸（海拔未登錄）：主體為 200–800 m 的湖面與環潭山影，白晝拍山影倒影與水色。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.8 km）、低雲 ≤45%、AOD 不設門檻（近景）、風 ≤4 m/s 為判據；建議取景時段 08:33–14:52（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The lake surface and the mountains surrounding the pond are shadowed in daylight. Camera position and subject: North bank of the Huantan Trail (elevation not logged in): The main subject is the lake surface and the shadow of the Huantan Mountain at 200-800 m. Take pictures of the reflection of the mountain shadow and the water color during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.8 km), low cloud ≤45%, AOD without threshold (close-up view), wind ≤4 m/s; the recommended viewing period is 08:33–14:52 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "湖面と池を囲む山々は日光の下で影になります。カメラの位置と被写体: 環潭歩道の北岸 (標高未ログイン): 主な被写体は湖面と標高 200 ～ 800 m の環潭山の影です。日中に映る山の影や水の色を写真に撮ってみましょう。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測値 0.8 km)、低雲 ≤45%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 4 m/s です。推奨観察時間帯は 08:33 ～ 14:52 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-082-P10-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-tw-082-P10-02",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 45.0
-    },
-    {
-     "id": "C-tw-082-P10-03",
-     "metric": "wind_speed_10m",
-     "op": "lte",
-     "value": 4.0
+      "id": "CZ-tw-082-P10-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "area",
+        "status": "derived",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.50803,
+            23.93493
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.8 km and camera altitude 137.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "湖岸、碼頭及步道的實際開放範圍須依當日公告；官方視角不證明所有岸線可進入。",
+        "en": "Follow current lakeside, wharf and path access notices; an official viewpoint does not establish open access along the entire shore.",
+        "ja": "湖岸・桟橋・遊歩道の当日の案内を確認する。公式撮影視点は湖岸全域の開放を示すものではない。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "停留在允許的水岸與步道，勿進入水域或管制區。",
+        "en": "Stay on permitted shore paths; do not enter water or restricted areas.",
+        "ja": "許可された湖岸や歩道を利用し、水域や立入制限区域には入らない。"
+      },
+      "altitude_m": 137.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-082-P10-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "湖面與環潭山影白晝",
+        "en": "Lake surface and mountain shadows around the pond during daytime",
+        "ja": "昼間の湖面と池周辺の山陰"
+      },
+      "geometry": {
+        "kind": "area",
+        "status": "derived",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.50803,
+            23.93493
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.8 km and camera altitude 137.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-082-P10-01",
+      "camera_context_id": "CZ-tw-082-P10-01",
+      "target_id": "SG-tw-082-P10-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 800.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.8 km; camera altitude 137.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-082-P10-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 23.93493,
+      "lon": 121.50803,
+      "label_i18n": {
+        "zh-TW": "湖面與環潭山影白晝",
+        "en": "Lake surface and mountain shadows around the pond during daytime",
+        "ja": "昼間の湖面と池周辺の山陰"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-082-P10-v1",
+    "status": "draft",
+    "genre_template": "reflection",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-082-P10-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-082-P10-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體僅 0.8 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: The subject sits 0.8 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.8 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+        }
+      },
+      {
+        "id": "C-tw-082-P10-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 45.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-082-P10-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-082-P10-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "wind_speed_10m",
+        "operator": "lte",
+        "threshold": 4.0,
+        "unit": "m/s",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-082-P10-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "風 ≤4 m/s：強風起浪／搖樹，破壞水面與枝葉的靜態細節。",
+          "en": "Wind <= 4 m/s: strong wind roughens water and shakes foliage, destroying static detail.",
+          "ja": "風 ≤4 m/s：強風は水面を荒らし樹葉を揺らし静的な細部を壊す。"
+        }
+      },
+      {
+        "id": "C-tw-082-P10-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-082-P10-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:33–14:52（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:33–14:52 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:33–14:52（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-082-P10-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-tw-082-P10-02",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 45.0
+        },
+        {
+          "id": "C-tw-082-P10-03",
+          "metric": "wind_speed_10m",
+          "op": "lte",
+          "value": 4.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-082-P10-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P08 含倒影/湖光/日落/螢火蟲/生態；白晝漫射與風速門檻未定義；視線 5 km ← 湖面 800 m 內（海拔未登錄）；門檻重寫：主體視線 0.8 km（主體為 200–800 m 的湖面與環潭山影）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：137 m（SRTM30m 湖畔實測，來源：景點地理調查（https://zh.wikipedia.org/wiki/鯉魚潭_(花蓮縣) | https://www.tad.gov.tw/m1.aspx?sNo=0001016&id=3，查核日 2026-11-29））；湖面 800 m 內，能見度 5 km 級；湖面 4 m/s 以上起皺，倒影消失"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-082",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-082-P10-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P08 含倒影/湖光/日落/螢火蟲/生態；白晝漫射與風速門檻未定義；視線 5 km ← 湖面 800 m 內（海拔未登錄）；門檻重寫：主體視線 0.8 km（主體為 200–800 m 的湖面與環潭山影）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：137 m（SRTM30m 湖畔實測，來源：景點地理調查（https://zh.wikipedia.org/wiki/鯉魚潭_(花蓮縣) | https://www.tad.gov.tw/m1.aspx?sNo=0001016&id=3，查核日 2026-11-29））；湖面 800 m 內，能見度 5 km 級；湖面 4 m/s 以上起皺，倒影消失"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-082",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

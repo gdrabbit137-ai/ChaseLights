@@ -42,6 +42,7 @@ CANON = ROOT / "data/v2/opportunities"
 CAL = ROOT / "data/v2/seasonal-calendar.json"
 SEASON_POLICY = ROOT / "data/v2/policy/subject-seasonal-windows.json"
 VENUE_POLICY = ROOT / "data/v2/policy/venue-hours.json"
+MAX_TIER_POLICY = ROOT / "data/v2/policy/max-tier-caps.json"
 IMPORTED_AT = "2026-12-03T00:00:00Z"
 LANG = ("zh-TW", "en", "ja")
 CONDITIONAL = {
@@ -297,7 +298,7 @@ def build_doc(row, oid, base, tr, n):
     cam = {
         "id": f"CZ-{oid}-01", "kind": base_cam.get("kind", "area"),
         "geometry": geom, "verification_status": "provisional",
-        "evidence_refs": list(base_cam.get("evidence_refs") or []),
+        "evidence_refs": [],
         "access_notes_i18n": access,
         "safety_notes_i18n": dict(base_cam.get("safety_notes_i18n") or {
             "zh-TW": "請依現場安全指示行動。",
@@ -469,7 +470,6 @@ def build_doc(row, oid, base, tr, n):
             "imported_at": IMPORTED_AT, "review_status": "pending",
             "reviewed_by": None,
         },
-        "max_tier": "PLAYABLE",
     }
     return doc, p
 
@@ -561,7 +561,30 @@ def update_policies(tr, built):
                                "ja": "09:00〜17:00（最終入園16:30）。ウェブ事前予約が必要。"},
             }
     write(VENUE_POLICY, vp)
+
+    caps = {"_meta": {
+        "schema": "chase-lights/max-tier-caps@1",
+        "purpose": ("Per-opportunity verdict ceiling. PLAYABLE = the engine may at most "
+                    "emit ○ 可拍 for this subject and never ✓ 推薦. The caps live in this "
+                    "owner policy table (not in the W1-pinned contract schema) and are "
+                    "bound onto the evaluation bundle by opportunity_id; the tier cap is "
+                    "enforced in build_subject_cards.apply_max_tier_cap."),
+        "owner_ticket": "CL-PLAYABLE-160",
+        "asserted_at": "2026-12-03",
+        "policy": [
+            "Every key must name a canonical opportunity; an unknown id is a table error.",
+            "Only PLAYABLE is defined today; removing a key lifts the cap.",
+            "A capped subject is still a real, named subject: it appears in the day's "
+            "suitable list and its own name labels the ○ 可拍 verdict.",
+        ],
+    }, "caps": {oid: "PLAYABLE" for oid in sorted(built.values())}}
+    write(MAX_TIER_POLICY, caps)
     return seasonal, seasons
+
+
+def load_caps():
+    p = MAX_TIER_POLICY
+    return read(p)["caps"] if p.exists() else {}
 
 
 def admit(commit_sha):
@@ -569,12 +592,13 @@ def admit(commit_sha):
     lock_p = ROOT / "data/v2/indexes/research/source-lock.json"
     cur_p = ROOT / "data/v2/indexes/research/curation.json"
     lock, cur = read(lock_p), read(cur_p)
+    CAPS = load_caps()
     pinned = {p["opportunity_id"] for p in lock["canonical_records"]}
     added = []
     for f in sorted(CANON.glob("*.json")):
         d = read(f)
         oid = d["opportunity_id"]
-        if d.get("max_tier") != "PLAYABLE" or oid in pinned:
+        if oid not in CAPS or oid in pinned:
             continue
         rel = f"data/v2/opportunities/{f.name}"
         raw = f.read_bytes()

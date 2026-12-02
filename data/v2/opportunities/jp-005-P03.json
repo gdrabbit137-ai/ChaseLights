@@ -1,305 +1,302 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "jp-005-P03",
- "place_id": "jp-005",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "浅草橋—中央橋の運河と石造倉庫群の昼景",
-  "en": "Daytime view of the Asakusa Bridge-Central Bridge canal and the stone warehouse complex",
-  "ja": "昼の浅草橋～中央橋運河と石蔵群の眺め"
- },
- "description_i18n": {
-  "zh-TW": "浅草橋—中央橋の運河と石造倉庫群の昼景。機位與主體：浅草橋〜中央橋の運河岸（3 m、DEM 1 m 2.7 m）。運河幅 20 m、両岸の石造倉庫 3–4 階約 12 m が渠道を作り、空は 40°–50° しか残らない。主體まで 0.2 km・方位 359°。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.2 km）、低雲 ≤50%、AOD 不設門檻（近景）、降水 <0.5 mm/h、RH925 ≤95% 為判據；建議取景時段 07:47–15:30（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Daytime view of the Asakusa Bridge-Central Bridge canal and the stone warehouse complex. Location and main body: Canal bank from Asakusa Bridge to Chuo Bridge (3 m, DEM 1 m 2.7 m). The width of the canal is 20 m, the 3-4th level of the stone warehouse on the bank is about 12 m, the channel is made of water, and the space is 40°–50°. The main body is 0.2 km and the bearing is 359°. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.2 km), low clouds ≤50%, AOD without threshold (close-up view), precipitation <0.5 mm/h, RH925 ≤95%; the recommended viewing period is 07:47–15:30 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "昼間の浅草橋～中央橋運河と石蔵群の眺め。場所と本体：浅草橋から中央橋までの運河堤（3m、DEM 1m 2.7m）。運河の幅は20メートル、堤防上の石倉庫の3～4階は約12メートル、水路は水でできており、空間は40度～50度である。本体は0.2km、方位は359°です。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測値 0.2 km)、低い雲 ≤50%、しきい値なしの AOD (クローズアップ ビュー)、降水量 < 0.5 mm/h、RH925 ≤95% です。推奨観察時間帯は 07:47 ～ 15:30 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-jp-005-P03-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      141.003034,
-      43.197887
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.2 km and camera altitude 3.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d35-access-otaru-canal-city"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於小樽市中心（小樽市官方資料）：小樽運河全長1,140公尺，散步路沿線設置63基瓦斯燈，傍晚點燈與石造倉庫群一同燈光演出（市政府官方燈光資訊頁收錄燈光設施與LED更新公告）；小樽運河淺草橋前設有觀光案內所。運河自由步行參觀（24小時戶外開放），交通以 JR 小樽站步行可達。",
-    "en": "Central Otaru (official city info): Otaru Canal is 1,140 m long with 63 gas lamps along the promenade; the stone warehouses are lit up at dusk (the city's official lighting pages list the illumination facilities and LED-upgrade notices). A tourist information office sits at Asakusa-bashi on the canal. The canal promenade is free to walk (outdoor, 24h), reachable on foot from JR Otaru Station.",
-    "ja": "小樽市中心（小樽市公式資料）：小樽運河は全長1,140 m、遊歩道沿いに63基のガス灯が設置され、夕暮れ時に石造倉庫群とともにライトアップされる（市公式の灯り資料ページに施設・LED更新告知あり）。浅草橋には観光案内所あり。運河遊歩道は自由散策（屋外・24時間）、JR小樽駅から徒歩。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 3.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-jp-005-P03-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "jp-005-P03",
+  "place_id": "jp-005",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "浅草橋—中央橋の運河と石造倉庫群の昼景",
     "en": "Daytime view of the Asakusa Bridge-Central Bridge canal and the stone warehouse complex",
     "ja": "昼の浅草橋～中央橋運河と石蔵群の眺め"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      141.003034,
-      43.197887
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.2 km and camera altitude 3.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-jp-005-P03-01",
-   "camera_context_id": "CZ-jp-005-P03-01",
-   "target_id": "SG-jp-005-P03-01",
-   "type": "foreground_background",
-   "geometry_mode": "static_verified",
-   "azimuth_deg": 359.0,
-   "elevation_deg": null,
-   "distance_m": 200.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.2 km, azimuth 359 deg; camera altitude 3.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-jp-005-P03-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 43.197887,
-   "lon": 141.003034,
-   "label_i18n": {
-    "zh-TW": "浅草橋—中央橋の運河と石造倉庫群の昼景",
-    "en": "Daytime view of the Asakusa Bridge-Central Bridge canal and the stone warehouse complex",
-    "ja": "昼の浅草橋～中央橋運河と石蔵群の眺め"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-jp-005-P03-v1",
-  "status": "draft",
-  "genre_template": "general",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-jp-005-P03-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-005-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體僅 0.2 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-     "en": "Visibility >= 1 km: The subject sits 0.2 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-     "ja": "視程 ≥1 km：主体は0.2 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
-    }
-   },
-   {
-    "id": "C-jp-005-P03-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 50.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-005-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤50%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 50%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤50%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-jp-005-P03-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "precipitation",
-    "operator": "lt",
-    "threshold": 0.5,
-    "unit": "mm/h",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-005-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "降水 <0.5 mm/h：雨幕與雨滴破壞白晝細節。",
-     "en": "Precipitation < 0.5 mm/h: rain veils and drops destroy daylight detail.",
-     "ja": "降水 <0.5 mm/h：雨幕と雨粒が昼景の細部を壊す。"
-    }
-   },
-   {
-    "id": "C-jp-005-P03-04",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "relative_humidity_925hpa",
-    "operator": "lte",
-    "threshold": 95.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-005-P03-claim-01"
-    ],
-    "model_binding": "dataset:cwa_wrf3|field:relative_humidity_925hpa_percent|level:925hpa|role:SHORT_HQ",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "RH925 ≤95%：低層濕度過高代表雲霧罩谷，白晝細節被洗掉。",
-     "en": "RH925 <= 95%: excessive low-level humidity means cloud/fog filling the valley and washing out daylight detail.",
-     "ja": "RH925 ≤95%：下層湿度が高いと雲霧が谷を覆い昼景の細部が流れる。"
-    }
-   },
-   {
-    "id": "C-jp-005-P03-05",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-005-P03-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:47–15:30（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:47–15:30 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:47–15:30（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "浅草橋—中央橋の運河と石造倉庫群の昼景。機位與主體：浅草橋〜中央橋の運河岸（3 m、DEM 1 m 2.7 m）。運河幅 20 m、両岸の石造倉庫 3–4 階約 12 m が渠道を作り、空は 40°–50° しか残らない。主體まで 0.2 km・方位 359°。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.2 km）、低雲 ≤50%、AOD 不設門檻（近景）、降水 <0.5 mm/h、RH925 ≤95% 為判據；建議取景時段 07:47–15:30（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Daytime view of the Asakusa Bridge-Central Bridge canal and the stone warehouse complex. Location and main body: Canal bank from Asakusa Bridge to Chuo Bridge (3 m, DEM 1 m 2.7 m). The width of the canal is 20 m, the 3-4th level of the stone warehouse on the bank is about 12 m, the channel is made of water, and the space is 40°–50°. The main body is 0.2 km and the bearing is 359°. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.2 km), low clouds ≤50%, AOD without threshold (close-up view), precipitation <0.5 mm/h, RH925 ≤95%; the recommended viewing period is 07:47–15:30 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "昼間の浅草橋～中央橋運河と石蔵群の眺め。場所と本体：浅草橋から中央橋までの運河堤（3m、DEM 1m 2.7m）。運河の幅は20メートル、堤防上の石倉庫の3～4階は約12メートル、水路は水でできており、空間は40度～50度である。本体は0.2km、方位は359°です。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測値 0.2 km)、低い雲 ≤50%、しきい値なしの AOD (クローズアップ ビュー)、降水量 < 0.5 mm/h、RH925 ≤95% です。推奨観察時間帯は 07:47 ～ 15:30 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-jp-005-P03-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-jp-005-P03-02",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 50.0
-    },
-    {
-     "id": "C-jp-005-P03-03",
-     "metric": "precipitation",
-     "op": "lt",
-     "value": 0.5
-    },
-    {
-     "id": "C-jp-005-P03-04",
-     "metric": "relative_humidity_925hpa",
-     "op": "lte",
-     "value": 95.0
+      "id": "CZ-jp-005-P03-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            141.003034,
+            43.197887
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.2 km and camera altitude 3.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於小樽市中心（小樽市官方資料）：小樽運河全長1,140公尺，散步路沿線設置63基瓦斯燈，傍晚點燈與石造倉庫群一同燈光演出（市政府官方燈光資訊頁收錄燈光設施與LED更新公告）；小樽運河淺草橋前設有觀光案內所。運河自由步行參觀（24小時戶外開放），交通以 JR 小樽站步行可達。",
+        "en": "Central Otaru (official city info): Otaru Canal is 1,140 m long with 63 gas lamps along the promenade; the stone warehouses are lit up at dusk (the city's official lighting pages list the illumination facilities and LED-upgrade notices). A tourist information office sits at Asakusa-bashi on the canal. The canal promenade is free to walk (outdoor, 24h), reachable on foot from JR Otaru Station.",
+        "ja": "小樽市中心（小樽市公式資料）：小樽運河は全長1,140 m、遊歩道沿いに63基のガス灯が設置され、夕暮れ時に石造倉庫群とともにライトアップされる（市公式の灯り資料ページに施設・LED更新告知あり）。浅草橋には観光案内所あり。運河遊歩道は自由散策（屋外・24時間）、JR小樽駅から徒歩。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 3.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-jp-005-P03-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "浅草橋—中央橋の運河と石造倉庫群の昼景",
+        "en": "Daytime view of the Asakusa Bridge-Central Bridge canal and the stone warehouse complex",
+        "ja": "昼の浅草橋～中央橋運河と石蔵群の眺め"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            141.003034,
+            43.197887
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.2 km and camera altitude 3.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-jp-005-P03-01",
+      "camera_context_id": "CZ-jp-005-P03-01",
+      "target_id": "SG-jp-005-P03-01",
+      "type": "foreground_background",
+      "geometry_mode": "static_verified",
+      "azimuth_deg": 359.0,
+      "elevation_deg": null,
+      "distance_m": 200.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.2 km, azimuth 359 deg; camera altitude 3.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-jp-005-P03-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 43.197887,
+      "lon": 141.003034,
+      "label_i18n": {
+        "zh-TW": "浅草橋—中央橋の運河と石造倉庫群の昼景",
+        "en": "Daytime view of the Asakusa Bridge-Central Bridge canal and the stone warehouse complex",
+        "ja": "昼の浅草橋～中央橋運河と石蔵群の眺め"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-jp-005-P03-v1",
+    "status": "draft",
+    "genre_template": "general",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-jp-005-P03-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-005-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體僅 0.2 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: The subject sits 0.2 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.2 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+        }
+      },
+      {
+        "id": "C-jp-005-P03-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 50.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-005-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤50%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 50%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤50%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-jp-005-P03-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "precipitation",
+        "operator": "lt",
+        "threshold": 0.5,
+        "unit": "mm/h",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-005-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "降水 <0.5 mm/h：雨幕與雨滴破壞白晝細節。",
+          "en": "Precipitation < 0.5 mm/h: rain veils and drops destroy daylight detail.",
+          "ja": "降水 <0.5 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+        }
+      },
+      {
+        "id": "C-jp-005-P03-04",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "relative_humidity_925hpa",
+        "operator": "lte",
+        "threshold": 95.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-005-P03-claim-01"
+        ],
+        "model_binding": "dataset:cwa_wrf3|field:relative_humidity_925hpa_percent|level:925hpa|role:SHORT_HQ",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "RH925 ≤95%：低層濕度過高代表雲霧罩谷，白晝細節被洗掉。",
+          "en": "RH925 <= 95%: excessive low-level humidity means cloud/fog filling the valley and washing out daylight detail.",
+          "ja": "RH925 ≤95%：下層湿度が高いと雲霧が谷を覆い昼景の細部が流れる。"
+        }
+      },
+      {
+        "id": "C-jp-005-P03-05",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-005-P03-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:47–15:30（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:47–15:30 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:47–15:30（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-jp-005-P03-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-jp-005-P03-02",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 50.0
+        },
+        {
+          "id": "C-jp-005-P03-03",
+          "metric": "precipitation",
+          "op": "lt",
+          "value": 0.5
+        },
+        {
+          "id": "C-jp-005-P03-04",
+          "metric": "relative_humidity_925hpa",
+          "op": "lte",
+          "value": 95.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "jp-005-P03-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位・渠道寸法・倉庫高は jp-profile の地形遮蔽記述（DEM 1 m 2.7 m、catalog 點一致）；點燈時刻は小樽観光協会公告；門檻重寫：主體視線 0.2 km（主體まで 0.2 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。12–3 月の水面薄氷は既知（昼景では構圖差として扱う）。"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/jp-005",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "jp-005-P03-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位・渠道寸法・倉庫高は jp-profile の地形遮蔽記述（DEM 1 m 2.7 m、catalog 點一致）；點燈時刻は小樽観光協会公告；門檻重寫：主體視線 0.2 km（主體まで 0.2 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。12–3 月の水面薄氷は既知（昼景では構圖差として扱う）。"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/jp-005",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

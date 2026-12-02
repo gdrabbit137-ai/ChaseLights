@@ -1,243 +1,240 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-069-P02",
- "place_id": "tw-069",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "東清灣拼板舟與海灣白晝",
-  "en": "Dongqing Bay paddle boarding boat and bay daytime",
-  "ja": "東清湾外輪船と湾の昼間"
- },
- "description_i18n": {
-  "zh-TW": "東清灣拼板舟與海灣白晝。機位與主體：東清灣岸邊（海拔未登錄）：主體為 20–200 m 的拼板舟群與灣弧，背景 2–6 km 海面與岬角。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.2 km）、低雲 ≤48%、AOD 不設門檻（近景） 為判據；建議取景時段 08:26–14:59（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Dongqing Bay canoeing and bay daytime. Camera location and main body: The shore of Dongqing Bay (elevation not logged in): The main body is the group of paddle boats and the bay arc at 20-200 m, with the sea surface and headland of 2-6 km in the background. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.2 km), low cloud ≤48%, and AOD without threshold (close-up view); the recommended viewing period is 08:26–14:59 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "東清湾のカヌーと湾の昼間。カメラの位置と本体: 東清湾の海岸 (標高未ログイン): 本体は外輪ボートのグループと 20 ～ 200 m の湾弧であり、背景には 2 ～ 6 km の海面と岬があります。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 1 km (被写体の実測値 0.2 km)、低雲 48% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:26 ～ 14:59 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-069-P02-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.56363,
-      22.05299
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.2 km and camera altitude 5.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d37-access-lanyu-dongqing"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於台東縣蘭嶼鄉東清村（台東縣政府官方旅遊網收錄）。官方資訊：東清灣水質清澈，是蘭嶼最適合划拼板舟的港灣，體驗活動由當地合法業者帶領並須尊重雅美（達悟）部落規範；交通由台東航空站搭機（約20分）或富岡碼頭搭客輪（2–3小時）抵蘭嶼，島內以機車及環島公車代步。夜間海灣無照明，攝影請自備燈光；拍攝拼板舟與祭典須事先徵得部落同意。",
-    "en": "In Dongqing Village, Lanyu (Orchid Island), Taitung County (listed on the county government's official tourism site). Official info: Dongqing Bay's clear water makes it Lanyu's best harbor for paddling the traditional tatala canoe — experiences are led by licensed local operators and must respect Yami (Tao) community rules; reach Lanyu by air from Taitung (~20 min) or ferry from Fukang Harbor (2–3 h), then by scooter or island bus. The bay is unlit at night — bring lights; photographing canoes and ceremonies requires the community's prior consent.",
-    "ja": "台東県蘭嶼郷東清村（台東県政府公式観光サイト掲載）。公式情報：東清湾は水質が澄み、蘭嶼で最も伝統的なタタラ舟を漕ぐのに適した港湾。体験は地元の正規業者が案内し、ヤミ（タオ）族の部落規範を尊重すること。アクセスは台東空港から飛行機（約20分）か富岡埠頭からフェリー（2〜3時間）、島内はオートバイ・環島バス。夜間の湾は無照明のためライト携行。舟や祭事の撮影は部落の事前同意が必要。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 5.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-069-P02-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-069-P02",
+  "place_id": "tw-069",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "東清灣拼板舟與海灣白晝",
     "en": "Dongqing Bay paddle boarding boat and bay daytime",
     "ja": "東清湾外輪船と湾の昼間"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.56363,
-      22.05299
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.2 km and camera altitude 5.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-069-P02-01",
-   "camera_context_id": "CZ-tw-069-P02-01",
-   "target_id": "SG-tw-069-P02-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 200.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.2 km; camera altitude 5.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-069-P02-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 22.05299,
-   "lon": 121.56363,
-   "label_i18n": {
-    "zh-TW": "東清灣拼板舟與海灣白晝",
-    "en": "Dongqing Bay paddle boarding boat and bay daytime",
-    "ja": "東清湾外輪船と湾の昼間"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-069-P02-v1",
-  "status": "draft",
-  "genre_template": "overlook",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-069-P02-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-069-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體僅 0.2 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-     "en": "Visibility >= 1 km: The subject sits 0.2 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-     "ja": "視程 ≥1 km：主体は0.2 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
-    }
-   },
-   {
-    "id": "C-tw-069-P02-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 48.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-069-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤48%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 48%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤48%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-069-P02-03",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-069-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:26–14:59（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:26–14:59 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:26–14:59（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "東清灣拼板舟與海灣白晝。機位與主體：東清灣岸邊（海拔未登錄）：主體為 20–200 m 的拼板舟群與灣弧，背景 2–6 km 海面與岬角。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.2 km）、低雲 ≤48%、AOD 不設門檻（近景） 為判據；建議取景時段 08:26–14:59（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Dongqing Bay canoeing and bay daytime. Camera location and main body: The shore of Dongqing Bay (elevation not logged in): The main body is the group of paddle boats and the bay arc at 20-200 m, with the sea surface and headland of 2-6 km in the background. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.2 km), low cloud ≤48%, and AOD without threshold (close-up view); the recommended viewing period is 08:26–14:59 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "東清湾のカヌーと湾の昼間。カメラの位置と本体: 東清湾の海岸 (標高未ログイン): 本体は外輪ボートのグループと 20 ～ 200 m の湾弧であり、背景には 2 ～ 6 km の海面と岬があります。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 1 km (被写体の実測値 0.2 km)、低雲 48% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:26 ～ 14:59 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-069-P02-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-tw-069-P02-02",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 48.0
+      "id": "CZ-tw-069-P02-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.56363,
+            22.05299
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.2 km and camera altitude 5.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於台東縣蘭嶼鄉東清村（台東縣政府官方旅遊網收錄）。官方資訊：東清灣水質清澈，是蘭嶼最適合划拼板舟的港灣，體驗活動由當地合法業者帶領並須尊重雅美（達悟）部落規範；交通由台東航空站搭機（約20分）或富岡碼頭搭客輪（2–3小時）抵蘭嶼，島內以機車及環島公車代步。夜間海灣無照明，攝影請自備燈光；拍攝拼板舟與祭典須事先徵得部落同意。",
+        "en": "In Dongqing Village, Lanyu (Orchid Island), Taitung County (listed on the county government's official tourism site). Official info: Dongqing Bay's clear water makes it Lanyu's best harbor for paddling the traditional tatala canoe — experiences are led by licensed local operators and must respect Yami (Tao) community rules; reach Lanyu by air from Taitung (~20 min) or ferry from Fukang Harbor (2–3 h), then by scooter or island bus. The bay is unlit at night — bring lights; photographing canoes and ceremonies requires the community's prior consent.",
+        "ja": "台東県蘭嶼郷東清村（台東県政府公式観光サイト掲載）。公式情報：東清湾は水質が澄み、蘭嶼で最も伝統的なタタラ舟を漕ぐのに適した港湾。体験は地元の正規業者が案内し、ヤミ（タオ）族の部落規範を尊重すること。アクセスは台東空港から飛行機（約20分）か富岡埠頭からフェリー（2〜3時間）、島内はオートバイ・環島バス。夜間の湾は無照明のためライト携行。舟や祭事の撮影は部落の事前同意が必要。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 5.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-069-P02-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "東清灣拼板舟與海灣白晝",
+        "en": "Dongqing Bay paddle boarding boat and bay daytime",
+        "ja": "東清湾外輪船と湾の昼間"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.56363,
+            22.05299
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.2 km and camera altitude 5.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-069-P02-01",
+      "camera_context_id": "CZ-tw-069-P02-01",
+      "target_id": "SG-tw-069-P02-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 200.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.2 km; camera altitude 5.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-069-P02-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 22.05299,
+      "lon": 121.56363,
+      "label_i18n": {
+        "zh-TW": "東清灣拼板舟與海灣白晝",
+        "en": "Dongqing Bay paddle boarding boat and bay daytime",
+        "ja": "東清湾外輪船と湾の昼間"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-069-P02-v1",
+    "status": "draft",
+    "genre_template": "overlook",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-069-P02-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-069-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體僅 0.2 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: The subject sits 0.2 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.2 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+        }
+      },
+      {
+        "id": "C-tw-069-P02-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 48.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-069-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤48%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 48%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤48%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-069-P02-03",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-069-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:26–14:59（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:26–14:59 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:26–14:59（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-069-P02-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-tw-069-P02-02",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 48.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-069-P02-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01（晨曦＋拼板舟）；門檻重寫：主體視線 0.2 km（主體為 20–200 m 的拼板舟群與灣弧）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：5 m（SRTM30m 6 m / ASTER30m 2 m，來源：景點地理調查（https://api.opentopodata.org/v1/srtm30m | https://www.openstreetmap.org/，查核日 2026-11-29））；舟群 200 m 內，能見度 5 km 級；蘭嶼 6–9 月颱風季海況不穩"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-069",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-069-P02-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01（晨曦＋拼板舟）；門檻重寫：主體視線 0.2 km（主體為 20–200 m 的拼板舟群與灣弧）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：5 m（SRTM30m 6 m / ASTER30m 2 m，來源：景點地理調查（https://api.opentopodata.org/v1/srtm30m | https://www.openstreetmap.org/，查核日 2026-11-29））；舟群 200 m 內，能見度 5 km 級；蘭嶼 6–9 月颱風季海況不穩"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-069",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

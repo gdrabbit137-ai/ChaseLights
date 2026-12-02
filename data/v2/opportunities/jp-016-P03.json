@@ -1,305 +1,302 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "jp-016-P03",
- "place_id": "jp-016",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "氷川丸と横浜港の昼景",
-  "en": "Daytime view of Hikawa Maru and Yokohama Port",
-  "ja": "氷川丸と横浜港の昼景"
- },
- "description_i18n": {
-  "zh-TW": "氷川丸と横浜港の昼景。機位與主體：山下公園の海岸線（2.3 m、DEM 5 m レーザ）。氷川丸（全長 163 m、マスト 40 m）まで 0.4 km・方位 106°。海側は完全に開け、陸側はホテルと船体が西〜南西の低角を切る。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.4 km）、低雲 ≤50%、AOD 不設門檻（近景）、降水 <0.5 mm/h、RH925 ≤95% 為判據；建議取景時段 07:24–16:05（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Daytime view of Hikawa Maru and Yokohama Port. Camera location and subject: Yamashita Park’s coastline (2.3 m, DEM 5 m レーザ). Hikawa Maru (total length 163 m, masu 40 m), 0.4 km, azimuth 106°. The sea side is completely open, and the land side is a low angle cut from the west to the south west of the hull. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.4 km), low clouds ≤50%, AOD without threshold (close-up view), precipitation <0.5 mm/h, RH925 ≤95%; the recommended viewing period is 07:24–16:05 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "氷川丸と横浜港の昼の景色。撮影場所と被写体：山下公園の海岸線（2.3m、DEM 5mレーザー）。氷川丸（全長163m、枡40m）、0.4km、方位106°。海側は完全にオープン、陸側は船体の西から南西にかけてローアングルでカットされています。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.4 km)、低い雲 ≤50%、しきい値なしの AOD (クローズアップ ビュー)、降水量 < 0.5 mm/h、RH925 ≤95% です。推奨観察時間帯は 07:24 ～ 16:05 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-jp-016-P03-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      139.646791,
-      35.447738
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 2.3 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d35-access-yamashita-park-yokohama"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於橫濱市中區港邊（橫濱市官方公園資料與官方觀光頁收錄）。山下公園為24小時開放的濱水公園、免費；鄰近 JR 關內站／港未來站步行可達，周邊多處收費停車場（自駕不提供免費停車）。夜間步道有基本照明，拍水面倒影時留意風向與船舶作業影響。",
-    "en": "In Naka-ku, Yokohama waterfront (official city park page and official visitor guide). Yamashita Park is a free, 24h-open waterfront park; walkable from JR Kannai or Minato Mirai stations, with paid parking nearby (no free on-site parking). Basic path lighting at night; watch wind direction and ship-operations effects when shooting reflections.",
-    "ja": "横浜市中区の水辺（横浜市公式公園資料・公式観光ガイド掲載）。山下公園は24時間開放・無料の臨海公園。JR関内駅またはみなとみらい駅から徒歩、近隣に有料駐車場多数（無料駐車なし）。夜間は歩道の基本照明のみで、水面反射の撮影では風向きと船舶作業の影響に注意。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 2.3
-  }
- ],
- "targets": [
-  {
-   "id": "SG-jp-016-P03-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "jp-016-P03",
+  "place_id": "jp-016",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "氷川丸と横浜港の昼景",
     "en": "Daytime view of Hikawa Maru and Yokohama Port",
     "ja": "氷川丸と横浜港の昼景"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      139.646791,
-      35.447738
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 2.3 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-jp-016-P03-01",
-   "camera_context_id": "CZ-jp-016-P03-01",
-   "target_id": "SG-jp-016-P03-01",
-   "type": "foreground_background",
-   "geometry_mode": "static_verified",
-   "azimuth_deg": 106.0,
-   "elevation_deg": null,
-   "distance_m": 400.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.4 km, azimuth 106 deg; camera altitude 2.3 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-jp-016-P03-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 35.447738,
-   "lon": 139.646791,
-   "label_i18n": {
-    "zh-TW": "氷川丸と横浜港の昼景",
-    "en": "Daytime view of Hikawa Maru and Yokohama Port",
-    "ja": "氷川丸と横浜港の昼景"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-jp-016-P03-v1",
-  "status": "draft",
-  "genre_template": "general",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-jp-016-P03-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-016-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體僅 0.4 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-     "en": "Visibility >= 1 km: The subject sits 0.4 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-     "ja": "視程 ≥1 km：主体は0.4 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
-    }
-   },
-   {
-    "id": "C-jp-016-P03-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 50.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-016-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤50%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 50%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤50%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-jp-016-P03-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "precipitation",
-    "operator": "lt",
-    "threshold": 0.5,
-    "unit": "mm/h",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-016-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "降水 <0.5 mm/h：雨幕與雨滴破壞白晝細節。",
-     "en": "Precipitation < 0.5 mm/h: rain veils and drops destroy daylight detail.",
-     "ja": "降水 <0.5 mm/h：雨幕と雨粒が昼景の細部を壊す。"
-    }
-   },
-   {
-    "id": "C-jp-016-P03-04",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "relative_humidity_925hpa",
-    "operator": "lte",
-    "threshold": 95.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-016-P03-claim-01"
-    ],
-    "model_binding": "dataset:cwa_wrf3|field:relative_humidity_925hpa_percent|level:925hpa|role:SHORT_HQ",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "RH925 ≤95%：低層濕度過高代表雲霧罩谷，白晝細節被洗掉。",
-     "en": "RH925 <= 95%: excessive low-level humidity means cloud/fog filling the valley and washing out daylight detail.",
-     "ja": "RH925 ≤95%：下層湿度が高いと雲霧が谷を覆い昼景の細部が流れる。"
-    }
-   },
-   {
-    "id": "C-jp-016-P03-05",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-016-P03-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:24–16:05（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:24–16:05 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:24–16:05（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "氷川丸と横浜港の昼景。機位與主體：山下公園の海岸線（2.3 m、DEM 5 m レーザ）。氷川丸（全長 163 m、マスト 40 m）まで 0.4 km・方位 106°。海側は完全に開け、陸側はホテルと船体が西〜南西の低角を切る。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.4 km）、低雲 ≤50%、AOD 不設門檻（近景）、降水 <0.5 mm/h、RH925 ≤95% 為判據；建議取景時段 07:24–16:05（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Daytime view of Hikawa Maru and Yokohama Port. Camera location and subject: Yamashita Park’s coastline (2.3 m, DEM 5 m レーザ). Hikawa Maru (total length 163 m, masu 40 m), 0.4 km, azimuth 106°. The sea side is completely open, and the land side is a low angle cut from the west to the south west of the hull. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.4 km), low clouds ≤50%, AOD without threshold (close-up view), precipitation <0.5 mm/h, RH925 ≤95%; the recommended viewing period is 07:24–16:05 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "氷川丸と横浜港の昼の景色。撮影場所と被写体：山下公園の海岸線（2.3m、DEM 5mレーザー）。氷川丸（全長163m、枡40m）、0.4km、方位106°。海側は完全にオープン、陸側は船体の西から南西にかけてローアングルでカットされています。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.4 km)、低い雲 ≤50%、しきい値なしの AOD (クローズアップ ビュー)、降水量 < 0.5 mm/h、RH925 ≤95% です。推奨観察時間帯は 07:24 ～ 16:05 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-jp-016-P03-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-jp-016-P03-02",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 50.0
-    },
-    {
-     "id": "C-jp-016-P03-03",
-     "metric": "precipitation",
-     "op": "lt",
-     "value": 0.5
-    },
-    {
-     "id": "C-jp-016-P03-04",
-     "metric": "relative_humidity_925hpa",
-     "op": "lte",
-     "value": 95.0
+      "id": "CZ-jp-016-P03-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            139.646791,
+            35.447738
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 2.3 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於橫濱市中區港邊（橫濱市官方公園資料與官方觀光頁收錄）。山下公園為24小時開放的濱水公園、免費；鄰近 JR 關內站／港未來站步行可達，周邊多處收費停車場（自駕不提供免費停車）。夜間步道有基本照明，拍水面倒影時留意風向與船舶作業影響。",
+        "en": "In Naka-ku, Yokohama waterfront (official city park page and official visitor guide). Yamashita Park is a free, 24h-open waterfront park; walkable from JR Kannai or Minato Mirai stations, with paid parking nearby (no free on-site parking). Basic path lighting at night; watch wind direction and ship-operations effects when shooting reflections.",
+        "ja": "横浜市中区の水辺（横浜市公式公園資料・公式観光ガイド掲載）。山下公園は24時間開放・無料の臨海公園。JR関内駅またはみなとみらい駅から徒歩、近隣に有料駐車場多数（無料駐車なし）。夜間は歩道の基本照明のみで、水面反射の撮影では風向きと船舶作業の影響に注意。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 2.3
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-jp-016-P03-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "氷川丸と横浜港の昼景",
+        "en": "Daytime view of Hikawa Maru and Yokohama Port",
+        "ja": "氷川丸と横浜港の昼景"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            139.646791,
+            35.447738
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 2.3 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-jp-016-P03-01",
+      "camera_context_id": "CZ-jp-016-P03-01",
+      "target_id": "SG-jp-016-P03-01",
+      "type": "foreground_background",
+      "geometry_mode": "static_verified",
+      "azimuth_deg": 106.0,
+      "elevation_deg": null,
+      "distance_m": 400.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.4 km, azimuth 106 deg; camera altitude 2.3 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-jp-016-P03-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 35.447738,
+      "lon": 139.646791,
+      "label_i18n": {
+        "zh-TW": "氷川丸と横浜港の昼景",
+        "en": "Daytime view of Hikawa Maru and Yokohama Port",
+        "ja": "氷川丸と横浜港の昼景"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-jp-016-P03-v1",
+    "status": "draft",
+    "genre_template": "general",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-jp-016-P03-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-016-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體僅 0.4 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: The subject sits 0.4 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.4 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+        }
+      },
+      {
+        "id": "C-jp-016-P03-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 50.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-016-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤50%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 50%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤50%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-jp-016-P03-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "precipitation",
+        "operator": "lt",
+        "threshold": 0.5,
+        "unit": "mm/h",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-016-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "降水 <0.5 mm/h：雨幕與雨滴破壞白晝細節。",
+          "en": "Precipitation < 0.5 mm/h: rain veils and drops destroy daylight detail.",
+          "ja": "降水 <0.5 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+        }
+      },
+      {
+        "id": "C-jp-016-P03-04",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "relative_humidity_925hpa",
+        "operator": "lte",
+        "threshold": 95.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-016-P03-claim-01"
+        ],
+        "model_binding": "dataset:cwa_wrf3|field:relative_humidity_925hpa_percent|level:925hpa|role:SHORT_HQ",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "RH925 ≤95%：低層濕度過高代表雲霧罩谷，白晝細節被洗掉。",
+          "en": "RH925 <= 95%: excessive low-level humidity means cloud/fog filling the valley and washing out daylight detail.",
+          "ja": "RH925 ≤95%：下層湿度が高いと雲霧が谷を覆い昼景の細部が流れる。"
+        }
+      },
+      {
+        "id": "C-jp-016-P03-05",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-016-P03-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:24–16:05（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:24–16:05 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:24–16:05（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-jp-016-P03-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-jp-016-P03-02",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 50.0
+        },
+        {
+          "id": "C-jp-016-P03-03",
+          "metric": "precipitation",
+          "op": "lt",
+          "value": 0.5
+        },
+        {
+          "id": "C-jp-016-P03-04",
+          "metric": "relative_humidity_925hpa",
+          "op": "lte",
+          "value": 95.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "jp-016-P03-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位・船体マスト高・海側開放は jp-profile（DEM 5 m レーザ 2.3 m）；門檻重寫：主體視線 0.4 km（氷川丸まで 0.4 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/jp-016",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "jp-016-P03-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位・船体マスト高・海側開放は jp-profile（DEM 5 m レーザ 2.3 m）；門檻重寫：主體視線 0.4 km（氷川丸まで 0.4 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/jp-016",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

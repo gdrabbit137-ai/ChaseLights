@@ -1,272 +1,271 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "jp-012-P03",
- "place_id": "jp-012",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "高徳院境内の鎌倉大仏と背後の丘陵",
-  "en": "The hills behind Kamakura Daito within Kotoku-in territory",
-  "ja": "高徳院領内の鎌倉大塔裏山"
- },
- "description_i18n": {
-  "zh-TW": "高徳院境内の鎌倉大仏と背後の丘陵。機位與主體：大仏前境内（14.1 m、DEM 1 m）。主體の大仏（13.35 m）まで 0.03 km・方位 110°。北・東・西を 40–60 m の丘陵が囲み、南の由比ヶ浜方向だけ 12°–15° 開く。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.03 km）、雲量不設門檻、AOD 不設門檻（近景）、降水 <0.5 mm/h、RH925 ≤95% 為判據；建議取景時段 07:24–16:05（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "The hills behind Kamakura Daito within the grounds of Kotoku-in. Location and main body: in front of Daebok (14.1 m, DEM 1 m). The main body is large (13.35 m), 0.03 km, and the orientation is 110°. North, east, and west 40–60 m hilly area, south direction 12°–15° open area. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.03 km), no threshold for cloud cover, no threshold for AOD (close-up view), precipitation <0.5 mm/h, RH925 ≤95%; the recommended viewing period is 07:24–16:05 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "高徳院境内にある鎌倉大塔の裏山。場所と本体：大福前(14.1m、DEM 1m)。本体は13.35mと0.03kmと大きく、向きは110°です。東西南北40～60mの丘陵地帯、南方向12°～15°の開けた地域。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.03 km)、雲量のしきい値なし、AOD のしきい値なし (クローズアップ ビュー)、降水量 <0.5 mm/h、RH925 ≤95% です。推奨観察時間帯は 07:24 ～ 16:05 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-jp-012-P03-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      139.53572,
-      35.31685
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.03 km and camera altitude 14.1 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [],
-   "access_notes_i18n": {
-    "zh-TW": "高德院全年無休 8:00–17:30（10–3 月至 17:00），閉門前 15 分停止入場；最上相的是開門後 8–10 時的正面斜光。",
-    "en": "Kotoku-in is open year-round 8:00-17:30 (until 17:00 Oct-Mar), last entry 15 min before closing; the best light on the face is the frontal morning light 8:00-10:00 right after opening.",
-    "ja": "高徳院は年中無休で8:00〜17:30（10〜3月は17:00）、閉門15分前まで入場可。8〜10時の開門直後の正面斜光が最も撮影に適する。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "廣場遊客多，腳架禮讓人流；胎內拝観另行收費。",
-    "en": "The courtyard is crowded - keep tripods clear of foot traffic; the interior visit is a separate paid ticket.",
-    "ja": "広場は人が多い。三脚は人流に配慮し、胎内拝観は別途有料。"
-   },
-   "altitude_m": 14.1
-  }
- ],
- "targets": [
-  {
-   "id": "SG-jp-012-P03-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "jp-012-P03",
+  "place_id": "jp-012",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "高徳院境内の鎌倉大仏と背後の丘陵",
     "en": "The hills behind Kamakura Daito within Kotoku-in territory",
     "ja": "高徳院領内の鎌倉大塔裏山"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      139.53572,
-      35.31685
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.03 km and camera altitude 14.1 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-jp-012-P03-01",
-   "camera_context_id": "CZ-jp-012-P03-01",
-   "target_id": "SG-jp-012-P03-01",
-   "type": "foreground_background",
-   "geometry_mode": "static_verified",
-   "azimuth_deg": 110.0,
-   "elevation_deg": null,
-   "distance_m": 30.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.03 km, azimuth 110 deg; camera altitude 14.1 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-jp-012-P03-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 35.31685,
-   "lon": 139.53572,
-   "label_i18n": {
-    "zh-TW": "高徳院境内の鎌倉大仏と背後の丘陵",
-    "en": "The hills behind Kamakura Daito within Kotoku-in territory",
-    "ja": "高徳院領内の鎌倉大塔裏山"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-jp-012-P03-v1",
-  "status": "draft",
-  "genre_template": "general",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-jp-012-P03-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-012-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體僅 0.03 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-     "en": "Visibility >= 1 km: The subject sits 0.03 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-     "ja": "視程 ≥1 km：主体は0.03 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
-    }
-   },
-   {
-    "id": "C-jp-012-P03-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "precipitation",
-    "operator": "lt",
-    "threshold": 0.5,
-    "unit": "mm/h",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-012-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "降水 <0.5 mm/h：雨幕與雨滴破壞白晝細節。",
-     "en": "Precipitation < 0.5 mm/h: rain veils and drops destroy daylight detail.",
-     "ja": "降水 <0.5 mm/h：雨幕と雨粒が昼景の細部を壊す。"
-    }
-   },
-   {
-    "id": "C-jp-012-P03-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "relative_humidity_925hpa",
-    "operator": "lte",
-    "threshold": 95.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-012-P03-claim-01"
-    ],
-    "model_binding": "dataset:cwa_wrf3|field:relative_humidity_925hpa_percent|level:925hpa|role:SHORT_HQ",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "RH925 ≤95%：低層濕度過高代表雲霧罩谷，白晝細節被洗掉。",
-     "en": "RH925 <= 95%: excessive low-level humidity means cloud/fog filling the valley and washing out daylight detail.",
-     "ja": "RH925 ≤95%：下層湿度が高いと雲霧が谷を覆い昼景の細部が流れる。"
-    }
-   },
-   {
-    "id": "C-jp-012-P03-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-012-P03-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:24–16:05（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:24–16:05 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:24–16:05（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "高徳院境内の鎌倉大仏と背後の丘陵。機位與主體：大仏前境内（14.1 m、DEM 1 m）。主體の大仏（13.35 m）まで 0.03 km・方位 110°。北・東・西を 40–60 m の丘陵が囲み、南の由比ヶ浜方向だけ 12°–15° 開く。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.03 km）、雲量不設門檻、AOD 不設門檻（近景）、降水 <0.5 mm/h、RH925 ≤95% 為判據；建議取景時段 07:24–16:05（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The hills behind Kamakura Daito within the grounds of Kotoku-in. Location and main body: in front of Daebok (14.1 m, DEM 1 m). The main body is large (13.35 m), 0.03 km, and the orientation is 110°. North, east, and west 40–60 m hilly area, south direction 12°–15° open area. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.03 km), no threshold for cloud cover, no threshold for AOD (close-up view), precipitation <0.5 mm/h, RH925 ≤95%; the recommended viewing period is 07:24–16:05 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "高徳院境内にある鎌倉大塔の裏山。場所と本体：大福前(14.1m、DEM 1m)。本体は13.35mと0.03kmと大きく、向きは110°です。東西南北40～60mの丘陵地帯、南方向12°～15°の開けた地域。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.03 km)、雲量のしきい値なし、AOD のしきい値なし (クローズアップ ビュー)、降水量 <0.5 mm/h、RH925 ≤95% です。推奨観察時間帯は 07:24 ～ 16:05 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-jp-012-P03-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-jp-012-P03-02",
-     "metric": "precipitation",
-     "op": "lt",
-     "value": 0.5
-    },
-    {
-     "id": "C-jp-012-P03-03",
-     "metric": "relative_humidity_925hpa",
-     "op": "lte",
-     "value": 95.0
+      "id": "CZ-jp-012-P03-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            139.53572,
+            35.31685
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.03 km and camera altitude 14.1 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "高德院全年無休 8:00–17:30（10–3 月至 17:00），閉門前 15 分停止入場；最上相的是開門後 8–10 時的正面斜光。",
+        "en": "Kotoku-in is open year-round 8:00-17:30 (until 17:00 Oct-Mar), last entry 15 min before closing; the best light on the face is the frontal morning light 8:00-10:00 right after opening.",
+        "ja": "高徳院は年中無休で8:00〜17:30（10〜3月は17:00）、閉門15分前まで入場可。8〜10時の開門直後の正面斜光が最も撮影に適する。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "廣場遊客多，腳架禮讓人流；胎內拝観另行收費。",
+        "en": "The courtyard is crowded - keep tripods clear of foot traffic; the interior visit is a separate paid ticket.",
+        "ja": "広場は人が多い。三脚は人流に配慮し、胎内拝観は別途有料。"
+      },
+      "altitude_m": 14.1
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-jp-012-P03-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "高徳院境内の鎌倉大仏と背後の丘陵",
+        "en": "The hills behind Kamakura Daito within Kotoku-in territory",
+        "ja": "高徳院領内の鎌倉大塔裏山"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            139.53572,
+            35.31685
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.03 km and camera altitude 14.1 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-jp-012-P03-01",
+      "camera_context_id": "CZ-jp-012-P03-01",
+      "target_id": "SG-jp-012-P03-01",
+      "type": "foreground_background",
+      "geometry_mode": "static_verified",
+      "azimuth_deg": 110.0,
+      "elevation_deg": null,
+      "distance_m": 30.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.03 km, azimuth 110 deg; camera altitude 14.1 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-jp-012-P03-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 35.31685,
+      "lon": 139.53572,
+      "label_i18n": {
+        "zh-TW": "高徳院境内の鎌倉大仏と背後の丘陵",
+        "en": "The hills behind Kamakura Daito within Kotoku-in territory",
+        "ja": "高徳院領内の鎌倉大塔裏山"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-jp-012-P03-v1",
+    "status": "draft",
+    "genre_template": "general",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-jp-012-P03-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-012-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體僅 0.03 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: The subject sits 0.03 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.03 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+        }
+      },
+      {
+        "id": "C-jp-012-P03-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "precipitation",
+        "operator": "lt",
+        "threshold": 0.5,
+        "unit": "mm/h",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-012-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "降水 <0.5 mm/h：雨幕與雨滴破壞白晝細節。",
+          "en": "Precipitation < 0.5 mm/h: rain veils and drops destroy daylight detail.",
+          "ja": "降水 <0.5 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+        }
+      },
+      {
+        "id": "C-jp-012-P03-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "relative_humidity_925hpa",
+        "operator": "lte",
+        "threshold": 95.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-012-P03-claim-01"
+        ],
+        "model_binding": "dataset:cwa_wrf3|field:relative_humidity_925hpa_percent|level:925hpa|role:SHORT_HQ",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "RH925 ≤95%：低層濕度過高代表雲霧罩谷，白晝細節被洗掉。",
+          "en": "RH925 <= 95%: excessive low-level humidity means cloud/fog filling the valley and washing out daylight detail.",
+          "ja": "RH925 ≤95%：下層湿度が高いと雲霧が谷を覆い昼景の細部が流れる。"
+        }
+      },
+      {
+        "id": "C-jp-012-P03-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-012-P03-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:24–16:05（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:24–16:05 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:24–16:05（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-jp-012-P03-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-jp-012-P03-02",
+          "metric": "precipitation",
+          "op": "lt",
+          "value": 0.5
+        },
+        {
+          "id": "C-jp-012-P03-03",
+          "metric": "relative_humidity_925hpa",
+          "op": "lte",
+          "value": 95.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "jp-012-P03-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位・海拔・南面開口は jp-profile（DEM 1 m 14.1 m、地形遮蔽記述）。拝観時間 8:00–17:30（4–9 月）は高徳院公告；門檻重寫：主體視線 0.03 km（主體の大仏まで 0.03 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。冬季の斜射開始時刻は地形からの推估（實測未）。"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/jp-012",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "jp-012-P03-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位・海拔・南面開口は jp-profile（DEM 1 m 14.1 m、地形遮蔽記述）。拝観時間 8:00–17:30（4–9 月）は高徳院公告；門檻重寫：主體視線 0.03 km（主體の大仏まで 0.03 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。冬季の斜射開始時刻は地形からの推估（實測未）。"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/jp-012",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

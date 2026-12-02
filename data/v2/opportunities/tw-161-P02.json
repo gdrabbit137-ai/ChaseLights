@@ -1,272 +1,271 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-161-P02",
- "place_id": "tw-161",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "中角灣弧形沙灘與浪線（日間）",
-  "en": "Zhongjiao Bay curved beach and wave lines (daytime)",
-  "ja": "忠角湾の湾曲したビーチと波線（昼間）"
- },
- "description_i18n": {
-  "zh-TW": "中角灣弧形沙灘與浪線（日間）。機位與主體：機位：中角灣沙灘北端（海拔約 3 m）。主體：弧形沙灘的海岸線曲率與衝浪浪線，北側礁岩為端點。視線：西北向、仰角 0–2°，浪線 10–300 m。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.3 km）、低雲 ≤55%、AOD 不設門檻（近景）、降水 <0.2 mm/h 為判據；建議取景時段 07:10–16:50（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "The curved beach and wave lines of Zhongjiao Bay (daytime). Location and main body: Location: North end of Zhongjiao Bay beach (about 3 m above sea level). Main body: the curvature of the coastline and the surf line of the arc-shaped beach, with the reef on the north side as the endpoint. Line of sight: northwest, elevation 0–2°, wave line 10–300 m. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (0.3 km measured by the subject), low clouds ≤55%, no AOD threshold (close-up view), and precipitation <0.2 mm/h; the recommended viewing period is 07:10–16:50 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "忠角湾の湾曲したビーチと波線（昼間）。場所と本体： 場所：忠孝湾ビーチの北端（海抜約3メートル）。本体：北側の岩礁を終点とした弧状の海岸線の曲率と波打ち線。見通し線: 北西、標高 0 ～ 2°、波線 10 ～ 300 m。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体によって測定された 0.3 km)、低い雲 ≤55%、AOD 閾値なし (クローズアップビュー)、および降水量 <0.2 mm/h です。推奨観察時間帯は 07:10 ～ 16:50 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-161-P02-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.6323619,
-      25.238999
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.3 km and camera altitude 13.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [],
-   "access_notes_i18n": {
-    "zh-TW": "金山中角灣弧形沙灘面向西北海平面的夕照（OSM 節點；海拔查無權威源誠實留空）；與既有 tw-074 野柳地質公園（蕈狀岩地質）題材錯位。（開放/營運狀態以現場公告為準。）",
-    "en": "Crescent beach sunset toward the NW sea horizon at Zhongjiao Bay, Jinshan (OSM node; elevation honestly left empty); disjoint from Yehliu's mushroom-rock geology subject. (Opening/operating status follows on-site notices.)",
-    "ja": "金山中角湾の砂浜と北西水平線の夕日（OSM）。野柳とは題材が別。（開放・営業状況は現地の案内に従う。）"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
-    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
-    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
-   },
-   "altitude_m": 13.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-161-P02-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-161-P02",
+  "place_id": "tw-161",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "中角灣弧形沙灘與浪線（日間）",
     "en": "Zhongjiao Bay curved beach and wave lines (daytime)",
     "ja": "忠角湾の湾曲したビーチと波線（昼間）"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.6323619,
-      25.238999
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.3 km and camera altitude 13.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-161-P02-01",
-   "camera_context_id": "CZ-tw-161-P02-01",
-   "target_id": "SG-tw-161-P02-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 300.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.3 km; camera altitude 13.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-161-P02-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 25.238999,
-   "lon": 121.6323619,
-   "label_i18n": {
-    "zh-TW": "中角灣弧形沙灘與浪線（日間）",
-    "en": "Zhongjiao Bay curved beach and wave lines (daytime)",
-    "ja": "忠角湾の湾曲したビーチと波線（昼間）"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-161-P02-v1",
-  "status": "draft",
-  "genre_template": "geological_landform",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-161-P02-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-161-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體僅 0.3 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-     "en": "Visibility >= 1 km: The subject sits 0.3 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-     "ja": "視程 ≥1 km：主体は0.3 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
-    }
-   },
-   {
-    "id": "C-tw-161-P02-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 55.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-161-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤55%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 55%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤55%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-161-P02-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "precipitation",
-    "operator": "lt",
-    "threshold": 0.2,
-    "unit": "mm/h",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-161-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "降水 <0.2 mm/h：雨幕與雨滴破壞白晝細節。",
-     "en": "Precipitation < 0.2 mm/h: rain veils and drops destroy daylight detail.",
-     "ja": "降水 <0.2 mm/h：雨幕と雨粒が昼景の細部を壊す。"
-    }
-   },
-   {
-    "id": "C-tw-161-P02-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-161-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:10–16:50（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:10–16:50 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:10–16:50（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "中角灣弧形沙灘與浪線（日間）。機位與主體：機位：中角灣沙灘北端（海拔約 3 m）。主體：弧形沙灘的海岸線曲率與衝浪浪線，北側礁岩為端點。視線：西北向、仰角 0–2°，浪線 10–300 m。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.3 km）、低雲 ≤55%、AOD 不設門檻（近景）、降水 <0.2 mm/h 為判據；建議取景時段 07:10–16:50（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The curved beach and wave lines of Zhongjiao Bay (daytime). Location and main body: Location: North end of Zhongjiao Bay beach (about 3 m above sea level). Main body: the curvature of the coastline and the surf line of the arc-shaped beach, with the reef on the north side as the endpoint. Line of sight: northwest, elevation 0–2°, wave line 10–300 m. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (0.3 km measured by the subject), low clouds ≤55%, no AOD threshold (close-up view), and precipitation <0.2 mm/h; the recommended viewing period is 07:10–16:50 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "忠角湾の湾曲したビーチと波線（昼間）。場所と本体： 場所：忠孝湾ビーチの北端（海抜約3メートル）。本体：北側の岩礁を終点とした弧状の海岸線の曲率と波打ち線。見通し線: 北西、標高 0 ～ 2°、波線 10 ～ 300 m。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体によって測定された 0.3 km)、低い雲 ≤55%、AOD 閾値なし (クローズアップビュー)、および降水量 <0.2 mm/h です。推奨観察時間帯は 07:10 ～ 16:50 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-161-P02-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-tw-161-P02-02",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 55.0
-    },
-    {
-     "id": "C-tw-161-P02-03",
-     "metric": "precipitation",
-     "op": "lt",
-     "value": 0.2
+      "id": "CZ-tw-161-P02-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.6323619,
+            25.238999
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.3 km and camera altitude 13.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "金山中角灣弧形沙灘面向西北海平面的夕照（OSM 節點；海拔查無權威源誠實留空）；與既有 tw-074 野柳地質公園（蕈狀岩地質）題材錯位。（開放/營運狀態以現場公告為準。）",
+        "en": "Crescent beach sunset toward the NW sea horizon at Zhongjiao Bay, Jinshan (OSM node; elevation honestly left empty); disjoint from Yehliu's mushroom-rock geology subject. (Opening/operating status follows on-site notices.)",
+        "ja": "金山中角湾の砂浜と北西水平線の夕日（OSM）。野柳とは題材が別。（開放・営業状況は現地の案内に従う。）"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+        "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+        "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+      },
+      "altitude_m": 13.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-161-P02-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "中角灣弧形沙灘與浪線（日間）",
+        "en": "Zhongjiao Bay curved beach and wave lines (daytime)",
+        "ja": "忠角湾の湾曲したビーチと波線（昼間）"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.6323619,
+            25.238999
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.3 km and camera altitude 13.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-161-P02-01",
+      "camera_context_id": "CZ-tw-161-P02-01",
+      "target_id": "SG-tw-161-P02-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 300.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.3 km; camera altitude 13.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-161-P02-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 25.238999,
+      "lon": 121.6323619,
+      "label_i18n": {
+        "zh-TW": "中角灣弧形沙灘與浪線（日間）",
+        "en": "Zhongjiao Bay curved beach and wave lines (daytime)",
+        "ja": "忠角湾の湾曲したビーチと波線（昼間）"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-161-P02-v1",
+    "status": "draft",
+    "genre_template": "geological_landform",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-161-P02-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-161-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體僅 0.3 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: The subject sits 0.3 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.3 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+        }
+      },
+      {
+        "id": "C-tw-161-P02-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 55.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-161-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤55%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 55%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤55%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-161-P02-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "precipitation",
+        "operator": "lt",
+        "threshold": 0.2,
+        "unit": "mm/h",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-161-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "降水 <0.2 mm/h：雨幕與雨滴破壞白晝細節。",
+          "en": "Precipitation < 0.2 mm/h: rain veils and drops destroy daylight detail.",
+          "ja": "降水 <0.2 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+        }
+      },
+      {
+        "id": "C-tw-161-P02-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-161-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:10–16:50（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:10–16:50 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:10–16:50（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-161-P02-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-tw-161-P02-02",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 55.0
+        },
+        {
+          "id": "C-tw-161-P02-03",
+          "metric": "precipitation",
+          "op": "lt",
+          "value": 0.2
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-161-P02-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位座標 25.23900,121.63236（provisional）；機位海拔 3 m（地形/機位高程推定值）。既有契約 tw-161-P01 含正午排除窗（sunset_window），故晴天正午落在建議時段外——本列補的正是這個缺口；門檻重寫：主體視線 0.3 km（浪線 10–300 m）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：13 m（SRTM30m 內插；沙灘面 0–5 m，來源：景點地理調查（https://newtaipei.travel/zh-tw/attractions/detail/110815 | https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=A12-00663，查核日 2026-11-30））；方位依「面向西北海平面」契約文字；max_tier 建議 PLAYABLE（本列不進 catalog）"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-161",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-161-P02-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位座標 25.23900,121.63236（provisional）；機位海拔 3 m（地形/機位高程推定值）。既有契約 tw-161-P01 含正午排除窗（sunset_window），故晴天正午落在建議時段外——本列補的正是這個缺口；門檻重寫：主體視線 0.3 km（浪線 10–300 m）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：13 m（SRTM30m 內插；沙灘面 0–5 m，來源：景點地理調查（https://newtaipei.travel/zh-tw/attractions/detail/110815 | https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=A12-00663，查核日 2026-11-30））；方位依「面向西北海平面」契約文字；max_tier 建議 PLAYABLE（本列不進 catalog）"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-161",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

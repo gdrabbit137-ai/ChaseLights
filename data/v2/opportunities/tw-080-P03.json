@@ -1,243 +1,240 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-080-P03",
- "place_id": "tw-080",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "草原海岬與海崖白晝",
-  "en": "Prairie headland and sea cliffs during daytime",
-  "ja": "昼間の草原の岬と海食崖"
- },
- "description_i18n": {
-  "zh-TW": "草原海岬與海崖白晝。機位與主體：帆船鼻草原（9 m）向東南：主體為 50–400 m 的草原岬與海崖。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.4 km）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:28–14:57（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Prairie headlands and sea cliffs during the day. Camera position and main body: Sail Nose Prairie (9 m) To the southeast: Main body is prairie headland and sea cliffs 50–400 m. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.4 km), low cloud ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:28–14:57 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "日中の草原の岬と海食崖。カメラの位置と本体: セイルノーズ草原 (9 m) 南東: 本体は草原の岬と海食崖 50 ～ 400 m。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 1 km (被写体の実測値 0.4 km)、低雲 45% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:28 ～ 14:57 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-080-P03-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.507197,
-      22.635107
-     ]
-    },
-    "uncertainty_m": 60,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 9.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d38-access-fansfan-prairie"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於臺東縣綠島鄉溫泉路167號朝日溫泉旁，從售票口邊小徑沿步道而上即達帆船鼻大草原（「綠島地毯」），全天開放、免費。綠島需搭船或飛機抵達，島上以機車代步為主；步道夜間無照明，日出／星空拍攝需自備燈具。草原臨海側為海崖，強風時勿接近邊緣；鄰近朝日溫泉營業時段可供夜拍後休整（依現場公告）。留意鹿群夜間活動於路面，騎車夜間移動請減速。",
-    "en": "Next to Zhaori Hot Springs at 167, Wenquan Rd, Lüdao (Green Island) Township, Taitung — a short path from the ticket kiosk leads up to the Fansfan (Sail Nose) prairie, the 'Green Island carpet'. Open 24 h, free. Green Island requires ferry or air access; scooters are the main transport on island. The trail has no lighting — bring your own for sunrise/astro shoots. The seaward side is a sea cliff; keep away from the edge in strong wind. The adjacent Zhaori Hot Springs' operating hours (per on-site notice) are handy for warming up after a night shoot. Watch for deer on roads at night — slow down when riding after dark.",
-    "ja": "台東県緑島郷温泉路167号の朝日温泉脇。売り場横の小道から歩道を上ると帆船鼻大草原（「緑島のカーペット」）。終日開放・無料。緑島へは船か飛行機で渡り、島内はスクーターが主な移動手段。歩道に照明はなく、日の出・星空撮影は灯具持参。海側は海食崖で、強風時は縁に近づかない。隣接する朝日温泉の営業時間（現地掲示）は夜撮影後の休整に便利。夜間は鹿が道路上に出るため、乗車時は減速を。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 9.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-080-P03-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-080-P03",
+  "place_id": "tw-080",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "草原海岬與海崖白晝",
     "en": "Prairie headland and sea cliffs during daytime",
     "ja": "昼間の草原の岬と海食崖"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.507197,
-      22.635107
-     ]
-    },
-    "uncertainty_m": 60,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 9.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-080-P03-01",
-   "camera_context_id": "CZ-tw-080-P03-01",
-   "target_id": "SG-tw-080-P03-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 400.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.4 km; camera altitude 9.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-080-P03-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 22.635107,
-   "lon": 121.507197,
-   "label_i18n": {
-    "zh-TW": "草原海岬與海崖白晝",
-    "en": "Prairie headland and sea cliffs during daytime",
-    "ja": "昼間の草原の岬と海食崖"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-080-P03-v1",
-  "status": "draft",
-  "genre_template": "overlook",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-080-P03-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-080-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體僅 0.4 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-     "en": "Visibility >= 1 km: The subject sits 0.4 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-     "ja": "視程 ≥1 km：主体は0.4 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
-    }
-   },
-   {
-    "id": "C-tw-080-P03-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 45.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-080-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-080-P03-03",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-080-P03-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:28–14:57（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:28–14:57 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:28–14:57（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "草原海岬與海崖白晝。機位與主體：帆船鼻草原（9 m）向東南：主體為 50–400 m 的草原岬與海崖。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.4 km）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:28–14:57（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Prairie headlands and sea cliffs during the day. Camera position and main body: Sail Nose Prairie (9 m) To the southeast: Main body is prairie headland and sea cliffs 50–400 m. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.4 km), low cloud ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:28–14:57 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "日中の草原の岬と海食崖。カメラの位置と本体: セイルノーズ草原 (9 m) 南東: 本体は草原の岬と海食崖 50 ～ 400 m。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 1 km (被写体の実測値 0.4 km)、低雲 45% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:28 ～ 14:57 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-080-P03-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-tw-080-P03-02",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 45.0
+      "id": "CZ-tw-080-P03-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.507197,
+            22.635107
+          ]
+        },
+        "uncertainty_m": 60,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 9.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於臺東縣綠島鄉溫泉路167號朝日溫泉旁，從售票口邊小徑沿步道而上即達帆船鼻大草原（「綠島地毯」），全天開放、免費。綠島需搭船或飛機抵達，島上以機車代步為主；步道夜間無照明，日出／星空拍攝需自備燈具。草原臨海側為海崖，強風時勿接近邊緣；鄰近朝日溫泉營業時段可供夜拍後休整（依現場公告）。留意鹿群夜間活動於路面，騎車夜間移動請減速。",
+        "en": "Next to Zhaori Hot Springs at 167, Wenquan Rd, Lüdao (Green Island) Township, Taitung — a short path from the ticket kiosk leads up to the Fansfan (Sail Nose) prairie, the 'Green Island carpet'. Open 24 h, free. Green Island requires ferry or air access; scooters are the main transport on island. The trail has no lighting — bring your own for sunrise/astro shoots. The seaward side is a sea cliff; keep away from the edge in strong wind. The adjacent Zhaori Hot Springs' operating hours (per on-site notice) are handy for warming up after a night shoot. Watch for deer on roads at night — slow down when riding after dark.",
+        "ja": "台東県緑島郷温泉路167号の朝日温泉脇。売り場横の小道から歩道を上ると帆船鼻大草原（「緑島のカーペット」）。終日開放・無料。緑島へは船か飛行機で渡り、島内はスクーターが主な移動手段。歩道に照明はなく、日の出・星空撮影は灯具持参。海側は海食崖で、強風時は縁に近づかない。隣接する朝日温泉の営業時間（現地掲示）は夜撮影後の休整に便利。夜間は鹿が道路上に出るため、乗車時は減速を。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 9.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-080-P03-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "草原海岬與海崖白晝",
+        "en": "Prairie headland and sea cliffs during daytime",
+        "ja": "昼間の草原の岬と海食崖"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.507197,
+            22.635107
+          ]
+        },
+        "uncertainty_m": 60,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 9.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-080-P03-01",
+      "camera_context_id": "CZ-tw-080-P03-01",
+      "target_id": "SG-tw-080-P03-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 400.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.4 km; camera altitude 9.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-080-P03-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 22.635107,
+      "lon": 121.507197,
+      "label_i18n": {
+        "zh-TW": "草原海岬與海崖白晝",
+        "en": "Prairie headland and sea cliffs during daytime",
+        "ja": "昼間の草原の岬と海食崖"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-080-P03-v1",
+    "status": "draft",
+    "genre_template": "overlook",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-080-P03-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-080-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體僅 0.4 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: The subject sits 0.4 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.4 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+        }
+      },
+      {
+        "id": "C-tw-080-P03-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 45.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-080-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-080-P03-03",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-080-P03-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:28–14:57（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:28–14:57 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:28–14:57（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-080-P03-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-tw-080-P03-02",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 45.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-080-P03-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 為日出與星空/銀河；視線 10.7 km ；門檻重寫：主體視線 0.4 km（主體為 50–400 m 的草原岬與海崖）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；草原與崖 400 m 內。"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-080",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-080-P03-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 為日出與星空/銀河；視線 10.7 km ；門檻重寫：主體視線 0.4 km（主體為 50–400 m 的草原岬與海崖）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；草原與崖 400 m 內。"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-080",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

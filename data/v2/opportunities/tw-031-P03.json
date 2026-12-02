@@ -1,274 +1,271 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-031-P03",
- "place_id": "tw-031",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "蘭陽平原與雪山山脈稜線白晝",
-  "en": "Lanyang plain and snow mountain range ridgeline during daytime",
-  "ja": "昼間の蘭陽平原と雪山脈の稜線"
- },
- "description_i18n": {
-  "zh-TW": "蘭陽平原與雪山山脈稜線白晝。機位與主體：聖母登山步道稜線（908 m）向北：主體為 5–20 km 的蘭陽平原與雪山山脈北段稜線，白晝拍平原田疇與山影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥20 km（主體實測 20 km）、低雲 ≤35%、AOD550 ≤0.45 為判據；建議取景時段 08:07–15:17（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "The ridgeline of Lanyang Plain and Snow Mountain Range is daytime. Camera position and subject: The ridgeline of the Notre Dame Hiking Trail (908 m) to the north: the ridgeline of the Lanyang Plain and the northern section of the Xueshan Mountains covering an area of ​​5–20 km, taking pictures of plain fields and mountain shadows during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥20 km (subject actual measurement 20 km), low cloud ≤35%, AOD550 ≤0.45; the recommended viewing period is 08:07–15:17 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "蘭陽平原と雪山山脈の稜線は昼間です。カメラの位置と被写体：北のノートルダムハイキングコースの稜線（908メートル）：蘭陽平原の稜線と雪山山脈の北部部分の5〜20キロメートルの範囲をカバーし、日中は平野と山の影を撮影します。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥20 km (被写体の実測値 20 km)、低雲 ≤35%、AOD550 ≤0.45 です。推奨観察時間帯は 08:07 ～ 15:17 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-031-P03-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.729846,
-      24.855023
-     ]
-    },
-    "uncertainty_m": 25,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 20 km and camera altitude 908.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d36-access-shengmu-trail"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於宜蘭縣礁溪鄉五峰旗瀑布風景區上方。依林業及自然保育署宜蘭分署官網，聖母登山步道全長約1.6公里（海拔400–950公尺），無入山管制，步道入口為聖母山莊（海拔900公尺）與通天橋產業道路（海拔410公尺）兩處，小型車可達；前往山莊須自五峰旗風景區沿溪上溯。稜線風大、箭竹草原泥滑，請結伴並備防滑與保暖。",
-    "en": "Above the Wufengqi waterfall scenic area, Jiaoxi Township, Yilan. Per the Yilan Branch of the Forestry and Nature Conservation Agency, the Shengmu (Sacred Mother) trail is about 1.6 km long (400–950 m elevation) with no entry permit required; its two entrances are Shengmu Villa (900 m) and the Tongtianqiao farm road (410 m), both reachable by small vehicles. Reaching the villa from Wufengqi involves a riverside climb. The ridge is windy and the bamboo-grass slope slippery — go with company and bring grip and warm layers.",
-    "ja": "宜蘭県礁溪郷の五峰旗瀑布風景区の上方。林業及び自然保育署宜蘭分署の公式サイトによると、聖母登山歩道は全長約1.6km（標高400–950m）で入山管制はない。入口は聖母山荘（標高900m）と通天橋産業道路（410m）の2か所で小型車が到達可。山荘へは五峰旗風景区から渓沿いに登る。稜線は風が強く、笹原はぬかるむため、複数人での入山に滑り止めと防寒を携行すること。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 908.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-031-P03-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-031-P03",
+  "place_id": "tw-031",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "蘭陽平原與雪山山脈稜線白晝",
     "en": "Lanyang plain and snow mountain range ridgeline during daytime",
     "ja": "昼間の蘭陽平原と雪山脈の稜線"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.729846,
-      24.855023
-     ]
-    },
-    "uncertainty_m": 25,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 20 km and camera altitude 908.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-031-P03-01",
-   "camera_context_id": "CZ-tw-031-P03-01",
-   "target_id": "SG-tw-031-P03-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 20000.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 20 km; camera altitude 908.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-031-P03-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 24.855023,
-   "lon": 121.729846,
-   "label_i18n": {
-    "zh-TW": "蘭陽平原與雪山山脈稜線白晝",
-    "en": "Lanyang plain and snow mountain range ridgeline during daytime",
-    "ja": "昼間の蘭陽平原と雪山脈の稜線"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-031-P03-v1",
-  "status": "draft",
-  "genre_template": "mountain_view",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-031-P03-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 20.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-031-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥20 km：主體實測 20 km，能見度 20 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-     "en": "Visibility >= 20 km: The surveyed subject distance is 20 km; visibility 20 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-     "ja": "視程 ≥20 km：主体までの実測距離20 km。視程20 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
-    }
-   },
-   {
-    "id": "C-tw-031-P03-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "aod_550nm",
-    "operator": "lte",
-    "threshold": 0.45,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-031-P03-claim-01"
-    ],
-    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 20 km，氣膠厚度直接吃掉遠距對比。",
-     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 20 km the aerosol load directly eats long-range contrast.",
-     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで20 kmでエアロゾルが遠景コントラストを直接落とす。"
-    }
-   },
-   {
-    "id": "C-tw-031-P03-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 35.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-031-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤35%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 35%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤35%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-031-P03-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-031-P03-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:07–15:17（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:07–15:17 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:07–15:17（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "蘭陽平原與雪山山脈稜線白晝。機位與主體：聖母登山步道稜線（908 m）向北：主體為 5–20 km 的蘭陽平原與雪山山脈北段稜線，白晝拍平原田疇與山影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥20 km（主體實測 20 km）、低雲 ≤35%、AOD550 ≤0.45 為判據；建議取景時段 08:07–15:17（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The ridgeline of Lanyang Plain and Snow Mountain Range is daytime. Camera position and subject: The ridgeline of the Notre Dame Hiking Trail (908 m) to the north: the ridgeline of the Lanyang Plain and the northern section of the Xueshan Mountains covering an area of ​​5–20 km, taking pictures of plain fields and mountain shadows during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥20 km (subject actual measurement 20 km), low cloud ≤35%, AOD550 ≤0.45; the recommended viewing period is 08:07–15:17 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "蘭陽平原と雪山山脈の稜線は昼間です。カメラの位置と被写体：北のノートルダムハイキングコースの稜線（908メートル）：蘭陽平原の稜線と雪山山脈の北部部分の5〜20キロメートルの範囲をカバーし、日中は平野と山の影を撮影します。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥20 km (被写体の実測値 20 km)、低雲 ≤35%、AOD550 ≤0.45 です。推奨観察時間帯は 08:07 ～ 15:17 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-031-P03-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 20.0
-    },
-    {
-     "id": "C-tw-031-P03-02",
-     "metric": "aod_550nm",
-     "op": "lte",
-     "value": 0.45
-    },
-    {
-     "id": "C-tw-031-P03-03",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 35.0
+      "id": "CZ-tw-031-P03-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.729846,
+            24.855023
+          ]
+        },
+        "uncertainty_m": 25,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 20 km and camera altitude 908.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於宜蘭縣礁溪鄉五峰旗瀑布風景區上方。依林業及自然保育署宜蘭分署官網，聖母登山步道全長約1.6公里（海拔400–950公尺），無入山管制，步道入口為聖母山莊（海拔900公尺）與通天橋產業道路（海拔410公尺）兩處，小型車可達；前往山莊須自五峰旗風景區沿溪上溯。稜線風大、箭竹草原泥滑，請結伴並備防滑與保暖。",
+        "en": "Above the Wufengqi waterfall scenic area, Jiaoxi Township, Yilan. Per the Yilan Branch of the Forestry and Nature Conservation Agency, the Shengmu (Sacred Mother) trail is about 1.6 km long (400–950 m elevation) with no entry permit required; its two entrances are Shengmu Villa (900 m) and the Tongtianqiao farm road (410 m), both reachable by small vehicles. Reaching the villa from Wufengqi involves a riverside climb. The ridge is windy and the bamboo-grass slope slippery — go with company and bring grip and warm layers.",
+        "ja": "宜蘭県礁溪郷の五峰旗瀑布風景区の上方。林業及び自然保育署宜蘭分署の公式サイトによると、聖母登山歩道は全長約1.6km（標高400–950m）で入山管制はない。入口は聖母山荘（標高900m）と通天橋産業道路（410m）の2か所で小型車が到達可。山荘へは五峰旗風景区から渓沿いに登る。稜線は風が強く、笹原はぬかるむため、複数人での入山に滑り止めと防寒を携行すること。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 908.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-031-P03-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "蘭陽平原與雪山山脈稜線白晝",
+        "en": "Lanyang plain and snow mountain range ridgeline during daytime",
+        "ja": "昼間の蘭陽平原と雪山脈の稜線"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.729846,
+            24.855023
+          ]
+        },
+        "uncertainty_m": 25,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 20 km and camera altitude 908.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-031-P03-01",
+      "camera_context_id": "CZ-tw-031-P03-01",
+      "target_id": "SG-tw-031-P03-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 20000.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 20 km; camera altitude 908.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-031-P03-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 24.855023,
+      "lon": 121.729846,
+      "label_i18n": {
+        "zh-TW": "蘭陽平原與雪山山脈稜線白晝",
+        "en": "Lanyang plain and snow mountain range ridgeline during daytime",
+        "ja": "昼間の蘭陽平原と雪山脈の稜線"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-031-P03-v1",
+    "status": "draft",
+    "genre_template": "mountain_view",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-031-P03-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 20.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-031-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥20 km：主體實測 20 km，能見度 20 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 20 km: The surveyed subject distance is 20 km; visibility 20 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥20 km：主体までの実測距離20 km。視程20 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+        }
+      },
+      {
+        "id": "C-tw-031-P03-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "aod_550nm",
+        "operator": "lte",
+        "threshold": 0.45,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-031-P03-claim-01"
+        ],
+        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 20 km，氣膠厚度直接吃掉遠距對比。",
+          "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 20 km the aerosol load directly eats long-range contrast.",
+          "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで20 kmでエアロゾルが遠景コントラストを直接落とす。"
+        }
+      },
+      {
+        "id": "C-tw-031-P03-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 35.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-031-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤35%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 35%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤35%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-031-P03-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-031-P03-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:07–15:17（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:07–15:17 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:07–15:17（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-031-P03-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 20.0
+        },
+        {
+          "id": "C-tw-031-P03-02",
+          "metric": "aod_550nm",
+          "op": "lte",
+          "value": 0.45
+        },
+        {
+          "id": "C-tw-031-P03-03",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 35.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-031-P03-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01 明載冬季偏濕應以雨後轉晴判斷；P02 為雲霧草坡；門檻重寫：主體視線 20.0 km（主體為 5–20 km 的蘭陽平原與雪山山脈北段稜線）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 20；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；宜蘭冬季東北季風濕，晴朗窗短且集中 11–3 月冷鋒後；平原 20 km 內"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-031",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-031-P03-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01 明載冬季偏濕應以雨後轉晴判斷；P02 為雲霧草坡；門檻重寫：主體視線 20.0 km（主體為 5–20 km 的蘭陽平原與雪山山脈北段稜線）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 20；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；宜蘭冬季東北季風濕，晴朗窗短且集中 11–3 月冷鋒後；平原 20 km 內"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-031",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

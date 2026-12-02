@@ -1,241 +1,240 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-107-P02",
- "place_id": "tw-107",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "風化石床白晝紋理",
-  "en": "Weathered stone bed daytime texture",
-  "ja": "風化した石のベッドの昼間のテクスチャ"
- },
- "description_i18n": {
-  "zh-TW": "風化石床白晝紋理。機位與主體：佳樂水步道岩面（26 m）：主體為 93 m 外的風化石床（catalog 實測 88°）與壺穴群，白晝頂光拍磨蝕面。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.09 km）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:46–14:45（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Weathered stone bed daytime texture. Camera position and subject: Jialeshui Trail rock surface (26 m): the subject is the weathered stone bed (catalog measured 88°) and pothole groups 93 m away, and the abrasive surface is photographed with top light during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.09 km), low clouds ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:46–14:45 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "風化した石床の昼間のテクスチャです。カメラの位置と被写体:嘉楽水歩道の岩肌(26m):被写体は93m離れた風化石層(カタログ測定88°)と甌穴群で、日中にトップライトで研磨面を撮影。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.09 km)、低い雲 ≤45%、およびしきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:46 ～ 14:45 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-107-P02-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      120.8772,
-      22.0064
-     ]
-    },
-    "uncertainty_m": 120,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.09 km and camera altitude 26.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [],
-   "access_notes_i18n": {
-    "zh-TW": "砂岩海蝕平台風化奇岩連綿（大鵬灣風管處官方）；與 tw-029 鵝鑾鼻（6.5km近域內唯一石灰岩燈塔海岸對比）與 tw-074 野柳（北海岸蕈狀岩）題材錯位——本點為東海岸風化石床。（開放/營運狀態以現場公告為準。）",
-    "en": "Weathered sandstone shore platforms with sculpted rocks (Dapeng Bay NSC official); distinct from the coral-limestone lighthouse cape tw-029 and the Yehliu hoodoos tw-074. (Opening/operating status follows on-site notices.)",
-    "ja": "砂岩の海食台と風化奇岩が続く（大鵬湾風管処公式）。鵝鑾鼻灯台や野柳の奇岩とは題材が別。（開放・営業状況は現地の案内に従う。）"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
-    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
-    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
-   },
-   "altitude_m": 26.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-107-P02-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-107-P02",
+  "place_id": "tw-107",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "風化石床白晝紋理",
     "en": "Weathered stone bed daytime texture",
     "ja": "風化した石のベッドの昼間のテクスチャ"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      120.8772,
-      22.0064
-     ]
-    },
-    "uncertainty_m": 120,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.09 km and camera altitude 26.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-107-P02-01",
-   "camera_context_id": "CZ-tw-107-P02-01",
-   "target_id": "SG-tw-107-P02-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 90.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.09 km; camera altitude 26.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-107-P02-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 22.0064,
-   "lon": 120.8772,
-   "label_i18n": {
-    "zh-TW": "風化石床白晝紋理",
-    "en": "Weathered stone bed daytime texture",
-    "ja": "風化した石のベッドの昼間のテクスチャ"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-107-P02-v1",
-  "status": "draft",
-  "genre_template": "geological_landform",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-107-P02-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-107-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體僅 0.09 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-     "en": "Visibility >= 1 km: The subject sits 0.09 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-     "ja": "視程 ≥1 km：主体は0.09 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
-    }
-   },
-   {
-    "id": "C-tw-107-P02-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 45.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-107-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-107-P02-03",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-107-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:46–14:45（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:46–14:45 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:46–14:45（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "風化石床白晝紋理。機位與主體：佳樂水步道岩面（26 m）：主體為 93 m 外的風化石床（catalog 實測 88°）與壺穴群，白晝頂光拍磨蝕面。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.09 km）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:46–14:45（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Weathered stone bed daytime texture. Camera position and subject: Jialeshui Trail rock surface (26 m): the subject is the weathered stone bed (catalog measured 88°) and pothole groups 93 m away, and the abrasive surface is photographed with top light during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.09 km), low clouds ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:46–14:45 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "風化した石床の昼間のテクスチャです。カメラの位置と被写体:嘉楽水歩道の岩肌(26m):被写体は93m離れた風化石層(カタログ測定88°)と甌穴群で、日中にトップライトで研磨面を撮影。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.09 km)、低い雲 ≤45%、およびしきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:46 ～ 14:45 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-107-P02-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-tw-107-P02-02",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 45.0
+      "id": "CZ-tw-107-P02-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            120.8772,
+            22.0064
+          ]
+        },
+        "uncertainty_m": 120,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.09 km and camera altitude 26.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "砂岩海蝕平台風化奇岩連綿（大鵬灣風管處官方）；與 tw-029 鵝鑾鼻（6.5km近域內唯一石灰岩燈塔海岸對比）與 tw-074 野柳（北海岸蕈狀岩）題材錯位——本點為東海岸風化石床。（開放/營運狀態以現場公告為準。）",
+        "en": "Weathered sandstone shore platforms with sculpted rocks (Dapeng Bay NSC official); distinct from the coral-limestone lighthouse cape tw-029 and the Yehliu hoodoos tw-074. (Opening/operating status follows on-site notices.)",
+        "ja": "砂岩の海食台と風化奇岩が続く（大鵬湾風管処公式）。鵝鑾鼻灯台や野柳の奇岩とは題材が別。（開放・営業状況は現地の案内に従う。）"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+        "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+        "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+      },
+      "altitude_m": 26.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-107-P02-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "風化石床白晝紋理",
+        "en": "Weathered stone bed daytime texture",
+        "ja": "風化した石のベッドの昼間のテクスチャ"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            120.8772,
+            22.0064
+          ]
+        },
+        "uncertainty_m": 120,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.09 km and camera altitude 26.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-107-P02-01",
+      "camera_context_id": "CZ-tw-107-P02-01",
+      "target_id": "SG-tw-107-P02-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 90.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.09 km; camera altitude 26.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-107-P02-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 22.0064,
+      "lon": 120.8772,
+      "label_i18n": {
+        "zh-TW": "風化石床白晝紋理",
+        "en": "Weathered stone bed daytime texture",
+        "ja": "風化した石のベッドの昼間のテクスチャ"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-107-P02-v1",
+    "status": "draft",
+    "genre_template": "geological_landform",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-107-P02-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-107-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體僅 0.09 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: The subject sits 0.09 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.09 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+        }
+      },
+      {
+        "id": "C-tw-107-P02-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 45.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-107-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-107-P02-03",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-107-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:46–14:45（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:46–14:45 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:46–14:45（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-107-P02-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-tw-107-P02-02",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 45.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-107-P02-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：VR 已實測 93 m/88°；既有 P01 為風化石床骨架；視線 0.093 km ← catalog VR-tw-107-P01 實測 93.0 m / az 88.0°；門檻重寫：主體視線 0.09 km（主體為 93 m 外的風化石床（catalog 實測 88°）與壺穴群）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；VR 距離已實測；catalog VR-tw-107-P01 實測 93.0 m、方位 88.0°。"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-107",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-107-P02-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：VR 已實測 93 m/88°；既有 P01 為風化石床骨架；視線 0.093 km ← catalog VR-tw-107-P01 實測 93.0 m / az 88.0°；門檻重寫：主體視線 0.09 km（主體為 93 m 外的風化石床（catalog 實測 88°）與壺穴群）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；VR 距離已實測；catalog VR-tw-107-P01 實測 93.0 m、方位 88.0°。"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-107",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

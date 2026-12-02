@@ -1,241 +1,240 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-102-P02",
- "place_id": "tw-102",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "極東岬角與燈塔白晝",
-  "en": "Far East Cape and Lighthouse during daytime",
-  "ja": "昼間の極東岬と灯台"
- },
- "description_i18n": {
-  "zh-TW": "極東岬角與燈塔白晝。機位與主體：燈塔下方岬角步道（海拔未登錄）：主體為 20–100 m 的白色塔身與岬角岩盤，背景 3–10 km 的太平洋。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.1 km）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:35–14:46（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Far east headland and lighthouse in daytime. Camera position and subject: Headland trail below the lighthouse (elevation not logged): The main body is the white tower body and headland rock plate at 20–100 m, with the Pacific Ocean at 3–10 km in the background. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.1 km), low cloud ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:35–14:46 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "昼間の極東の岬と灯台。カメラの位置と被写体: 灯台下の岬の歩道 (標高は記録されていない): 本体は 20 ～ 100 m の白い塔体と岬の岩板で、背景は 3 ～ 10 km の太平洋です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.1 km)、低雲 ≤45%、およびしきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:35 ～ 14:46 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-102-P02-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      122.001,
-      25.007
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.1 km and camera altitude 84.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [],
-   "access_notes_i18n": {
-    "zh-TW": "台灣本島最東點迎接第一道日出（航港局官方）；與 tw-034 崇德清水斷崖（花蓮，斷崖日出）與 tw-069 蘭嶼東清灣（離島日出）地理錯位。（開放/營運狀態以現場公告為準。）",
-    "en": "First sunrise on Taiwan's easternmost cape (Maritime and Transport Bureau); geographically disjoint from tw-034 Qingshui Cliff and tw-069 Lanyu sunrises. (Opening/operating status follows on-site notices.)",
-    "ja": "台湾本島最東端で最初の日の出を迎える（航港局公式）。崇德清水断崖や蘭嶼とは地理的に別。（開放・営業状況は現地の案内に従う。）"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
-    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
-    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
-   },
-   "altitude_m": 84.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-102-P02-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-102-P02",
+  "place_id": "tw-102",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "極東岬角與燈塔白晝",
     "en": "Far East Cape and Lighthouse during daytime",
     "ja": "昼間の極東岬と灯台"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      122.001,
-      25.007
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.1 km and camera altitude 84.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-102-P02-01",
-   "camera_context_id": "CZ-tw-102-P02-01",
-   "target_id": "SG-tw-102-P02-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 100.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.1 km; camera altitude 84.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-102-P02-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 25.007,
-   "lon": 122.001,
-   "label_i18n": {
-    "zh-TW": "極東岬角與燈塔白晝",
-    "en": "Far East Cape and Lighthouse during daytime",
-    "ja": "昼間の極東岬と灯台"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-102-P02-v1",
-  "status": "draft",
-  "genre_template": "overlook",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-102-P02-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-102-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體僅 0.1 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-     "en": "Visibility >= 1 km: The subject sits 0.1 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-     "ja": "視程 ≥1 km：主体は0.1 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
-    }
-   },
-   {
-    "id": "C-tw-102-P02-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 45.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-102-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-102-P02-03",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-102-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:35–14:46（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:35–14:46 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:35–14:46（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "極東岬角與燈塔白晝。機位與主體：燈塔下方岬角步道（海拔未登錄）：主體為 20–100 m 的白色塔身與岬角岩盤，背景 3–10 km 的太平洋。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.1 km）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:35–14:46（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Far east headland and lighthouse in daytime. Camera position and subject: Headland trail below the lighthouse (elevation not logged): The main body is the white tower body and headland rock plate at 20–100 m, with the Pacific Ocean at 3–10 km in the background. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.1 km), low cloud ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:35–14:46 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "昼間の極東の岬と灯台。カメラの位置と被写体: 灯台下の岬の歩道 (標高は記録されていない): 本体は 20 ～ 100 m の白い塔体と岬の岩板で、背景は 3 ～ 10 km の太平洋です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.1 km)、低雲 ≤45%、およびしきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:35 ～ 14:46 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-102-P02-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-tw-102-P02-02",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 45.0
+      "id": "CZ-tw-102-P02-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            122.001,
+            25.007
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.1 km and camera altitude 84.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "台灣本島最東點迎接第一道日出（航港局官方）；與 tw-034 崇德清水斷崖（花蓮，斷崖日出）與 tw-069 蘭嶼東清灣（離島日出）地理錯位。（開放/營運狀態以現場公告為準。）",
+        "en": "First sunrise on Taiwan's easternmost cape (Maritime and Transport Bureau); geographically disjoint from tw-034 Qingshui Cliff and tw-069 Lanyu sunrises. (Opening/operating status follows on-site notices.)",
+        "ja": "台湾本島最東端で最初の日の出を迎える（航港局公式）。崇德清水断崖や蘭嶼とは地理的に別。（開放・営業状況は現地の案内に従う。）"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+        "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+        "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+      },
+      "altitude_m": 84.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-102-P02-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "極東岬角與燈塔白晝",
+        "en": "Far East Cape and Lighthouse during daytime",
+        "ja": "昼間の極東岬と灯台"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            122.001,
+            25.007
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.1 km and camera altitude 84.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-102-P02-01",
+      "camera_context_id": "CZ-tw-102-P02-01",
+      "target_id": "SG-tw-102-P02-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 100.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.1 km; camera altitude 84.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-102-P02-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 25.007,
+      "lon": 122.001,
+      "label_i18n": {
+        "zh-TW": "極東岬角與燈塔白晝",
+        "en": "Far East Cape and Lighthouse during daytime",
+        "ja": "昼間の極東岬と灯台"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-102-P02-v1",
+    "status": "draft",
+    "genre_template": "overlook",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-102-P02-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-102-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體僅 0.1 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: The subject sits 0.1 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.1 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+        }
+      },
+      {
+        "id": "C-tw-102-P02-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 45.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-102-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-102-P02-03",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-102-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:35–14:46（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:35–14:46 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:35–14:46（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-102-P02-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-tw-102-P02-02",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 45.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-102-P02-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01（極東日出）；座標 25.007,122.001 位於岬角東側，需核實是否為步道站位；視線 5 km ← 塔與岬 100 m 內（海拔未登錄）；門檻重寫：主體視線 0.1 km（主體為 20–100 m 的白色塔身與岬角岩盤）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：84 m（航港局燈高 100.6 m 減塔身 16.5 m；SRTM30m 73 m，來源：景點地理調查（https://www.motcmpb.gov.tw/Lighthouse/Detail/358b3a83-0aad-4b41-8258-394ac1fab10e?SiteId=1&NodeId=50091 | https://www.motcmpb.gov.tw/Information/Detail/b5ef032e-8500-464a-9ff5-8c4a10a12dd3，查核日 2026-09-01））；座標待核實（經度 122.001 接近海岸外緣）；塔與岬 100 m 內，能見度 8 km 為塔身與海面分界的值；東北角冬季多雨"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-102",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-102-P02-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01（極東日出）；座標 25.007,122.001 位於岬角東側，需核實是否為步道站位；視線 5 km ← 塔與岬 100 m 內（海拔未登錄）；門檻重寫：主體視線 0.1 km（主體為 20–100 m 的白色塔身與岬角岩盤）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：84 m（航港局燈高 100.6 m 減塔身 16.5 m；SRTM30m 73 m，來源：景點地理調查（https://www.motcmpb.gov.tw/Lighthouse/Detail/358b3a83-0aad-4b41-8258-394ac1fab10e?SiteId=1&NodeId=50091 | https://www.motcmpb.gov.tw/Information/Detail/b5ef032e-8500-464a-9ff5-8c4a10a12dd3，查核日 2026-09-01））；座標待核實（經度 122.001 接近海岸外緣）；塔與岬 100 m 內，能見度 8 km 為塔身與海面分界的值；東北角冬季多雨"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-102",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

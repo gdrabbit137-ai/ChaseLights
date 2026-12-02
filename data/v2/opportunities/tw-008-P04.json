@@ -1,274 +1,271 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-008-P04",
- "place_id": "tw-008",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "淡水河口與台北港白晝河海交界",
-  "en": "The intersection of Tamsui River Estuary and Taipei Harbor Baishi River",
-  "ja": "淡水河河口と台北港白石川の交差点"
- },
- "description_i18n": {
-  "zh-TW": "淡水河口與台北港白晝河海交界。機位與主體：硬漢嶺觀景台（616 m）北望：主體為淡水河口—台北港的河海交界與沙洲線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥7 km（主體實測 6.2 km）、低雲 ≤30%、AOD550 ≤0.45 為判據；建議取景時段 07:42–15:44（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "The mouth of the Tamsui River meets the Baitian River and the sea in Taipei Port. Location and subject: Jianhanling Observation Deck (616 m) Looking north: The subject is the river-sea junction and sandbank line between Tamsui River Estuary and Taipei Port. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥7 km (subject actual measurement 6.2 km), low cloud ≤30%, AOD550 ≤0.45; the recommended viewing period is 07:42–15:44 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "淡水河の河口は白天河と台北港で海に合流します。場所と被写体: 建漢嶺展望台 (616 m) 北方向: 被写体は淡水河河口と台北港の間の川と海の合流点と中州線です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥7 km (被写体の実測値 6.2 km)、低雲 ≤30%、AOD550 ≤0.45 です。推奨観察時間帯は 07:42 ～ 15:44 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-008-P04-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.426722,
-      25.13595
-     ]
-    },
-    "uncertainty_m": 20,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 6.2 km and camera altitude 616.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d35-access-yinghanyan-northguan"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於北海岸及觀音山國家風景區（交通部觀光署）。依北觀處官方步道資料：硬漢嶺步道全長約1,563公尺，由北53-1線凌雲禪寺下方約100公尺處登山口起登（一般熱門路線），或由楓櫃斗湖步道終點銜接940公尺處；另有山區公車可達。步道無時限、無門票；觀音山冬季清晨易起霧，夜拍往返請結伴並備燈。",
-    "en": "Within North Coast and Guanyinshan National Scenic Area (Tourism Administration). Per the official trail page, the Yinghanyan (Hardman) Trail is about 1,563 m long, starting near Lingyun Temple on Route 53-1 (the popular route), or via the Fengguidouhu Trail junction at the 940 m mark; local buses reach the mountain area. No gate hours or ticket; fog is common on winter mornings — pair up and bring lights for night photography.",
-    "ja": "北海岸及観音山国家風景区内（交通部観光署）。公式歩道ページによると、硬漢嶺歩道は全長約1,563 m、北53-1線の凌雲禅寺下方約100 mの登山口から（メインルート）、または楓櫃斗湖歩道の終点から940 m地点で合流。山間部へは路線バスもあり。開放制限・入場料なし。冬の早朝は霧が多く、夜撮影は複数人数とライト携行を推奨。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 616.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-008-P04-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-008-P04",
+  "place_id": "tw-008",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "淡水河口與台北港白晝河海交界",
     "en": "The intersection of Tamsui River Estuary and Taipei Harbor Baishi River",
     "ja": "淡水河河口と台北港白石川の交差点"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.426722,
-      25.13595
-     ]
-    },
-    "uncertainty_m": 20,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 6.2 km and camera altitude 616.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-008-P04-01",
-   "camera_context_id": "CZ-tw-008-P04-01",
-   "target_id": "SG-tw-008-P04-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 6200.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 6.2 km; camera altitude 616.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-008-P04-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 25.13595,
-   "lon": 121.426722,
-   "label_i18n": {
-    "zh-TW": "淡水河口與台北港白晝河海交界",
-    "en": "The intersection of Tamsui River Estuary and Taipei Harbor Baishi River",
-    "ja": "淡水河河口と台北港白石川の交差点"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-008-P04-v1",
-  "status": "draft",
-  "genre_template": "overlook",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-008-P04-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 7.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-008-P04-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥7 km：主體實測 6.2 km，能見度 7 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-     "en": "Visibility >= 7 km: The surveyed subject distance is 6.2 km; visibility 7 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-     "ja": "視程 ≥7 km：主体までの実測距離6.2 km。視程7 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
-    }
-   },
-   {
-    "id": "C-tw-008-P04-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "aod_550nm",
-    "operator": "lte",
-    "threshold": 0.45,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-008-P04-claim-01"
-    ],
-    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 6.2 km，氣膠厚度直接吃掉遠距對比。",
-     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 6.2 km the aerosol load directly eats long-range contrast.",
-     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで6.2 kmでエアロゾルが遠景コントラストを直接落とす。"
-    }
-   },
-   {
-    "id": "C-tw-008-P04-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 30.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-008-P04-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤30%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 30%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤30%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-008-P04-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-008-P04-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:42–15:44（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:42–15:44 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:42–15:44（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "淡水河口與台北港白晝河海交界。機位與主體：硬漢嶺觀景台（616 m）北望：主體為淡水河口—台北港的河海交界與沙洲線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥7 km（主體實測 6.2 km）、低雲 ≤30%、AOD550 ≤0.45 為判據；建議取景時段 07:42–15:44（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The mouth of the Tamsui River meets the Baitian River and the sea in Taipei Port. Location and subject: Jianhanling Observation Deck (616 m) Looking north: The subject is the river-sea junction and sandbank line between Tamsui River Estuary and Taipei Port. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥7 km (subject actual measurement 6.2 km), low cloud ≤30%, AOD550 ≤0.45; the recommended viewing period is 07:42–15:44 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "淡水河の河口は白天河と台北港で海に合流します。場所と被写体: 建漢嶺展望台 (616 m) 北方向: 被写体は淡水河河口と台北港の間の川と海の合流点と中州線です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥7 km (被写体の実測値 6.2 km)、低雲 ≤30%、AOD550 ≤0.45 です。推奨観察時間帯は 07:42 ～ 15:44 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-008-P04-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 7.0
-    },
-    {
-     "id": "C-tw-008-P04-02",
-     "metric": "aod_550nm",
-     "op": "lte",
-     "value": 0.45
-    },
-    {
-     "id": "C-tw-008-P04-03",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 30.0
+      "id": "CZ-tw-008-P04-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.426722,
+            25.13595
+          ]
+        },
+        "uncertainty_m": 20,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 6.2 km and camera altitude 616.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於北海岸及觀音山國家風景區（交通部觀光署）。依北觀處官方步道資料：硬漢嶺步道全長約1,563公尺，由北53-1線凌雲禪寺下方約100公尺處登山口起登（一般熱門路線），或由楓櫃斗湖步道終點銜接940公尺處；另有山區公車可達。步道無時限、無門票；觀音山冬季清晨易起霧，夜拍往返請結伴並備燈。",
+        "en": "Within North Coast and Guanyinshan National Scenic Area (Tourism Administration). Per the official trail page, the Yinghanyan (Hardman) Trail is about 1,563 m long, starting near Lingyun Temple on Route 53-1 (the popular route), or via the Fengguidouhu Trail junction at the 940 m mark; local buses reach the mountain area. No gate hours or ticket; fog is common on winter mornings — pair up and bring lights for night photography.",
+        "ja": "北海岸及観音山国家風景区内（交通部観光署）。公式歩道ページによると、硬漢嶺歩道は全長約1,563 m、北53-1線の凌雲禅寺下方約100 mの登山口から（メインルート）、または楓櫃斗湖歩道の終点から940 m地点で合流。山間部へは路線バスもあり。開放制限・入場料なし。冬の早朝は霧が多く、夜撮影は複数人数とライト携行を推奨。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 616.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-008-P04-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "淡水河口與台北港白晝河海交界",
+        "en": "The intersection of Tamsui River Estuary and Taipei Harbor Baishi River",
+        "ja": "淡水河河口と台北港白石川の交差点"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.426722,
+            25.13595
+          ]
+        },
+        "uncertainty_m": 20,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 6.2 km and camera altitude 616.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-008-P04-01",
+      "camera_context_id": "CZ-tw-008-P04-01",
+      "target_id": "SG-tw-008-P04-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 6200.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 6.2 km; camera altitude 616.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-008-P04-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 25.13595,
+      "lon": 121.426722,
+      "label_i18n": {
+        "zh-TW": "淡水河口與台北港白晝河海交界",
+        "en": "The intersection of Tamsui River Estuary and Taipei Harbor Baishi River",
+        "ja": "淡水河河口と台北港白石川の交差点"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-008-P04-v1",
+    "status": "draft",
+    "genre_template": "overlook",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-008-P04-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 7.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-008-P04-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥7 km：主體實測 6.2 km，能見度 7 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 7 km: The surveyed subject distance is 6.2 km; visibility 7 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥7 km：主体までの実測距離6.2 km。視程7 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+        }
+      },
+      {
+        "id": "C-tw-008-P04-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "aod_550nm",
+        "operator": "lte",
+        "threshold": 0.45,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-008-P04-claim-01"
+        ],
+        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 6.2 km，氣膠厚度直接吃掉遠距對比。",
+          "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 6.2 km the aerosol load directly eats long-range contrast.",
+          "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで6.2 kmでエアロゾルが遠景コントラストを直接落とす。"
+        }
+      },
+      {
+        "id": "C-tw-008-P04-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 30.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-008-P04-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤30%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 30%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤30%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-008-P04-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-008-P04-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:42–15:44（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:42–15:44 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:42–15:44（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-008-P04-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 7.0
+        },
+        {
+          "id": "C-tw-008-P04-02",
+          "metric": "aod_550nm",
+          "op": "lte",
+          "value": 0.45
+        },
+        {
+          "id": "C-tw-008-P04-03",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 30.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-008-P04-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P03 為暮色/夜景/雲海，白晝河海交界未定義；門檻重寫：主體視線 6.2 km（OSM 臺北港 25.1516,121.3680 距機位 25.1359,121.4267 實測 6.2 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 7；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；河口在 6–12 km，河海交界需低雲不壓住出海口"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-008",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-008-P04-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P03 為暮色/夜景/雲海，白晝河海交界未定義；門檻重寫：主體視線 6.2 km（OSM 臺北港 25.1516,121.3680 距機位 25.1359,121.4267 實測 6.2 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 7；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；河口在 6–12 km，河海交界需低雲不壓住出海口"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-008",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

@@ -1,274 +1,271 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-050-P02",
- "place_id": "tw-050",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "品田褶皺岩稜白晝",
-  "en": "Shinada fold rock edge daytime",
-  "ja": "品田襞岩端昼間"
- },
- "description_i18n": {
-  "zh-TW": "品田褶皺岩稜白晝。機位與主體：品田前峰（海拔未登錄）：主體為 100–800 m 的褶皺岩層（catalog 命名）與 2–6 km 的品田斷崖。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥6 km（主體實測 6 km）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 08:36–14:51（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Shinada fold rock edge in daylight. Camera location and main body: Pintian Peak (elevation not registered): The main body is 100–800 m folded rock formations (catalog name) and 2–6 km Shintian cliff. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥6 km (actually measured 6 km by the subject), low clouds ≤40%, and AOD550 ≤0.45; the recommended viewing period is 08:36–14:51 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "日中の品田褶曲岩端。カメラの位置と本体: Pintian Peak (標高未登録): 本体は 100 ～ 800 m の褶曲岩層 (カタログ名) と 2 ～ 6 km の神天崖です。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥6 km (被写体による実際の測定値 6 km)、低い雲 ≤40%、および AOD550 ≤0.45 です。推奨観察時間帯は 08:36 ～ 14:51 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-050-P02-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.2668,
-      24.4282
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 6 km and camera altitude 3524.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d37-access-pinkaitushan"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於雪霸國家公園生態保護區（武陵四秀稜線，海拔3,524公尺）。依雪管處與國家公園署：四秀線須事先辦理入園證及入山證（一站式服務網），登山口查驗後進入；一般建議以新達山屋、桃山山屋宿營分兩日完成。夜間攝影僅於核准宿營行程內進行，品田山體多裸岩崩壁，須注意落石與天候。",
-    "en": "In Shei-Pa National Park's ecological protection area on the four-Wuling ridge (3,524 m). Per park HQ and the National Parks Administration: the Si-siou line requires advance park-entry and mountain-entry permits (one-stop system), checked at the trailhead; commonly done over two nights at Xinta and Taoshan lodges. Night photography only within the approved lodging itinerary; Pinkaitushan's exfoliated slabs demand rockfall and weather caution.",
-    "ja": "雪覇国家公園生態保護区（武陵四秀稜線、標高3,524m）。管理処・国家公園署：四秀線は一括サービス網で入園証・入山証を事前取得し登山口で確認。通常は新達山屋・桃山山屋で2泊に分けて登る。夜間撮影は承認宿営行程内のみ。品田山は崩壊性の裸岩が多いため落石・天候に注意。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 3524.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-050-P02-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-050-P02",
+  "place_id": "tw-050",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "品田褶皺岩稜白晝",
     "en": "Shinada fold rock edge daytime",
     "ja": "品田襞岩端昼間"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.2668,
-      24.4282
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 6 km and camera altitude 3524.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-050-P02-01",
-   "camera_context_id": "CZ-tw-050-P02-01",
-   "target_id": "SG-tw-050-P02-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 6000.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 6 km; camera altitude 3524.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-050-P02-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 24.4282,
-   "lon": 121.2668,
-   "label_i18n": {
-    "zh-TW": "品田褶皺岩稜白晝",
-    "en": "Shinada fold rock edge daytime",
-    "ja": "品田襞岩端昼間"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-050-P02-v1",
-  "status": "draft",
-  "genre_template": "mountain_view",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-050-P02-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 6.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-050-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥6 km：主體實測 6 km，能見度 6 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-     "en": "Visibility >= 6 km: The surveyed subject distance is 6 km; visibility 6 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-     "ja": "視程 ≥6 km：主体までの実測距離6 km。視程6 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
-    }
-   },
-   {
-    "id": "C-tw-050-P02-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "aod_550nm",
-    "operator": "lte",
-    "threshold": 0.45,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-050-P02-claim-01"
-    ],
-    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 6 km，氣膠厚度直接吃掉遠距對比。",
-     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 6 km the aerosol load directly eats long-range contrast.",
-     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで6 kmでエアロゾルが遠景コントラストを直接落とす。"
-    }
-   },
-   {
-    "id": "C-tw-050-P02-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 40.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-050-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-050-P02-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-050-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:36–14:51（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:36–14:51 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:36–14:51（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "品田褶皺岩稜白晝。機位與主體：品田前峰（海拔未登錄）：主體為 100–800 m 的褶皺岩層（catalog 命名）與 2–6 km 的品田斷崖。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥6 km（主體實測 6 km）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 08:36–14:51（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Shinada fold rock edge in daylight. Camera location and main body: Pintian Peak (elevation not registered): The main body is 100–800 m folded rock formations (catalog name) and 2–6 km Shintian cliff. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥6 km (actually measured 6 km by the subject), low clouds ≤40%, and AOD550 ≤0.45; the recommended viewing period is 08:36–14:51 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "日中の品田褶曲岩端。カメラの位置と本体: Pintian Peak (標高未登録): 本体は 100 ～ 800 m の褶曲岩層 (カタログ名) と 2 ～ 6 km の神天崖です。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥6 km (被写体による実際の測定値 6 km)、低い雲 ≤40%、および AOD550 ≤0.45 です。推奨観察時間帯は 08:36 ～ 14:51 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-050-P02-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 6.0
-    },
-    {
-     "id": "C-tw-050-P02-02",
-     "metric": "aod_550nm",
-     "op": "lte",
-     "value": 0.45
-    },
-    {
-     "id": "C-tw-050-P02-03",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 40.0
+      "id": "CZ-tw-050-P02-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.2668,
+            24.4282
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 6 km and camera altitude 3524.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於雪霸國家公園生態保護區（武陵四秀稜線，海拔3,524公尺）。依雪管處與國家公園署：四秀線須事先辦理入園證及入山證（一站式服務網），登山口查驗後進入；一般建議以新達山屋、桃山山屋宿營分兩日完成。夜間攝影僅於核准宿營行程內進行，品田山體多裸岩崩壁，須注意落石與天候。",
+        "en": "In Shei-Pa National Park's ecological protection area on the four-Wuling ridge (3,524 m). Per park HQ and the National Parks Administration: the Si-siou line requires advance park-entry and mountain-entry permits (one-stop system), checked at the trailhead; commonly done over two nights at Xinta and Taoshan lodges. Night photography only within the approved lodging itinerary; Pinkaitushan's exfoliated slabs demand rockfall and weather caution.",
+        "ja": "雪覇国家公園生態保護区（武陵四秀稜線、標高3,524m）。管理処・国家公園署：四秀線は一括サービス網で入園証・入山証を事前取得し登山口で確認。通常は新達山屋・桃山山屋で2泊に分けて登る。夜間撮影は承認宿営行程内のみ。品田山は崩壊性の裸岩が多いため落石・天候に注意。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 3524.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-050-P02-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "品田褶皺岩稜白晝",
+        "en": "Shinada fold rock edge daytime",
+        "ja": "品田襞岩端昼間"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.2668,
+            24.4282
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 6 km and camera altitude 3524.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-050-P02-01",
+      "camera_context_id": "CZ-tw-050-P02-01",
+      "target_id": "SG-tw-050-P02-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 6000.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 6 km; camera altitude 3524.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-050-P02-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 24.4282,
+      "lon": 121.2668,
+      "label_i18n": {
+        "zh-TW": "品田褶皺岩稜白晝",
+        "en": "Shinada fold rock edge daytime",
+        "ja": "品田襞岩端昼間"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-050-P02-v1",
+    "status": "draft",
+    "genre_template": "mountain_view",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-050-P02-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 6.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-050-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥6 km：主體實測 6 km，能見度 6 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 6 km: The surveyed subject distance is 6 km; visibility 6 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥6 km：主体までの実測距離6 km。視程6 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+        }
+      },
+      {
+        "id": "C-tw-050-P02-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "aod_550nm",
+        "operator": "lte",
+        "threshold": 0.45,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-050-P02-claim-01"
+        ],
+        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 6 km，氣膠厚度直接吃掉遠距對比。",
+          "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 6 km the aerosol load directly eats long-range contrast.",
+          "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで6 kmでエアロゾルが遠景コントラストを直接落とす。"
+        }
+      },
+      {
+        "id": "C-tw-050-P02-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 40.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-050-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-050-P02-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-050-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:36–14:51（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:36–14:51 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:36–14:51（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-050-P02-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 6.0
+        },
+        {
+          "id": "C-tw-050-P02-02",
+          "metric": "aod_550nm",
+          "op": "lte",
+          "value": 0.45
+        },
+        {
+          "id": "C-tw-050-P02-03",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 40.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-050-P02-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01「褶皺岩稜全景」；白晝層理門檻未定義；視線 5 km ← 海拔未登錄；褶皺岩層 0.8 km、斷崖 6 km；門檻重寫：主體視線 6.0 km（主體為 100–800 m 的褶皺岩層（catalog 命名）與 2–6 km 的品田斷崖）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 6；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3,524 m（雪霸國家公園公告標高，來源：景點地理調查（https://www.taiwan.nps.gov.tw/home/zh-tw/topic/18664.html | https://hike.taiwan.gov.tw/，查核日 2026-11-29））；褶皺岩層 800 m 內，需 25–60° 光線才讓層理出陰影；斷崖 6 km"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-050",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-050-P02-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01「褶皺岩稜全景」；白晝層理門檻未定義；視線 5 km ← 海拔未登錄；褶皺岩層 0.8 km、斷崖 6 km；門檻重寫：主體視線 6.0 km（主體為 100–800 m 的褶皺岩層（catalog 命名）與 2–6 km 的品田斷崖）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 6；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3,524 m（雪霸國家公園公告標高，來源：景點地理調查（https://www.taiwan.nps.gov.tw/home/zh-tw/topic/18664.html | https://hike.taiwan.gov.tw/，查核日 2026-11-29））；褶皺岩層 800 m 內，需 25–60° 光線才讓層理出陰影；斷崖 6 km"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-050",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

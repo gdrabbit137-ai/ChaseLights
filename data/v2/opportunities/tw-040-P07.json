@@ -1,274 +1,271 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-040-P07",
- "place_id": "tw-040",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "玉山群峰與碎石坡白晝地形",
-  "en": "Daytime terrain of Yushan peaks and gravel slopes",
-  "ja": "玉山の山頂と砂利の斜面の昼間の地形"
- },
- "description_i18n": {
-  "zh-TW": "玉山群峰與碎石坡白晝地形。機位與主體：主峰頂（3402 m）環景：主體為 1–3 km 的碎石坡與 8–40 km 的玉山群峰岩稜，白晝拍岩稜幾何與陰影面。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥24 km（主體實測 40 km）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 09:03–14:26（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Daytime terrain of Yushan peaks and gravel slopes. Camera position and subject: The main peak (3402 m). The surrounding scenery: the main part is the gravel slope of 1-3 km and the rock edge of the Yushan peaks of 8-40 km. The geometry and shadow surface of the rock edge were taken during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥24 km (subject actual measurement 40 km), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 09:03–14:26 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "玉山の頂上と砂利の斜面の昼間の地形。カメラ位置と被写体：主峰（3402m）。周囲の風景：主な部分は1〜3キロの砂利の斜面と8〜40キロの玉山峰の岩の端です。岩の端の形状と影の表面は日中に撮影されました。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥24 km (被写体の実測距離 40 km)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 09:03 ～ 14:26 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-040-P07-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      120.95727,
-      23.470018
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 40 km and camera altitude 3402.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d36-access-yushan-main-peak"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於南投縣及高雄市境（玉山國家公園），依玉山國家公園管理處官網登山路線現況為開放，惟入園與入山均須提前申請（臺灣國家公園入園入山線上申請服務網），主峰線沿塔塔加—排雲路線往返，住宿為排雲山莊（需依管理處規定登記）。高山天候變化劇烈、冬季積雪結霜，夜間山徑依規定使用頭燈與留守制度。",
-    "en": "Straddling Nantou and Kaohsiung within Yushan National Park. Per the Yushan HQ site the climbing routes are open, but BOTH park-entry and mountain-entry permits must be applied for in advance (Taiwan National Parks online permit service); the main-peak route goes from Tataka via Paiyun, with lodging at Paiyun Mountain Hut (booked per HQ rules). Weather swings hard at altitude with winter snow and frost — headlamps and a buddy/watch system are required on night sections.",
-    "ja": "南投県と高雄市にまたがる玉山国家公園内。玉山管理処の公式サイトでは登山路線は開放状態だが、入園・入山とも事前申請が必須（台湾国家公園入園入山オンライン申請サービス網）。主峰ルートは塔塔加から排雲経由の往復で、宿泊は排雲山荘（管理処の規定による登録が必要）。高所の天候は激変し冬季は積雪・霜。夜間区間ではヘッドライトと留守番制度が必須。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 3402.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-040-P07-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-040-P07",
+  "place_id": "tw-040",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "玉山群峰與碎石坡白晝地形",
     "en": "Daytime terrain of Yushan peaks and gravel slopes",
     "ja": "玉山の山頂と砂利の斜面の昼間の地形"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      120.95727,
-      23.470018
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 40 km and camera altitude 3402.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-040-P07-01",
-   "camera_context_id": "CZ-tw-040-P07-01",
-   "target_id": "SG-tw-040-P07-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 40000.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 40 km; camera altitude 3402.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-040-P07-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 23.470018,
-   "lon": 120.95727,
-   "label_i18n": {
-    "zh-TW": "玉山群峰與碎石坡白晝地形",
-    "en": "Daytime terrain of Yushan peaks and gravel slopes",
-    "ja": "玉山の山頂と砂利の斜面の昼間の地形"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-040-P07-v1",
-  "status": "draft",
-  "genre_template": "mountain_view",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-040-P07-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 24.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-040-P07-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥24 km：主體實測 40 km，能見度 24 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-     "en": "Visibility >= 24 km: The surveyed subject distance is 40 km; visibility 24 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-     "ja": "視程 ≥24 km：主体までの実測距離40 km。視程24 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
-    }
-   },
-   {
-    "id": "C-tw-040-P07-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "aod_550nm",
-    "operator": "lte",
-    "threshold": 0.45,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-040-P07-claim-01"
-    ],
-    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 40 km，氣膠厚度直接吃掉遠距對比。",
-     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 40 km the aerosol load directly eats long-range contrast.",
-     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで40 kmでエアロゾルが遠景コントラストを直接落とす。"
-    }
-   },
-   {
-    "id": "C-tw-040-P07-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 40.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-040-P07-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-040-P07-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-040-P07-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 09:03–14:26（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 09:03–14:26 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は09:03–14:26（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "玉山群峰與碎石坡白晝地形。機位與主體：主峰頂（3402 m）環景：主體為 1–3 km 的碎石坡與 8–40 km 的玉山群峰岩稜，白晝拍岩稜幾何與陰影面。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥24 km（主體實測 40 km）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 09:03–14:26（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Daytime terrain of Yushan peaks and gravel slopes. Camera position and subject: The main peak (3402 m). The surrounding scenery: the main part is the gravel slope of 1-3 km and the rock edge of the Yushan peaks of 8-40 km. The geometry and shadow surface of the rock edge were taken during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥24 km (subject actual measurement 40 km), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 09:03–14:26 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "玉山の頂上と砂利の斜面の昼間の地形。カメラ位置と被写体：主峰（3402m）。周囲の風景：主な部分は1〜3キロの砂利の斜面と8〜40キロの玉山峰の岩の端です。岩の端の形状と影の表面は日中に撮影されました。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥24 km (被写体の実測距離 40 km)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 09:03 ～ 14:26 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-040-P07-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 24.0
-    },
-    {
-     "id": "C-tw-040-P07-02",
-     "metric": "aod_550nm",
-     "op": "lte",
-     "value": 0.45
-    },
-    {
-     "id": "C-tw-040-P07-03",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 40.0
+      "id": "CZ-tw-040-P07-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            120.95727,
+            23.470018
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 40 km and camera altitude 3402.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於南投縣及高雄市境（玉山國家公園），依玉山國家公園管理處官網登山路線現況為開放，惟入園與入山均須提前申請（臺灣國家公園入園入山線上申請服務網），主峰線沿塔塔加—排雲路線往返，住宿為排雲山莊（需依管理處規定登記）。高山天候變化劇烈、冬季積雪結霜，夜間山徑依規定使用頭燈與留守制度。",
+        "en": "Straddling Nantou and Kaohsiung within Yushan National Park. Per the Yushan HQ site the climbing routes are open, but BOTH park-entry and mountain-entry permits must be applied for in advance (Taiwan National Parks online permit service); the main-peak route goes from Tataka via Paiyun, with lodging at Paiyun Mountain Hut (booked per HQ rules). Weather swings hard at altitude with winter snow and frost — headlamps and a buddy/watch system are required on night sections.",
+        "ja": "南投県と高雄市にまたがる玉山国家公園内。玉山管理処の公式サイトでは登山路線は開放状態だが、入園・入山とも事前申請が必須（台湾国家公園入園入山オンライン申請サービス網）。主峰ルートは塔塔加から排雲経由の往復で、宿泊は排雲山荘（管理処の規定による登録が必要）。高所の天候は激変し冬季は積雪・霜。夜間区間ではヘッドライトと留守番制度が必須。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 3402.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-040-P07-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "玉山群峰與碎石坡白晝地形",
+        "en": "Daytime terrain of Yushan peaks and gravel slopes",
+        "ja": "玉山の山頂と砂利の斜面の昼間の地形"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            120.95727,
+            23.470018
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 40 km and camera altitude 3402.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-040-P07-01",
+      "camera_context_id": "CZ-tw-040-P07-01",
+      "target_id": "SG-tw-040-P07-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 40000.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 40 km; camera altitude 3402.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-040-P07-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 23.470018,
+      "lon": 120.95727,
+      "label_i18n": {
+        "zh-TW": "玉山群峰與碎石坡白晝地形",
+        "en": "Daytime terrain of Yushan peaks and gravel slopes",
+        "ja": "玉山の山頂と砂利の斜面の昼間の地形"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-040-P07-v1",
+    "status": "draft",
+    "genre_template": "mountain_view",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-040-P07-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 24.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-040-P07-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥24 km：主體實測 40 km，能見度 24 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 24 km: The surveyed subject distance is 40 km; visibility 24 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥24 km：主体までの実測距離40 km。視程24 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+        }
+      },
+      {
+        "id": "C-tw-040-P07-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "aod_550nm",
+        "operator": "lte",
+        "threshold": 0.45,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-040-P07-claim-01"
+        ],
+        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 40 km，氣膠厚度直接吃掉遠距對比。",
+          "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 40 km the aerosol load directly eats long-range contrast.",
+          "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで40 kmでエアロゾルが遠景コントラストを直接落とす。"
+        }
+      },
+      {
+        "id": "C-tw-040-P07-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 40.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-040-P07-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-040-P07-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-040-P07-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 09:03–14:26（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 09:03–14:26 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は09:03–14:26（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-040-P07-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 24.0
+        },
+        {
+          "id": "C-tw-040-P07-02",
+          "metric": "aod_550nm",
+          "op": "lte",
+          "value": 0.45
+        },
+        {
+          "id": "C-tw-040-P07-03",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 40.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-040-P07-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P06 為日出/全景/雪稜/雲海/夕照/星空，白晝岩稜地形未定義；門檻重寫：主體視線 40.0 km（主體為 1–3 km 的碎石坡與 8–40 km 的玉山群峰岩稜）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 24.0；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；入園需申請；岩稜在 40 km 內，能見度 50 km 已足；5–9 月雨季對比差"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-040",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-040-P07-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P06 為日出/全景/雪稜/雲海/夕照/星空，白晝岩稜地形未定義；門檻重寫：主體視線 40.0 km（主體為 1–3 km 的碎石坡與 8–40 km 的玉山群峰岩稜）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 24.0；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；入園需申請；岩稜在 40 km 內，能見度 50 km 已足；5–9 月雨季對比差"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-040",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

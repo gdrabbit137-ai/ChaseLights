@@ -1,243 +1,240 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-079-P02",
- "place_id": "tw-079",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "柱狀玄武岩節理白晝",
-  "en": "columnar basalt joints daytime",
-  "ja": "柱状玄武岩質節理昼間"
- },
- "description_i18n": {
-  "zh-TW": "柱狀玄武岩節理白晝。機位與主體：池西岩瀑前海堤（海拔未登錄）：主體為 30–200 m 的柱狀玄武岩壁與九孔池，白晝拍柱狀節理與池面反光。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.2 km）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 09:10–14:32（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Columnar basalt joints day. Camera location and subject: Seawall in front of Chixiyan Waterfall (elevation not logged in): The subject is a 30-200 m columnar basalt wall and a nine-hole pool. Photographed during the day with columnar joints and pool surface reflections. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.2 km), low cloud ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 09:10–14:32 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "柱状玄武岩節理の日。カメラの位置と被写体: 赤西岩瀑布前の防潮堤 (標高未ログイン): 被写体は 30 ～ 200 m の円柱状の玄武岩壁と 9 穴のプールです。柱状節理とプール表面の反射を利用して日中に撮影しました。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.2 km)、低雲 ≤45%、およびしきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 09:10 ～ 14:32 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-079-P02-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      119.50265,
-      23.60345
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.2 km and camera altitude 8.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d38-access-chixi-basalt"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於澎湖縣西嶼鄉西海岸中段（池西），屬澎湖國家風景區。柱狀玄武岩海崖與九孔池同為潮汐限定：漲潮時只見玄武岩柱，乾潮後九孔池才完全露出並可步行至石滬；溼滑路面與風化崩落是已知風險，請沿海邊產業道路小心行走、勿攀爬岩壁。馬公出發沿澎203縣道接澎8、澎5鄉道約50分鐘車程，無正式停車場，僅路邊停放。拍攝以夕陽與退潮時段最佳；風浪大時勿靠近海崖邊，一切以現場安全考量為準。",
-    "en": "On the mid-west coast of Xiyu Township, Penghu (Chixi), within the Penghu National Scenic Area. Both the columnar basalt sea cliff and the nine abalone ponds are tide-dependent: at high tide only the basalt columns show; after the tide drops the ponds emerge and you can walk out on the stone weir. Slippery surfaces and weathering collapses are known hazards — follow the coastal farm road carefully, never climb the rock face. From Magong take County Rd 203 then township roads Peng 8/Peng 5, ~50 min by car; there is no formal parking, roadside only. Best light is sunset around low tide; in heavy swell stay away from the cliff edge — safety first, per on-site conditions.",
-    "ja": "澎湖県西嶼郷西海岸中段（池西）。澎湖国家風景区内。柱状玄武岩の海食崖も九孔池も潮汐限定：満潮時は玄武岩柱のみが見え、干潮後に九孔池が現れ石滬まで歩ける。滑りやすい路面と風化崩落が既知の危険—海岸の産業道路を慎重に歩き、岩壁には登らない。馬公から県道203経由で澎8・澎5郷道、車で約50分。正式な駐車場はなく路側のみ。撮影は夕陽と干潮時刻が最適。高波時は海崖際に近づかず、現地の安全判断を優先。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 8.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-079-P02-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-079-P02",
+  "place_id": "tw-079",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "柱狀玄武岩節理白晝",
     "en": "columnar basalt joints daytime",
     "ja": "柱状玄武岩質節理昼間"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      119.50265,
-      23.60345
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.2 km and camera altitude 8.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-079-P02-01",
-   "camera_context_id": "CZ-tw-079-P02-01",
-   "target_id": "SG-tw-079-P02-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 200.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.2 km; camera altitude 8.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-079-P02-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 23.60345,
-   "lon": 119.50265,
-   "label_i18n": {
-    "zh-TW": "柱狀玄武岩節理白晝",
-    "en": "columnar basalt joints daytime",
-    "ja": "柱状玄武岩質節理昼間"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-079-P02-v1",
-  "status": "draft",
-  "genre_template": "geological_landform",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-079-P02-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-079-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體僅 0.2 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-     "en": "Visibility >= 1 km: The subject sits 0.2 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-     "ja": "視程 ≥1 km：主体は0.2 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
-    }
-   },
-   {
-    "id": "C-tw-079-P02-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 45.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-079-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-079-P02-03",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-079-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 09:10–14:32（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 09:10–14:32 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は09:10–14:32（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "柱狀玄武岩節理白晝。機位與主體：池西岩瀑前海堤（海拔未登錄）：主體為 30–200 m 的柱狀玄武岩壁與九孔池，白晝拍柱狀節理與池面反光。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.2 km）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 09:10–14:32（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Columnar basalt joints day. Camera location and subject: Seawall in front of Chixiyan Waterfall (elevation not logged in): The subject is a 30-200 m columnar basalt wall and a nine-hole pool. Photographed during the day with columnar joints and pool surface reflections. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.2 km), low cloud ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 09:10–14:32 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "柱状玄武岩節理の日。カメラの位置と被写体: 赤西岩瀑布前の防潮堤 (標高未ログイン): 被写体は 30 ～ 200 m の円柱状の玄武岩壁と 9 穴のプールです。柱状節理とプール表面の反射を利用して日中に撮影しました。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.2 km)、低雲 ≤45%、およびしきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 09:10 ～ 14:32 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-079-P02-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-tw-079-P02-02",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 45.0
+      "id": "CZ-tw-079-P02-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            119.50265,
+            23.60345
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.2 km and camera altitude 8.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於澎湖縣西嶼鄉西海岸中段（池西），屬澎湖國家風景區。柱狀玄武岩海崖與九孔池同為潮汐限定：漲潮時只見玄武岩柱，乾潮後九孔池才完全露出並可步行至石滬；溼滑路面與風化崩落是已知風險，請沿海邊產業道路小心行走、勿攀爬岩壁。馬公出發沿澎203縣道接澎8、澎5鄉道約50分鐘車程，無正式停車場，僅路邊停放。拍攝以夕陽與退潮時段最佳；風浪大時勿靠近海崖邊，一切以現場安全考量為準。",
+        "en": "On the mid-west coast of Xiyu Township, Penghu (Chixi), within the Penghu National Scenic Area. Both the columnar basalt sea cliff and the nine abalone ponds are tide-dependent: at high tide only the basalt columns show; after the tide drops the ponds emerge and you can walk out on the stone weir. Slippery surfaces and weathering collapses are known hazards — follow the coastal farm road carefully, never climb the rock face. From Magong take County Rd 203 then township roads Peng 8/Peng 5, ~50 min by car; there is no formal parking, roadside only. Best light is sunset around low tide; in heavy swell stay away from the cliff edge — safety first, per on-site conditions.",
+        "ja": "澎湖県西嶼郷西海岸中段（池西）。澎湖国家風景区内。柱状玄武岩の海食崖も九孔池も潮汐限定：満潮時は玄武岩柱のみが見え、干潮後に九孔池が現れ石滬まで歩ける。滑りやすい路面と風化崩落が既知の危険—海岸の産業道路を慎重に歩き、岩壁には登らない。馬公から県道203経由で澎8・澎5郷道、車で約50分。正式な駐車場はなく路側のみ。撮影は夕陽と干潮時刻が最適。高波時は海崖際に近づかず、現地の安全判断を優先。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 8.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-079-P02-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "柱狀玄武岩節理白晝",
+        "en": "columnar basalt joints daytime",
+        "ja": "柱状玄武岩質節理昼間"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            119.50265,
+            23.60345
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.2 km and camera altitude 8.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-079-P02-01",
+      "camera_context_id": "CZ-tw-079-P02-01",
+      "target_id": "SG-tw-079-P02-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 200.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.2 km; camera altitude 8.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-079-P02-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 23.60345,
+      "lon": 119.50265,
+      "label_i18n": {
+        "zh-TW": "柱狀玄武岩節理白晝",
+        "en": "columnar basalt joints daytime",
+        "ja": "柱状玄武岩質節理昼間"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-079-P02-v1",
+    "status": "draft",
+    "genre_template": "geological_landform",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-079-P02-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-079-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體僅 0.2 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: The subject sits 0.2 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.2 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+        }
+      },
+      {
+        "id": "C-tw-079-P02-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 45.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-079-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-079-P02-03",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-079-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 09:10–14:32（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 09:10–14:32 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は09:10–14:32（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-079-P02-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-tw-079-P02-02",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 45.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-079-P02-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01（柱狀玄武岩夕照）；視線 5 km ← 岩壁 200 m 內（海拔未登錄）；門檻重寫：主體視線 0.2 km（主體為 30–200 m 的柱狀玄武岩壁與九孔池）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：8 m（SRTM30m 6 m / ASTER30m 9 m，來源：景點地理調查（https://www.penghu-nsa.gov.tw/TravelInformationSceneryDetailC001200.aspx?Cond=d694d7b4-180d-44a5-806b-aee5ed8f3127&SearchAdvanced=False&Language=1028 | https://api.opentopodata.org/v1/srtm30m，查核日 2026-11-29））；岩壁 200 m 內，能見度 5 km 級；澎湖冬季風強，岩壁背風面較穩"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-079",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-079-P02-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01（柱狀玄武岩夕照）；視線 5 km ← 岩壁 200 m 內（海拔未登錄）；門檻重寫：主體視線 0.2 km（主體為 30–200 m 的柱狀玄武岩壁與九孔池）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：8 m（SRTM30m 6 m / ASTER30m 9 m，來源：景點地理調查（https://www.penghu-nsa.gov.tw/TravelInformationSceneryDetailC001200.aspx?Cond=d694d7b4-180d-44a5-806b-aee5ed8f3127&SearchAdvanced=False&Language=1028 | https://api.opentopodata.org/v1/srtm30m，查核日 2026-11-29））；岩壁 200 m 內，能見度 5 km 級；澎湖冬季風強，岩壁背風面較穩"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-079",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

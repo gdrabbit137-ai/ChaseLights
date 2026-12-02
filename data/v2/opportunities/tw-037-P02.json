@@ -1,243 +1,240 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-037-P02",
- "place_id": "tw-037",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "太平洋海岸線與鐵道弧線白晝",
-  "en": "Pacific coastline and railroad arc during daytime",
-  "ja": "昼間の太平洋の海岸線と鉄道弧"
- },
- "description_i18n": {
-  "zh-TW": "太平洋海岸線與鐵道弧線白晝。機位與主體：多良觀景台（海拔未登錄）：主體為 200–800 m 的鐵道弧線與月台，背景為 5–15 km 的太平洋海岸線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.8 km）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:30–15:00（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Pacific coastline and railroad arc daytime. Location and subject: Duoliang Observation Deck (elevation not registered): The subject is the railway arc and platform 200–800 m, and the background is the Pacific coastline 5–15 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.8 km), low clouds ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:30–15:00 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "太平洋の海岸線と鉄道の弧の昼間。場所と主題: 多良展望台 (標高未登録): 主題は鉄道の弧とプラットホーム 200 ～ 800 m、背景は太平洋の海岸線 5 ～ 15 km です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 1 km (被写体の実測値 0.8 km)、下層雲 45% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:30 ～ 15:00 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-037-P02-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      120.95888,
-      22.50753
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.8 km and camera altitude 41.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d36-access-duoliang-station"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於台東縣太麻里鄉多良村（南迴鐵路旁，台9線可達）。觀景園區由太麻里鄉公所管理，2023年曾因收費亭及周邊設施修繕休園；開放狀況與入園規定依太麻里鄉公所官網與臉書公告（台東縣政府觀光網亦會轉知）。鐵道為營運中路線，站區拍照嚴禁進入軌道，列車通過時請站上觀景平台。",
-    "en": "In Duoliang Village, Taimali Township, Taitung County, beside the South-Link Railway (reachable from Highway 9). The viewing area is run by the Taimali Township Office, which closed it temporarily in 2023 for ticket-booth and facilities repairs; the current opening status and entry rules follow the township office's website and Facebook notices (also relayed on the Taitung tourism site). The railway is in service — never step onto the track; use the viewing platform when trains pass.",
-    "ja": "台東県太麻里郷多良村（南迴線鉄道沿い、台9線からアクセス可）。展望園区は太麻里郷公所（郷役場）が管理し、2023年に券売亭と周辺施設の修繕で一時休園した。現在の開放状況と入園規則は郷公所の公式サイト・Facebookの公告に従う（台東県観光サイトでも案内される）。鉄道は営業中で、線路への立入は厳禁。列車通過時は展望台から撮影すること。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 41.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-037-P02-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-037-P02",
+  "place_id": "tw-037",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "太平洋海岸線與鐵道弧線白晝",
     "en": "Pacific coastline and railroad arc during daytime",
     "ja": "昼間の太平洋の海岸線と鉄道弧"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      120.95888,
-      22.50753
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.8 km and camera altitude 41.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-037-P02-01",
-   "camera_context_id": "CZ-tw-037-P02-01",
-   "target_id": "SG-tw-037-P02-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 800.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.8 km; camera altitude 41.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-037-P02-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 22.50753,
-   "lon": 120.95888,
-   "label_i18n": {
-    "zh-TW": "太平洋海岸線與鐵道弧線白晝",
-    "en": "Pacific coastline and railroad arc during daytime",
-    "ja": "昼間の太平洋の海岸線と鉄道弧"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-037-P02-v1",
-  "status": "draft",
-  "genre_template": "overlook",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-037-P02-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-037-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體僅 0.8 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-     "en": "Visibility >= 1 km: The subject sits 0.8 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-     "ja": "視程 ≥1 km：主体は0.8 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
-    }
-   },
-   {
-    "id": "C-tw-037-P02-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 45.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-037-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-037-P02-03",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-037-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:30–15:00（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:30–15:00 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:30–15:00（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "太平洋海岸線與鐵道弧線白晝。機位與主體：多良觀景台（海拔未登錄）：主體為 200–800 m 的鐵道弧線與月台，背景為 5–15 km 的太平洋海岸線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.8 km）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:30–15:00（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Pacific coastline and railroad arc daytime. Location and subject: Duoliang Observation Deck (elevation not registered): The subject is the railway arc and platform 200–800 m, and the background is the Pacific coastline 5–15 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.8 km), low clouds ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:30–15:00 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "太平洋の海岸線と鉄道の弧の昼間。場所と主題: 多良展望台 (標高未登録): 主題は鉄道の弧とプラットホーム 200 ～ 800 m、背景は太平洋の海岸線 5 ～ 15 km です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 1 km (被写体の実測値 0.8 km)、下層雲 45% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:30 ～ 15:00 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-037-P02-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-tw-037-P02-02",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 45.0
+      "id": "CZ-tw-037-P02-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            120.95888,
+            22.50753
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.8 km and camera altitude 41.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於台東縣太麻里鄉多良村（南迴鐵路旁，台9線可達）。觀景園區由太麻里鄉公所管理，2023年曾因收費亭及周邊設施修繕休園；開放狀況與入園規定依太麻里鄉公所官網與臉書公告（台東縣政府觀光網亦會轉知）。鐵道為營運中路線，站區拍照嚴禁進入軌道，列車通過時請站上觀景平台。",
+        "en": "In Duoliang Village, Taimali Township, Taitung County, beside the South-Link Railway (reachable from Highway 9). The viewing area is run by the Taimali Township Office, which closed it temporarily in 2023 for ticket-booth and facilities repairs; the current opening status and entry rules follow the township office's website and Facebook notices (also relayed on the Taitung tourism site). The railway is in service — never step onto the track; use the viewing platform when trains pass.",
+        "ja": "台東県太麻里郷多良村（南迴線鉄道沿い、台9線からアクセス可）。展望園区は太麻里郷公所（郷役場）が管理し、2023年に券売亭と周辺施設の修繕で一時休園した。現在の開放状況と入園規則は郷公所の公式サイト・Facebookの公告に従う（台東県観光サイトでも案内される）。鉄道は営業中で、線路への立入は厳禁。列車通過時は展望台から撮影すること。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 41.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-037-P02-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "太平洋海岸線與鐵道弧線白晝",
+        "en": "Pacific coastline and railroad arc during daytime",
+        "ja": "昼間の太平洋の海岸線と鉄道弧"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            120.95888,
+            22.50753
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.8 km and camera altitude 41.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-037-P02-01",
+      "camera_context_id": "CZ-tw-037-P02-01",
+      "target_id": "SG-tw-037-P02-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 800.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.8 km; camera altitude 41.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-037-P02-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 22.50753,
+      "lon": 120.95888,
+      "label_i18n": {
+        "zh-TW": "太平洋海岸線與鐵道弧線白晝",
+        "en": "Pacific coastline and railroad arc during daytime",
+        "ja": "昼間の太平洋の海岸線と鉄道弧"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-037-P02-v1",
+    "status": "draft",
+    "genre_template": "overlook",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-037-P02-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-037-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體僅 0.8 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: The subject sits 0.8 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.8 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+        }
+      },
+      {
+        "id": "C-tw-037-P02-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 45.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-037-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-037-P02-03",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-037-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:30–15:00（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:30–15:00 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:30–15:00（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-037-P02-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-tw-037-P02-02",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 45.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-037-P02-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01 明載依列車通過時刻、乾季海色較佳；門檻重寫：主體視線 0.8 km（主體為 200–800 m 的鐵道弧線與月台）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：41 m（SRTM30m 觀景台實測，來源：景點地理調查（https://zh.wikipedia.org/wiki/多良車站_(台灣) | https://curly.com.tw/duoliang-station/，查核日 2026-11-29））；能見度 5 km 已足；列車時刻是主導變數（catalog 已載）"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-037",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-037-P02-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01 明載依列車通過時刻、乾季海色較佳；門檻重寫：主體視線 0.8 km（主體為 200–800 m 的鐵道弧線與月台）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：41 m（SRTM30m 觀景台實測，來源：景點地理調查（https://zh.wikipedia.org/wiki/多良車站_(台灣) | https://curly.com.tw/duoliang-station/，查核日 2026-11-29））；能見度 5 km 已足；列車時刻是主導變數（catalog 已載）"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-037",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

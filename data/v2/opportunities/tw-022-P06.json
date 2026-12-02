@@ -1,274 +1,271 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-022-P06",
- "place_id": "tw-022",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "茶園稜線與嘉南平原白晝遠眺",
-  "en": "A distant view of the tea garden ridgeline and Jianan Plain in daytime",
-  "ja": "昼間の茶園の稜線と嘉南平野の遠望"
- },
- "description_i18n": {
-  "zh-TW": "茶園稜線與嘉南平原白晝遠眺。機位與主體：二延平鋼構平台（1310 m）向西：主體為 3–14.5 km 的茶園稜線與平原交界（catalog 實測方位 289.8°）。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥15 km（主體實測 14.5 km）、低雲 ≤30%、AOD550 ≤0.45 為判據；建議取景時段 08:35–14:58（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "The ridgeline of the tea garden and the Jianan Plain are seen in the distance during the day. Machine position and main body: Eryanping steel structure platform (1310 m). To the west: the main body is the junction of the tea garden ridgeline and the plain of 3–14.5 km (catalog measured orientation 289.8°). This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥15 km (subject actual measurement 14.5 km), low cloud ≤30%, AOD550 ≤0.45; the recommended viewing period is 08:35–14:58 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "日中は茶園の稜線と嘉南平野が遠くに見えます。機械の位置と本体: 二延平鋼構造プラットフォーム (1310 m)。西側：本体は茶園の稜線と3～14.5kmの平野の合流点（カタログ測定方位289.8°）。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥15 km (被写体の実測値 14.5 km)、低雲 ≤30%、AOD550 ≤0.45 です。推奨観察時間帯は 08:35 ～ 14:58 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-022-P06-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      120.651379,
-      23.422951
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 14.5 km and camera altitude 1310.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d36-access-eryanping-trail"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "入口位於嘉義縣台18線（阿里山公路）52.8K處，依阿里山國家風景區管理處官網全天開放。單程約2.1公里、原路往返且有階梯。汽車可停鞍頂或隙頂停車場；大眾運輸可搭嘉義縣公車（達邦/奮起湖/阿里山線）或台灣好行阿里山線於鞍頂站下車，步行約30公尺至登山口。",
-    "en": "Trailhead on Provincial Highway 18 (Ali Mountain Highway) at 52.8K, Chiayi County; per the Ali Mountain National Scenic Area HQ site it is open around the clock. One way is about 2.1 km, out-and-back with stairs. Cars can park at Anding or Xiding lots; by bus take the Chiayi County bus (Dabang / Fenqihu / Alishan lines) or the Taiwan Trip Ali Mountain line to Anding stop, about 30 m from the trailhead.",
-    "ja": "嘉義県の台18線（阿里山公路）52.8Kに入口があり、阿里山国家風景区管理処の公式サイトによると終日開放。片道約2.1km、往復で階段を含む。車は鞍頂または隙頂の駐車場を利用。公共交通は嘉義県バス（達邦/奮起湖/阿里山線）か「台湾好行」阿里山線で鞍頂駅下車、徒歩約30mで登山口。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 1310.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-022-P06-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-022-P06",
+  "place_id": "tw-022",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "茶園稜線與嘉南平原白晝遠眺",
     "en": "A distant view of the tea garden ridgeline and Jianan Plain in daytime",
     "ja": "昼間の茶園の稜線と嘉南平野の遠望"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      120.651379,
-      23.422951
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 14.5 km and camera altitude 1310.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-022-P06-01",
-   "camera_context_id": "CZ-tw-022-P06-01",
-   "target_id": "SG-tw-022-P06-01",
-   "type": "foreground_background",
-   "geometry_mode": "static_verified",
-   "azimuth_deg": 289.8,
-   "elevation_deg": null,
-   "distance_m": 14500.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 14.5 km, azimuth 289.8 deg; camera altitude 1310.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-022-P06-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 23.422951,
-   "lon": 120.651379,
-   "label_i18n": {
-    "zh-TW": "茶園稜線與嘉南平原白晝遠眺",
-    "en": "A distant view of the tea garden ridgeline and Jianan Plain in daytime",
-    "ja": "昼間の茶園の稜線と嘉南平野の遠望"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-022-P06-v1",
-  "status": "draft",
-  "genre_template": "overlook",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-022-P06-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 15.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-022-P06-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥15 km：主體實測 14.5 km，能見度 15 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-     "en": "Visibility >= 15 km: The surveyed subject distance is 14.5 km; visibility 15 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-     "ja": "視程 ≥15 km：主体までの実測距離14.5 km。視程15 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
-    }
-   },
-   {
-    "id": "C-tw-022-P06-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "aod_550nm",
-    "operator": "lte",
-    "threshold": 0.45,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-022-P06-claim-01"
-    ],
-    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 14.5 km，氣膠厚度直接吃掉遠距對比。",
-     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 14.5 km the aerosol load directly eats long-range contrast.",
-     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで14.5 kmでエアロゾルが遠景コントラストを直接落とす。"
-    }
-   },
-   {
-    "id": "C-tw-022-P06-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 30.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-022-P06-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤30%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 30%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤30%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-022-P06-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-022-P06-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:35–14:58（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:35–14:58 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:35–14:58（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "茶園稜線與嘉南平原白晝遠眺。機位與主體：二延平鋼構平台（1310 m）向西：主體為 3–14.5 km 的茶園稜線與平原交界（catalog 實測方位 289.8°）。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥15 km（主體實測 14.5 km）、低雲 ≤30%、AOD550 ≤0.45 為判據；建議取景時段 08:35–14:58（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The ridgeline of the tea garden and the Jianan Plain are seen in the distance during the day. Machine position and main body: Eryanping steel structure platform (1310 m). To the west: the main body is the junction of the tea garden ridgeline and the plain of 3–14.5 km (catalog measured orientation 289.8°). This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥15 km (subject actual measurement 14.5 km), low cloud ≤30%, AOD550 ≤0.45; the recommended viewing period is 08:35–14:58 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "日中は茶園の稜線と嘉南平野が遠くに見えます。機械の位置と本体: 二延平鋼構造プラットフォーム (1310 m)。西側：本体は茶園の稜線と3～14.5kmの平野の合流点（カタログ測定方位289.8°）。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥15 km (被写体の実測値 14.5 km)、低雲 ≤30%、AOD550 ≤0.45 です。推奨観察時間帯は 08:35 ～ 14:58 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-022-P06-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 15.0
-    },
-    {
-     "id": "C-tw-022-P06-02",
-     "metric": "aod_550nm",
-     "op": "lte",
-     "value": 0.45
-    },
-    {
-     "id": "C-tw-022-P06-03",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 30.0
+      "id": "CZ-tw-022-P06-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            120.651379,
+            23.422951
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 14.5 km and camera altitude 1310.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "入口位於嘉義縣台18線（阿里山公路）52.8K處，依阿里山國家風景區管理處官網全天開放。單程約2.1公里、原路往返且有階梯。汽車可停鞍頂或隙頂停車場；大眾運輸可搭嘉義縣公車（達邦/奮起湖/阿里山線）或台灣好行阿里山線於鞍頂站下車，步行約30公尺至登山口。",
+        "en": "Trailhead on Provincial Highway 18 (Ali Mountain Highway) at 52.8K, Chiayi County; per the Ali Mountain National Scenic Area HQ site it is open around the clock. One way is about 2.1 km, out-and-back with stairs. Cars can park at Anding or Xiding lots; by bus take the Chiayi County bus (Dabang / Fenqihu / Alishan lines) or the Taiwan Trip Ali Mountain line to Anding stop, about 30 m from the trailhead.",
+        "ja": "嘉義県の台18線（阿里山公路）52.8Kに入口があり、阿里山国家風景区管理処の公式サイトによると終日開放。片道約2.1km、往復で階段を含む。車は鞍頂または隙頂の駐車場を利用。公共交通は嘉義県バス（達邦/奮起湖/阿里山線）か「台湾好行」阿里山線で鞍頂駅下車、徒歩約30mで登山口。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 1310.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-022-P06-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "茶園稜線與嘉南平原白晝遠眺",
+        "en": "A distant view of the tea garden ridgeline and Jianan Plain in daytime",
+        "ja": "昼間の茶園の稜線と嘉南平野の遠望"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            120.651379,
+            23.422951
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 14.5 km and camera altitude 1310.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-022-P06-01",
+      "camera_context_id": "CZ-tw-022-P06-01",
+      "target_id": "SG-tw-022-P06-01",
+      "type": "foreground_background",
+      "geometry_mode": "static_verified",
+      "azimuth_deg": 289.8,
+      "elevation_deg": null,
+      "distance_m": 14500.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 14.5 km, azimuth 289.8 deg; camera altitude 1310.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-022-P06-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 23.422951,
+      "lon": 120.651379,
+      "label_i18n": {
+        "zh-TW": "茶園稜線與嘉南平原白晝遠眺",
+        "en": "A distant view of the tea garden ridgeline and Jianan Plain in daytime",
+        "ja": "昼間の茶園の稜線と嘉南平野の遠望"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-022-P06-v1",
+    "status": "draft",
+    "genre_template": "overlook",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-022-P06-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 15.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-022-P06-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥15 km：主體實測 14.5 km，能見度 15 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 15 km: The surveyed subject distance is 14.5 km; visibility 15 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥15 km：主体までの実測距離14.5 km。視程15 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+        }
+      },
+      {
+        "id": "C-tw-022-P06-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "aod_550nm",
+        "operator": "lte",
+        "threshold": 0.45,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-022-P06-claim-01"
+        ],
+        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 14.5 km，氣膠厚度直接吃掉遠距對比。",
+          "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 14.5 km the aerosol load directly eats long-range contrast.",
+          "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで14.5 kmでエアロゾルが遠景コントラストを直接落とす。"
+        }
+      },
+      {
+        "id": "C-tw-022-P06-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 30.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-022-P06-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤30%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 30%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤30%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-022-P06-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-022-P06-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:35–14:58（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:35–14:58 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:35–14:58（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-022-P06-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 15.0
+        },
+        {
+          "id": "C-tw-022-P06-02",
+          "metric": "aod_550nm",
+          "op": "lte",
+          "value": 0.45
+        },
+        {
+          "id": "C-tw-022-P06-03",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 30.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-022-P06-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：既有 P01–P05 皆夕照/雲海/夜景，白晝平原交界未定義；P05 已有實測距離可用；視線 14.5 km ← catalog VR-tw-022-P05 實測 14523.6 m / az 289.8°；門檻重寫：主體視線 14.5 km（主體為 3–14.5 km 的茶園稜線與平原交界（catalog 實測方位 289.8°））；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 15；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；VR 距離已實測；catalog VR-tw-022-P05 實測 14523.6 m、方位 289.8°；平台 1310 m，平原在 14.5 km 處正是視角最平緩的一段"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-022",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-022-P06-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：既有 P01–P05 皆夕照/雲海/夜景，白晝平原交界未定義；P05 已有實測距離可用；視線 14.5 km ← catalog VR-tw-022-P05 實測 14523.6 m / az 289.8°；門檻重寫：主體視線 14.5 km（主體為 3–14.5 km 的茶園稜線與平原交界（catalog 實測方位 289.8°））；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 15；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；VR 距離已實測；catalog VR-tw-022-P05 實測 14523.6 m、方位 289.8°；平台 1310 m，平原在 14.5 km 處正是視角最平緩的一段"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-022",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

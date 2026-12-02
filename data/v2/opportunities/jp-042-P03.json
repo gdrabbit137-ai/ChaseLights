@@ -1,303 +1,302 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "jp-042-P03",
- "place_id": "jp-042",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "樹氷平稜線から森吉山と鳥海山・岩木山の無雪期昼景",
-  "en": "Snow-free day view of Mount Moriyoshi, Mt. Chokai, and Mt. Iwaki with flat ridges of tree ice",
-  "ja": "雪のない日の、木氷の平らな尾根を持つ森吉山、鳥海山、岩木山の眺め"
- },
- "description_i18n": {
-  "zh-TW": "樹氷平稜線から森吉山と鳥海山・岩木山の無雪期昼景。機位與主體：森吉山（1,454 m）北西斜面の風衝地、1,208 m。稜線の西北は完全開放、東南は森吉山本体が遮り日出を 30–40 分遅らせる。主體まで 1.9 km・方位 88°。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥2 km（主體實測 1.9 km）、低雲 ≤40%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:36–15:45（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "The snow-free day view of Mt. Moriyoshi, Mt. Chokai, and Mt. Iwaki with flat ridges of tree ice. Location and main body: Wind rush land on the northwest slope of Mount Moriyoshi (1,454 m), 1,208 m. The northwest part of the ridge is completely open, and the southeast part of Moriyoshiyama's main body is covered by the sunrise, which is 30-40 minutes away. The main body is 1.9 km and the bearing is 88°. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥2 km (subject actual measurement 1.9 km), low cloud ≤40%, AOD550 ≤0.45, precipitation <0.2 mm/h; the recommended viewing period is 07:36–15:45 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "雪のない日の森吉山、鳥海山、岩木山の平坦な稜線と木氷の眺め。場所と本体：森吉山（1,454m）1,208mの北西斜面のウインドラッシュランド。尾根の北西部は完全に開けており、森吉山本体の南東部は30～40分の日の出に覆われます。本体は1.9km、方位は88°です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥2 km (被写体の実測値 1.9 km)、低雲 ≤40%、AOD550 ≤0.45、降水量 <0.2 mm/h です。推奨観察時間帯は 07:36 ～ 15:45 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-jp-042-P03-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      140.522491,
-      39.976117
-     ]
-    },
-    "uncertainty_m": 20,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 1.9 km and camera altitude 1454.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [],
-   "access_notes_i18n": {
-    "zh-TW": "無雪期纜車運行受季節與公告班次限制；實際運行日依阿仁スキー場年度公告。",
-    "en": "The snow-free-season gondola runs on seasonal, announced schedules; actual operating days follow the Ani ski area's annual notice.",
-    "ja": "無雪期のゴンドラは季節・公告ダイヤによる運行。実際の運行日は阿仁スキー場の年度公告による。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
-    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
-    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
-   },
-   "altitude_m": 1454.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-jp-042-P03-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "jp-042-P03",
+  "place_id": "jp-042",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "樹氷平稜線から森吉山と鳥海山・岩木山の無雪期昼景",
     "en": "Snow-free day view of Mount Moriyoshi, Mt. Chokai, and Mt. Iwaki with flat ridges of tree ice",
     "ja": "雪のない日の、木氷の平らな尾根を持つ森吉山、鳥海山、岩木山の眺め"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      140.522491,
-      39.976117
-     ]
-    },
-    "uncertainty_m": 20,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 1.9 km and camera altitude 1454.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-jp-042-P03-01",
-   "camera_context_id": "CZ-jp-042-P03-01",
-   "target_id": "SG-jp-042-P03-01",
-   "type": "foreground_background",
-   "geometry_mode": "static_verified",
-   "azimuth_deg": 88.0,
-   "elevation_deg": null,
-   "distance_m": 1900.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 1.9 km, azimuth 88 deg; camera altitude 1454.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-jp-042-P03-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 39.976117,
-   "lon": 140.522491,
-   "label_i18n": {
-    "zh-TW": "樹氷平稜線から森吉山と鳥海山・岩木山の無雪期昼景",
-    "en": "Snow-free day view of Mount Moriyoshi, Mt. Chokai, and Mt. Iwaki with flat ridges of tree ice",
-    "ja": "雪のない日の、木氷の平らな尾根を持つ森吉山、鳥海山、岩木山の眺め"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-jp-042-P03-v1",
-  "status": "draft",
-  "genre_template": "mountain_view",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-jp-042-P03-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 2.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-042-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥2 km：主體實測 1.9 km，能見度 2 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-     "en": "Visibility >= 2 km: The surveyed subject distance is 1.9 km; visibility 2 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-     "ja": "視程 ≥2 km：主体までの実測距離1.9 km。視程2 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
-    }
-   },
-   {
-    "id": "C-jp-042-P03-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "aod_550nm",
-    "operator": "lte",
-    "threshold": 0.45,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-042-P03-claim-01"
-    ],
-    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 1.9 km，氣膠厚度直接吃掉遠距對比。",
-     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 1.9 km the aerosol load directly eats long-range contrast.",
-     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで1.9 kmでエアロゾルが遠景コントラストを直接落とす。"
-    }
-   },
-   {
-    "id": "C-jp-042-P03-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 40.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-042-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-jp-042-P03-04",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "precipitation",
-    "operator": "lt",
-    "threshold": 0.2,
-    "unit": "mm/h",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-042-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "降水 <0.2 mm/h：雨幕與雨滴破壞白晝細節。",
-     "en": "Precipitation < 0.2 mm/h: rain veils and drops destroy daylight detail.",
-     "ja": "降水 <0.2 mm/h：雨幕と雨粒が昼景の細部を壊す。"
-    }
-   },
-   {
-    "id": "C-jp-042-P03-05",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-042-P03-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:36–15:45（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:36–15:45 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:36–15:45（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "樹氷平稜線から森吉山と鳥海山・岩木山の無雪期昼景。機位與主體：森吉山（1,454 m）北西斜面の風衝地、1,208 m。稜線の西北は完全開放、東南は森吉山本体が遮り日出を 30–40 分遅らせる。主體まで 1.9 km・方位 88°。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥2 km（主體實測 1.9 km）、低雲 ≤40%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:36–15:45（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The snow-free day view of Mt. Moriyoshi, Mt. Chokai, and Mt. Iwaki with flat ridges of tree ice. Location and main body: Wind rush land on the northwest slope of Mount Moriyoshi (1,454 m), 1,208 m. The northwest part of the ridge is completely open, and the southeast part of Moriyoshiyama's main body is covered by the sunrise, which is 30-40 minutes away. The main body is 1.9 km and the bearing is 88°. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥2 km (subject actual measurement 1.9 km), low cloud ≤40%, AOD550 ≤0.45, precipitation <0.2 mm/h; the recommended viewing period is 07:36–15:45 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "雪のない日の森吉山、鳥海山、岩木山の平坦な稜線と木氷の眺め。場所と本体：森吉山（1,454m）1,208mの北西斜面のウインドラッシュランド。尾根の北西部は完全に開けており、森吉山本体の南東部は30～40分の日の出に覆われます。本体は1.9km、方位は88°です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥2 km (被写体の実測値 1.9 km)、低雲 ≤40%、AOD550 ≤0.45、降水量 <0.2 mm/h です。推奨観察時間帯は 07:36 ～ 15:45 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-jp-042-P03-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 2.0
-    },
-    {
-     "id": "C-jp-042-P03-02",
-     "metric": "aod_550nm",
-     "op": "lte",
-     "value": 0.45
-    },
-    {
-     "id": "C-jp-042-P03-03",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 40.0
-    },
-    {
-     "id": "C-jp-042-P03-04",
-     "metric": "precipitation",
-     "op": "lt",
-     "value": 0.2
+      "id": "CZ-jp-042-P03-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            140.522491,
+            39.976117
+          ]
+        },
+        "uncertainty_m": 20,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 1.9 km and camera altitude 1454.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "無雪期纜車運行受季節與公告班次限制；實際運行日依阿仁スキー場年度公告。",
+        "en": "The snow-free-season gondola runs on seasonal, announced schedules; actual operating days follow the Ani ski area's annual notice.",
+        "ja": "無雪期のゴンドラは季節・公告ダイヤによる運行。実際の運行日は阿仁スキー場の年度公告による。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+        "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+        "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+      },
+      "altitude_m": 1454.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-jp-042-P03-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "樹氷平稜線から森吉山と鳥海山・岩木山の無雪期昼景",
+        "en": "Snow-free day view of Mount Moriyoshi, Mt. Chokai, and Mt. Iwaki with flat ridges of tree ice",
+        "ja": "雪のない日の、木氷の平らな尾根を持つ森吉山、鳥海山、岩木山の眺め"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            140.522491,
+            39.976117
+          ]
+        },
+        "uncertainty_m": 20,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 1.9 km and camera altitude 1454.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-jp-042-P03-01",
+      "camera_context_id": "CZ-jp-042-P03-01",
+      "target_id": "SG-jp-042-P03-01",
+      "type": "foreground_background",
+      "geometry_mode": "static_verified",
+      "azimuth_deg": 88.0,
+      "elevation_deg": null,
+      "distance_m": 1900.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 1.9 km, azimuth 88 deg; camera altitude 1454.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-jp-042-P03-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 39.976117,
+      "lon": 140.522491,
+      "label_i18n": {
+        "zh-TW": "樹氷平稜線から森吉山と鳥海山・岩木山の無雪期昼景",
+        "en": "Snow-free day view of Mount Moriyoshi, Mt. Chokai, and Mt. Iwaki with flat ridges of tree ice",
+        "ja": "雪のない日の、木氷の平らな尾根を持つ森吉山、鳥海山、岩木山の眺め"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-jp-042-P03-v1",
+    "status": "draft",
+    "genre_template": "mountain_view",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-jp-042-P03-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 2.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-042-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥2 km：主體實測 1.9 km，能見度 2 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 2 km: The surveyed subject distance is 1.9 km; visibility 2 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥2 km：主体までの実測距離1.9 km。視程2 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+        }
+      },
+      {
+        "id": "C-jp-042-P03-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "aod_550nm",
+        "operator": "lte",
+        "threshold": 0.45,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-042-P03-claim-01"
+        ],
+        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 1.9 km，氣膠厚度直接吃掉遠距對比。",
+          "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 1.9 km the aerosol load directly eats long-range contrast.",
+          "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで1.9 kmでエアロゾルが遠景コントラストを直接落とす。"
+        }
+      },
+      {
+        "id": "C-jp-042-P03-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 40.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-042-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-jp-042-P03-04",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "precipitation",
+        "operator": "lt",
+        "threshold": 0.2,
+        "unit": "mm/h",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-042-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "降水 <0.2 mm/h：雨幕與雨滴破壞白晝細節。",
+          "en": "Precipitation < 0.2 mm/h: rain veils and drops destroy daylight detail.",
+          "ja": "降水 <0.2 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+        }
+      },
+      {
+        "id": "C-jp-042-P03-05",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-042-P03-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:36–15:45（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:36–15:45 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:36–15:45（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-jp-042-P03-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 2.0
+        },
+        {
+          "id": "C-jp-042-P03-02",
+          "metric": "aod_550nm",
+          "op": "lte",
+          "value": 0.45
+        },
+        {
+          "id": "C-jp-042-P03-03",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 40.0
+        },
+        {
+          "id": "C-jp-042-P03-04",
+          "metric": "precipitation",
+          "op": "lt",
+          "value": 0.2
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "jp-042-P03-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（附條件）。依據：稜線海拔・遮蔽・ゴンドラ期は jp-profile（catalog 點は山麓 660.9 m 級のため座標修正済み）と阿仁スキー場公告；門檻重寫：主體視線 1.9 km（主體まで 1.9 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 2；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證（座標修正済み）。無雪期ゴンドラの實際運行日は年度公告依存。"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/jp-042",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "jp-042-P03-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（附條件）。依據：稜線海拔・遮蔽・ゴンドラ期は jp-profile（catalog 點は山麓 660.9 m 級のため座標修正済み）と阿仁スキー場公告；門檻重寫：主體視線 1.9 km（主體まで 1.9 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 2；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證（座標修正済み）。無雪期ゴンドラの實際運行日は年度公告依存。"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/jp-042",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

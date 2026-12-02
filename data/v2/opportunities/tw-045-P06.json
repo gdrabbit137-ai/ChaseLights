@@ -1,274 +1,271 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-045-P06",
- "place_id": "tw-045",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "嘉明湖湖盆與草坡白晝",
-  "en": "Jiaming Lake basin and grass slope during daytime",
-  "ja": "嘉明湖流域と昼間の草の斜面"
- },
- "description_i18n": {
-  "zh-TW": "嘉明湖湖盆與草坡白晝。機位與主體：湖盆北岸（海拔未登錄）：主體為 100–400 m 的湖面與草坡盆緣，白晝拍湖色與草坡弧線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.4 km）、低雲 ≤40%、AOD 不設門檻（近景）、風 ≤3 m/s 為判據；建議取景時段 08:33–14:57（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Jiaming Lake basin and grassy slope during daytime. Camera position and subject: North shore of the lake basin (elevation not logged in): The subject is the lake surface and grassy slope basin edge at 100–400 m, taking pictures of the lake color and grassy slope arc during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.4 km), low cloud ≤40%, AOD without threshold (close-up view), wind ≤3 m/s; the recommended viewing period is 08:33–14:57 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "嘉明湖盆地と昼間の草が茂った斜面。カメラの位置と被写体: 湖盆地の北岸 (標高未ログイン): 被写体は 100 ～ 400 m の湖面と草が生い茂る斜面の盆地端で、日中に湖の色と草が生い茂る斜面の弧の写真を撮影します。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測値 0.4 km)、低雲 ≤40%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 3 m/s です。推奨観察時間帯は 08:33 ～ 14:57 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-045-P06-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.03451,
-      23.292921
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 3310.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d37-access-jiaminghu"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於高雄/臺東交界向陽山區（嘉明湖步道），屬林業及自然保育署臺東分署轄管（嘉明湖山屋/營地、向陽山屋）。依一站式服務網：山屋營地申請、繳費與退費規定由林保署系統辦理（起算日前5日取消全退、前4日退半、3日內不退），入山另有警政署入山申請；颱風豪雨步道封閉依官方公告。夜間攝影須以申請宿營行程辦理。",
-    "en": "On the Jiaminghu trail from Xiangyang (Kaohsiung–Taitung border), managed by the Forestry and Nature Conservation Agency's Taitung Branch (Jiaminghu hut/campsite, Xiangyang hut). Per the one-stop system: hut/campsite applications, payment and refunds run through the forestry system (full refund ≥5 days before check-in, 50% at 4 days, none within 3), plus a police mountain-entry permit; trails close during typhoons/heavy rain per official notices. Night photography requires an approved lodging itinerary.",
-    "ja": "高雄・台東県境の向陽山塊（嘉明湖歩道）。林業及び自然保育署台東分署の管轄（嘉明湖山荘/キャンプ地、向陽山荘）。一括サービス網：山荘・キャンプ地の申請・支払い・返金は林保署システム（チェックイン5日前まで全額返金、4日前は半額、3日以内は不可）、入山証は警政署。台風・豪雨時は公式告知により閉鎖。夜間撮影は申請宿営行程で行うこと。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 3310.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-045-P06-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-045-P06",
+  "place_id": "tw-045",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "嘉明湖湖盆與草坡白晝",
     "en": "Jiaming Lake basin and grass slope during daytime",
     "ja": "嘉明湖流域と昼間の草の斜面"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.03451,
-      23.292921
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 3310.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-045-P06-01",
-   "camera_context_id": "CZ-tw-045-P06-01",
-   "target_id": "SG-tw-045-P06-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 400.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.4 km; camera altitude 3310.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-045-P06-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 23.292921,
-   "lon": 121.03451,
-   "label_i18n": {
-    "zh-TW": "嘉明湖湖盆與草坡白晝",
-    "en": "Jiaming Lake basin and grass slope during daytime",
-    "ja": "嘉明湖流域と昼間の草の斜面"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-045-P06-v1",
-  "status": "draft",
-  "genre_template": "mountain_view",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-045-P06-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-045-P06-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體僅 0.4 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-     "en": "Visibility >= 1 km: The subject sits 0.4 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-     "ja": "視程 ≥1 km：主体は0.4 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
-    }
-   },
-   {
-    "id": "C-tw-045-P06-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 40.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-045-P06-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-045-P06-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "wind_speed_10m",
-    "operator": "lte",
-    "threshold": 3.0,
-    "unit": "m/s",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-045-P06-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "風 ≤3 m/s：強風起浪／搖樹，破壞水面與枝葉的靜態細節。",
-     "en": "Wind <= 3 m/s: strong wind roughens water and shakes foliage, destroying static detail.",
-     "ja": "風 ≤3 m/s：強風は水面を荒らし樹葉を揺らし静的な細部を壊す。"
-    }
-   },
-   {
-    "id": "C-tw-045-P06-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-045-P06-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:33–14:57（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:33–14:57 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:33–14:57（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "嘉明湖湖盆與草坡白晝。機位與主體：湖盆北岸（海拔未登錄）：主體為 100–400 m 的湖面與草坡盆緣，白晝拍湖色與草坡弧線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.4 km）、低雲 ≤40%、AOD 不設門檻（近景）、風 ≤3 m/s 為判據；建議取景時段 08:33–14:57（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Jiaming Lake basin and grassy slope during daytime. Camera position and subject: North shore of the lake basin (elevation not logged in): The subject is the lake surface and grassy slope basin edge at 100–400 m, taking pictures of the lake color and grassy slope arc during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.4 km), low cloud ≤40%, AOD without threshold (close-up view), wind ≤3 m/s; the recommended viewing period is 08:33–14:57 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "嘉明湖盆地と昼間の草が茂った斜面。カメラの位置と被写体: 湖盆地の北岸 (標高未ログイン): 被写体は 100 ～ 400 m の湖面と草が生い茂る斜面の盆地端で、日中に湖の色と草が生い茂る斜面の弧の写真を撮影します。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測値 0.4 km)、低雲 ≤40%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 3 m/s です。推奨観察時間帯は 08:33 ～ 14:57 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-045-P06-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-tw-045-P06-02",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 40.0
-    },
-    {
-     "id": "C-tw-045-P06-03",
-     "metric": "wind_speed_10m",
-     "op": "lte",
-     "value": 3.0
+      "id": "CZ-tw-045-P06-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.03451,
+            23.292921
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 3310.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於高雄/臺東交界向陽山區（嘉明湖步道），屬林業及自然保育署臺東分署轄管（嘉明湖山屋/營地、向陽山屋）。依一站式服務網：山屋營地申請、繳費與退費規定由林保署系統辦理（起算日前5日取消全退、前4日退半、3日內不退），入山另有警政署入山申請；颱風豪雨步道封閉依官方公告。夜間攝影須以申請宿營行程辦理。",
+        "en": "On the Jiaminghu trail from Xiangyang (Kaohsiung–Taitung border), managed by the Forestry and Nature Conservation Agency's Taitung Branch (Jiaminghu hut/campsite, Xiangyang hut). Per the one-stop system: hut/campsite applications, payment and refunds run through the forestry system (full refund ≥5 days before check-in, 50% at 4 days, none within 3), plus a police mountain-entry permit; trails close during typhoons/heavy rain per official notices. Night photography requires an approved lodging itinerary.",
+        "ja": "高雄・台東県境の向陽山塊（嘉明湖歩道）。林業及び自然保育署台東分署の管轄（嘉明湖山荘/キャンプ地、向陽山荘）。一括サービス網：山荘・キャンプ地の申請・支払い・返金は林保署システム（チェックイン5日前まで全額返金、4日前は半額、3日以内は不可）、入山証は警政署。台風・豪雨時は公式告知により閉鎖。夜間撮影は申請宿営行程で行うこと。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 3310.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-045-P06-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "嘉明湖湖盆與草坡白晝",
+        "en": "Jiaming Lake basin and grass slope during daytime",
+        "ja": "嘉明湖流域と昼間の草の斜面"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.03451,
+            23.292921
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 3310.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-045-P06-01",
+      "camera_context_id": "CZ-tw-045-P06-01",
+      "target_id": "SG-tw-045-P06-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 400.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.4 km; camera altitude 3310.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-045-P06-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 23.292921,
+      "lon": 121.03451,
+      "label_i18n": {
+        "zh-TW": "嘉明湖湖盆與草坡白晝",
+        "en": "Jiaming Lake basin and grass slope during daytime",
+        "ja": "嘉明湖流域と昼間の草の斜面"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-045-P06-v1",
+    "status": "draft",
+    "genre_template": "mountain_view",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-045-P06-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-045-P06-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體僅 0.4 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: The subject sits 0.4 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.4 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+        }
+      },
+      {
+        "id": "C-tw-045-P06-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 40.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-045-P06-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-045-P06-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "wind_speed_10m",
+        "operator": "lte",
+        "threshold": 3.0,
+        "unit": "m/s",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-045-P06-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "風 ≤3 m/s：強風起浪／搖樹，破壞水面與枝葉的靜態細節。",
+          "en": "Wind <= 3 m/s: strong wind roughens water and shakes foliage, destroying static detail.",
+          "ja": "風 ≤3 m/s：強風は水面を荒らし樹葉を揺らし静的な細部を壊す。"
+        }
+      },
+      {
+        "id": "C-tw-045-P06-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-045-P06-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:33–14:57（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:33–14:57 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:33–14:57（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-045-P06-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-tw-045-P06-02",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 40.0
+        },
+        {
+          "id": "C-tw-045-P06-03",
+          "metric": "wind_speed_10m",
+          "op": "lte",
+          "value": 3.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-045-P06-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P05 為晨光/倒影/銀河/暮色/三叉山全景；白晝湖盆未定義；視線 5 km ← 海拔未登錄；湖盆主體 400 m 內；門檻重寫：主體視線 0.4 km（主體為 100–400 m 的湖面與草坡盆緣）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3,310 m（林業署公告湖面海拔；SRTM30m 3,305 m，來源：景點地理調查（https://recreation.forest.gov.tw/Trail/RT?tr_id=139 | https://jmlnt.forest.gov.tw/room/，查核日 2026-11-29））；湖盆主體 400 m 內，能見度非瓶頸，風速與雲量主導；湖面 3 m/s 以上起皺"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-045",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-045-P06-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P05 為晨光/倒影/銀河/暮色/三叉山全景；白晝湖盆未定義；視線 5 km ← 海拔未登錄；湖盆主體 400 m 內；門檻重寫：主體視線 0.4 km（主體為 100–400 m 的湖面與草坡盆緣）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3,310 m（林業署公告湖面海拔；SRTM30m 3,305 m，來源：景點地理調查（https://recreation.forest.gov.tw/Trail/RT?tr_id=139 | https://jmlnt.forest.gov.tw/room/，查核日 2026-11-29））；湖盆主體 400 m 內，能見度非瓶頸，風速與雲量主導；湖面 3 m/s 以上起皺"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-045",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

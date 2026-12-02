@@ -1,303 +1,302 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-138-P03",
- "place_id": "tw-138",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "青龍嶺大台北盆地展望（日間）",
-  "en": "Qinglong Ridge Greater Taipei Basin Outlook (Daytime)",
-  "ja": "青龍嶺大台北盆地の展望（昼間）"
- },
- "description_i18n": {
-  "zh-TW": "青龍嶺大台北盆地展望（日間）。機位與主體：機位：青龍嶺觀景台（海拔 256 m）。主體：大台北盆地西南緣與新海橋一帶的街廓，取觀景台欄杆與稜線樹冠為前景。視線：俯角 3–5°，盆地 2–6 km。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥6 km（主體實測 6 km）、低雲 ≤52%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:35–16:30（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "Outlook of the Greater Taipei Basin in Qinglong Ridge (daytime). Camera location and subject: Camera location: Qinglongling Observation Deck (elevation 256 m). Main subject: The street profile in the southwest edge of the Greater Taipei Basin and Xinhaiqiao area, with the railings of the observation deck and the ridged tree crown as the foreground. Line of sight: depression 3–5°, basin 2–6 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥6 km (actually measured 6 km by the subject), low clouds ≤52%, AOD550 ≤0.45, and precipitation <0.2 mm/h; the recommended viewing period is 07:35–16:30 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "青龍尾根の大台北盆地の展望（昼間）。カメラの位置と被写体: カメラの位置: 青龍嶺展望台 (標高 256 m)。主な主題: 台北盆地の南西端と新海橋地区の街路の輪郭。展望台の手すりと隆起した樹冠を前景にしています。視線: 俯角 3 ～ 5°、盆地 2 ～ 6 km。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥6 km (被写体による実際の測定距離 6 km)、低い雲 ≤52%、AOD550 ≤0.45、および降水量 <0.2 mm/h です。推奨観察時間帯は 07:35 ～ 16:30 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-138-P03-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.403214,
-      25.003363
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 6 km and camera altitude 256.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [],
-   "access_notes_i18n": {
-    "zh-TW": "觀景台眺望大台北盆地與新海橋燈帶（台灣66/新北觀光局；海拔約256m）；與既有 樹林點題材錯位。（開放/營運狀態以現場公告為準。）",
-    "en": "Platform over the Taipei basin and bridge light-lines (256 m); disjoint from other Shulin subjects. (Opening/operating status follows on-site notices.)",
-    "ja": "台北盆地の夜景（標高約256m）。（開放・営業状況は現地の案内に従う。）"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
-    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
-    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
-   },
-   "altitude_m": 256.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-138-P03-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-138-P03",
+  "place_id": "tw-138",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "青龍嶺大台北盆地展望（日間）",
     "en": "Qinglong Ridge Greater Taipei Basin Outlook (Daytime)",
     "ja": "青龍嶺大台北盆地の展望（昼間）"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.403214,
-      25.003363
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 6 km and camera altitude 256.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-138-P03-01",
-   "camera_context_id": "CZ-tw-138-P03-01",
-   "target_id": "SG-tw-138-P03-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 6000.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 6 km; camera altitude 256.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-138-P03-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 25.003363,
-   "lon": 121.403214,
-   "label_i18n": {
-    "zh-TW": "青龍嶺大台北盆地展望（日間）",
-    "en": "Qinglong Ridge Greater Taipei Basin Outlook (Daytime)",
-    "ja": "青龍嶺大台北盆地の展望（昼間）"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-138-P03-v1",
-  "status": "draft",
-  "genre_template": "overlook",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-138-P03-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 6.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-138-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥6 km：主體實測 6 km，能見度 6 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-     "en": "Visibility >= 6 km: The surveyed subject distance is 6 km; visibility 6 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-     "ja": "視程 ≥6 km：主体までの実測距離6 km。視程6 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
-    }
-   },
-   {
-    "id": "C-tw-138-P03-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "aod_550nm",
-    "operator": "lte",
-    "threshold": 0.45,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-138-P03-claim-01"
-    ],
-    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 6 km，氣膠厚度直接吃掉遠距對比。",
-     "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 6 km the aerosol load directly eats long-range contrast.",
-     "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで6 kmでエアロゾルが遠景コントラストを直接落とす。"
-    }
-   },
-   {
-    "id": "C-tw-138-P03-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 52.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-138-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤52%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 52%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤52%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-138-P03-04",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "precipitation",
-    "operator": "lt",
-    "threshold": 0.2,
-    "unit": "mm/h",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-138-P03-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "降水 <0.2 mm/h：雨幕與雨滴破壞白晝細節。",
-     "en": "Precipitation < 0.2 mm/h: rain veils and drops destroy daylight detail.",
-     "ja": "降水 <0.2 mm/h：雨幕と雨粒が昼景の細部を壊す。"
-    }
-   },
-   {
-    "id": "C-tw-138-P03-05",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-138-P03-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:35–16:30（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:35–16:30 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:35–16:30（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "青龍嶺大台北盆地展望（日間）。機位與主體：機位：青龍嶺觀景台（海拔 256 m）。主體：大台北盆地西南緣與新海橋一帶的街廓，取觀景台欄杆與稜線樹冠為前景。視線：俯角 3–5°，盆地 2–6 km。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥6 km（主體實測 6 km）、低雲 ≤52%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:35–16:30（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Outlook of the Greater Taipei Basin in Qinglong Ridge (daytime). Camera location and subject: Camera location: Qinglongling Observation Deck (elevation 256 m). Main subject: The street profile in the southwest edge of the Greater Taipei Basin and Xinhaiqiao area, with the railings of the observation deck and the ridged tree crown as the foreground. Line of sight: depression 3–5°, basin 2–6 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥6 km (actually measured 6 km by the subject), low clouds ≤52%, AOD550 ≤0.45, and precipitation <0.2 mm/h; the recommended viewing period is 07:35–16:30 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "青龍尾根の大台北盆地の展望（昼間）。カメラの位置と被写体: カメラの位置: 青龍嶺展望台 (標高 256 m)。主な主題: 台北盆地の南西端と新海橋地区の街路の輪郭。展望台の手すりと隆起した樹冠を前景にしています。視線: 俯角 3 ～ 5°、盆地 2 ～ 6 km。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥6 km (被写体による実際の測定距離 6 km)、低い雲 ≤52%、AOD550 ≤0.45、および降水量 <0.2 mm/h です。推奨観察時間帯は 07:35 ～ 16:30 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-138-P03-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 6.0
-    },
-    {
-     "id": "C-tw-138-P03-02",
-     "metric": "aod_550nm",
-     "op": "lte",
-     "value": 0.45
-    },
-    {
-     "id": "C-tw-138-P03-03",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 52.0
-    },
-    {
-     "id": "C-tw-138-P03-04",
-     "metric": "precipitation",
-     "op": "lt",
-     "value": 0.2
+      "id": "CZ-tw-138-P03-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.403214,
+            25.003363
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 6 km and camera altitude 256.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "觀景台眺望大台北盆地與新海橋燈帶（台灣66/新北觀光局；海拔約256m）；與既有 樹林點題材錯位。（開放/營運狀態以現場公告為準。）",
+        "en": "Platform over the Taipei basin and bridge light-lines (256 m); disjoint from other Shulin subjects. (Opening/operating status follows on-site notices.)",
+        "ja": "台北盆地の夜景（標高約256m）。（開放・営業状況は現地の案内に従う。）"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+        "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+        "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+      },
+      "altitude_m": 256.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-138-P03-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "青龍嶺大台北盆地展望（日間）",
+        "en": "Qinglong Ridge Greater Taipei Basin Outlook (Daytime)",
+        "ja": "青龍嶺大台北盆地の展望（昼間）"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.403214,
+            25.003363
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 6 km and camera altitude 256.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-138-P03-01",
+      "camera_context_id": "CZ-tw-138-P03-01",
+      "target_id": "SG-tw-138-P03-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 6000.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 6 km; camera altitude 256.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-138-P03-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 25.003363,
+      "lon": 121.403214,
+      "label_i18n": {
+        "zh-TW": "青龍嶺大台北盆地展望（日間）",
+        "en": "Qinglong Ridge Greater Taipei Basin Outlook (Daytime)",
+        "ja": "青龍嶺大台北盆地の展望（昼間）"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-138-P03-v1",
+    "status": "draft",
+    "genre_template": "overlook",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-138-P03-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 6.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-138-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥6 km：主體實測 6 km，能見度 6 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 6 km: The surveyed subject distance is 6 km; visibility 6 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥6 km：主体までの実測距離6 km。視程6 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+        }
+      },
+      {
+        "id": "C-tw-138-P03-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "aod_550nm",
+        "operator": "lte",
+        "threshold": 0.45,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-138-P03-claim-01"
+        ],
+        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class A；主體在 6 km，氣膠厚度直接吃掉遠距對比。",
+          "en": "AOD550 <= 0.45: aligned with air-quality-rules class A; at 6 km the aerosol load directly eats long-range contrast.",
+          "ja": "AOD550 ≤0.45：air-quality-rules class Aに整合。主体まで6 kmでエアロゾルが遠景コントラストを直接落とす。"
+        }
+      },
+      {
+        "id": "C-tw-138-P03-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 52.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-138-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤52%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 52%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤52%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-138-P03-04",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "precipitation",
+        "operator": "lt",
+        "threshold": 0.2,
+        "unit": "mm/h",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-138-P03-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "降水 <0.2 mm/h：雨幕與雨滴破壞白晝細節。",
+          "en": "Precipitation < 0.2 mm/h: rain veils and drops destroy daylight detail.",
+          "ja": "降水 <0.2 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+        }
+      },
+      {
+        "id": "C-tw-138-P03-05",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-138-P03-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:35–16:30（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:35–16:30 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:35–16:30（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-138-P03-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 6.0
+        },
+        {
+          "id": "C-tw-138-P03-02",
+          "metric": "aod_550nm",
+          "op": "lte",
+          "value": 0.45
+        },
+        {
+          "id": "C-tw-138-P03-03",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 52.0
+        },
+        {
+          "id": "C-tw-138-P03-04",
+          "metric": "precipitation",
+          "op": "lt",
+          "value": 0.2
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-138-P03-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位座標 25.00336,121.40321（provisional）；機位海拔 256 m（catalog 登錄值）。既有契約 tw-138-P01、tw-138-P02 含正午排除窗（city_night_window、sunset_window），故晴天正午落在建議時段外——本列補的正是這個缺口；門檻重寫：主體視線 6.0 km（盆地 2–6 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 6；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：海拔 256 m（台灣66 全景資料）provisional；方位未登錄；max_tier 建議 PLAYABLE（本列不進 catalog）"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-138",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-138-P03-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位座標 25.00336,121.40321（provisional）；機位海拔 256 m（catalog 登錄值）。既有契約 tw-138-P01、tw-138-P02 含正午排除窗（city_night_window、sunset_window），故晴天正午落在建議時段外——本列補的正是這個缺口；門檻重寫：主體視線 6.0 km（盆地 2–6 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 6；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：海拔 256 m（台灣66 全景資料）provisional；方位未登錄；max_tier 建議 PLAYABLE（本列不進 catalog）"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-138",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

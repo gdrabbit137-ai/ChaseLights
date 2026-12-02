@@ -50,8 +50,12 @@ def main():
     docs = [json.loads(p.read_text(encoding="utf-8"))
             for p in sorted(CANON.glob("*.json"))]
     docs = [d for d in docs if d.get("lifecycle_status") != "retired"]
+    caps = {}
+    cap_path = ROOT / "data/v2/policy/max-tier-caps.json"
+    if cap_path.is_file():
+        caps = json.loads(cap_path.read_text(encoding="utf-8")).get("caps") or {}
     if args.cohort == "max-tier":
-        docs = [d for d in docs if d.get("max_tier")]
+        docs = [d for d in docs if caps.get(d["opportunity_id"])]
     seen = {}
     flags = []
     checked = 0

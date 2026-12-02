@@ -1,304 +1,303 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "jp-043-P02",
- "place_id": "jp-043",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "ラベンダー畑越しの十勝岳連峰の昼景",
-  "en": "The daytime view of Tokachidake Mountain Range in Rana Hatakeshi",
-  "ja": "ラナ・ハタケシの十勝岳連峰の昼景"
- },
- "description_i18n": {
-  "zh-TW": "ラベンダー畑越しの十勝岳連峰の昼景。機位與主體：富良野盆地東縁の緩斜面（196.2 m、DEM 1 m）。東 21 km に十勝岳（2,077 m）が仰角 5° で立ち、西は夕張山地が 3°–4°。主體まで 0.1 km（畑）・方位 194°。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.1 km）、低雲 ≤40%、AOD 不設門檻（近景）、降水 <0.3 mm/h 為判據；建議取景時段 07:43–15:24（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "The daytime view of Tokachidake Mountain Range in the ラベンダーHatagoshi. Camera location and subject: Furano Basin Higashi-no gentle slope (196.2 m, DEM 1 m). Tokachidake (2,077 m) is 21 km to the east, with an elevation of 5°, and to the west is Yubari Mountain, which is 3°–4°. The main body is 0.1 km (hata) and the bearing is 194°. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.1 km), low clouds ≤40%, AOD without threshold (close-up view), and precipitation <0.3 mm/h; the recommended viewing period is 07:43–15:24 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "ラベンダー畑越からの十勝岳連峰の昼景。撮影場所と被写体：富良野盆地東野緩斜面（196.2m、DEM 1m）。東に21km、標高5°の十勝岳（2,077m）があり、西には標高3°～4°の夕張山があります。本体は0.1km（ハタ）、方位は194°です。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.1 km)、下層雲 ≤40%、しきい値なしの AOD (クローズアップ ビュー)、および降水量 <0.3 mm/h です。推奨観察時間帯は 07:43 ～ 15:24 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-jp-043-P02-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      142.4266,
-      43.4189
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.1 km and camera altitude 196.2 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [],
-   "access_notes_i18n": {
-    "zh-TW": "薰衣草花季僅於 7 月開放，具體日程依富田農場年度公告。",
-    "en": "The lavender season is July only; exact dates follow Farm Tomita's annual notice.",
-    "ja": "ラベンダー花季は7月のみ。具体的な日程は富田農場の年度公告による。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
-    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
-    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
-   },
-   "altitude_m": 196.2
-  }
- ],
- "targets": [
-  {
-   "id": "SG-jp-043-P02-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "jp-043-P02",
+  "place_id": "jp-043",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "ラベンダー畑越しの十勝岳連峰の昼景",
     "en": "The daytime view of Tokachidake Mountain Range in Rana Hatakeshi",
     "ja": "ラナ・ハタケシの十勝岳連峰の昼景"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      142.4266,
-      43.4189
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.1 km and camera altitude 196.2 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-jp-043-P02-01",
-   "camera_context_id": "CZ-jp-043-P02-01",
-   "target_id": "SG-jp-043-P02-01",
-   "type": "foreground_background",
-   "geometry_mode": "static_verified",
-   "azimuth_deg": 194.0,
-   "elevation_deg": 5.0,
-   "distance_m": 100.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.1 km, azimuth 194 deg, elevation 5 deg; camera altitude 196.2 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-jp-043-P02-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 43.4189,
-   "lon": 142.4266,
-   "label_i18n": {
-    "zh-TW": "ラベンダー畑越しの十勝岳連峰の昼景",
-    "en": "The daytime view of Tokachidake Mountain Range in Rana Hatakeshi",
-    "ja": "ラナ・ハタケシの十勝岳連峰の昼景"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-jp-043-P02-v1",
-  "status": "draft",
-  "genre_template": "overlook",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-jp-043-P02-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-043-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體僅 0.1 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-     "en": "Visibility >= 1 km: The subject sits 0.1 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-     "ja": "視程 ≥1 km：主体は0.1 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+  },
+  "description_i18n": {
+    "zh-TW": "ラベンダー畑越しの十勝岳連峰の昼景。機位與主體：富良野盆地東縁の緩斜面（196.2 m、DEM 1 m）。東 21 km に十勝岳（2,077 m）が仰角 5° で立ち、西は夕張山地が 3°–4°。主體まで 0.1 km（畑）・方位 194°。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.1 km）、低雲 ≤40%、AOD 不設門檻（近景）、降水 <0.3 mm/h 為判據；建議取景時段 07:43–15:24（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The daytime view of Tokachidake Mountain Range in the ラベンダーHatagoshi. Camera location and subject: Furano Basin Higashi-no gentle slope (196.2 m, DEM 1 m). Tokachidake (2,077 m) is 21 km to the east, with an elevation of 5°, and to the west is Yubari Mountain, which is 3°–4°. The main body is 0.1 km (hata) and the bearing is 194°. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.1 km), low clouds ≤40%, AOD without threshold (close-up view), and precipitation <0.3 mm/h; the recommended viewing period is 07:43–15:24 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "ラベンダー畑越からの十勝岳連峰の昼景。撮影場所と被写体：富良野盆地東野緩斜面（196.2m、DEM 1m）。東に21km、標高5°の十勝岳（2,077m）があり、西には標高3°～4°の夕張山があります。本体は0.1km（ハタ）、方位は194°です。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.1 km)、下層雲 ≤40%、しきい値なしの AOD (クローズアップ ビュー)、および降水量 <0.3 mm/h です。推奨観察時間帯は 07:43 ～ 15:24 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
+    {
+      "id": "CZ-jp-043-P02-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            142.4266,
+            43.4189
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.1 km and camera altitude 196.2 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "薰衣草花季僅於 7 月開放，具體日程依富田農場年度公告。",
+        "en": "The lavender season is July only; exact dates follow Farm Tomita's annual notice.",
+        "ja": "ラベンダー花季は7月のみ。具体的な日程は富田農場の年度公告による。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+        "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+        "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+      },
+      "altitude_m": 196.2
     }
-   },
-   {
-    "id": "C-jp-043-P02-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 40.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-043-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-jp-043-P02-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "precipitation",
-    "operator": "lt",
-    "threshold": 0.3,
-    "unit": "mm/h",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-043-P02-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "降水 <0.3 mm/h：雨幕與雨滴破壞白晝細節。",
-     "en": "Precipitation < 0.3 mm/h: rain veils and drops destroy daylight detail.",
-     "ja": "降水 <0.3 mm/h：雨幕と雨粒が昼景の細部を壊す。"
-    }
-   },
-   {
-    "id": "C-jp-043-P02-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-043-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:43–15:24（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:43–15:24 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:43–15:24（季節に応じて再確認）。"
-    }
-   },
-   {
-    "id": "C-jp-043-P02-05",
-    "role": "REQUIRED",
-    "domain": "SEASON_TIME",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "seasonal_state",
-    "operator": "eq",
-    "threshold": "window_open",
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "jp-043-P02-claim-season"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "季節窗：本題材只在 owner 核准的花季／藻季窗口內成立；窗外一律不推薦（seasonal-calendar.json）。",
-     "en": "Season window: this subject exists only inside the owner-approved bloom/algae window; outside it is never recommended (seasonal-calendar.json).",
-     "ja": "季節窓：本題材はオーナー承認の花季／藻季の窓内のみ成立。窓外は推薦しない（seasonal-calendar.json）。"
-    }
-   }
   ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": "calendar"
-  },
-  "conditions_v2": {
-   "required": [
+  "targets": [
     {
-     "id": "C-jp-043-P02-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-jp-043-P02-02",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 40.0
-    },
-    {
-     "id": "C-jp-043-P02-03",
-     "metric": "precipitation",
-     "op": "lt",
-     "value": 0.3
+      "id": "SG-jp-043-P02-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "ラベンダー畑越しの十勝岳連峰の昼景",
+        "en": "The daytime view of Tokachidake Mountain Range in Rana Hatakeshi",
+        "ja": "ラナ・ハタケシの十勝岳連峰の昼景"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            142.4266,
+            43.4189
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.1 km and camera altitude 196.2 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
     }
-   ],
-   "quality": []
-  }
- },
- "evidence_claims": [
-  {
-   "claim_id": "jp-043-P02-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（附條件）。依據：畑海拔・十勝岳 21 km と仰角は jp-profile（DEM 1 m 196.2 m、地形遮蔽記述）。営業期は富田農場公告（2026 季終了、2027 未公告）；門檻重寫：主體視線 0.1 km（主體まで 0.1 km（畑））；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。2027 季の営業日程は未公告（待查證）。"
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-jp-043-P02-01",
+      "camera_context_id": "CZ-jp-043-P02-01",
+      "target_id": "SG-jp-043-P02-01",
+      "type": "foreground_background",
+      "geometry_mode": "static_verified",
+      "azimuth_deg": 194.0,
+      "elevation_deg": 5.0,
+      "distance_m": 100.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.1 km, azimuth 194 deg, elevation 5 deg; camera altitude 196.2 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-jp-043-P02-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 43.4189,
+      "lon": 142.4266,
+      "label_i18n": {
+        "zh-TW": "ラベンダー畑越しの十勝岳連峰の昼景",
+        "en": "The daytime view of Tokachidake Mountain Range in Rana Hatakeshi",
+        "ja": "ラナ・ハタケシの十勝岳連峰の昼景"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-jp-043-P02-v1",
+    "status": "draft",
+    "genre_template": "overlook",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-jp-043-P02-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-043-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體僅 0.1 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: The subject sits 0.1 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.1 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+        }
+      },
+      {
+        "id": "C-jp-043-P02-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 40.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-043-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤40%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 40%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤40%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-jp-043-P02-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "precipitation",
+        "operator": "lt",
+        "threshold": 0.3,
+        "unit": "mm/h",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-043-P02-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "降水 <0.3 mm/h：雨幕與雨滴破壞白晝細節。",
+          "en": "Precipitation < 0.3 mm/h: rain veils and drops destroy daylight detail.",
+          "ja": "降水 <0.3 mm/h：雨幕と雨粒が昼景の細部を壊す。"
+        }
+      },
+      {
+        "id": "C-jp-043-P02-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-043-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 07:43–15:24（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 07:43–15:24 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は07:43–15:24（季節に応じて再確認）。"
+        }
+      },
+      {
+        "id": "C-jp-043-P02-05",
+        "role": "REQUIRED",
+        "domain": "SEASON_TIME",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "seasonal_state",
+        "operator": "eq",
+        "threshold": "window_open",
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "jp-043-P02-claim-season"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "季節窗：本題材只在 owner 核准的花季／藻季窗口內成立；窗外一律不推薦（seasonal-calendar.json）。",
+          "en": "Season window: this subject exists only inside the owner-approved bloom/algae window; outside it is never recommended (seasonal-calendar.json).",
+          "ja": "季節窓：本題材はオーナー承認の花季／藻季の窓内のみ成立。窓外は推薦しない（seasonal-calendar.json）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": "calendar"
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-jp-043-P02-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-jp-043-P02-02",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 40.0
+        },
+        {
+          "id": "C-jp-043-P02-03",
+          "metric": "precipitation",
+          "op": "lt",
+          "value": 0.3
+        }
+      ],
+      "quality": []
+    }
   },
-  {
-   "claim_id": "jp-043-P02-claim-season",
-   "claim_type": "seasonality",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner condition: 核准（附條件：僅於 7 月薰衣草花季開放，具體日程依年度公告）"
+  "evidence_claims": [
+    {
+      "claim_id": "jp-043-P02-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（附條件）。依據：畑海拔・十勝岳 21 km と仰角は jp-profile（DEM 1 m 196.2 m、地形遮蔽記述）。営業期は富田農場公告（2026 季終了、2027 未公告）；門檻重寫：主體視線 0.1 km（主體まで 0.1 km（畑））；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。2027 季の営業日程は未公告（待查證）。"
+    },
+    {
+      "claim_id": "jp-043-P02-claim-season",
+      "claim_type": "seasonality",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner condition: 核准（附條件：僅於 7 月薰衣草花季開放，具體日程依年度公告）"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/jp-043",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/jp-043",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }

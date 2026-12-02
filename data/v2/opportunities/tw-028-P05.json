@@ -1,274 +1,271 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-028-P05",
- "place_id": "tw-028",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "大港橋旋轉橋體與港灣白晝",
-  "en": "Dagang Bridge rotating bridge and harbor at daytime",
-  "ja": "昼間の大崗橋回転橋と港"
- },
- "description_i18n": {
-  "zh-TW": "大港橋旋轉橋體與港灣白晝。機位與主體：駁二岸邊（海拔未登錄）：主體為 100–400 m 的旋轉橋體與港池，白晝拍鋼構斜撐與水面反光。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.4 km）、低雲 ≤45%、AOD 不設門檻（近景）、風 ≤6 m/s 為判據；建議取景時段 08:33–15:02（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-  "en": "The rotating bridge of Dagang Bridge and the harbor at daytime. Camera position and main body: Pier 2 shore (elevation not registered): The main body is the rotating bridge and the harbor at an altitude of 100–400 m. The steel structure diagonal braces and water surface reflections are taken during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.4 km), low cloud ≤45%, AOD without threshold (close-up view), wind ≤6 m/s; the recommended viewing period is 08:33–15:02 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-  "ja": "大港大橋の回転橋と昼間の港。カメラの位置と本体: 埠頭 2 海岸 (標高未登録): 本体は標高 100 ～ 400 m の回転橋と港です。鉄骨造の斜筋交いや水面の反射などは日中に撮影したものです。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測値 0.4 km)、低雲 ≤45%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 6 m/s です。推奨観察時間帯は 08:33 ～ 15:02 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-028-P05-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      120.2817,
-      22.62033
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 2.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d36-access-pier2-kaohsiung"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於高雄市鹽埕區大勇路1號（高雄市政府文化局駁二藝術特區官方網站）。戶外園區開放空間自由進出，展館開放時間為週一至週四10:00–18:00、週五至週日及國定假日10:00–20:00，除夕休館。夜間拍攝以園區外圍與倉庫外牆光影為主，公共空間依規定使用，請勿影響活動進行。",
-    "en": "At No.1 Dayong Road, Yancheng District, Kaohsiung (Pier-2 Art Center official site, run by the Kaohsiung City Bureau of Cultural Affairs). The outdoor grounds are freely accessible; exhibition halls open Mon–Thu 10:00–18:00 and Fri–Sun plus national holidays 10:00–20:00, closed on Lunar New Year's Eve. Night photography is mainly around the perimeter and warehouse facades — use public spaces per the rules and do not obstruct events.",
-    "ja": "高雄市塩埕区大勇路1号（高雄市政府文化局が運営する駁二芸術特区の公式サイト）。屋外エリアは自由に出入り可。展示館は月〜木10:00–18:00、金〜日と祝日10:00–20:00、旧暦大晦日は休館。夜間の撮影は周辺部と倉庫外壁の光と影が中心。公共空間は規則に従って利用し、催事の進行を妨げないこと。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": 2.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-028-P05-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-028-P05",
+  "place_id": "tw-028",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "大港橋旋轉橋體與港灣白晝",
     "en": "Dagang Bridge rotating bridge and harbor at daytime",
     "ja": "昼間の大崗橋回転橋と港"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      120.2817,
-      22.62033
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 2.0 m.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-028-P05-01",
-   "camera_context_id": "CZ-tw-028-P05-01",
-   "target_id": "SG-tw-028-P05-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 400.0,
-   "evidence_refs": [],
-   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.4 km; camera altitude 2.0 m.",
-   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-028-P05-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 22.62033,
-   "lon": 120.2817,
-   "label_i18n": {
-    "zh-TW": "大港橋旋轉橋體與港灣白晝",
-    "en": "Dagang Bridge rotating bridge and harbor at daytime",
-    "ja": "昼間の大崗橋回転橋と港"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-028-P05-v1",
-  "status": "draft",
-  "genre_template": "overlook",
-  "template_version": null,
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-028-P05-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 1.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-028-P05-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥1 km：主體僅 0.4 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-     "en": "Visibility >= 1 km: The subject sits 0.4 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-     "ja": "視程 ≥1 km：主体は0.4 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
-    }
-   },
-   {
-    "id": "C-tw-028-P05-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "cloud_cover_low",
-    "operator": "lte",
-    "threshold": 45.0,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-028-P05-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-     "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-     "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-    }
-   },
-   {
-    "id": "C-tw-028-P05-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "wind_speed_10m",
-    "operator": "lte",
-    "threshold": 6.0,
-    "unit": "m/s",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-028-P05-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "風 ≤6 m/s：強風起浪／搖樹，破壞水面與枝葉的靜態細節。",
-     "en": "Wind <= 6 m/s: strong wind roughens water and shakes foliage, destroying static detail.",
-     "ja": "風 ≤6 m/s：強風は水面を荒らし樹葉を揺らし静的な細部を壊す。"
-    }
-   },
-   {
-    "id": "C-tw-028-P05-04",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-028-P05-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:33–15:02（owner 實算日光角度窗），實際請依季節核對。",
-     "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:33–15:02 (recompute for the season).",
-     "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:33–15:02（季節に応じて再確認）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "大港橋旋轉橋體與港灣白晝。機位與主體：駁二岸邊（海拔未登錄）：主體為 100–400 m 的旋轉橋體與港池，白晝拍鋼構斜撐與水面反光。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.4 km）、低雲 ≤45%、AOD 不設門檻（近景）、風 ≤6 m/s 為判據；建議取景時段 08:33–15:02（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The rotating bridge of Dagang Bridge and the harbor at daytime. Camera position and main body: Pier 2 shore (elevation not registered): The main body is the rotating bridge and the harbor at an altitude of 100–400 m. The steel structure diagonal braces and water surface reflections are taken during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.4 km), low cloud ≤45%, AOD without threshold (close-up view), wind ≤6 m/s; the recommended viewing period is 08:33–15:02 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "大港大橋の回転橋と昼間の港。カメラの位置と本体: 埠頭 2 海岸 (標高未登録): 本体は標高 100 ～ 400 m の回転橋と港です。鉄骨造の斜筋交いや水面の反射などは日中に撮影したものです。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測値 0.4 km)、低雲 ≤45%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 6 m/s です。推奨観察時間帯は 08:33 ～ 15:02 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-028-P05-01",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 1.0
-    },
-    {
-     "id": "C-tw-028-P05-02",
-     "metric": "cloud_cover_low",
-     "op": "lte",
-     "value": 45.0
-    },
-    {
-     "id": "C-tw-028-P05-03",
-     "metric": "wind_speed_10m",
-     "op": "lte",
-     "value": 6.0
+      "id": "CZ-tw-028-P05-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            120.2817,
+            22.62033
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 2.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "位於高雄市鹽埕區大勇路1號（高雄市政府文化局駁二藝術特區官方網站）。戶外園區開放空間自由進出，展館開放時間為週一至週四10:00–18:00、週五至週日及國定假日10:00–20:00，除夕休館。夜間拍攝以園區外圍與倉庫外牆光影為主，公共空間依規定使用，請勿影響活動進行。",
+        "en": "At No.1 Dayong Road, Yancheng District, Kaohsiung (Pier-2 Art Center official site, run by the Kaohsiung City Bureau of Cultural Affairs). The outdoor grounds are freely accessible; exhibition halls open Mon–Thu 10:00–18:00 and Fri–Sun plus national holidays 10:00–20:00, closed on Lunar New Year's Eve. Night photography is mainly around the perimeter and warehouse facades — use public spaces per the rules and do not obstruct events.",
+        "ja": "高雄市塩埕区大勇路1号（高雄市政府文化局が運営する駁二芸術特区の公式サイト）。屋外エリアは自由に出入り可。展示館は月〜木10:00–18:00、金〜日と祝日10:00–20:00、旧暦大晦日は休館。夜間の撮影は周辺部と倉庫外壁の光と影が中心。公共空間は規則に従って利用し、催事の進行を妨げないこと。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 2.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-028-P05-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "大港橋旋轉橋體與港灣白晝",
+        "en": "Dagang Bridge rotating bridge and harbor at daytime",
+        "ja": "昼間の大崗橋回転橋と港"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            120.2817,
+            22.62033
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 0.4 km and camera altitude 2.0 m.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-028-P05-01",
+      "camera_context_id": "CZ-tw-028-P05-01",
+      "target_id": "SG-tw-028-P05-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 400.0,
+      "evidence_refs": [],
+      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 0.4 km; camera altitude 2.0 m.",
+      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-028-P05-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 22.62033,
+      "lon": 120.2817,
+      "label_i18n": {
+        "zh-TW": "大港橋旋轉橋體與港灣白晝",
+        "en": "Dagang Bridge rotating bridge and harbor at daytime",
+        "ja": "昼間の大崗橋回転橋と港"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-028-P05-v1",
+    "status": "draft",
+    "genre_template": "overlook",
+    "template_version": null,
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-028-P05-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 1.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-028-P05-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥1 km：主體僅 0.4 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: The subject sits 0.4 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.4 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+        }
+      },
+      {
+        "id": "C-tw-028-P05-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_low",
+        "operator": "lte",
+        "threshold": 45.0,
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-028-P05-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
+          "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
+          "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+        }
+      },
+      {
+        "id": "C-tw-028-P05-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "wind_speed_10m",
+        "operator": "lte",
+        "threshold": 6.0,
+        "unit": "m/s",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-028-P05-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "風 ≤6 m/s：強風起浪／搖樹，破壞水面與枝葉的靜態細節。",
+          "en": "Wind <= 6 m/s: strong wind roughens water and shakes foliage, destroying static detail.",
+          "ja": "風 ≤6 m/s：強風は水面を荒らし樹葉を揺らし静的な細部を壊す。"
+        }
+      },
+      {
+        "id": "C-tw-028-P05-04",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-028-P05-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:33–15:02（owner 實算日光角度窗），實際請依季節核對。",
+          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:33–15:02 (recompute for the season).",
+          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:33–15:02（季節に応じて再確認）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-028-P05-01",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 1.0
+        },
+        {
+          "id": "C-tw-028-P05-02",
+          "metric": "cloud_cover_low",
+          "op": "lte",
+          "value": 45.0
+        },
+        {
+          "id": "C-tw-028-P05-03",
+          "metric": "wind_speed_10m",
+          "op": "lte",
+          "value": 6.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-028-P05-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P04 皆夕照/藍調/夜景與冬季同框；門檻重寫：主體視線 0.4 km（主體為 100–400 m 的旋轉橋體與港池）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：2 m（SRTM30m 港區地面，來源：景點地理調查（https://insidekaohsiung.com/zh-tw/harbor/pier-2/ | https://zh.wikipedia.org/wiki/駁二藝術特區，查核日 2026-11-29））；橋體 400 m 內，能見度 5 km 級；catalog 明載 VP02 不支援太陽與橋體對位，故白晝改拍結構"
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "owner_approved_playable_20261203",
+    "source_revision": "cl-playable-160/tw-028",
+    "imported_at": "2026-12-03T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-028-P05-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P04 皆夕照/藍調/夜景與冬季同框；門檻重寫：主體視線 0.4 km（主體為 100–400 m 的旋轉橋體與港池）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：2 m（SRTM30m 港區地面，來源：景點地理調查（https://insidekaohsiung.com/zh-tw/harbor/pier-2/ | https://zh.wikipedia.org/wiki/駁二藝術特區，查核日 2026-11-29））；橋體 400 m 內，能見度 5 km 級；catalog 明載 VP02 不支援太陽與橋體對位，故白晝改拍結構"
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "owner_approved_playable_20261203",
-  "source_revision": "cl-playable-160/tw-028",
-  "imported_at": "2026-12-03T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- },
- "max_tier": "PLAYABLE"
 }
