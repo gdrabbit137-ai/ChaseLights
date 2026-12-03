@@ -1,0 +1,1551 @@
+{
+ "schema": "cl-copy-03-zh-kana-audit/1",
+ "task": "CL-COPY-03",
+ "generated_at": "2026-12-03T14:15:00Z",
+ "tool": "data/v2/tools/lint_zh_copy.py",
+ "whitelist": "data/v2/tools/zh_copy_whitelist.json",
+ "rule": "zh-TW only; after stripping 「…」/『…』/（…）/(…) detect hiragana U+3040-U+309F or the particles から/まで/です/ます/を/と/の. Long-form fields (description_i18n, rationale_i18n, evidence_claims[].scope_note, any value >40 chars) must quote surviving proper nouns; short fields (name_i18n / label_i18n / title) must not be quoted and pass only via an exact-string whitelist.",
+ "before": {
+  "total": 189,
+  "opportunities": 53,
+  "by_rule_code": {
+   "long_form/hiragana": 67,
+   "short_title/untranslated_title": 122
+  },
+  "corpus_ref": "origin/main@d061321fe3e03f8f1e8036cdec16f3ac91a39858",
+  "files": 898
+ },
+ "after": {
+  "total": 0,
+  "opportunities": 0,
+  "by_rule_code": {},
+  "corpus_ref": "HEAD@20310718f7de0e4e8ceb5a5d21bb0365b61871d5",
+  "files": 898
+ },
+ "whitelisted_short_titles": [
+  "みくりが池",
+  "伊根の舟屋",
+  "吹割の滝",
+  "国営ひたち海浜公園",
+  "大石公園・逆さ富士",
+  "幻の橋映り込み",
+  "祖谷のかずら橋",
+  "美の山公園",
+  "美瑛パッチワークの路",
+  "血の池地獄"
+ ],
+ "violations_before": [
+  {
+   "opportunity_id": "jp-003-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "細岡展望台から釧路川蛇行帯とヨシ原の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-003-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "細岡展望台から釧路川蛇行帯とヨシ原の昼景。機位與主體：細岡展望台（58 m、c",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-003-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "細岡展望台から釧路川蛇行帯とヨシ原の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-003-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "細岡展望台から釧路川蛇行帯とヨシ原の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-005-P03",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "浅草橋—中央橋の運河と石造倉庫群の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-005-P03",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "浅草橋—中央橋の運河と石造倉庫群の昼景。機位與主體：浅草橋〜中央橋の運河岸（3 m",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-005-P03",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "浅草橋—中央橋の運河と石造倉庫群の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-005-P03",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "浅草橋—中央橋の運河と石造倉庫群の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-008-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "松島湾の島嶼群と五大堂の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-008-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "松島湾の島嶼群と五大堂の昼景。機位與主體：松島海岸（38.8 m、DEM ",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-008-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "松島湾の島嶼群と五大堂の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-008-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "松島湾の島嶼群と五大堂の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-010-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "大石公園・逆さ富士（V1 最佳時段：白天；清晨優先（景點當地時間／JST）；V1",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-010-P02",
+   "path": "camera_contexts[0]/access_notes_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "園，町政府官方都市公園頁收錄）。官方資料：地址富士河口湖町大石2525-11先，設大型巴士可停的免費駐車場、展望あずまや與「河口湖自然生",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-010-P02",
+   "path": "condition_contract/conditions[1]/notes_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "2026-11-06 CL-DATA-12 全面稽查（batch d）：逆さ富士語義優先——reflection 模板風速 ",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-012-P03",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "高徳院境内の鎌倉大仏と背後の丘陵",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-012-P03",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "高徳院境内の鎌倉大仏と背後の丘陵。機位與主體：大仏前境内（14.1 m、DEM",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-012-P03",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "高徳院境内の鎌倉大仏と背後の丘陵",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-012-P03",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "高徳院境内の鎌倉大仏と背後の丘陵",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-013-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "立石公園から諏訪湖盆と北アルプスの昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-013-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "立石公園から諏訪湖盆と北アルプスの昼景。機位與主體：立石公園（923 m、D",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-013-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "立石公園から諏訪湖盆と北アルプスの昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-013-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "立石公園から諏訪湖盆と北アルプスの昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-014-P03",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "等々力渓谷の谷底と不動の滝（終日日陰の昼景）",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-014-P03",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "等々力渓谷の谷底と不動の滝（終日日陰の昼景）。機位與主體：谷沢川が台地を約 1",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-014-P03",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "等々力渓谷の谷底と不動の滝（終日日陰の昼景）",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-014-P03",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "等々力渓谷の谷底と不動の滝（終日日陰の昼景）",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-016-P03",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "氷川丸と横浜港の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-016-P03",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "氷川丸と横浜港の昼景。機位與主體：山下公園の海岸線（2.3 m、DEM 5",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-016-P03",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "氷川丸と横浜港の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-016-P03",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "氷川丸と横浜港の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-017-P01",
+   "path": "condition_contract/conditions[0]/rationale_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "季節窗判定（例年窗 12-15–02-25）：雪吊り 11 月初動工、12 月中旬全",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-018-P03",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "名古屋城天守外観と内堀・石垣の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-018-P03",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "名古屋城天守外観と内堀・石垣の昼景。機位與主體：本丸（6.3 m、DEM 5 m レ",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-018-P03",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "名古屋城天守外観と内堀・石垣の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-018-P03",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "名古屋城天守外観と内堀・石垣の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-019-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "弁天島の湖中大鳥居と浜名湖の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-019-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "弁天島の湖中大鳥居と浜名湖の昼景。機位與主體：弁天島海浜公園（1.7 m、",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-019-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "弁天島の湖中大鳥居と浜名湖の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-019-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "弁天島の湖中大鳥居と浜名湖の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-020-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "くじらのせなかからみなとみらいのスカイライン昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-020-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "くじらのせなかからみなとみらいのスカイライン昼景。機位與主體：客船タ",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-020-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "くじらのせなかからみなとみらいのスカイライン昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-020-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "くじらのせなかからみなとみらいのスカイライン昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-023-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "清水の舞台から京都盆地の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-023-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "清水の舞台から京都盆地の昼景。機位與主體：音羽山西向斜面中腹の舞台（11",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-023-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "清水の舞台から京都盆地の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-023-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "清水の舞台から京都盆地の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-025-P03",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "菊屋横町の土塀と町並み（終日日陰の昼景）",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-025-P03",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "菊屋横町の土塀と町並み（終日日陰の昼景）。機位與主體：阿武川デルタの沖積低地",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-025-P03",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "菊屋横町の土塀と町並み（終日日陰の昼景）",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-025-P03",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "菊屋横町の土塀と町並み（終日日陰の昼景）",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-026-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "出雲大社拜殿と大注連縄の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-026-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "出雲大社拜殿と大注連縄の昼景。機位與主體：島根半島南麓の沖積低地（11.1 m、",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-026-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "出雲大社拜殿と大注連縄の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-026-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "出雲大社拜殿と大注連縄の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-028-P03",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "壇上伽藍の根本大塔と杉木立の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-028-P03",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "壇上伽藍の根本大塔と杉木立の昼景。機位與主體：八葉峰に囲まれた標高約 800",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-028-P03",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "壇上伽藍の根本大塔と杉木立の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-028-P03",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "壇上伽藍の根本大塔と杉木立の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-029-P03",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "伊賀上野城天守と石垣・盆地の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-029-P03",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "伊賀上野城天守と石垣・盆地の昼景。機位與主體：伊賀盆地北縁の上野台地（175.4 ",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-029-P03",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "伊賀上野城天守と石垣・盆地の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-029-P03",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "伊賀上野城天守と石垣・盆地の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-031-P03",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "倉敷川と白壁土蔵・柳並木の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-031-P03",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "倉敷川と白壁土蔵・柳並木の昼景。機位與主體：高梁川デルタの低平地（2.3 ",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-031-P03",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "倉敷川と白壁土蔵・柳並木の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-031-P03",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "倉敷川と白壁土蔵・柳並木の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-032-P03",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "福岡城天守台石垣と博多湾の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-032-P03",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "福岡城天守台石垣と博多湾の昼景。機位與主體：福岡平野の獨立丘陵、天守台 28.8 m",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-032-P03",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "福岡城天守台石垣と博多湾の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-032-P03",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "福岡城天守台石垣と博多湾の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-033-P04",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "唐津城天守から虹の松原と唐津湾の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-033-P04",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "唐津城天守から虹の松原と唐津湾の昼景。機位與主體：満島山の天守台（37.9 m",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-033-P04",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "唐津城天守から虹の松原と唐津湾の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-033-P04",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "唐津城天守から虹の松原と唐津湾の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-036-P03",
+   "path": "condition_contract/conditions[4]/rationale_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "貸しボート營運窗（CL-DATA-68 round16 挑戰者成立質疑",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-036-P04",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "真名井の滝と柱狀節理の峽谷（谷底の昼景）",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-036-P04",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "真名井の滝と柱狀節理の峽谷（谷底の昼景）。機位與主體：五箇瀬川が阿蘇熔結凝",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-036-P04",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "真名井の滝と柱狀節理の峽谷（谷底の昼景）",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-036-P04",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "真名井の滝と柱狀節理の峽谷（谷底の昼景）",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-037-P03",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "雲海テラスから十勝平野と日高山脈の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-037-P03",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "雲海テラスから十勝平野と日高山脈の昼景。機位與主體：トマム山（1,239 m）",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-037-P03",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "雲海テラスから十勝平野と日高山脈の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-037-P03",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "雲海テラスから十勝平野と日高山脈の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-038-P03",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "地蔵山稜線から御釜カルデラと蔵王連峰の無雪期昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-038-P03",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "地蔵山稜線から御釜カルデラと蔵王連峰の無雪期昼景。機位與主體：地蔵山頂駅（1,",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-038-P03",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "地蔵山稜線から御釜カルデラと蔵王連峰の無雪期昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-038-P03",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "地蔵山稜線から御釜カルデラと蔵王連峰の無雪期昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-039-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "津別峠から屈斜路湖と外輪山の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-039-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "津別峠から屈斜路湖と外輪山の昼景。機位與主體：屈斜路カルデラ外輪山南西稜の",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-039-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "津別峠から屈斜路湖と外輪山の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-039-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "津別峠から屈斜路湖と外輪山の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-040-P01",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "標高525 m 俯瞰日本最大カルデラ湖屈斜路湖；雲海＝春・秋、夜明け前〜早朝（8月遭遇率約38.8% 4–7時）；冬季吹雪通行中止多。",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-040-P01",
+   "path": "camera_contexts[0]/access_notes_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "標高525 m 俯瞰日本最大カルデラ湖屈斜路湖；雲海＝春・秋、夜明け前〜早朝（8月遭遇率約38.8% 4–7時）；冬季吹雪通行中止多。",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-040-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "美幌峠から屈斜路湖全景と斜里岳の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-040-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "美幌峠から屈斜路湖全景と斜里岳の昼景。機位與主體：屈斜路カルデラ外輪山北西",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-040-P02",
+   "path": "camera_contexts[0]/access_notes_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "標高525 m 俯瞰日本最大カルデラ湖屈斜路湖；雲海＝春・秋、夜明け前〜早朝（8月遭遇率約38.8% 4–7時）；冬季吹雪通行中止多。",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-040-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "美幌峠から屈斜路湖全景と斜里岳の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-040-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "美幌峠から屈斜路湖全景と斜里岳の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-041-P03",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "プユニ岬から知床連山とオホーツク海の無氷期昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-041-P03",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "プユニ岬から知床連山とオホーツク海の無氷期昼景。機位與主體：ウトロ崎北側の海",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-041-P03",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "プユニ岬から知床連山とオホーツク海の無氷期昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-041-P03",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "プユニ岬から知床連山とオホーツク海の無氷期昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-042-P03",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "樹氷平稜線から森吉山と鳥海山・岩木山の無雪期昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-042-P03",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "樹氷平稜線から森吉山と鳥海山・岩木山の無雪期昼景。機位與主體：森吉山（1,45",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-042-P03",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "樹氷平稜線から森吉山と鳥海山・岩木山の無雪期昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-042-P03",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "樹氷平稜線から森吉山と鳥海山・岩木山の無雪期昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-043-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "ラベンダー畑越しの十勝岳連峰の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-043-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "ラベンダー畑越しの十勝岳連峰の昼景。機位與主體：富良野盆地東縁の緩斜面（196.2",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-043-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "ラベンダー畑越しの十勝岳連峰の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-043-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "ラベンダー畑越しの十勝岳連峰の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-044-P01",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "山地ブナ林湧水湖；晴天 10–12時展望台西北側最發色（太陽方位影響）；曇天/雨天青さ弱化——正是模型勝負點。散策道風平時水面可反映林影",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-044-P01",
+   "path": "camera_contexts[0]/access_notes_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "山地ブナ林湧水湖；晴天 10–12時展望台西北側最發色（太陽方位影響）；曇天/雨天青さ弱化——正是模型勝負點。散策道風平時水面可反映林影",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-046-P01",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "舊國鐵士幌線1937年11連拱橋；糠平湖水位決定露出量（可見期概略 1月凍結湖面–5月中旬）；早朝無風映り込み＝光影勝負；冬季湖上步行",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-046-P01",
+   "path": "camera_contexts[0]/access_notes_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "舊國鐵士幌線1937年11連拱橋；糠平湖水位決定露出量（可見期概略 1月凍結湖面–5月中旬）；早朝無風映り込み＝光影勝負；冬季湖上步行",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-047-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "山頂公園駅から八甲田大岳と陸奥湾・岩木山の無雪期昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-047-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "山頂公園駅から八甲田大岳と陸奥湾・岩木山の無雪期昼景。機位與主體：田茂萢岳北西",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-047-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "山頂公園駅から八甲田大岳と陸奥湾・岩木山の無雪期昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-047-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "山頂公園駅から八甲田大岳と陸奥湾・岩木山の無雪期昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-048-P01",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "高さ200 m 斷崖約8 km「海のアルプス」；全国観光資源評価海岸部",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-048-P01",
+   "path": "camera_contexts[0]/access_notes_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "高さ200 m 斷崖約8 km「海のアルプス」；全国観光資源評価海岸部",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-048-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "東向き斷崖＝日出正面構圖；冬季北東風暴雪時階段通行注意。",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-048-P02",
+   "path": "camera_contexts[0]/access_notes_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "東向き斷崖＝日出正面構圖；冬季北東風暴雪時階段通行注意。（開放/營運狀態",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-049-P01",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "標高約1,600 m 火口湖、エメラルドグリーン強酸性湖；陽光角度で五色變化——光線方向/雲量可判斷；御釜ライブカメラ（4月下旬–11",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-049-P01",
+   "path": "camera_contexts[0]/access_notes_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "標高約1,600 m 火口湖、エメラルドグリーン強酸性湖；陽光角度で五色變化——光線方向/雲量可判斷；御釜ライブカメラ（4月下旬–11",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-052-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "備中松山城天守から高梁盆地と中國山地の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-052-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "備中松山城天守から高梁盆地と中國山地の昼景。機位與主體：臥牛山山頂の天守（431.",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-052-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "備中松山城天守から高梁盆地と中國山地の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-052-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "備中松山城天守から高梁盆地と中國山地の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-055-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "馬の背の砂丘稜線と日本海の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-055-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "馬の背の砂丘稜線と日本海の昼景。機位與主體：千代川河口西側の海岸砂丘。",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-055-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "馬の背の砂丘稜線と日本海の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-055-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "馬の背の砂丘稜線と日本海の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-068-P01",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "みくりが池立山連峰倒影",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-068-P01",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "みくりが池立山連峰倒影",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-069-P01",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "起伏農地拼布與ケンとメリーの木等孤樹（zh.wikipedia）；與 jp-001 美",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-069-P01",
+   "path": "camera_contexts[0]/access_notes_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "起伏農地拼布與ケンとメリーの木等孤樹（zh.wikipedia）；與 jp-001 美",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-069-P01",
+   "path": "condition_contract/conditions[2]/rationale_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "北西の丘展望公園 294.8 m，隔著 759 m 的拼布丘陵看 Ken",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-070-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "阿修羅の流れと巨岩・ブナ林の谷底昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-070-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "阿修羅の流れと巨岩・ブナ林の谷底昼景。機位與主體：奥入瀬渓流中段、石ヶ戸の",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-070-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "阿修羅の流れと巨岩・ブナ林の谷底昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-070-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "阿修羅の流れと巨岩・ブナ林の谷底昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-072-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "天守閣展望台から荻町合掌集落と山稜の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-072-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "天守閣展望台から荻町合掌集落と山稜の昼景。機位與主體：荻町北側の城山（約 540",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-072-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "天守閣展望台から荻町合掌集落と山稜の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-072-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "天守閣展望台から荻町合掌集落と山稜の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-073-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "SORA terraceから善光寺平と後立山連峰の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-073-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "SORA terraceから善光寺平と後立山連峰の昼景。機位與主體：北志賀竜王山頂駅上の尾根",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-073-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "SORA terraceから善光寺平と後立山連峰の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-073-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "SORA terraceから善光寺平と後立山連峰の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-074-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "立雲峡から竹田城跡の石垣群と円山川谷の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-074-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "立雲峡から竹田城跡の石垣群と円山川谷の昼景。機位與主體：朝来山東斜面の立雲",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-074-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "立雲峡から竹田城跡の石垣群と円山川谷の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-074-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "立雲峡から竹田城跡の石垣群と円山川谷の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-075-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "美の山公園から秩父盆地と武甲山の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-075-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "美の山公園から秩父盆地と武甲山の昼景。機位與主體：秩父盆地北東縁に孤立",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-075-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "美の山公園から秩父盆地と武甲山の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-075-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "美の山公園から秩父盆地と武甲山の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-077-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "湖中大鳥居と琵琶湖・比良山地の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-077-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "湖中大鳥居と琵琶湖・比良山地の昼景。機位與主體：琵琶湖西岸の湖畔路肩（86.5",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-077-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "湖中大鳥居と琵琶湖・比良山地の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-077-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "湖中大鳥居と琵琶湖・比良山地の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-080-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "田貫湖東岸から富士山と逆さ富士の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-080-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "田貫湖東岸から富士山と逆さ富士の昼景。機位與主體：富士山西麓の堰止湖（湖面 6",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-080-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "田貫湖東岸から富士山と逆さ富士の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-080-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "田貫湖東岸から富士山と逆さ富士の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-081-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "鍋ヶ滝の裏見と滝壺・苔岩の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-081-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "鍋ヶ滝の裏見と滝壺・苔岩の昼景。機位與主體：玖珠川支流黑渕川の滝（落差 1",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-081-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "鍋ヶ滝の裏見と滝壺・苔岩の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-081-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "鍋ヶ滝の裏見と滝壺・苔岩の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-083-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "吹割の滝と柱狀節理のV字峽谷（見下ろしの昼景）",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-083-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "吹割の滝と柱狀節理のV字峽谷（見下ろしの昼景）。機位與主體：片品川が吹割",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-083-P02",
+   "path": "camera_contexts[0]/access_notes_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": " 月下旬步道封閉；山側步道自 11/6 起復舊工事通行止，僅開放見下ろし路線。",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-083-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "吹割の滝と柱狀節理のV字峽谷（見下ろしの昼景）",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-083-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "吹割の滝と柱狀節理のV字峽谷（見下ろしの昼景）",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-087-P01",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "みはらしの丘 450萬株粉蝶花與海同框（公園官方，4月下旬–5月上旬",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-087-P01",
+   "path": "camera_contexts[0]/access_notes_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "みはらしの丘 450萬株粉蝶花與海同框（公園官方，4月下旬–5月上旬",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-087-P03",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "みはらしの丘から鹿島灘と太平洋の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-087-P03",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "みはらしの丘から鹿島灘と太平洋の昼景。機位與主體：砂丘上に造成された",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-087-P03",
+   "path": "camera_contexts[0]/access_notes_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "みはらしの丘 450萬株粉蝶花與海同框（公園官方，4月下旬–5月上旬",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-087-P03",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "みはらしの丘から鹿島灘と太平洋の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-087-P03",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "みはらしの丘から鹿島灘と太平洋の昼景",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-088-P01",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "全國少數無電線遮擋的茶園越し富士定番（富士市官方；茶摘み 4–5月為新芽季但全年可攝——茶田主",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-088-P01",
+   "path": "camera_contexts[0]/access_notes_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "全國少數無電線遮擋的茶園越し富士定番（富士市官方；茶摘み 4–5月為新芽季但全年可攝——茶田主",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-091-P02",
+   "path": "name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "苔むす森の渓流と苔岩（林內の昼景）",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-091-P02",
+   "path": "description_i18n",
+   "rule": "long_form",
+   "code": "hiragana",
+   "snippet": "苔むす森の渓流と苔岩（林內の昼景）。機位與主體：安房川支流白谷川が花崗",
+   "message": "untranslated Japanese sentence in a long-form zh-TW field: translate it to zh-TW and, if a proper noun survives, wrap that noun in 「」"
+  },
+  {
+   "opportunity_id": "jp-091-P02",
+   "path": "targets[0]/name_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "苔むす森の渓流と苔岩（林內の昼景）",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  },
+  {
+   "opportunity_id": "jp-091-P02",
+   "path": "navigation_targets[0]/label_i18n",
+   "rule": "short_title",
+   "code": "untranslated_title",
+   "snippet": "苔むす森の渓流と苔岩（林內の昼景）",
+   "message": "Japanese in a short title: translate it to zh-TW, or — if the whole string is a legitimate official name — add the COMPLETE string to zh_copy_whitelist.json"
+  }
+ ]
+}
