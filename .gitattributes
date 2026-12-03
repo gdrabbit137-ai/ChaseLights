@@ -1,0 +1,14 @@
+# CL-COORD-01 — newline lock.
+#
+# Why: merging the visfix branch produced a "whole file rewritten" diff for
+# assets/app.js (6,103 lines changed for 26 real ones) because that branch wrote
+# CRLF and main wrote LF. Resolving that shape of conflict with --ours/--theirs
+# silently drops the other side's real edits.
+#
+# These rules force LF in the INDEX, so a branch can no longer commit CRLF and
+# manufacture a fake whole-file conflict.
+*.py    text eol=lf
+*.js    text eol=lf
+*.mjs   text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
