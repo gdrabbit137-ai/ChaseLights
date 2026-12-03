@@ -136,11 +136,14 @@ test('CL-UI-14 F4: no bare-dash output — temp chip gets a tooltip, summary get
   assert.match(modalBlock,/modal_window_none/);
 });
 
-test('CL-UI-14 F6: visibility is only labelled at the provider ceiling',()=>{
-  // CL-VIS-UNCAPPED: an unmarked hour (legacy shard) keeps the honest cap
-  // label; a gfs fallback hour is still capped; a best_match hour prints its
-  // real number even above 24.1 km.
-  assert.match(visibilityText(24.1),/≥ 24 km（資料上限）/);
+test('CL-UI-14 F6: visibility is only labelled for a KNOWN capped leg',()=>{
+  // CL-VIS-SRC: an UNMARKED hour no longer prints the cap — a missing marker
+  // cannot prove the value sits on a model ceiling, so it prints the real
+  // number (the details artifact used to omit the marker on every hour, which
+  // turned real 60–77 km readings into 「≥ 24 km」). A best_match hour prints
+  // its number too; only a known gfs_seamless fallback keeps the cap label.
+  assert.equal(visibilityText(24.1),'24.1 km');
+  assert.equal(visibilityText(62.9),'62.9 km');
   assert.match(visibilityText(24.1,'gfs_seamless'),/≥ 24 km（資料上限）/);
   assert.equal(visibilityText(56.9,'best_match'),'56.9 km');
   assert.equal(visibilityText(24.1,'best_match'),'24.1 km');

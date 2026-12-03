@@ -36,6 +36,22 @@ eb = importlib.util.module_from_spec(spec)
 sys.modules["evaluate_batch"] = eb
 spec.loader.exec_module(eb)
 
+# CL-VIS-SRC: the leg marker is read from the adapter that produces the value —
+# never restated as a literal in the engine or in this test.
+def _adapter_visibility_source():
+    path = ROOT / "packages/core-v2/adapters/open_meteo_batch.py"
+    aspec = importlib.util.spec_from_file_location("open_meteo_batch", path)
+    amod = importlib.util.module_from_spec(aspec)
+    aspec.loader.exec_module(amod)
+    return amod.VISIBILITY_SOURCE
+
+
+ADAPTER_VISIBILITY_SOURCE = _adapter_visibility_source()
+
+
+def eb_adapter_source():
+    return ADAPTER_VISIBILITY_SOURCE
+
 
 def available(value, unit=None):
     cell = {"value": value, "state": "AVAILABLE", "reason_code": None}
@@ -48,8 +64,13 @@ def unavailable():
     return {"value": None, "state": "UNAVAILABLE", "reason_code": "NULL_OR_INVALID"}
 
 
-def air(pm=10.0, aod=0.10, dust=5.0, vis=None, missing=()):
-    """An hour's cells; a name in `missing` is UNAVAILABLE (never a 0)."""
+def air(pm=10.0, aod=0.10, dust=5.0, vis=None, missing=(), vis_source=None):
+    """An hour's cells; a name in `missing` is UNAVAILABLE (never a 0).
+
+    `vis_source` mirrors the adapter's per-cell leg marker (CL-VIS-SRC): a
+    visibility cell that carries no marker is exactly what the old producer
+    emitted, and the published `visibility_source` must then be None.
+    """
     cells = {}
     for name, value, unit in (("pm_2_5", pm, "µg/m³"),
                               ("aod_550nm", aod, "1"),
@@ -57,6 +78,8 @@ def air(pm=10.0, aod=0.10, dust=5.0, vis=None, missing=()):
                               ("visibility", vis, "km")):
         cells[name] = (unavailable() if (name in missing or value is None)
                        else available(value, unit))
+    if vis_source:
+        cells["visibility"]["source"] = vis_source
     return cells
 
 
@@ -353,14 +376,19 @@ class GatePlumbingTests(unittest.TestCase):
 
     def test_published_fields_carry_the_numbers_and_the_class(self):
         assessment = eb.air_quality_assessment(
-            air(pm=21.5, aod=0.15, dust=3.0, vis=24.1), genre="city_night")
+            air(pm=21.5, aod=0.15, dust=3.0, vis=24.1,
+                vis_source=eb_adapter_source()), genre="city_night")
         fields = eb.air_quality_hour_fields(assessment)
         self.assertEqual(fields, {"air_quality_class": eb.AIR_QUALITY_GOOD,
                                   "pm_2_5": 21.5, "dust": 3.0,
-                                  "aod_550nm": 0.15, "visibility": 24.1})
+                                  "aod_550nm": 0.15, "visibility": 24.1,
+                                  # CL-VIS-SRC: the leg the number came from
+                                  # rides the same published row.
+                                  "visibility_source": eb_adapter_source()})
         detail = eb.air_quality_detail(assessment)
         self.assertEqual(detail["labels"]["zh-TW"], "空氣良")
         self.assertEqual(detail["subject_class"], eb.SUBJECT_CLASS_A)
+        self.assertEqual(detail["visibility_source"], eb_adapter_source())
 
 
 class GenreCoverageTests(unittest.TestCase):

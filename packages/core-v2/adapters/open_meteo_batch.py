@@ -58,6 +58,18 @@ AQ_FIELDS = ["aerosol_optical_depth", "pm2_5", "dust"]
 # forecast call may span up to 384 hours. Hours past the clamp keep their
 # forecast fields and carry aod_550nm=UNAVAILABLE (never zero-filled).
 AQ_MAX_FORECAST_HOURS = 168
+# CL-VIS-SRC: the model leg this adapter's visibility comes from.
+#
+# `/v1/forecast` above is called with NO `models=` parameter, so Open-Meteo
+# resolves visibility (like every other field here) from its best_match chain —
+# an unclamped series that can report 60+ km. The legacy shard producer
+# (`fetch_data.OPEN_METEO_WEATHER_MODEL`) pins `gfs_seamless`, whose visibility
+# field is clamped at 24 140 m (15 statute miles). The two paths publish the
+# same parameter name and different products, so the value carries this marker
+# from the moment it is normalised: a consumer may only print the
+# 「≥ 24 km（資料上限）」 cap label for a KNOWN, capped leg, never for a
+# best_match value and never for a value whose leg is unknown.
+VISIBILITY_SOURCE = "best_match"
 FORECAST_MAX_HOURS = 384  # Open-Meteo forecast API ceiling (16 days)
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 AQ_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
@@ -204,12 +216,22 @@ def _get_json(url, params, attempts=3, timeout=None, max_bytes=None):
     raise last_error
 
 
-def _cell(value, unit, *, integer=False, minimum=None, maximum=None):
+def _cell(value, unit, *, integer=False, minimum=None, maximum=None, source=None):
+    """One normalised cell.
+
+    `source` is the provenance marker of the model leg the value came from
+    (CL-VIS-SRC). It rides the cell itself — never the hour row — so a value
+    copied, merged or re-published downstream cannot lose the leg it was
+    fetched from, and no consumer has to guess it from the field name.
+    """
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
         return {"value": None, "unit": unit, "state": "UNAVAILABLE", "reason_code": "NULL_OR_INVALID"}
     if minimum is not None and value < minimum or maximum is not None and value > maximum:
         return {"value": None, "unit": unit, "state": "UNAVAILABLE", "reason_code": "OUT_OF_RANGE"}
-    return {"value": value, "unit": unit, "state": "AVAILABLE", "reason_code": None}
+    cell = {"value": value, "unit": unit, "state": "AVAILABLE", "reason_code": None}
+    if source is not None:
+        cell["source"] = source
+    return cell
 
 
 def _km(value):
@@ -354,7 +376,8 @@ def _artifact_from_payload(lat, lon, forecast, forecast_url, forecast_sha,
             "cloud_cover_high": _cell(_at(hourly, "cloudcover_high", index), "%", minimum=0, maximum=100),
             "cloud_cover_total": _cell(_at(hourly, "cloudcover", index), "%", minimum=0, maximum=100),
             "wind_speed_10m": _cell(_at(hourly, "wind_speed_10m", index), "m/s", minimum=0),
-            "visibility": _cell(_km(_at(hourly, "visibility", index)), "km", minimum=0),
+            "visibility": _cell(_km(_at(hourly, "visibility", index)), "km", minimum=0,
+                                source=VISIBILITY_SOURCE),
             "precipitation": _cell(_at(hourly, "precipitation", index), "mm", minimum=0),
             "precipitation_probability": _cell(_at(hourly, "precipitation_probability", index), "%", minimum=0, maximum=100),
             # CL-DATA-74: snow fields (Open-Meteo units: snowfall cm/h,

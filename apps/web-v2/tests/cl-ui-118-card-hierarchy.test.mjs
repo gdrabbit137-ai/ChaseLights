@@ -15,9 +15,11 @@
 //
 // Harness: static server rooted at the repo + raw CDP (no playwright on
 // Windows), the CL-UI-117 pattern. The now sidecar is generated at run time so
-// the wall clock never rots the fixture, and EVERY row reports the visibility
-// cap (24.8 km ≥ VIS_CAP_KM 24.1) so the 「資料上限」 wording contract is
-// exercised on real cards.
+// the wall clock never rots the fixture, and EVERY row reports a value the
+// legacy gfs leg really clamps at (24.14 km, marked gfs_seamless) so the
+// 「資料上限」 wording contract is exercised on a card that can honestly claim it
+// (CL-VIS-SRC: a 24.8 km value cannot come from a 24.14 km ceiling, and an
+// unmarked value never earns the cap label).
 //
 // Run: CHROMIUM_EXECUTABLE="C:/Program Files/Google/Chrome/Application/chrome.exe" \
 //      node --test apps/web-v2/tests/cl-ui-118-card-hierarchy.test.mjs
@@ -53,7 +55,8 @@ if (!BROWSER) test('CL-UI-118 card hierarchy (browser)', {skip: NO_BROWSER}, () 
 const MIME = {'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2','.jpg':'image/jpeg'};
 const NO_STORE = {'cache-control':'no-store'};
 const TPE = 'Asia/Taipei';
-const CAP_VIS_KM = 24.8;   // ≥ VIS_CAP_KM (24.1) — every row exercises the cap wording
+const CAP_VIS_KM = 24.14;  // the gfs_seamless clamp, ≥ VIS_CAP_KM (24.1)
+const CAP_VIS_SOURCE = 'gfs_seamless';  // the only leg that may carry the cap label
 const tpeDate = () => new Intl.DateTimeFormat('en-CA', {timeZone: TPE, year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
 const tpeHour = () => String(Number(new Intl.DateTimeFormat('en-GB', {timeZone: TPE, hour:'2-digit', hour12:false}).format(new Date())) % 24).padStart(2, '0') + ':00';
 
@@ -79,7 +82,8 @@ function sidecarBody() {
   const today = tpeDate(), hour = tpeHour();
   const places = {};
   for (const id of [...FIXTURE_IDS, ...FX_IDS]) {
-    places[id] = {local_date: today, hour, wmo: 3, temp_c: 21.5, vis_km: CAP_VIS_KM, is_today: true};
+    places[id] = {local_date: today, hour, wmo: 3, temp_c: 21.5, vis_km: CAP_VIS_KM,
+      visibility_source: CAP_VIS_SOURCE, is_today: true};
   }
   return JSON.stringify({artifact_version:'now-sidecar@1', generated_at:new Date().toISOString(),
     source_bundle:'evaluations-latest.json', hours:168, places});
@@ -151,7 +155,7 @@ const FX_BUILD = `(specs) => {
         state:spec.state || 'GUIDANCE_SATISFIED',
         good_hours:spec.state === 'NOT_EVALUABLE' ? [] : GOOD.slice(), hour_counts:{}}]);
       const card = R.createCard(spot, {opportunity_id:spot.opportunities[0].opportunity_id,
-        temp:21.5, cloud_base_asl:800, visibility:24.8}, {theme:'mountain_view'});
+        temp:21.5, cloud_base_asl:800, visibility:24.14, visibility_source:'gfs_seamless'}, {theme:'mountain_view'});
       // content-visibility:auto would report the 236px contain-intrinsic-size
       // estimate instead of the painted geometry (CL-UI-121 pitfall).
       card.style.contentVisibility = 'visible';
@@ -579,7 +583,7 @@ browserTest('CL-UI-118 A (3): L2 reads 「≥ 24 km」 — 「資料上限」 li
   })()`);
   assert.ok(cap.rows > 0, 'the now layer rendered');
   assert.ok(cap.withNow >= 3, `cards with a painted now row (${cap.withNow})`);
-  assert.equal(cap.withCap, cap.withNow, 'every now row reports the served cap visibility (sidecar vis 24.8 km)');
+  assert.equal(cap.withCap, cap.withNow, 'every now row reports the served cap visibility (sidecar vis 24.14 km, gfs_seamless)');
   assert.equal(cap.visible, '≥ 24 km', 'the visible value is the short form');
   assert.equal(cap.rowHasCapWords, false, '「資料上限」 never appears in the visible now row text');
   assert.doesNotMatch(cap.cappedRowText, /資料上限/, 'the rendered row carries no parenthetical');
