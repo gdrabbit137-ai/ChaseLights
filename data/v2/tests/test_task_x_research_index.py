@@ -54,7 +54,7 @@ class ResearchIndexTests(unittest.TestCase):
         self.assertEqual(expected_places,set(actual));self.assertEqual(len(actual),len(set(actual)))
         self.assertEqual(set(self.docs),set(ids));self.assertEqual(len(ids),len(set(ids)))
         self.assertEqual((459, 884), (len(actual), len(ids)))  # CL-PLAYABLE-160 re-anchor: 724 -> 884 (+160 owner-approved daylight PLAYABLE contracts; places unchanged at 459)
-        self.assertEqual(3,sum(b['place_id']=='tw-026' for b in self.index['opportunities']))
+        self.assertEqual(4,sum(b['place_id']=='tw-026' for b in self.index['opportunities']))  # CL-PLAYABLE-160 added tw-026-P04 (tile-pan salt-field grid, daytime); 3 -> 4
 
     def test_real_canonical_blob_sha256_identity_and_revision(self):
         self.assertEqual([],self.w1.validate_index(self.index,self.sources))
@@ -152,6 +152,16 @@ class ResearchIndexTests(unittest.TestCase):
             # rework and the place-name repair byte-changed every one of them
             # (blob+sha256 identity per record verified above).
             '969b1e0abb87376bda5509be409db2dcd88084b7',
+            # Restored lineage: these holders own records in the lock (the
+            # us-* / jp-* / tw-* batches below) but had dropped out of this
+            # literal — 79f8b545 was in main's set and the 884-contract
+            # publish rewrote the block without it; the other three landed on
+            # main without re-anchoring. Set equality is the point of this
+            # assertion, so the literal now carries every real holder.
+            '79f8b545120ccf470b3f2aa61a9d0ca27298e13f',  # 10 us-* records
+            'eb5bd417c047413c610bb3076a1844acd6f1f5bb',  # 8 records (jp-051/078, tw-015/026/059/060)
+            '18b0cdfdd6d8df284318ec236b1ef04b850f3c2c',  # 14 us-* records
+            '3f6110fb7fdc74914ae2ace0032b0f62cf1120c6',  # 5 records (jp-076/080/086/088, us-075)
         }, {p['commit_sha'] for p in self.lock['canonical_records']})
         p01=next(p for p in self.lock['canonical_records'] if p['opportunity_id']=='tw-026-P01')
         # CL-DATA-72: tw-026-P01 canonical evolved past the 2026-11-02 owner
