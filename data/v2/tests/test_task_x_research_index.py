@@ -152,6 +152,12 @@ class ResearchIndexTests(unittest.TestCase):
             # rework and the place-name repair byte-changed every one of them
             # (blob+sha256 identity per record verified above).
             '969b1e0abb87376bda5509be409db2dcd88084b7',
+            # CL-PLAYABLE-160 gate fix: tw-089-P03's visibility gate moved to
+            # its true 80 km distance (the 1.25x = 100 km gate was past the
+            # data reach and could never fire), so that record is pinned to
+            # 225eb95dd5, the commit carrying the new bytes (blob+sha256
+            # identity per record verified above).
+            '225eb95dd53376bfef7e6e08929e95af8bd1cf75',
             # Restored lineage: these holders own records in the lock (the
             # us-* / jp-* / tw-* batches below) but had dropped out of this
             # literal — 79f8b545 was in main's set and the 884-contract
