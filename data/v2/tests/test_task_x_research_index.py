@@ -147,6 +147,11 @@ class ResearchIndexTests(unittest.TestCase):
             # CL-DATA-134 merged-tree re-pin (altitudes + the three city_night
             # additions) — the merge gate re-pins to the merged tree.
             'e6ceb0cb210e0f611e4e7849e8e22f01fb76e3fc',
+            # CL-PLAYABLE-160 re-anchor: the 160 owner-approved daylight
+            # contracts were re-pinned to 969b1e0abb after the visibility-gate
+            # rework and the place-name repair byte-changed every one of them
+            # (blob+sha256 identity per record verified above).
+            '969b1e0abb87376bda5509be409db2dcd88084b7',
         }, {p['commit_sha'] for p in self.lock['canonical_records']})
         p01=next(p for p in self.lock['canonical_records'] if p['opportunity_id']=='tw-026-P01')
         # CL-DATA-72: tw-026-P01 canonical evolved past the 2026-11-02 owner
