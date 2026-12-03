@@ -14,7 +14,7 @@ const factory=new Function([
   "let currentLang='zh-TW';const d=()=>i18nDict[currentLang]||i18nDict['zh-TW'];",
   grab('function esc','const OPPORTUNITY_NEGATIVE_STATUS_KEYS'),
   grab('function astroText','// CL-UI-14: timezone labels'),
-  grab('const VIS_CAP_KM','// CL-UI-14/F1: the modal'),
+  grab('const VIS_GFS_CEILING_KM','// CL-UI-14/F1: the modal'),
   'return {astroText,astroMissingHtml,astroMissingTitle};'
 ].join('\n'));
 const {astroText,astroMissingHtml,astroMissingTitle}=factory();

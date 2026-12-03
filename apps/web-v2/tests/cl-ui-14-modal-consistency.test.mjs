@@ -29,7 +29,7 @@ const factory=new Function([
   grab('function v2IsToday','function v2RemainingHoursList'),
   grab('function v2RemainingHoursList','function v2ParseLocalStamp'),
   grab('function formatHourSegments','function v2ContractThreshold'),
-  grab('const VIS_CAP_KM','function astroMissingHtml'),
+  grab('const VIS_GFS_CEILING_KM','function astroMissingHtml'),
   grab('// CL-UI-14/F1: the modal','function navigationTargetNote'),
   'return {formatTemp,esc,tzAbbrLabel,visibilityText,tempChipHtml,modalWindowKey,modalDayInfo,modalWindowSegment,modalDayRow};'
 ].join('\n'));
@@ -136,8 +136,14 @@ test('CL-UI-14 F4: no bare-dash output — temp chip gets a tooltip, summary get
   assert.match(modalBlock,/modal_window_none/);
 });
 
-test('CL-UI-14 F6: visibility at the data cap is labelled, not shown as a bare number',()=>{
+test('CL-UI-14 F6: visibility is only labelled at the provider ceiling',()=>{
+  // CL-VIS-UNCAPPED: an unmarked hour (legacy shard) keeps the honest cap
+  // label; a gfs fallback hour is still capped; a best_match hour prints its
+  // real number even above 24.1 km.
   assert.match(visibilityText(24.1),/≥ 24 km（資料上限）/);
+  assert.match(visibilityText(24.1,'gfs_seamless'),/≥ 24 km（資料上限）/);
+  assert.equal(visibilityText(56.9,'best_match'),'56.9 km');
+  assert.equal(visibilityText(24.1,'best_match'),'24.1 km');
   assert.equal(visibilityText(12.5),'12.5 km');
   assert.equal(visibilityText(null),null);
   assert.equal(visibilityText('junk'),null);
@@ -145,9 +151,9 @@ test('CL-UI-14 F6: visibility at the data cap is labelled, not shown as a bare n
   assert.ok(appSource.includes("vis_cap:'≥ 24 km (data cap)'"));
   assert.ok(appSource.includes("vis_cap:'≥ 24 km（データ上限）'"));
   const rowBlock=grab('(spot.hourly_forecast||[])','decorateWeatherTimeline(spot');
-  // CL-UI-82: the mobile details render the cap via visCellHtml (short value
-  // + tooltip) — the full cap string still resolves through visibilityText.
-  assert.match(rowBlock,/\$\{visCellHtml\(item\.visibility\)\}/);
+  // CL-UI-82: the mobile details render the cap via visCellHtml, which now
+  // needs the row's visibility_source to know whether the hour is capped.
+  assert.match(rowBlock,/\$\{visCellHtml\(item\.visibility,item\.visibility_source\)\}/);
 });
 
 test('CL-UI-14 F7: a single timezone convention (GMT+8) across card and modal',()=>{

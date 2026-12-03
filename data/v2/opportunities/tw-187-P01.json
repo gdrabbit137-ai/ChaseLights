@@ -185,9 +185,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "The Maokong Zhangshu trail runs through tea terraces on the southern slope of Zhinan mountain, the sightline crossing the rows to the southern rim of the Taipei basin (OSM footway node; elevation honestly empty; same point, 0 m). Low cloud at the basin edge is inversion stratus lying on the slope: <=30% is what separates tea lines from the city below; the hill is low, and a lowered base leaves only the first few rows.",
+     "ja": "猫空樟樹歩道は指南山南坡の茶園に沿い、視線は茶畦を越えて台北盆地南縁へ向かう（OSM歩道ノードを錨とし標高は空欄、同一点・距離0m）。盆地縁の下層雲は逆転層の層雲が斜面に貼るもので、≤30%なら茶園の線と盆地の市街が分かれる。山は低く、雲底が下がれば茶畦の手前数条だけになる。",
+     "zh-TW": "貓空樟樹步道沿著指南山南坡的茶園展開，視線越過茶畦與台北盆地南緣（契約以 OSM 步道節點為錨、海拔誠實留空，相機與被攝點同位、距離 0 m）。盆地邊緣的低雲是逆溫層雲貼著山坡：≤30% 才看得到茶園線條與盆地市景的分界；山不高，雲底一壓低，茶園就只剩前幾排。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

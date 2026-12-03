@@ -185,9 +185,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "Dongshi Forest Garden lies between 500 and 700 m (the official figure is a range and the contract refuses to collapse it), its mist-forest trails on the Dajia river slope (camera and subject both inside the park, 0 m). Low cloud here IS the 'mist forest' the place is named for: <=30% means light still reaches the understorey and canopy layers read; above it the forest becomes a white wall. The gate separates atmosphere from blankness, not sky from cloud.",
+     "ja": "東勢林場は標高500〜700m（公式は幅で公表され契約は単値を採らない）、雲霧林の歩道は大安渓側の斜面に沿う（カメラと被写体は園内の同一点・距離0m）。ここでの下層雲はまさに「雲霧」そのもので、≤30%なら林床に光が届き樹冠の層が読める。それを超えると霧林が白壁になる。空ではなく雰囲気と空白を分ける判定である。",
+     "zh-TW": "東勢林場園區標高 500–700 m（官方以區間公告，契約誠實不取單值），雲霧林步道貼著大安溪側坡（契約相機與被攝點同在園區、距離 0 m）。這裡的低雲就是林場命名的「雲霧」本身：≤30% 代表林下仍有光、樹冠層次可拍；超過就成為雾林瀰漫。此地判低雲是為了區分「霧林氛圍」與「白牆」，不是為了天空。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

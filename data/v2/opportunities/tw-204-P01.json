@@ -185,9 +185,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "Fuyuan National Forest Recreation Area runs along the Fuyuan creek, butterfly gorge and the mountain loop built around the stream and camphor stands (camera and subject inside the park; elevation honestly empty; 0 m). Low cloud is creek and forest mist: <=30% is what preserves the water and the understorey layers; the subject is inside the valley, so whether the mist clears decides contrast and visibility rather than distance - the low-cloud fraction is a statement about how open the valley is.",
+     "ja": "富源国家森林遊楽区は富源渓に沿って広がり、蝶の谷と環山歩道は渓と樟林を主題とする（カメラと被写体は園内、標高は空欄、距離0m）。下層雲は渓霧と林霧で、≤30%なら水と林床の層が残る。題材は谷の中にあり、霧の有無は遠景ではなくコントラストと視認性を決める。下層雲量は「谷内が通透か」の判定である。",
+     "zh-TW": "富源國家森林遊樂區沿富源溪谷展開，蝴蝶谷與環山步道以溪谷與樟樹林為主體（契約相機與被攝點同在園區、海拔誠實留空，距離 0 m）。低雲是溪谷霧與林霧：≤30% 才留得住溪水與林下的層次；此題材在谷內，霧散不散決定的是對比與可見度，不是遠景，所以判低雲量等同判「谷內是否通透」。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

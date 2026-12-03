@@ -185,9 +185,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "The Tanghu trail drops nearly 500 m from Tanghu to Fujiannan, the saddle outlook crossing old stone steps and a creek valley (OSM hamlet node as proxy, pending field survey; elevation honestly empty; same point, 0 m). Low cloud here pools below the saddle as valley fog: <=30% is what keeps both valleys and the far ranges visible; a saddle is itself a corridor for cloud, and fog closes the outlook direction first.",
+     "ja": "塘湖古道は塘湖から福建南へ約500m下り、鞍部の展望は石段と渓谷を越える（OSM集落ノードを暫定錨とし現地調査待ち、標高は空欄、同一点・距離0m）。下層雲は谷霧が鞍部の下に溜まるもので、≤30%なら両側の谷と遠山が見える。鞍部は雲の通り道であり、霧はまず展望方向を閉ざす。",
+     "zh-TW": "塘湖古道自塘湖下切近 500 m 到福建南，鞍部展望越過石階與溪谷（契約以 OSM 聚落節點暫代錨點、待現勘，海拔誠實留空，相機與被攝點同位、距離 0 m）。此處低雲是溪谷霧在鞍部下方堆積：≤30% 才看得到鞍部兩側的谷地與遠山；鞍部本身就是雲的通道，霧一來最先封住的就是展望方向。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

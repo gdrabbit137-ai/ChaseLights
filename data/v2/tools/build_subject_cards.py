@@ -268,6 +268,12 @@ QUALIFICATION_METRICS = frozenset(
 # 4-hour contradiction PARTIAL must read 「厚雲」, not 「資料矛盾」).
 # Precedence lives here instead of the priority table so the shipped legacy
 # head order (precipitation, visibility, ...) stays byte-identical.
+# Owner ruling 2026-12-03: the cloud-sea deck criterion ABSTAINS
+# (CLOUD_SEA_DECK_UNVERIFIABLE) and never returns FAIL, so the
+# cloud_sea_inversion entry below is INERT — it is kept only so the already
+# published subject-cards artifact (built from pre-ruling bundles) stays
+# reproducible byte-for-byte. It drops out on the next scheduled bundle
+# refresh, when no cloud-sea day can carry a FAIL vote any more.
 SKY_VETO_METRICS = ("in_cloud_fog", "cloud_sea_inversion")
 CAVEAT_METRICS = frozenset(("data_contradiction",))
 

@@ -1033,13 +1033,17 @@ CONTRADICTION_VISIBILITY_KM = 10.0
 # 雲海 criteria transition (§4): with the single summit grid point now on the
 # ASL datum the cloud-base window can only say "the base is at/above the
 # summit" — a deck BELOW the summit implies a supersaturated grid point and
-# the LCL proxy refuses that input. The cloud-sea PRIMARY criterion is
-# therefore the high-humidity inversion structure (RH850 or RH925 >= 90% —
-# the moist layer the deck sits in) plus the low-cloud amount (>= 60%). The
-# valley dual-grid model that would resolve the deck height directly is
-# explicitly deferred to CL-DATA-85.
+# the LCL proxy refuses that input. The owner ruling of 2026-12-03 (STOP-THE-
+# BLEEDING) then rejected BOTH the tautological `grid + LCL >= grid` deck
+# test and the fitted deck-top curve that replaced it: the inputs this
+# pipeline has cannot establish a deck below the ridge or an inversion above
+# it. The cloud-sea deck criterion therefore ABSTAINS with the named reason
+# below; the measurable low-cloud / humidity / precipitation / light-window
+# conditions stay exactly as they are. The valley dual-grid model that could
+# resolve the deck height is CL-DATA-85, still out of scope.
 CLOUD_SEA_RH_PRIMARY_PCT = 90.0
 CLOUD_SEA_LOW_CLOUD_PCT = 60.0
+CLOUD_SEA_DECK_UNVERIFIABLE = "CLOUD_SEA_DECK_UNVERIFIABLE"
 
 IN_CLOUD_FOG_METRIC = "in_cloud_fog"
 DATA_CONTRADICTION_METRIC = "data_contradiction"
@@ -1235,67 +1239,61 @@ def data_contradiction_state(values):
             "reason_code": None}
 
 
-def cloud_sea_inversion_state(values, viewpoint_elevation_m):
-    """CL-PHYS-02 §4: 雲海 primary criterion (RH inversion + low cloud).
+def cloud_sea_inversion_state(values, viewpoint_elevation_m=None):
+    """CL-PHYS-02 §4, owner ruling 2026-12-03: the cloud-sea deck ABSTAINS.
 
-    The criterion the owner ruled on is the inversion moisture layer
-    (RH850 or RH925 >= 90 %) plus a low-cloud amount >= 60 % — the humid
-    structure a cloud sea sits in. Deck height is a QUALITY modifier, never
-    the gate: this model compares the LCL-derived base of the SUMMIT grid
-    cell against the viewpoint, so a deck that sits at or above the summit
-    is the model saying "the base over this cell is overhead", NOT the model
-    saying "there is no sea". A real cloud sea is a deck in the VALLEY,
-    which a single summit grid point cannot see (CL-DATA-85, out of scope).
-    The classic dry-summit-above-valley-sea hour (LCL 800 m AGL, RH850 96 %,
-    低雲 80 %) therefore returns UNKNOWN — 資料不足 — instead of a
-    fabricated 逆溫濕層不足 FAIL. The same applies to the 12 cloud_sea spots
-    whose viewpoint equals the grid elevation, where only LCL == 0 puts the
-    modelled base at the ground.
+    The inputs this pipeline actually has are (a) one gridded profile per
+    point, (b) an LCL proxy measured from that grid cell's ground, and (c) a
+    viewpoint elevation that sits essentially ON the cell (~12.5 m above it
+    in the equal-elevation subjects). From those it is impossible to
+    establish the two facts a cloud sea needs: a deck BELOW the ridge, and an
+    inversion/capping layer above it.
 
-    When the modelled deck IS genuinely at or below the viewpoint it is a
-    resolved, sea-compatible geometry and the humidity pair decides
-    PASS/FAIL. A willingness to place a deck below the summit is not
-    evidence of one.
+    The former rule compared `grid + LCL` (>= grid by construction) to the
+    viewpoint, so it was satisfiable only when LCL ~ 0, i.e. at saturation —
+    a tautology, not an observation. Replacing it with a fitted deck-top
+    curve ("moist layer + 25 m per %RH deficit") made the deck RISE as the
+    air dried, which is physically backwards; the owner rejected both.
+    Neither a new numeric threshold nor a fitted constant is introduced
+    here: the honest answer is that this geometry cannot be computed.
+
+    Therefore, whenever the measurable inputs exist, the criterion returns
+    UNKNOWN with the named reason CLOUD_SEA_DECK_UNVERIFIABLE. It NEVER
+    returns PASS/FAIL and never claims inversion/no_inversion. Missing
+    inputs keep their own gap codes (INVERSION_CELLS_UNAVAILABLE), which are
+    data gaps, distinct from this abstain. `viewpoint_elevation_m` is
+    accepted for call-site compatibility only; no comparison uses it.
+
+    The low-cloud amount and the RH850/RH925 humidity are still computed as
+    DIAGNOSTIC evidence (`humid_structure`) so a reader can see that the
+    measurable half is favourable while the deck geometry is what cannot be
+    judged. Until a real valley/dual-grid model replaces this (CL-DATA-85
+    scope), no cloud-sea hour may be asserted either way.
     """
     rh850 = _cell_value(values, "relative_humidity_850hpa")
     rh925 = _cell_value(values, "relative_humidity_925hpa")
     low_cloud = _cell_value(values, "cloud_cover_low")
     humidities = [rh for rh in (rh850, rh925) if rh is not None]
     if low_cloud is None or not humidities:
+        # A data GAP, not the deck abstain: name the missing input exactly as
+        # before so the UI can say 資料不足 with the concrete missing cell.
         return {"state": "UNKNOWN", "value": None,
                 "reason_code": "INVERSION_CELLS_UNAVAILABLE"}
-    if (not isinstance(viewpoint_elevation_m, (int, float))
-            or isinstance(viewpoint_elevation_m, bool)):
-        return {"state": "UNKNOWN", "value": None,
-                "reason_code": "VIEWPOINT_ELEVATION_UNKNOWN"}
-    deck_asl, reason = lcl_asl_m(values)
-    if deck_asl is None:
-        if reason == "GRID_ELEVATION_UNKNOWN":
-            return {"state": "UNKNOWN", "value": None, "reason_code": reason}
-        # Refused/absent LCL: saturated at the grid ground, so the deck
-        # cannot be above the grid elevation.
-        deck_asl = grid_elevation_m(values)
-        if deck_asl is None:
-            return {"state": "UNKNOWN", "value": None,
-                    "reason_code": "GRID_ELEVATION_UNKNOWN"}
-    deck_below = float(deck_asl) <= float(viewpoint_elevation_m)
+    # The measurable moisture evidence, kept as a DIAGNOSTIC only. It is NOT
+    # a verdict: humidity without a deck is not a cloud sea.
     humid_structure = (max(humidities) >= CLOUD_SEA_RH_PRIMARY_PCT
                        and low_cloud >= CLOUD_SEA_LOW_CLOUD_PCT)
-    if not deck_below:
-        # The summit-cell deck is overhead. That is NOT evidence of a missing
-        # sea — the valley deck is simply invisible to this model — so the
-        # criterion abstains (資料不足) instead of failing. No humidity
-        # evidence is consumed here: UNKNOWN either way.
-        return {"state": "UNKNOWN", "value": None,
-                "reason_code": "DECK_AT_OR_ABOVE_VIEWPOINT",
-                "deck_ceiling_asl_m": round(float(deck_asl), 1),
-                "deck_below_viewpoint": False,
-                "humid_structure": humid_structure}
-    return {"state": "AVAILABLE",
-            "value": "inversion" if humid_structure else "no_inversion",
-            "reason_code": None,
-            "deck_ceiling_asl_m": round(float(deck_asl), 1),
-            "deck_below_viewpoint": True}
+    return {"state": "UNKNOWN", "value": None,
+            "reason_code": CLOUD_SEA_DECK_UNVERIFIABLE,
+            # Published so a reader can see the measurable half is favourable
+            # while the deck geometry is the part that cannot be established.
+            "humid_structure": humid_structure,
+            "low_cloud_pct": round(float(low_cloud), 1),
+            "rh_max_pct": round(float(max(humidities)), 1),
+            "viewpoint_elevation_m": viewpoint_elevation_m,
+            "detail": ("CLOUD_SEA_DECK_UNVERIFIABLE(no valley grid: "
+                       "grid+LCL only describes the base over the viewpoint "
+                       "cell, never a deck below the ridge)")}
 
 
 def phys_gate_state(condition, values, local_start_min=None, local_date=None):
@@ -1351,8 +1349,12 @@ def phys_gate_verdict(condition, values, local_start_min=None, local_date=None):
     they remove a recommendation, they never manufacture a NOT_EVALUABLE hour.
     The data-completeness floor deliberately closes instead (CL-PHYS-03 §3):
     a recommendation needs usable inputs, so missing/thin data FAILS.
-    The cloud_sea inversion gate is a real PRIMARY criterion and propagates
-    UNKNOWN fail-closed when its cells are missing. The policy gates
+    The cloud_sea deck gate never decides a verdict at all: the deck geometry
+    a cloud sea needs (a deck below the ridge, an inversion above it) cannot
+    be established from one gridded profile, so it abstains (UNKNOWN) with
+    the named reason CLOUD_SEA_DECK_UNVERIFIABLE on every hour until a valley
+    model replaces it. Its missing-input gaps keep their own reason codes.
+    The policy gates
     (season / venue hours) fail on a resolved closed state and abstain
     (UNKNOWN) only when the clock or the entry itself is unreadable.
     """
@@ -1415,10 +1417,19 @@ def phys_gate_verdict(condition, values, local_start_min=None, local_date=None):
                      int(bool(aq.get("degrade"))), int(bool(aq.get("fail"))),
                      int(bool(aq.get("bonus")))))
         return ("FAIL" if aq.get("fail") else "PASS"), detail
+    if metric == CLOUD_SEA_INVERSION_METRIC:
+        # Owner ruling 2026-12-03: the deck geometry this gate needs cannot be
+        # established from a single gridded profile, so the gate ALWAYS
+        # abstains — UNKNOWN, with the named reason, on every hour, whatever
+        # the humidity/low-cloud values are. No branch here can return PASS
+        # or FAIL: a future valley model must replace this criterion, not
+        # reinterpret it.
+        reason = cell.get("reason_code") or CLOUD_SEA_DECK_UNVERIFIABLE
+        return "UNKNOWN", reason
     if cell.get("state") != "AVAILABLE":
         reason = cell.get("reason_code") or "UNAVAILABLE"
         return "UNKNOWN", f"{metric.upper()}_{reason}"
-    return ("FAIL" if value == "no_inversion" else "PASS"), f"{metric.upper()}({value})"
+    return (("FAIL" if value == "no_inversion" else "PASS"), f"{metric.upper()}({value})")
 
 
 def _phys_gate(cond_id, metric, notes):
@@ -1479,26 +1490,36 @@ DATA_CONTRADICTION_GATE = _phys_gate(
     })
 CLOUD_SEA_INVERSION_GATE = _phys_gate(
     "EVALGATE-cloud-sea-inversion", CLOUD_SEA_INVERSION_METRIC, {
-        "zh-TW": "CL-PHYS-02 雲海主判據：濕層逆溫（RH850 或 RH925 ≥90%）＋低雲量"
-                 "≥60%（業主裁定）。雲底高度僅為品質修飾：模型比較的是「山頂格點」"
-                 "的 LCL 雲底，谷地雲海（真正的雲海）單一格點看不到（CL-DATA-85）；"
-                 "因此雲底高於或等於觀測點時本判據「資料不足」（UNKNOWN），"
-                 "絕不判定不宜。僅當模型雲底確實低於觀測點時才由濕層結構判 PASS／FAIL。",
-        "en": "CL-PHYS-02 cloud-sea primary criterion (owner ruling): humid "
-              "inversion layer (RH850 or RH925 >= 90%) plus low-cloud amount "
-              ">= 60%. Cloud-base height is a QUALITY modifier only: the model "
-              "compares the LCL base of the SUMMIT grid cell, and the valley "
-              "deck that a cloud sea actually is cannot be seen from a single "
-              "grid point (CL-DATA-85). When the modelled base sits at or "
-              "above the viewpoint the criterion is UNKNOWN (資料不足) — never "
-              "不宜. Only a deck genuinely below the viewpoint lets the "
-              "humidity structure decide PASS/FAIL.",
-        "ja": "CL-PHYS-02 雲海の主判準（オーナー裁定）：湿潤逆転層（RH850または"
-              "RH925≥90%）＋低雲量≥60%。雲底高度は品質修飾のみ：モデルは「山頂"
-              "グリッド」のLCL雲底を比較し、谷の雲海は単一グリッドでは見えない"
-              "（CL-DATA-85）。雲底が視点以上なら本判準はUNKNOWN（資料不足）で"
-              "あり、不適とはしない。雲底が視点より下にある場合のみ湿潤構造で"
-              "PASS/FAILを判定する。",
+        "zh-TW": "CL-PHYS-02 雲海雲底判據（2026-12-03 業主裁定：誠實棄判）。"
+                 "單一格點只有「該格點地面＋LCL」的雲底，而觀測點幾乎就在該格點上"
+                 "（約高 12.5 m），因此「雲底低於稜線」與「其上有逆溫/蓋頂層」這兩"
+                 "件事在此資料下無法建立；舊規則 grid+LCL ≥ grid 只會在飽和時成立，"
+                 "是恆真式而非觀測。本判據因此一律棄判（UNKNOWN，"
+                 "CLOUD_SEA_DECK_UNVERIFIABLE），不捏造門檻、不判 PASS/FAIL；低雲量、"
+                 "濕度、降水、光線窗等可量測條件照舊各自判定。谷地雙格點模型"
+                 "（CL-DATA-85）接上後才可恢復判定。",
+        "en": "CL-PHYS-02 cloud-sea deck criterion (owner ruling 2026-12-03: "
+              "honest abstain). A single grid point carries only its own "
+              "ground + LCL base, and the viewpoint sits essentially on that "
+              "cell (~12.5 m above it), so neither 'a deck below the ridge' "
+              "nor 'an inversion/capping layer above it' can be established "
+              "from these inputs. The old grid+LCL >= grid test could only "
+              "hold at saturation — a tautology, not an observation. This "
+              "criterion therefore always abstains (UNKNOWN, "
+              "CLOUD_SEA_DECK_UNVERIFIABLE): no numeric threshold is "
+              "invented and it never returns PASS/FAIL. The measurable "
+              "low-cloud, humidity, precipitation and light-window "
+              "conditions keep their own verdicts. Judgement returns only "
+              "with the valley dual-grid model (CL-DATA-85).",
+        "ja": "CL-PHYS-02 雲海の雲底判準（2026-12-03 オーナー裁定：誠実な棄判）。"
+              "単一グリッド点は「その地点の地面＋LCL」の雲底しか持たず、視点は"
+              "ほぼそのセル上（約12.5m上）にあるため、「尾根より下の雲底」も"
+              "「その上の逆転・蓋となる層」も、この入力では確立できない。旧規則"
+              "grid+LCL ≥ grid は飽和時のみ成立する恒真式であり観測ではない。"
+              "よって本判準は常に棄判（UNKNOWN、CLOUD_SEA_DECK_UNVERIFIABLE）"
+              "とし、数値しきい値を捏造せずPASS/FAILを返さない。低雲量・湿度・"
+              "降水・光の窓など測定可能な条件は従来どおり各自で判定する。谷の"
+              "デュアルグリッドモデル（CL-DATA-85）接続後にのみ判定を再開する。",
     })
 
 
@@ -1584,7 +1605,8 @@ def phys_gates_for(contract, viewpoint_elevation_m):
 
     in_cloud_fog  — all subjects except the dedicated fog genres (§2);
     data_contradiction — all subjects (§3);
-    cloud_sea_inversion — cloud_sea subjects only (§4).
+    cloud_sea_inversion — cloud_sea subjects only; ABSTAINS by design (§4,
+    owner ruling 2026-12-03) because the deck geometry is unverifiable.
     """
     genre = contract.get("genre_template")
     gates = []
@@ -1771,6 +1793,16 @@ def visibility_cap_applies(values):
 #                         out must not read as recommended). No low-AOD bonus.
 #    D  close subject     no haze degradation except an extreme HEAVY_HAZE-class
 #                         input (pm_2_5 > 150 OR dust > 150); never a badge.
+#    V  volcanic plume    the aerosol IS the subject — split by SIGHTLINE
+#                         (owner ruling 2026-12-02):
+#                           sightline < 1000 m — full exemption, no particulate
+#                             clause at all (the plume is the frame);
+#                           sightline >= 1000 m — still no class-A table, but
+#                             ONE ceiling: aod_550nm > 1.0 degrades to ○ 可拍
+#                             and never fails (an extreme smoke column that
+#                             hides the crater must cost the recommendation).
+#                           sightline unknown — abstains (never the lenient
+#                             branch by omission).
 #    B  cloud sea         split by CAMERA ALTITUDE (FIX 2):
 #                           altitude < 800 m  — the camera sits inside the
 #                             basin's boundary layer, so the valley's pm_2_5 /
@@ -1816,6 +1848,10 @@ AIR_QUALITY_ABSENT = "ABSENT"          # no transparency input at all
 AIR_QUALITY_ABSENT_REASON = "AIR_QUALITY_INPUTS_UNAVAILABLE"
 # CL-PHYS-09 FIX 2: a cloud sea whose camera altitude is unknown abstains.
 AIR_QUALITY_ALTITUDE_REASON = "AIR_QUALITY_ALTITUDE_UNKNOWN"
+# Owner ruling 2026-12-02: a volcanic subject whose sightline to the crater is
+# unknown abstains too — the <1 km / >=1 km split must not default to the
+# lenient branch just because the distance was never recorded.
+AIR_QUALITY_SIGHTLINE_REASON = "AIR_QUALITY_SIGHTLINE_UNKNOWN"
 # CL-PHYS-10: a genre (and a contract) that declares NO air class is SKIPPED.
 # CL-PHYS-09 judged an undeclared genre as the default class A "rather than
 # exempting it" — that fabricated a 20-100 km panorama policy for subjects
@@ -1930,13 +1966,67 @@ def _validate_air_quality_policy(doc, path):
         need(isinstance(rule.get("fail", []), list),
              "subject class %r fail is not a list" % key)
         if rule.get("variants"):
-            need(isinstance(rule.get("altitude_split_m"), (int, float)),
-                 "subject class %r has variants but no altitude_split_m" % key)
+            # A split class names ONE axis the variants branch on. The axis is
+            # DATA: `altitude_split_m` (CL-PHYS-09 cloud sea) or
+            # `sightline_split_m` (owner ruling 2026-12-02, volcanic plume).
+            # Exactly one must be present, every `when` bound must equal the
+            # declared split, and the split must be covered on both sides —
+            # otherwise a policy edit could silently collapse the split into
+            # one branch (a disappearance, not a decision).
+            axes = [name for name in ("altitude_split_m", "sightline_split_m")
+                    if isinstance(rule.get(name), (int, float))
+                    and not isinstance(rule.get(name), bool)]
+            need(len(axes) == 1,
+                 "subject class %r must declare exactly one split axis "
+                 "(altitude_split_m or sightline_split_m), got %r" % (key, axes))
+            axis = axes[0]
+            split = float(rule[axis])
+            metric = "altitude_m" if axis == "altitude_split_m" else "sightline_m"
+            if metric == "sightline_m":
+                need(rule.get("sightline_unknown") == "abstain",
+                     "subject class %r splits on sightline but does not declare "
+                     "sightline_unknown=abstain" % key)
+            sides = set()
             for variant in rule["variants"]:
                 need(isinstance(variant.get("when"), dict),
                      "variant in %r has no when" % key)
                 need("badge" in variant,
                      "variant in %r has no badge key" % key)
+                # An omitted clause list is an omission; an explicit [] is a
+                # decision. Fail loud so "the ceiling was deleted" cannot read
+                # as "the class exempts everything".
+                for field in ("degrade", "fail"):
+                    need(isinstance(variant.get(field), list),
+                         "variant %r in %r must declare %s (use [] for none)"
+                         % (variant.get("id"), key, field))
+                bounds = (variant.get("when") or {}).get(metric)
+                need(isinstance(bounds, list) and bounds,
+                     "variant %r in %r has no when.%s" % (variant.get("id"),
+                                                          key, metric))
+                for clause in bounds:
+                    need(clause.get("metric") == metric,
+                         "variant %r in %r branches on %r, not %r"
+                         % (variant.get("id"), key,
+                            clause.get("metric"), metric))
+                    for op in ("lt", "gte"):
+                        if op in clause:
+                            need(float(clause[op]) == split,
+                                 "variant %r in %r uses %s %r but %s is %r"
+                                 % (variant.get("id"), key, op,
+                                    clause[op], axis, split))
+                            sides.add(op)
+            need(sides == {"lt", "gte"},
+                 "subject class %r variants must cover <%r and >=%r, got %r"
+                 % (key, split, split, sorted(sides)))
+            if metric == "sightline_m":
+                # The at-or-beyond branch must carry a real clause: a numeric
+                # split whose far side judges nothing is the full exemption
+                # wearing a distance label.
+                far = [v for v in rule["variants"]
+                       if any("gte" in c for c in (v.get("when") or {})[metric])]
+                need(far and any(v["degrade"] or v["fail"] for v in far),
+                     "subject class %r far-side variant (%s >= %r) declares no "
+                     "degrade/fail clause" % (key, metric, split))
         else:
             need("badge" in rule, "subject class %r has no badge key" % key)
 
@@ -2096,28 +2186,39 @@ def _aq_matches_all(clauses, klass, numbers):
                for clause in (clauses or ()))
 
 
-def _aq_variant(rule, altitude_m):
-    """(variant, reason): the altitude branch of a split subject class.
+def _aq_variant(rule, altitude_m, sightline_m=None):
+    """(variant, reason): the split branch of a subject class.
 
-    A class without variants is its own variant. A split class with an unknown
-    camera altitude yields (None, AIR_QUALITY_ALTITUDE_REASON): abstain rather
-    than guess which air mass the camera stands in.
+    A class without variants is its own variant. Two split axes exist, both
+    declared as DATA on the rule:
+      * `altitude_split_m` — CL-PHYS-09 cloud sea, branches on the CAMERA
+        altitude (which air mass the camera stands in);
+      * `sightline_split_m` — owner ruling 2026-12-02, class V volcanic plume,
+        branches on the RECORDED camera->crater distance carried on the gate.
+    An unknown value for the axis the class splits on yields (None, reason):
+    abstain rather than guess which branch the subject belongs to.
     """
     variants = rule.get("variants")
     if not variants:
         return rule, None
-    if altitude_m is None:
-        return None, AIR_QUALITY_ALTITUDE_REASON
-    numbers = {"altitude_m": float(altitude_m)}
+    if isinstance(rule.get("altitude_split_m"), (int, float)):
+        axis, value, reason = ("altitude_m", altitude_m,
+                               AIR_QUALITY_ALTITUDE_REASON)
+    else:
+        axis, value, reason = ("sightline_m", sightline_m,
+                               AIR_QUALITY_SIGHTLINE_REASON)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None, reason
+    numbers = {axis: float(value)}
     for variant in variants:
-        when = (variant.get("when") or {}).get("altitude_m") or ()
+        when = (variant.get("when") or {}).get(axis) or ()
         if _aq_matches_all(when, None, numbers):
             return variant, None
-    return None, AIR_QUALITY_ALTITUDE_REASON
+    return None, reason
 
 
 def air_quality_assessment(values, genre=None, subject_class=None,
-                           altitude_m=None):
+                           altitude_m=None, sightline_m=None):
     """CL-PHYS-09: the ONE transparency judgement every genre goes through.
 
     Returns a dict:
@@ -2145,6 +2246,8 @@ def air_quality_assessment(values, genre=None, subject_class=None,
     numbers["visibility"] = _cell_value(values, "visibility")
     if isinstance(altitude_m, bool) or not isinstance(altitude_m, (int, float)):
         altitude_m = None
+    if isinstance(sightline_m, bool) or not isinstance(sightline_m, (int, float)):
+        sightline_m = None
     objective, missing = air_quality_objective_class(values)
     assessment = {
         "subject_class": klass,
@@ -2160,6 +2263,7 @@ def air_quality_assessment(values, genre=None, subject_class=None,
         "aod_550nm": numbers.get("aod_550nm"),
         "visibility": numbers["visibility"],
         "altitude_m": altitude_m,
+        "sightline_m": sightline_m,
         # Which transparency inputs were unavailable (public detail, so the UI
         # can say 資料不足 for exactly that half instead of guessing).
         "missing_inputs": missing,
@@ -2179,10 +2283,13 @@ def air_quality_assessment(values, genre=None, subject_class=None,
         # Abstain: no objective class without all three inputs. Never a
         # fabricated GOOD — a "clean air" claim needs evidence.
         return assessment
-    variant, altitude_reason = _aq_variant(rule, altitude_m)
+    variant, split_reason = _aq_variant(rule, altitude_m, sightline_m)
     if variant is None:
-        assessment["reason_code"] = altitude_reason
-        assessment["missing_inputs"] = ["altitude_m"]
+        assessment["reason_code"] = split_reason
+        # Name the axis that was missing, so the abstain is diagnosable.
+        assessment["missing_inputs"] = [
+            "sightline_m" if split_reason == AIR_QUALITY_SIGHTLINE_REASON
+            else "altitude_m"]
         return assessment
     assessment["state"] = "JUDGED"
     assessment["reason_code"] = None
@@ -2257,9 +2364,11 @@ def air_quality_state(condition, values):
     genre = condition.get("genre_template") if isinstance(condition, dict) else None
     klass = condition.get("subject_class") if isinstance(condition, dict) else None
     altitude = condition.get("altitude_m") if isinstance(condition, dict) else None
+    sightline = condition.get("sightline_m") if isinstance(condition, dict) else None
     assessment = air_quality_assessment(values, genre=genre,
                                         subject_class=klass,
-                                        altitude_m=altitude)
+                                        altitude_m=altitude,
+                                        sightline_m=sightline)
     if assessment["state"] != "JUDGED":
         return {"state": "UNKNOWN", "value": None,
                 "reason_code": assessment["reason_code"],
@@ -2277,7 +2386,7 @@ def _aq_gate_notes():
                  "C2 日落／黃金時刻收緊至 40／0.50 且無低 AOD 加分；D 近距僅 "
                  "PM2.5>150 或沙塵>150 不宜；B 雲海以相機高度 800m 分界，低於 800m "
                  "只看 AOD、達 800m 起 PM2.5>35／沙塵>50 降級、>75／>150 不宜，"
-                 "高度不明則不行判。有實測相機→被攝體距離 <500 m 的契約一律用 D（近景）。V 火山噴發：氣膠就是題材本身，不判 PM2.5／AOD（改由能見度、風雨把關）。",
+                 "高度不明則不行判。有實測相機→被攝體距離 <500 m 的契約一律用 D（近景）。V 火山噴發：1 km 內氣膠就是題材本身，不判 PM2.5／AOD；1 km 以上只保留一個上限 AOD>1.0 降為可拍（不否決），相機→火山口距離不明則不行判。",
         "en": "CL-PHYS-09 atmospheric transparency: the class is an objective "
               "property of the air (PM2.5 <= 12/35/75, AOD <= 0.15/0.45/0.75, "
               "dust <= 20/50/150 — all three must hold), independent of the "
@@ -2290,8 +2399,10 @@ def _aq_gate_notes():
               "it PM2.5 > 35 / dust > 50 degrades and > 75 / > 150 fails; an "
               "unknown altitude abstains. A contract with a recorded camera->subject "
               "distance under 500 m is always class D (near field). V volcanic "
-              "plumes are never graded on particulates: the aerosol IS the "
-              "subject.",
+              "plumes: within 1 km the aerosol IS the subject and is never "
+              "graded; at or beyond 1 km one ceiling survives — AOD > 1.0 "
+              "demotes to 可拍 and never vetoes; an unknown camera->crater "
+              "distance abstains.",
         "ja": "CL-PHYS-09 大気透明度：等級は空気の客観的性質（PM2.5≤12/35/75、"
               "AOD≤0.15/0.45/0.75、ダスト≤20/50/150 の三つが全て成立した場合）で"
               "被写体に依存しない。被写体はその等級の使い方だけを決める。A 遠景は "
@@ -2301,7 +2412,9 @@ def _aq_gate_notes():
               "カメラ高度 800m で分岐し、800m 未満は AOD のみ、800m 以上は "
               "PM2.5>35／ダスト>50 で降格、>75／>150 で不適、高度不明は判定しない。"
               "実測のカメラ→被写体距離が 500 m 未満の契約は常に D（近景）。"
-              "V 火山噴火：エアロゾルが主題そのものであり、PM2.5／AOD では判定しない。",
+              "V 火山噴火：1 km 以内はエアロゾルが主題そのもので判定しない。"
+              "1 km 以上は AOD>1.0 のみ撮影可へ降格（不適にはしない）。"
+              "カメラ→火口の距離が不明なら判定しない。",
     }
 
 
@@ -3326,6 +3439,20 @@ def detail_hour_rows(hour_row, local_stamp, status, conditions_eval,
                                   local_start_min=local_start_min),
          "verdict": states[c["id"]]}
         for c in conditions_eval]
+    # CL-PHYS-02 §4 / owner ruling 2026-12-03: the cloud-sea deck gate cannot
+    # judge and must SAY why at the hour level — a silent null is how the
+    # original bug hid. The named reason rides the details row (details are
+    # not schema-gated; additive field).
+    for cond, row in zip(conditions_eval, conditions):
+        if (cond.get("metric") == CLOUD_SEA_INVERSION_METRIC
+                and row.get("verdict") == "UNKNOWN"):
+            cell = phys_gate_state(cond, hour_row["values"],
+                                   local_date=local_date,
+                                   local_start_min=local_start_min)
+            row["abstain_reason"] = (cell.get("reason_code")
+                                     or CLOUD_SEA_DECK_UNVERIFIABLE)
+            if cell.get("detail"):
+                row["abstain_detail"] = cell["detail"]
     # CL-PHYS-03 §5: name the night window the hour legitimately sits in so a
     # night subject is not flattened into a generic 非建議. Additive and only
     # for night genres; the published bundle schema is untouched (details are
@@ -4129,12 +4256,27 @@ def _run_evaluation():
                 aq_assessment = air_quality_assessment(
                     hour_row["values"], genre=contract.get("genre_template"),
                     subject_class=air_quality_class_for(contract, oid),
-                    altitude_m=camera_alt)
+                    altitude_m=camera_alt, sightline_m=sightline_m)
                 if air_quality_demotes(aq_assessment,
                                        states.get(AIR_QUALITY_CONDITION_ID)):
                     marginal_ids = set(marginal_ids) | {AIR_QUALITY_CONDITION_ID}
                 status, fails, unknowns = hour_status(roles, states,
                                                       marginal=marginal_ids)
+                # Owner ruling 2026-12-03: the cloud-sea deck abstain is
+                # VISIBLE at the hour level — the summary row names the reason
+                # so no consumer can read this NOT_EVALUABLE hour as a silent
+                # "nothing to shoot" fail. A data gap keeps its own code.
+                deck_abstain_reason = None
+                if CLOUD_SEA_INVERSION_GATE["id"] in unknowns:
+                    _deck_cond = next(
+                        (c for c in conditions_eval
+                         if c["id"] == CLOUD_SEA_INVERSION_GATE["id"]), None)
+                    _deck_cell = phys_gate_state(
+                        _deck_cond or {"metric": CLOUD_SEA_INVERSION_METRIC},
+                        hour_row["values"],
+                        local_date=local_date, local_start_min=local_start_min)
+                    deck_abstain_reason = (_deck_cell.get("reason_code")
+                                           or CLOUD_SEA_DECK_UNVERIFIABLE)
                 marginal = bool(marginal_ids) and status == "GUIDANCE_SATISFIED"
                 local_stamp = at + timedelta(hours=local_offset)
                 # CL-PHYS-03 §1: a haze-capped hour (visibility < 5 km, not a
@@ -4217,6 +4359,10 @@ def _run_evaluation():
                     "status": status,
                     "failed": fails,
                     "unknown": unknowns,
+                    # Owner ruling 2026-12-03: the cloud-sea deck abstain and
+                    # its named reason, so the hour is not a silent null.
+                    **({"abstain_reason": deck_abstain_reason}
+                       if deck_abstain_reason else {}),
                     # CL-PHYS-08: per-hour air quality — the four-level class
                     # (EXTREME_CLEAR / GOOD / HAZY / HEAVY_HAZE) plus the four
                     # numbers the card layer renders without a second call.

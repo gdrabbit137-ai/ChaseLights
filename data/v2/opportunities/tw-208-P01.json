@@ -185,9 +185,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "The Tiaoshui trail is built around stone steps and the Longfeng spring on the eastern flank of the Bagua hills (same point; elevation honestly empty; 0 m). Low cloud is the low deck on the eastern side of the hills: <=30% is what preserves the damp sheen of the steps and light through the canopy gap; the trail is low, so fog arrives as a sheet at body height - the gate distinguishes 'stone steps in mist' from 'a white wall'.",
+     "ja": "挑水古道は石段と龍鳳湧泉を主題とし、八卦山脈東側の丘陵に沿う（同一点、標高は空欄、距離0m）。下層雲は丘陵東側の低い雲幕で、≤30%なら石段の湿った反射と林隙の光が残る。古道は低標高で、霧は身の丈の幕として来る。判定は「霧の石段」と「白壁」を分けるためである。",
+     "zh-TW": "挑水古道以石階與龍鳳湧泉為主體，步道貼著八卦山脈東側的丘陵（契約相機與被攝點同位、海拔誠實留空，距離 0 m）。低雲是丘陵東側的低層雲幕：≤30% 才留得住石階的濕度反光與林隙穿透；古道在低海拔，霧一起就是貼身白幕，判低雲是為了分辨「霧中石階」與「白牆」。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

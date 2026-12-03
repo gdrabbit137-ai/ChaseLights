@@ -210,9 +210,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "The Luye highland is a 350 m river terrace over the Huadong valley, the sightline crossing the Beinan alluvial plain (contract: 350 m, same point, 0 m). Valley low cloud is cold-air drainage fog that fills the rift overnight and lifts after sunrise: <=30% means the valley ahead is open and balloons and far ranges read; while the fog holds, 350 m sits just above a white surface with no valley floor at all.",
+     "ja": "鹿野高台は350mの河岸段丘で花東縦谷を見下ろし、視線は卑南渓の沖積平野を越える（契約は350m・同一点・距離0m）。縦谷の下層雲は夜間に冷気が谷を下ってできる霧で、日の出後に上がる。≤30%なら前方の谷が開け気球と遠山が見える。霧が残る間、350mは白い面のすぐ上にあり谷底は見えない。",
+     "zh-TW": "鹿野高台 350 m 的河階台地俯瞰花東縱谷，視線跨過卑南溪沖積平原（契約記錄 350 m、相機與被攝點同位、距離 0 m）。縱谷的低雲是夜間沿谷下沉的冷空氣與濕氣形成的低霧，天亮後才抬升：≤30% 表示台地前方的縱谷已開、熱氣球與遠山都露得出來；谷霧未退時，350 m 剛好在霧面之上、看不到谷底。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

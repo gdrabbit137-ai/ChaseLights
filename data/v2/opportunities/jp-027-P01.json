@@ -195,9 +195,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "Rokko's Tenrandai sits on the ridge directly behind Kobe, the sightline dropping over the harbour to Osaka Bay (same point, 0 m). Rokko is the first slope the marine air hits, so low cloud routinely climbs it as a cap: low cloud <=30% is the statement that the ridge itself is not capped and the city and water still read through. Low cloud, not total - a high total is irrelevant once a cap sits on the slope and erases the panorama below.",
+     "ja": "六甲山天覧台は神戸の市街の真後ろの稜線に立ち、視線は港湾を越えて大阪湾まで落ちる（同一点・距離0m）。六甲は海からの湿気が最初に当たる斜面で、下層雲がしばしば笠雲となって這い上がる。下層雲≤30%は稜線が笠をかぶっておらず市街と海面が透けるという意味。全雲量が多くても斜面に貼りつく下層雲の笠だけで眼下の全景が消える。",
+     "zh-TW": "六甲山天覽台立在神戶市街背後的山稜上，視線越過港灣直望大阪灣（相機與被攝點同位、距離 0 m）。六甲山是海上濕氣第一個撞上的坡面，低雲常順坡爬升成帽雲；低雲 ≤30% 意味著稜線本身沒被雲帽蓋住、市街與海面仍透得出來。這裡判低雲而非總雲：總雲再高，只要貼坡的低雲帽在，山下全景一樣消失。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-01 manager 依既有已審模板訂立，未校準。 2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

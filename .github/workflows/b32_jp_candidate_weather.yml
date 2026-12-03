@@ -158,7 +158,7 @@ jobs:
               for i in range(jp_manifest["numeric_id_start"], jp_manifest["numeric_id_end"] + 1)
           } - set(jp_manifest.get("retired_spot_ids", []))
 
-          assert summary.get("schema_version") == 10, summary.get("schema_version")
+          assert summary.get("schema_version") == 11, summary.get("schema_version")
           assert len(summary_spots) == expected_count, len(summary_spots)
           assert len({s["spot_id"] for s in summary_spots}) == expected_count
           assert {s["spot_id"] for s in summary_spots} == expected_ids

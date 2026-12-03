@@ -185,9 +185,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "Huisun Forest Station spans a 450-2,419 m vertical range, with the Guandao creek valley and native camphor-maple forest as the subject (camera and subject both inside the station; elevation expressed as the station's range; 0 m). Low cloud is Guandao valley fog plus a mid-slope deck: <=30% is what keeps valley and forest structure in layers; the station straddles the whole low-cloud band, so a higher fraction fogs valley and midslope at once - which is what the number reports.",
+     "ja": "恵蓀林場は450〜2,419mの垂直範囲を持ち、関刀渓谷と原生の樟・楓林が主題（カメラと被写体は試験林内、標高は林場の範囲で表現、距離0m）。下層雲は関刀渓谷の谷霧と山腹の雲帯で、≤30%なら渓谷と林相の層が読める。林場は下層雲帯全体にまたがるため、量が増えれば谷と山腹が同時に霧る。この数値がそれを示す。",
+     "zh-TW": "惠蓀林場 450–2,419 m 的垂直範圍內，關刀溪谷與原生樟楓林是主體（契約相機與被攝點同在試驗林、海拔以林場範圍表述、距離 0 m）。低雲是關刀溪谷的谷霧與山腹雲帶：≤30% 才看得到溪谷與林相的層次；林場橫跨整個低雲帶，量一高，谷內與山腰同時進霧，故以此數值判讀。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

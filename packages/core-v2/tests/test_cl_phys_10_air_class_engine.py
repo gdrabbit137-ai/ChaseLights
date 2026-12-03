@@ -105,14 +105,20 @@ class VolcanicHourTests(unittest.TestCase):
         self.assertNotEqual(status, "UNFAVORABLE", f"hour vetoed: {fails}")
 
     def test_the_class_is_still_COMPUTED_it_is_just_not_used(self):
-        """Blindness is not the fix: the smoke is published, not graded."""
+        """Blindness is not the fix: the smoke is published, not graded.
+
+        us-161 sits 1972 m from the crater (>= 1 km), so owner ruling
+        2026-12-02 leaves ONE ceiling: AOD 3.0 degrades, never fails.
+        """
         doc, contract, _ = injected(VOLCANIC)
         assessment = eb.air_quality_assessment(
             cells(pm=180.0, aod=3.0, dust=30.0), genre="volcanic_glow",
-            subject_class="V", altitude_m=camera_altitude(doc))
+            subject_class="V", altitude_m=camera_altitude(doc),
+            sightline_m=eb.contract_sightline_m(doc))
         self.assertEqual(assessment["air_quality_class"], eb.AIR_QUALITY_HEAVY_HAZE)
         self.assertFalse(assessment["fail"])
-        self.assertFalse(assessment["degrade"])
+        self.assertTrue(assessment["degrade"],
+                        "a 2 km AOD-3.0 smoke column must cost the recommendation")
 
     def test_control_genre_fails_at_the_same_numbers(self):
         """Both directions: a long panorama at PM2.5 180 / AOD 3.0 IS 不宜."""
