@@ -125,16 +125,34 @@ class PlayableCohortTests(unittest.TestCase):
     def test_max_tier_cap_is_enforced_by_engine(self):
         import build_subject_cards as bsc
         name = {"zh-TW": "測試白天題材", "en": "Test day subject", "ja": "テスト昼題材"}
-        playable = {"subject_short": name, "max_tier": "PLAYABLE"}
-        normal = {"subject_short": dict(name), "max_tier": None}
-        tier, reason = bsc.apply_max_tier_cap("recommend", [playable])
+        caps = {"test-capped": "PLAYABLE"}
+        playable = {"subject_short": name, "opportunity_id": "test-capped"}
+        normal = {"subject_short": dict(name), "opportunity_id": "test-uncapped"}
+        tier, reason = bsc.apply_max_tier_cap("recommend", [playable], caps=caps)
         self.assertEqual(tier, "shootable")
         self.assertEqual(reason, name)
         # one uncapped subject still earns the top tier
-        self.assertEqual(bsc.apply_max_tier_cap("recommend", [playable, normal])[0],
-                         "recommend")
+        self.assertEqual(
+            bsc.apply_max_tier_cap("recommend", [playable, normal], caps=caps)[0],
+            "recommend")
         for tier in ("shootable", "not_recommended", None):
-            self.assertEqual(bsc.apply_max_tier_cap(tier, [playable])[0], tier)
+            self.assertEqual(
+                bsc.apply_max_tier_cap(tier, [playable], caps=caps)[0], tier)
+        # the cap is a policy-table lookup, not a key on the subject entry:
+        # an entry with no opportunity id can never be capped.
+        self.assertEqual(
+            bsc.apply_max_tier_cap("recommend", [{"subject_short": name}],
+                                   caps=caps)[0], "recommend")
+
+    def test_cap_binds_for_a_real_policy_id(self):
+        """A known cohort id caps recommend -> shootable through the policy map."""
+        import build_subject_cards as bsc
+        caps = bsc.max_tier_caps()
+        oid = sorted(caps)[0]
+        name = {"zh-TW": "白天題材", "en": "Day subject", "ja": "昼題材"}
+        tier, reason = bsc.apply_max_tier_cap(
+            "recommend", [{"subject_short": name, "opportunity_id": oid}])
+        self.assertEqual((tier, reason), ("shootable", name))
 
 
 class VisibilityGateRuleTests(unittest.TestCase):

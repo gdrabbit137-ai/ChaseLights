@@ -1,7 +1,7 @@
 {
   "_meta": {
     "schema": "chase-lights/max-tier-caps@1",
-    "purpose": "Per-opportunity verdict ceiling. PLAYABLE = the engine may at most emit ○ 可拍 for this subject and never ✓ 推薦. The caps live in this owner policy table (not in the W1-pinned contract schema) and are bound onto the evaluation bundle by opportunity_id; the tier cap is enforced in build_subject_cards.apply_max_tier_cap.",
+    "purpose": "Per-opportunity verdict ceiling. PLAYABLE = the engine may at most emit ○ 可拍 for this subject and never ✓ 推薦. The caps live ONLY in this owner policy table (never in the W1-pinned bundle/contract schemas); the single consumer data/v2/tools/build_subject_cards.py resolves them by opportunity_id through one cached loader and enforces the ceiling in apply_max_tier_cap.",
     "owner_ticket": "CL-PLAYABLE-160",
     "asserted_at": "2026-12-03",
     "policy": [

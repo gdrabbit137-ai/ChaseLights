@@ -124,21 +124,88 @@ STATUS_NOT_EVALUABLE = "not_evaluable"
 # CL-PLAYABLE-160: owner-approved daylight subjects whose best possible verdict
 # is ○ 可拍. The cap is enforced HERE, in the single tier derivation, never in
 # copy: a day whose only qualifying subjects are PLAYABLE can never be 推薦.
+#
+# The caps are an OWNER POLICY table (data/v2/policy/max-tier-caps.json), not an
+# evaluation fact: the evaluation bundle is schema-clean and must never carry a
+# product-tier decision (W1 owner gate on specs/v2/schema). This module is the
+# single consumer — every cap lookup resolves through one cached loader, and a
+# missing/malformed table or a key that names no canonical opportunity raises
+# instead of silently lifting the cap (a dropped cap publishes ✓ 推薦 for a
+# subject the owner capped at ○ 可拍).
 MAX_TIER_PLAYABLE = "PLAYABLE"
+MAX_TIER_POLICY = ROOT / "data/v2/policy/max-tier-caps.json"
+CANONICAL_OPPORTUNITY_DIR = ROOT / "data/v2/opportunities"
+_MAX_TIER_CAPS = None
 
 
-def apply_max_tier_cap(tier, suitable):
+class MaxTierPolicyError(RuntimeError):
+    """The owner max-tier policy table is unusable — never fall back to uncapped."""
+
+
+def load_max_tier_caps(path=None, opportunity_dir=None):
+    """Read and validate the owner max-tier policy table.
+
+    Every key must name a canonical opportunity (a typo'd id would drop a cap
+    silently) and every value must be a known tier ceiling. Raises
+    MaxTierPolicyError otherwise.
+    """
+    path = Path(path or MAX_TIER_POLICY)
+    if not path.is_file():
+        raise MaxTierPolicyError(f"max-tier policy table missing: {path}")
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise MaxTierPolicyError(f"max-tier policy table unreadable: {path}: {exc}") from exc
+    caps = doc.get("caps") if isinstance(doc, dict) else None
+    if not isinstance(caps, dict):
+        raise MaxTierPolicyError(
+            f"max-tier policy table has no 'caps' object: {path}")
+    known_dir = Path(opportunity_dir or CANONICAL_OPPORTUNITY_DIR)
+    known = {p.stem for p in known_dir.glob("*.json")}
+    if not known:
+        raise MaxTierPolicyError(
+            f"canonical opportunity registry missing: {known_dir}")
+    bad_values = sorted({f"{oid}={cap!r}" for oid, cap in caps.items()
+                         if cap != MAX_TIER_PLAYABLE})
+    if bad_values:
+        raise MaxTierPolicyError(
+            "max-tier policy table has unknown cap values: %s" % ", ".join(bad_values))
+    unknown = sorted(set(caps) - known)
+    if unknown:
+        raise MaxTierPolicyError(
+            "max-tier policy table names non-canonical opportunities: %s"
+            % ", ".join(unknown))
+    return dict(caps)
+
+
+def max_tier_caps():
+    """The cached policy map (loaded once per process)."""
+    global _MAX_TIER_CAPS
+    if _MAX_TIER_CAPS is None:
+        _MAX_TIER_CAPS = load_max_tier_caps()
+    return _MAX_TIER_CAPS
+
+
+def is_playable_capped(opportunity_id, caps=None):
+    """True when the policy table caps this opportunity at ○ 可拍."""
+    caps = max_tier_caps() if caps is None else caps
+    return caps.get(opportunity_id) == MAX_TIER_PLAYABLE
+
+
+def apply_max_tier_cap(tier, suitable, caps=None):
     """(tier, reason) after honouring per-subject max_tier caps.
 
     A day reaches recommend only if at least one qualifying subject is
-    uncapped; when every qualifying subject carries max_tier=PLAYABLE the day
-    is demoted to shootable, with the subject's own name as the reason so the
-    card reads 「○ 可拍 · <name>」. No-op for every other tier.
+    uncapped; when every qualifying subject is capped at PLAYABLE by the owner
+    policy table the day is demoted to shootable, with the subject's own name
+    as the reason so the card reads 「○ 可拍 · <name>」. No-op for every other
+    tier.
     """
     entries = list(suitable or ())
     if tier != "recommend" or not entries:
         return tier, None
-    if any(e.get("max_tier") != MAX_TIER_PLAYABLE for e in entries):
+    caps = max_tier_caps() if caps is None else caps
+    if any(not is_playable_capped(e.get("opportunity_id"), caps) for e in entries):
         return tier, None
     name = entries[0].get("subject_short")
     return "shootable", (dict(name) if isinstance(name, dict) else None)
@@ -630,7 +697,10 @@ def derive_place_days(bundle, genres, fails):
         by_date = {}
         for opp in place["opportunities"]:
             genre = opp.get("genre_template")
-            playable_cap = opp.get("max_tier") == MAX_TIER_PLAYABLE
+            # CL-PLAYABLE-160: the cap is decided by the owner policy table,
+            # never by a key on the evaluation bundle (which stays W1-clean).
+            opportunity_id = opp.get("opportunity_id")
+            playable_cap = is_playable_capped(opportunity_id)
             if genre == "general" and not playable_cap:
                 # CL-UI-65 owner ruling: the general subject is never a curated
                 # chip — the mounted P99 general opportunity is superseded by
@@ -687,12 +757,12 @@ def derive_place_days(bundle, genres, fails):
                         # capped verdict reads 「○ 可拍 · <name>」.
                         "subject_short": (dict(opp.get("name_i18n") or genre_short)
                                           if playable_cap else dict(genre_short)),
-                        # CL-PLAYABLE-160: the cap rides along only when it is
-                        # actually set — an absent key (not max_tier: null)
-                        # keeps every uncapped row byte-identical to the
-                        # pre-cohort artifact, so the determinism tests and
-                        # the committed card layer stay unchanged.
-                        **({"max_tier": opp["max_tier"]} if playable_cap else {}),
+                        # CL-PLAYABLE-160: the capped subject carries its
+                        # opportunity id so the tier derivation resolves the
+                        # cap from the policy table — never from a bundle key.
+                        # Absent for uncapped rows, so they stay byte-identical
+                        # to the pre-cohort artifact.
+                        **({"opportunity_id": opportunity_id} if playable_cap else {}),
                         "window": list(day["good_hours"]),
                         # CL-PHYS-05 §2: a window made ONLY of near-miss
                         # (marginal) hours is ○ 可拍, never ✓ 推薦 — the day
