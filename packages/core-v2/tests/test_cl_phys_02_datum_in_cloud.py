@@ -159,18 +159,19 @@ class DatunshanWhiteWallRegression(unittest.TestCase):
     def test_several_gates_agree_on_the_same_hour(self):
         # 低雲 100 % with 2.84 km visibility is internally consistent (no
         # contradiction tag). The 1107 m ASL deck sits ABOVE the 1092 m
-        # summit — but that is the SUMMIT CELL's base, not a valley deck, so
-        # the inversion criterion ABSTAINS (UNKNOWN → 資料不足) instead of
-        # failing on a geometry this model cannot see (CL-DATA-85). The
-        # in-cloud block is still the gate that names the hour, because the
-        # evaluation-layer gate precedence puts in_cloud_fog first (see
+        # summit — and under the owner ruling of 2026-12-03 the cloud-sea
+        # deck criterion no longer judges that geometry at all: a single
+        # grid cell cannot place a deck below the ridge, so it ABSTAINS with
+        # the named reason (never PASS, never FAIL). The in-cloud block is
+        # still the gate that names the hour, because the evaluation-layer
+        # gate precedence puts in_cloud_fog first (see
         # data/v2/tools/build_subject_cards.py SKY_VETO_METRICS).
         self.assertEqual(self.states["EVALGATE-data-contradiction"], "PASS")
         self.assertEqual(self.states["EVALGATE-cloud-sea-inversion"], "UNKNOWN")
         gate = eb.cloud_sea_inversion_state(datunshan_values(), 1092.0)
         self.assertEqual(gate["state"], "UNKNOWN")
-        self.assertEqual(gate["reason_code"], "DECK_AT_OR_ABOVE_VIEWPOINT")
-        self.assertEqual(gate["deck_ceiling_asl_m"], 1107.0)
+        self.assertEqual(gate["reason_code"], "CLOUD_SEA_DECK_UNVERIFIABLE")
+        self.assertIsNone(gate["value"])
         self.assertIn("EVALGATE-in-cloud-fog",
                       eb.hour_status(self.roles, self.states)[1])
 
@@ -269,9 +270,17 @@ class ContradictionDowngradeTests(unittest.TestCase):
 
 
 class CloudSeaInversionTests(unittest.TestCase):
-    """RH inversion + low cloud + a deck that actually lies BELOW the summit."""
+    """Owner ruling 2026-12-03: the cloud-sea deck criterion ABSTAINS.
+
+    The single gridded profile cannot establish (a) a deck below the ridge or
+    (b) an inversion/capping layer above it: `grid + LCL` is >= grid by
+    construction and the viewpoint sits ~12.5 m above the cell, so the old
+    comparison was only satisfiable at saturation. The fitted deck-top curve
+    that replaced it made the deck rise as the air dried; both are gone.
+    """
 
     VIEW = 1092.0
+    REASON = "CLOUD_SEA_DECK_UNVERIFIABLE"
 
     def values(self, rh850=None, rh925=None, low=None, lcl=None,
                grid=1082.0, viewpoint=None, lcl_reason="NULL_OR_INVALID"):
@@ -295,91 +304,133 @@ class CloudSeaInversionTests(unittest.TestCase):
         return eb.cloud_sea_inversion_state(
             values, self.VIEW if viewpoint is None else viewpoint)
 
-    def test_humid_inversion_with_low_cloud_and_deck_below_passes(self):
-        # grid 1082 + LCL 5 = 1087 m ASL, below the 1092 m viewpoint.
-        cell = self.state(self.values(rh850=92, low=70, lcl=5))
-        self.assertEqual(cell["value"], "inversion")
-        self.assertEqual(cell["deck_ceiling_asl_m"], 1087.0)
+    def gate_verdict(self, values):
+        gate = dict(eb.CLOUD_SEA_INVERSION_GATE, viewpoint_elevation_m=self.VIEW)
+        return eb.phys_gate_verdict(gate, values)
 
-    def test_high_deck_above_the_summit_abstains_never_fails(self):
-        # Reviewer COND 1: grid 1082 + LCL 1200 = 2282 m ASL — the SUMMIT
-        # cell's base is overhead. A valley deck is invisible to this model
-        # (CL-DATA-85), so the criterion must abstain (資料不足), not call
-        # 逆溫濕層不足 on humidity structure that actually passed.
-        cell = self.state(self.values(rh850=95, low=80, lcl=1200))
+    # --- the abstain ------------------------------------------------------
+    def test_complete_favourable_profile_still_abstains(self):
+        # 低雲 70 %, RH850 92 %, LCL 5 m: every measurable half is favourable
+        # and the old rule called this a PASS. It is not a verifiable cloud
+        # sea, so the criterion abstains with the named reason.
+        cell = self.state(self.values(rh850=92, low=70, lcl=5))
         self.assertEqual(cell["state"], "UNKNOWN")
         self.assertIsNone(cell["value"])
-        self.assertEqual(cell["reason_code"], "DECK_AT_OR_ABOVE_VIEWPOINT")
-        self.assertEqual(cell["deck_ceiling_asl_m"], 2282.0)
-        self.assertFalse(cell["deck_below_viewpoint"])
+        self.assertEqual(cell["reason_code"], self.REASON)
         self.assertTrue(cell["humid_structure"])
-        gate = dict(eb.CLOUD_SEA_INVERSION_GATE, viewpoint_elevation_m=self.VIEW)
-        verdict, detail = eb.phys_gate_verdict(
-            gate, self.values(rh850=95, low=80, lcl=1200))
+        self.assertEqual(self.gate_verdict(self.values(rh850=92, low=70, lcl=5)),
+                         ("UNKNOWN", self.REASON))
+
+    def test_near_saturation_no_longer_passes(self):
+        # The one geometry the old rule could satisfy (LCL == 0 on a spot whose
+        # viewpoint equals its grid) must NOT become a PASS again.
+        for lcl in (0, 1, 5, 10, 800, 1200):
+            cell = self.state(self.values(rh850=96, low=80, lcl=lcl, grid=1092.0))
+            self.assertEqual(cell["state"], "UNKNOWN", lcl)
+            self.assertEqual(cell["reason_code"], self.REASON, lcl)
+
+    def test_refused_lcl_abstains_too(self):
+        # A supersaturated parcel says nothing about a valley deck either.
+        cell = self.state(self.values(rh850=95, low=80, lcl_reason="SUPERSATURATED"))
+        self.assertEqual(cell["reason_code"], self.REASON)
+
+    def test_missing_cells_keep_their_own_gap_code(self):
+        verdict, detail = self.gate_verdict(self.values(rh850=92))
         self.assertEqual(verdict, "UNKNOWN")
-        self.assertEqual(detail,
-                         "CLOUD_SEA_INVERSION_DECK_AT_OR_ABOVE_VIEWPOINT")
-        # and the hour is NOT_EVALUABLE, never UNFAVORABLE: 資料不足, not 不宜.
+        self.assertEqual(detail, "INVERSION_CELLS_UNAVAILABLE")
+        self.assertNotEqual(detail, self.REASON)
+
+    def test_missing_viewpoint_no_longer_changes_the_abstain(self):
+        values = self.values(rh850=92, low=70, lcl=5)
+        self.assertEqual(eb.cloud_sea_inversion_state(values, None)["reason_code"],
+                         self.REASON)
+        self.assertEqual(eb.phys_gate_verdict(dict(eb.CLOUD_SEA_INVERSION_GATE),
+                                              values)[0], "UNKNOWN")
+
+    def test_abstain_reason_is_distinct_from_fail_words_and_gap_codes(self):
+        reason = self.REASON
+        self.assertNotIn(reason, ("inversion", "no_inversion"))
+        self.assertNotIn("UNAVAILABLE", reason)
+        for fail_word in ("INVERSION_CELLS_UNAVAILABLE",
+                          "AIR_QUALITY_INPUTS_UNAVAILABLE",
+                          "DECK_AT_OR_ABOVE_VIEWPOINT",
+                          "SUPERSATURATED"):
+            self.assertNotEqual(reason, fail_word)
+
+    # --- no PASS anywhere -------------------------------------------------
+    def test_no_code_path_returns_pass_for_the_deck_criterion(self):
+        grids = (None, 0.0, 1082.0, 1092.0, 3000.0)
+        lcls = (None, 0.0, 5.0, 50.0, 800.0, 1200.0)
+        rhs = (None, 0.0, 50.0, 89.9, 90.0, 95.0, 100.0)
+        lows = (None, 0.0, 59.9, 60.0, 80.0, 100.0)
+        vps = (None, 0.0, 1082.0, 1092.0, 4000.0)
+        seen = set()
+        for g in grids:
+            for lcl in lcls:
+                for rh in rhs:
+                    for low in lows:
+                        for vp in vps:
+                            values = self.values(rh850=rh, low=low, lcl=lcl, grid=g)
+                            cell = eb.cloud_sea_inversion_state(values, vp)
+                            verdict, reason = eb.phys_gate_verdict(
+                                dict(eb.CLOUD_SEA_INVERSION_GATE,
+                                     viewpoint_elevation_m=vp), values)
+                            seen.add(verdict)
+                            self.assertEqual(verdict, "UNKNOWN")
+                            self.assertIn(reason, (self.REASON,
+                                                   "INVERSION_CELLS_UNAVAILABLE"))
+                            self.assertEqual(cell["reason_code"],
+                                             self.REASON if reason == self.REASON
+                                             else "INVERSION_CELLS_UNAVAILABLE")
+        self.assertEqual(seen, {"UNKNOWN"})
+
+    def test_hour_is_not_evaluable_never_unfavorable(self):
+        gate = dict(eb.CLOUD_SEA_INVERSION_GATE, viewpoint_elevation_m=self.VIEW)
+        verdict = eb.phys_gate_verdict(
+            gate, self.values(rh850=95, low=80, lcl=1200))[0]
         roles = {gate["id"]: gate["role"]}
         self.assertEqual(eb.hour_status(roles, {gate["id"]: verdict})[0],
                          "NOT_EVALUABLE")
 
-    def test_dry_summit_above_a_valley_sea_is_unknown(self):
-        # The reviewer's exact case: LCL 800 m AGL over the 1082 m grid =
-        # 1882 m ASL ceiling, RH850 96 %, 低雲 80 %. Humidity says "a sea
-        # exists", the summit-cell base says "overhead" — the model cannot
-        # place the valley deck, so the answer is 資料不足 (UNKNOWN).
-        values = self.values(rh850=96, low=80, lcl=800)
-        cell = self.state(values)
-        self.assertEqual((cell["state"], cell["reason_code"]),
-                         ("UNKNOWN", "DECK_AT_OR_ABOVE_VIEWPOINT"))
-        gate = dict(eb.CLOUD_SEA_INVERSION_GATE, viewpoint_elevation_m=self.VIEW)
-        verdict, _detail = eb.phys_gate_verdict(gate, values)
-        self.assertEqual(verdict, "UNKNOWN")
-
-    def test_the_twelve_equal_elevation_spots_survive_only_at_lcl_zero(self):
-        # Cond 1's scan: for a spot whose viewpoint equals its grid, the
-        # modelled deck is below the viewpoint ONLY at LCL == 0. Anything
-        # above abstains; the humidity pair still decides when it does not.
-        for lcl, expected in ((0, "AVAILABLE"), (1, "UNKNOWN"), (800, "UNKNOWN")):
-            cell = self.state(self.values(rh850=96, low=80, lcl=lcl, grid=1092.0))
-            self.assertEqual(cell["state"], expected, lcl)
-            if expected == "AVAILABLE":
-                self.assertEqual(cell["value"], "inversion")
-
-    def test_refused_lcl_caps_the_deck_at_the_grid_ground(self):
-        # Supersaturated along with a humid deck: the deck cannot be above the
-        # grid ground, so it is below the summit — a cloud sea is structurally
-        # possible (the in-cloud gate handles the white-out itself).
-        cell = self.state(self.values(rh850=95, low=80, lcl_reason="SUPERSATURATED"))
-        self.assertEqual(cell["value"], "inversion")
-        self.assertEqual(cell["deck_ceiling_asl_m"], 1082.0)
-
-    def test_deck_at_the_viewpoint_counts_as_below(self):
-        cell = self.state(self.values(rh925=92, low=70, lcl=10))
-        self.assertEqual(cell["value"], "inversion")
-
-    def test_dry_layer_fails(self):
-        cell = self.state(self.values(rh850=80, rh925=85, low=90, lcl=5))
-        self.assertEqual(cell["value"], "no_inversion")
-
-    def test_clear_low_cloud_fails(self):
-        cell = self.state(self.values(rh925=99, low=20, lcl=5))
-        self.assertEqual(cell["value"], "no_inversion")
-
-    def test_missing_cells_propagate_unknown(self):
-        gate = dict(eb.CLOUD_SEA_INVERSION_GATE)
-        verdict, detail = eb.phys_gate_verdict(gate, self.values(rh850=92))
-        self.assertEqual(verdict, "UNKNOWN")
-        self.assertEqual(detail, "CLOUD_SEA_INVERSION_INVERSION_CELLS_UNAVAILABLE")
-
-    def test_missing_viewpoint_is_unknown_not_a_guess(self):
+    # --- visibility of the abstain ---------------------------------------
+    def test_hour_row_publishes_the_reason_code(self):
+        from datetime import datetime, timezone
         values = self.values(rh850=92, low=70, lcl=5)
+        gate = dict(eb.CLOUD_SEA_INVERSION_GATE, viewpoint_elevation_m=self.VIEW)
+        rows = eb.detail_hour_rows(
+            {"valid_at_utc": "2026-12-03T00:00:00Z", "values": values},
+            datetime(2026, 12, 3, 8, 0, tzinfo=timezone.utc),
+            "NOT_EVALUABLE", [gate], {}, {gate["id"]: "UNKNOWN"},
+            None, None, local_date=datetime(2026, 12, 3).date(),
+            local_start_min=480)
+        cond = rows[0]["conditions"][0]
+        self.assertEqual(cond["verdict"], "UNKNOWN")
+        self.assertEqual(cond["abstain_reason"], self.REASON)
+        self.assertIn("no valley grid", cond["abstain_detail"])
+
+    # --- measurable siblings are untouched -------------------------------
+    def test_measurable_siblings_unchanged(self):
+        values = {"cloud_cover_low": available(70),
+                  "relative_humidity_850hpa": available(92),
+                  "precipitation": available(0.0)}
+        astro = {"light_window": True}
+        cases = (
+            ({"metric": "cloud_cover_low", "operator": "gte", "threshold": 60}, "PASS"),
+            ({"metric": "cloud_cover_low", "operator": "gte", "threshold": 80}, "FAIL"),
+            ({"metric": "relative_humidity_850hpa", "operator": "gte",
+              "threshold": 90}, "PASS"),
+            ({"metric": "relative_humidity_850hpa", "operator": "gte",
+              "threshold": 95}, "FAIL"),
+            ({"metric": "precipitation", "operator": "lt", "threshold": 0.2}, "PASS"),
+            ({"metric": "precipitation", "operator": "lt", "threshold": 0.0}, "FAIL"),
+            ({"metric": "light_window", "operator": "none"}, "PASS"),
+        )
+        for cond, expected in cases:
+            self.assertEqual(eb.condition_verdict(cond, values, astro)[0],
+                             expected, cond["metric"])
         self.assertEqual(
-            eb.cloud_sea_inversion_state(values, None)["state"], "UNKNOWN")
-        gate = dict(eb.CLOUD_SEA_INVERSION_GATE)
-        self.assertEqual(eb.phys_gate_verdict(
-            gate, self.values(rh850=92, low=70, lcl=5))[0], "UNKNOWN")
+            eb.condition_verdict({"metric": "light_window", "operator": "none"},
+                                 values, {"light_window": False})[0], "FAIL")
 
 
 class CloudBaseDatumTests(unittest.TestCase):
