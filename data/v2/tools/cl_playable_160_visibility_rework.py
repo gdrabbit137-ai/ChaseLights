@@ -15,6 +15,15 @@ contract's own ``observation_relations[0].distance_m``, with a stated 1.25x
 margin.  The evaluator reads an unclamped best_match visibility series, so a
 30-80 km gate is reachable; a gate is never capped to a data-field limit.
 
+THE 1.25x MARGIN IS CAPPED BY DATA REACH.  The factor assumes the forecast can
+deliver 1.25x the sightline; a gate never exceeds the distance the source can
+actually report (the shipped visibility series tops out at ``DATA_REACH_KM``,
+96.9 km).  At 80 km, 1.25x is 100 km — beyond anything the data returns — so
+``tw-089-P03`` is pinned at its true 80 km distance with zero headroom and the
+copy says plainly that it sits at the long-range limit of forecast visibility.
+A gate that can never fire is the defect this rework exists to kill; the honest
+tight gate is the intended exception, not a licence to drop the margin.
+
 Rewritten per contract:
   * condition_contract.conditions[visibility].threshold + rationale_i18n (3 langs)
   * condition_contract.conditions_v2.required[visibility].value
@@ -35,6 +44,7 @@ ROOT = Path(__file__).resolve().parents[3]
 CANON = ROOT / "data/v2/opportunities"
 CAPS = ROOT / "data/v2/policy/max-tier-caps.json"
 MARGIN = 1.25
+DATA_REACH_KM = 96.9  # highest visibility the shipped forecast series reports
 
 
 def read(p: Path):
@@ -45,9 +55,18 @@ def encoded(v) -> bytes:
     return (json.dumps(v, ensure_ascii=False, indent=2) + "\n").encode()
 
 
-def gate_km(distance_m: float) -> float:
-    """Gate = ceil(1.25 * distance), never below 1 km (fog screen floor)."""
-    return float(max(1, math.ceil(MARGIN * (distance_m / 1000.0) - 1e-9)))
+def gate_km(distance_m: float) -> tuple[float, bool]:
+    """Gate = ceil(1.25 * distance), never below 1 km (fog screen floor).
+
+    Capped by data reach: a 1.25x gate above ``DATA_REACH_KM`` can never be met
+    by the source, so it falls back to the true distance with zero headroom.
+    Returns (gate_km, capped).
+    """
+    d_km = distance_m / 1000.0
+    gate = float(max(1, math.ceil(MARGIN * d_km - 1e-9)))
+    if gate > DATA_REACH_KM:
+        return float(max(1, math.ceil(d_km - 1e-9))), True
+    return gate, False
 
 
 def fmt(x: float) -> str:
@@ -59,8 +78,26 @@ def air_class(text: str) -> str:
     return m.group(1) if m else "A"
 
 
-def rationale(threshold: float, d_km: float, cls: str) -> dict:
+def rationale(threshold: float, d_km: float, cls: str, capped: bool = False) -> dict:
     g, raw = fmt(threshold), fmt(MARGIN * d_km)
+    if capped:
+        return {
+            "zh-TW": (f"能見度 ≥{g} km：主體實測 {fmt(d_km)} km，門檻即真實距離、零餘裕——這已是預報能見度"
+                      f"可回報的長距離極限（現行資料最高 {fmt(DATA_REACH_KM)} km）。1.25× 會得到 {raw} km，"
+                      f"超出資料可及範圍，主體將永不成立；貼線而誠實地標示，勝過假造一個並不存在的安全邊際。"
+                      f"AOD 另以 air-quality-rules class {cls} 把關。"),
+            "en": (f"Visibility >= {g} km: the surveyed subject distance is {fmt(d_km)} km and the gate equals "
+                   f"that distance with zero headroom — this sits at the long-range limit of what forecast "
+                   f"visibility can report (the shipped library tops out at {fmt(DATA_REACH_KM)} km). A 1.25x "
+                   f"gate would be {raw} km, beyond the data's reach, so the subject could never fire; stating "
+                   f"the tight gate honestly beats inventing a margin that does not exist. AOD is judged by the "
+                   f"injected air-quality class {cls} gate."),
+            "ja": (f"視程 ≥{g} km：主体までの実測距離は {fmt(d_km)} km、門檻はその距離そのもの・余裕ゼロ。"
+                   f"予報視程が報告できる長距離の上限（現行データの最高は {fmt(DATA_REACH_KM)} km）にあたる。"
+                   f"1.25倍なら {raw} km となりデータの到達範囲を超え、主体は決して成立しない。存在しない安全"
+                   f"マージンを捏造するより、際どい門檻を正直に示す。AODはair-quality-rules class {cls}の"
+                   f"注入ゲートで判定。"),
+        }
     exact = raw == g
     zh_margin = (f"門檻取 1.25× 距離 = {g} km 為安全邊際" if exact
                  else f"門檻取 1.25× 距離（{raw} km 進位至 {g} km）為安全邊際")
@@ -101,39 +138,56 @@ DESC = {
            "視程 ≥{g} km (被写体の実測距離 {d} km、距離の1.25倍の安全マージン)"),
 }
 
-SCOPE = re.compile(r"能見度門檻取 min\(主體距離, 24 km Open-Meteo 格點上限\) = [\d.]+")
+# Copy for a gate pinned at the true distance because 1.25x is past data reach.
+DESC_CAPPED = {
+    "zh-TW": "以能見度 ≥{g} km（主體實測 {d} km；門檻等於真實距離、零餘裕，已達預報能見度可回報的長距離上限）",
+    "en": "visibility ≥{g} km (subject actual measurement {d} km; the gate equals the sightline with zero headroom — at the long-range limit of forecast visibility)",
+    "ja": "視程 ≥{g} km (被写体の実測距離 {d} km、門檻は視線距離そのもの・余裕ゼロで、予報視程が届く長距離の上限)",
+}
+
+SCOPE = re.compile(r"能見度門檻重寫：[^。]*?(?=；AOD|。|$)")
+
+
+def scope_rule(threshold: float, d_km: float, capped: bool) -> str:
+    if capped:
+        return (f"能見度門檻重寫：= 主體視線 {fmt(d_km)} km，零餘裕（1.25× 為 {fmt(MARGIN * d_km)} km，"
+                f"超出預報能見度可回報的上限 {fmt(DATA_REACH_KM)} km，主體將永不成立；"
+                f"依 PM 決定以真實距離把關）")
+    return (f"能見度門檻重寫：≥1.25× 主體視線 {fmt(d_km)} km = {fmt(threshold)} km"
+            f"（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）")
 
 
 def rework(doc: dict) -> tuple[dict, dict]:
     rel = doc["observation_relations"][0]
     d_km = rel["distance_m"] / 1000.0
-    threshold = gate_km(rel["distance_m"])
+    threshold, capped = gate_km(rel["distance_m"])
     cc = doc["condition_contract"]
     vis = next(c for c in cc["conditions"] if c["metric"] == "visibility")
     old = vis["threshold"]
     cls = air_class(vis["rationale_i18n"]["zh-TW"])
     vis["threshold"] = threshold
-    vis["rationale_i18n"] = rationale(threshold, d_km, cls)
+    vis["rationale_i18n"] = rationale(threshold, d_km, cls, capped)
     for req in (cc.get("conditions_v2") or {}).get("required", []):
         if req.get("metric") == "visibility":
             req["value"] = threshold
     unmatched = []
     for lang, (pat, tpl) in DESC.items():
         txt = doc["description_i18n"][lang]
-        new, n = pat.subn(tpl.format(g=fmt(threshold), d=fmt(d_km)), txt)
+        template = DESC_CAPPED[lang] if capped else tpl
+        new, n = pat.subn(template.format(g=fmt(threshold), d=fmt(d_km)), txt)
         if n != 1:
             unmatched.append(lang)
         doc["description_i18n"][lang] = new
     for claim in doc.get("evidence_claims", []):
         note = claim.get("scope_note") or ""
-        if "能見度門檻取 min(" in note:
+        if "能見度門檻重寫：" in note:
             claim["scope_note"], n = SCOPE.subn(
-                f"能見度門檻重寫：≥1.25× 主體視線 {fmt(d_km)} km = {fmt(threshold)} km"
-                f"（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）", note)
+                scope_rule(threshold, d_km, capped), note)
             if n != 1:
                 unmatched.append("scope_note")
     return doc, {"opportunity_id": doc["opportunity_id"], "distance_km": d_km,
-                 "old": old, "new": threshold, "unmatched": unmatched}
+                 "old": old, "new": threshold, "capped": capped,
+                 "unmatched": unmatched}
 
 
 def main() -> int:

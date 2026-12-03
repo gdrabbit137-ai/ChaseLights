@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[3]
 OPP = ROOT / "data/v2/opportunities"
 TOOLS = ROOT / "data/v2/tools"
 sys.path.insert(0, str(TOOLS))
+from cl_playable_160_visibility_rework import DATA_REACH_KM  # noqa: E402
 
 REAL_METRICS = {
     "visibility", "aod_550nm", "cloud_cover_low", "precipitation",
@@ -164,13 +165,44 @@ class VisibilityGateRuleTests(unittest.TestCase):
         self.assertEqual(bad, [])
 
     def test_gate_carries_the_stated_1_25_margin(self):
+        """159 of 160 sit exactly on the rule; tw-089-P03 is the pinned exception."""
         bad = []
         for d in self.cohort:
+            if d["opportunity_id"] == "tw-089-P03":
+                continue  # capped by data reach, see the exception tests below
             want = float(max(1, math.ceil(1.25 * self._distance_km(d) - 1e-9)))
             if self._vis(d)["threshold"] != want:
                 bad.append((d["opportunity_id"], self._distance_km(d),
                             self._vis(d)["threshold"], want))
         self.assertEqual(bad, [])
+
+    def test_gate_is_at_least_1_25x_distance_except_the_data_reach_exception(self):
+        """Direction A: the margin must hold — a gate below 1.25x is too weak."""
+        bad = [(d["opportunity_id"], self._distance_km(d), self._vis(d)["threshold"])
+               for d in self.cohort
+               if d["opportunity_id"] != "tw-089-P03"
+               and self._vis(d)["threshold"] < 1.25 * self._distance_km(d) - 1e-9]
+        self.assertEqual(bad, [])
+
+    def test_only_tw_089_p03_sits_below_the_1_25x_margin(self):
+        """The exception cannot spread: exactly one contract is under-margined."""
+        below = sorted(d["opportunity_id"] for d in self.cohort
+                       if self._vis(d)["threshold"] < 1.25 * self._distance_km(d) - 1e-9)
+        self.assertEqual(below, ["tw-089-P03"])
+
+    def test_no_gate_exceeds_the_data_reach(self):
+        """Direction B: no gate may sit above what the source can actually report."""
+        bad = [(d["opportunity_id"], self._vis(d)["threshold"])
+               for d in self.cohort if self._vis(d)["threshold"] > DATA_REACH_KM]
+        self.assertEqual(bad, [])
+
+    def test_tw_089_p03_gate_equals_its_true_distance(self):
+        """80 km gate at an 80 km sightline: zero headroom, never 1.25x (100 km)."""
+        doc = next(d for d in self.cohort if d["opportunity_id"] == "tw-089-P03")
+        distance = self._distance_km(doc)
+        self.assertEqual(distance, 80.0)
+        self.assertEqual(self._vis(doc)["threshold"], distance)
+        self.assertLess(self._vis(doc)["threshold"], 1.25 * distance)
 
     def test_conditions_v2_mirrors_the_gate(self):
         bad = []
@@ -188,6 +220,13 @@ class VisibilityGateRuleTests(unittest.TestCase):
                 bad.append((d["opportunity_id"], "24 km copy"))
             if "min(主體距離, 24 km" in d["evidence_claims"][0]["scope_note"]:
                 bad.append((d["opportunity_id"], "min() derivation"))
+            if d["opportunity_id"] == "tw-089-P03":
+                # the zero-headroom exception must say so, never imply a margin
+                for lang, needle in (("zh-TW", "零餘裕"), ("en", "zero headroom"),
+                                     ("ja", "余裕ゼロ")):
+                    if needle not in d["description_i18n"][lang]:
+                        bad.append((d["opportunity_id"], lang, needle))
+                continue
             for lang in ("zh-TW", "en", "ja"):
                 if "1.25" not in d["description_i18n"][lang]:
                     bad.append((d["opportunity_id"], lang))

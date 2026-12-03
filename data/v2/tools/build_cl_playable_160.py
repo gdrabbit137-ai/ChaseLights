@@ -576,6 +576,12 @@ def update_policies(tr, built):
             "Only PLAYABLE is defined today; removing a key lifts the cap.",
             "A capped subject is still a real, named subject: it appears in the day's "
             "suitable list and its own name labels the ○ 可拍 verdict.",
+            "Visibility gates follow max(1, ceil(1.25 x subject distance)) but that "
+            "margin is capped by data reach: a gate never exceeds the distance the "
+            "source can actually report (the shipped visibility series tops out at "
+            "96.9 km). At 80 km the 1.25x gate would be 100 km, past anything the "
+            "forecast returns, so tw-089-P03 is pinned at its true 80 km distance "
+            "with zero headroom.",
         ],
     }, "caps": {oid: "PLAYABLE" for oid in sorted(built.values())}}
     write(MAX_TIER_POLICY, caps)
