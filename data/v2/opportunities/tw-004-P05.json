@@ -10,9 +10,9 @@
     "ja": "瑞芳-双渓の稜線の昼間の山の層"
   },
   "description_i18n": {
-    "zh-TW": "瑞芳－雙溪稜線白晝層巒。機位與主體：不厭亭路側平台（531 m）向南俯視 102 線稜線與瑞芳方向山列：主體為 3–20 km 內的多層山脊。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥20 km（主體實測 20 km）、低雲 ≤30%、AOD550 ≤0.45 為判據；建議取景時段 07:57–15:26（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "The Ruifang-Shuangxi ridge line is full of mountains during the day. Camera location and main body: Buyiting roadside platform (531 m) looking southward at the 102 line and the mountain range in the direction of Ruifang: the main body is a multi-layered ridge within 3–20 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥20 km (subject actual measurement 20 km), low cloud ≤30%, AOD550 ≤0.45; the recommended viewing period is 07:57–15:26 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "瑞芳～双渓の稜線は日中は山々がいっぱいです。カメラの位置と本体: 購入する沿道プラットフォーム (531 m) 102 号線と瑞芳方向の山並みを南に望む: 本体は 3 ～ 20 km 以内の多層尾根です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥20 km (被写体の実測値 20 km)、低雲 ≤30%、AOD550 ≤0.45 です。推奨観察時間帯は 07:57 ～ 15:26 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "瑞芳－雙溪稜線白晝層巒。機位與主體：不厭亭路側平台（531 m）向南俯視 102 線稜線與瑞芳方向山列：主體為 3–20 km 內的多層山脊。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥25 km（主體實測 20 km；安全邊際取 1.25× 距離）、低雲 ≤30%、AOD550 ≤0.45 為判據；建議取景時段 07:57–15:26（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The Ruifang-Shuangxi ridge line is full of mountains during the day. Camera location and main body: Buyiting roadside platform (531 m) looking southward at the 102 line and the mountain range in the direction of Ruifang: the main body is a multi-layered ridge within 3–20 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥25 km (subject actual measurement 20 km; 1.25× distance margin), low cloud ≤30%, AOD550 ≤0.45; the recommended viewing period is 07:57–15:26 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "瑞芳～双渓の稜線は日中は山々がいっぱいです。カメラの位置と本体: 購入する沿道プラットフォーム (531 m) 102 号線と瑞芳方向の山並みを南に望む: 本体は 3 ～ 20 km 以内の多層尾根です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥25 km (被写体の実測距離 20 km、距離の1.25倍の安全マージン)、低雲 ≤30%、AOD550 ≤0.45 です。推奨観察時間帯は 07:57 ～ 15:26 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 20.0,
+        "threshold": 25.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥20 km：主體實測 20 km，能見度 20 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 20 km: The surveyed subject distance is 20 km; visibility 20 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥20 km：主体までの実測距離20 km。視程20 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥25 km：主體實測 20 km，門檻取 1.25× 距離 = 25 km 為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 25 km: the surveyed subject distance is 20 km; the gate is 1.25x that distance = 25 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥25 km：主体までの実測距離20 km。門檻は距離の1.25倍 = 25 km を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -228,7 +228,7 @@
           "id": "C-tw-004-P05-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 20.0
+          "value": 25.0
         },
         {
           "id": "C-tw-004-P05-02",
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog tw-004-P01 現有門檻是通用克隆塊（AOD 0.6／vis 15 km／mid 雲 30–60），未隨 531 m 視線調整；門檻重寫：主體視線 20.0 km（主體為 3–20 km 內的多層山脊）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 20；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；站點海拔 531 m 為 catalog 值；東北角 10–4 月受東北季風，晴朗窗集中在 11–3 月冷鋒後；低雲 30% 為稜線被低雲抹平的上限"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog tw-004-P01 現有門檻是通用克隆塊（AOD 0.6／vis 15 km／mid 雲 30–60），未隨 531 m 視線調整；門檻重寫：主體視線 20.0 km（主體為 3–20 km 內的多層山脊）；能見度門檻重寫：≥1.25× 主體視線 20 km = 25 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；站點海拔 531 m 為 catalog 值；東北角 10–4 月受東北季風，晴朗窗集中在 11–3 月冷鋒後；低雲 30% 為稜線被低雲抹平的上限"
     }
   ],
   "readiness": {

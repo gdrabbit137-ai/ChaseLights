@@ -10,9 +10,9 @@
     "ja": "昼間の東澳湾の砂利のビーチとサンゴ礁"
   },
   "description_i18n": {
-    "zh-TW": "東澳灣礫灘與礁岩白晝。機位與主體：粉鳥林漁港堤岸（海拔未登錄）：主體為礫灘弧線與礁岩岬角 50–800 m，白晝拍灘面礫石色階與海色。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.8 km）、低雲 ≤42%、AOD 不設門檻（近景） 為判據；建議取景時段 08:34–14:49（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Gravel beach and reefs in Dongao Bay during the day. Camera location and subject: Fenniaolin Fishing Port embankment (elevation not registered): the subject is the gravel beach arc and the reef headland 50-800 m, taking pictures of the gravel color gradient and sea color on the beach during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.8 km), low cloud ≤42%, and AOD without threshold (close-up view); the recommended viewing period is 08:34–14:49 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "日中の東高湾の砂利のビーチとサンゴ礁。カメラの位置と被写体:フェンニャオリン漁港堤防(標高未登録):被写体は50～800mの砂利浜弧と岩礁岬で、日中の砂浜の砂利の色のグラデーションと海の色を撮影します。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.8 km)、低雲 ≤42%、閾値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:34 ～ 14:49 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "東澳灣礫灘與礁岩白晝。機位與主體：粉鳥林漁港堤岸（海拔未登錄）：主體為礫灘弧線與礁岩岬角 50–800 m，白晝拍灘面礫石色階與海色。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.8 km；安全邊際取 1.25× 距離）、低雲 ≤42%、AOD 不設門檻（近景） 為判據；建議取景時段 08:34–14:49（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Gravel beach and reefs in Dongao Bay during the day. Camera location and subject: Fenniaolin Fishing Port embankment (elevation not registered): the subject is the gravel beach arc and the reef headland 50-800 m, taking pictures of the gravel color gradient and sea color on the beach during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.8 km; 1.25× distance margin), low cloud ≤42%, and AOD without threshold (close-up view); the recommended viewing period is 08:34–14:49 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "日中の東高湾の砂利のビーチとサンゴ礁。カメラの位置と被写体:フェンニャオリン漁港堤防(標高未登録):被写体は50～800mの砂利浜弧と岩礁岬で、日中の砂浜の砂利の色のグラデーションと海の色を撮影します。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測距離 0.8 km、距離の1.25倍の安全マージン)、低雲 ≤42%、閾値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:34 ～ 14:49 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥1 km：主體僅 0.8 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-          "en": "Visibility >= 1 km: The subject sits 0.8 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-          "ja": "視程 ≥1 km：主体は0.8 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+          "zh-TW": "能見度 ≥1 km：主體僅 0.8 km，1.25× 距離為 1 km，取 1 km 作濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: the subject sits 0.8 km away; 1.25x that distance is 1 km, rounded up to 1 km as the fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.8 km。距離の1.25倍は1 km、切り上げて1 kmを濃霧スクリーンとする。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
         }
       },
       {
@@ -221,7 +221,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 皆日出題材；白晝灘面未定義；門檻重寫：主體視線 0.8 km（主體為礫灘弧線與礁岩岬角 50–800 m）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3 m（SRTM30m 港區與礫灘 2–5 m，來源：景點地理調查（https://media.taiwan.net.tw/en-us/portal/travel/json/attraction_376420000a_000011 | https://zh.wikipedia.org/zh-hant/粉鳥林漁港，查核日 2026-11-29））；灘與礁岩 800 m 內，能見度 5 km 級；東澳灣夏季海況較穩（颱風期除外）"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 皆日出題材；白晝灘面未定義；門檻重寫：主體視線 0.8 km（主體為礫灘弧線與礁岩岬角 50–800 m）；能見度門檻重寫：≥1.25× 主體視線 0.8 km = 1 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3 m（SRTM30m 港區與礫灘 2–5 m，來源：景點地理調查（https://media.taiwan.net.tw/en-us/portal/travel/json/attraction_376420000a_000011 | https://zh.wikipedia.org/zh-hant/粉鳥林漁港，查核日 2026-11-29））；灘與礁岩 800 m 內，能見度 5 km 級；東澳灣夏季海況較穩（颱風期除外）"
     }
   ],
   "readiness": {

@@ -10,9 +10,9 @@
     "ja": "安平港の水面と大魚の恵み（昼）"
   },
   "description_i18n": {
-    "zh-TW": "安平港灣水面與大魚的祝福（日間）。機位與主體：機位：安平漁人碼頭岸邊（海拔約 3 m，海平面港區）。主體：港灣水面、遊艇桅杆與 8 m 高的「大魚的祝福」鯨魚裝置同框。視線：西向、仰角 0–5°，水面 0.1–1 km。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 1 km）、低雲 ≤55%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 10:50–17:00（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "The water surface of Anping Harbor and the blessing of big fish (daytime). Aircraft location and main body: Aircraft location: On the shore of Anping Fisherman’s Wharf (elevation about 3 m, sea level port area). Main body: The water surface of the harbor, the yacht mast and the 8-meter-high \"Blessing of the Big Fish\" whale installation are framed together. Line of sight: west, elevation 0–5°, water 0.1–1 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 1 km), low cloud ≤55%, AOD550 ≤0.45, precipitation <0.2 mm/h; the recommended viewing period is 10:50–17:00 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "安平港の水面と大魚の恵み（昼）。機体の位置と本体： 機体の位置：安平漁人埠頭の海岸（標高約3m、海面港エリア）。本体：港の水面、ヨットのマスト、高さ8メートルのクジラのインスタレーション「Blessing of the Big Fish」をフレーム化したもの。視線: 西、標高 0 ～ 5°、水深 0.1 ～ 1 km。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 1 km)、低雲 ≤55%、AOD550 ≤0.45、降水量 <0.2 mm/h です。推奨鑑賞時間帯は10:50～17:00（日差しの窓）です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "安平港灣水面與大魚的祝福（日間）。機位與主體：機位：安平漁人碼頭岸邊（海拔約 3 m，海平面港區）。主體：港灣水面、遊艇桅杆與 8 m 高的「大魚的祝福」鯨魚裝置同框。視線：西向、仰角 0–5°，水面 0.1–1 km。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥2 km（主體實測 1 km；安全邊際取 1.25× 距離）、低雲 ≤55%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 10:50–17:00（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The water surface of Anping Harbor and the blessing of big fish (daytime). Aircraft location and main body: Aircraft location: On the shore of Anping Fisherman’s Wharf (elevation about 3 m, sea level port area). Main body: The water surface of the harbor, the yacht mast and the 8-meter-high \"Blessing of the Big Fish\" whale installation are framed together. Line of sight: west, elevation 0–5°, water 0.1–1 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥2 km (subject actual measurement 1 km; 1.25× distance margin), low cloud ≤55%, AOD550 ≤0.45, precipitation <0.2 mm/h; the recommended viewing period is 10:50–17:00 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "安平港の水面と大魚の恵み（昼）。機体の位置と本体： 機体の位置：安平漁人埠頭の海岸（標高約3m、海面港エリア）。本体：港の水面、ヨットのマスト、高さ8メートルのクジラのインスタレーション「Blessing of the Big Fish」をフレーム化したもの。視線: 西、標高 0 ～ 5°、水深 0.1 ～ 1 km。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥2 km (被写体の実測距離 1 km、距離の1.25倍の安全マージン)、低雲 ≤55%、AOD550 ≤0.45、降水量 <0.2 mm/h です。推奨鑑賞時間帯は10:50～17:00（日差しの窓）です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 1.0,
+        "threshold": 2.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥1 km：主體實測 1 km，能見度 1 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 1 km: The surveyed subject distance is 1 km; visibility 1 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥1 km：主体までの実測距離1 km。視程1 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥2 km：主體實測 1 km，門檻取 1.25× 距離（1.25 km 進位至 2 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 2 km: the surveyed subject distance is 1 km; the gate is 1.25x that distance (1.25 km) rounded up to 2 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥2 km：主体までの実測距離1 km。門檻は距離の1.25倍（1.25 km、切り上げ 2 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -253,7 +253,7 @@
           "id": "C-tw-142-P03-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 1.0
+          "value": 2.0
         },
         {
           "id": "C-tw-142-P03-02",
@@ -283,7 +283,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位座標 22.99654,120.16379（provisional）；機位海拔 3 m（地形/機位高程推定值）。既有契約 tw-142-P01、tw-142-P02 含正午排除窗（city_night_window、sunset_window），故晴天正午落在建議時段外——本列補的正是這個缺口；門檻重寫：主體視線 1.0 km（水面 0.1–1 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：2 m（SRTM30m；碼頭面約 2–4 m，來源：景點地理調查（OpenStreetMap (OSM)，查核日 2026-11-30））；方位依既有夕照契約的西向註冊推定；max_tier 建議 PLAYABLE（本列不進 catalog）"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位座標 22.99654,120.16379（provisional）；機位海拔 3 m（地形/機位高程推定值）。既有契約 tw-142-P01、tw-142-P02 含正午排除窗（city_night_window、sunset_window），故晴天正午落在建議時段外——本列補的正是這個缺口；門檻重寫：主體視線 1.0 km（水面 0.1–1 km）；能見度門檻重寫：≥1.25× 主體視線 1 km = 2 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：2 m（SRTM30m；碼頭面約 2–4 m，來源：景點地理調查（OpenStreetMap (OSM)，查核日 2026-11-30））；方位依既有夕照契約的西向註冊推定；max_tier 建議 PLAYABLE（本列不進 catalog）"
     }
   ],
   "readiness": {

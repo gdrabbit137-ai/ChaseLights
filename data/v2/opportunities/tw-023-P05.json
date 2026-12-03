@@ -10,9 +10,9 @@
     "ja": "日中の茶園の棚田と嘉南平原の交差点"
   },
   "description_i18n": {
-    "zh-TW": "茶園梯田與嘉南平原白晝交界。機位與主體：頂石棹茶園步道（1368–1556 m）向西：主體茶園梯田 0.1–1 km，遠景平原—山稜交界在 25 km（catalog 實測 271.7°）。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 1 km）、低雲 ≤30%、AOD550 ≤0.45 為判據；建議取景時段 08:35–14:57（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "The tea garden terraces meet the Jianan Plain. Camera location and main body: Dingshicha Tea Garden Trail (1368–1556 m) to the west: the main tea garden terraces are 0.1–1 km, and the junction between the distant plain and the mountain edge is 25 km (catalog measured 271.7°). This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (1 km measured by the subject), low clouds ≤30%, and AOD550 ≤0.45; the recommended viewing period is 08:35–14:57 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "茶園のテラスは嘉南平野とつながっています。カメラの位置と本体: 定市茶茶園歩道 (1368 ～ 1556 m) 西へ: 主要な茶園テラスまでは 0.1 ～ 1 km、遠くの平地と山端の交差点は 25 km (カタログ測定値 271.7°)。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体によって測定された 1 km)、低い雲 ≤30%、および AOD550 ≤0.45 です。推奨観察時間帯は 08:35 ～ 14:57 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "茶園梯田與嘉南平原白晝交界。機位與主體：頂石棹茶園步道（1368–1556 m）向西：主體茶園梯田 0.1–1 km，遠景平原—山稜交界在 25 km（catalog 實測 271.7°）。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥2 km（主體實測 1 km；安全邊際取 1.25× 距離）、低雲 ≤30%、AOD550 ≤0.45 為判據；建議取景時段 08:35–14:57（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The tea garden terraces meet the Jianan Plain. Camera location and main body: Dingshicha Tea Garden Trail (1368–1556 m) to the west: the main tea garden terraces are 0.1–1 km, and the junction between the distant plain and the mountain edge is 25 km (catalog measured 271.7°). This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥2 km (subject actual measurement 1 km; 1.25× distance margin), low clouds ≤30%, and AOD550 ≤0.45; the recommended viewing period is 08:35–14:57 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "茶園のテラスは嘉南平野とつながっています。カメラの位置と本体: 定市茶茶園歩道 (1368 ～ 1556 m) 西へ: 主要な茶園テラスまでは 0.1 ～ 1 km、遠くの平地と山端の交差点は 25 km (カタログ測定値 271.7°)。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥2 km (被写体の実測距離 1 km、距離の1.25倍の安全マージン)、低い雲 ≤30%、および AOD550 ≤0.45 です。推奨観察時間帯は 08:35 ～ 14:57 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 1.0,
+        "threshold": 2.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥1 km：主體實測 1 km，能見度 1 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 1 km: The surveyed subject distance is 1 km; visibility 1 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥1 km：主体までの実測距離1 km。視程1 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥2 km：主體實測 1 km，門檻取 1.25× 距離（1.25 km 進位至 2 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 2 km: the surveyed subject distance is 1 km; the gate is 1.25x that distance (1.25 km) rounded up to 2 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥2 km：主体までの実測距離1 km。門檻は距離の1.25倍（1.25 km、切り上げ 2 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -228,7 +228,7 @@
           "id": "C-tw-023-P05-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 1.0
+          "value": 2.0
         },
         {
           "id": "C-tw-023-P05-02",
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：既有 P01–P04 為夕照/雲海/琉璃光/夜景；白晝梯田幾何未定義； ← catalog VR-tw-023-P04 實測 25318.8 m / az 271.7°；門檻重寫：主體視線 1.0 km（主體茶園梯田 0.1–1 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；VR 距離已實測；catalog VR-tw-023-P04 實測 25318.8 m、方位 271.7°；海拔 1368–1556 m 由 camera_context 取得"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：既有 P01–P04 為夕照/雲海/琉璃光/夜景；白晝梯田幾何未定義； ← catalog VR-tw-023-P04 實測 25318.8 m / az 271.7°；門檻重寫：主體視線 1.0 km（主體茶園梯田 0.1–1 km）；能見度門檻重寫：≥1.25× 主體視線 1 km = 2 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；VR 距離已實測；catalog VR-tw-023-P04 實測 25318.8 m、方位 271.7°；海拔 1368–1556 m 由 camera_context 取得"
     }
   ],
   "readiness": {

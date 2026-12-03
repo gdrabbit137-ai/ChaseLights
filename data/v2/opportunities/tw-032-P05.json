@@ -10,9 +10,9 @@
     "ja": "昼間に遠くから見た蘭陽平原と聖嶺"
   },
   "description_i18n": {
-    "zh-TW": "蘭陽平原與聖稜線白晝遠眺。機位與主體：見晴懷古步道觀景處（海拔未登錄）：主體為鐵道遺構 20–100 m 與 10–40 km 的蘭陽平原／聖稜線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥24 km（主體實測 40 km）、低雲 ≤35%、AOD550 ≤0.45 為判據；建議取景時段 08:07–15:18（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Lanyang Plain and the Holy Ridge are seen in the distance during the day. Camera location and subject: Jianqing Huaigu Trail Viewing Point (elevation not registered): The subject is the railway ruins 20–100 m and the 10–40 km Lanyang Plain/Holy Ridge Line. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥24 km (subject actual measurement 40 km), low cloud ≤35%, AOD550 ≤0.45; the recommended viewing period is 08:07–15:18 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "日中は蘭陽平原と聖嶺が遠くに見えます。カメラの位置と被写体: 建清懐古歩道展望台 (標高未登録): 被写体は 20 ～ 100 m の鉄道跡と 10 ～ 40 km の蘭陽平原/聖稜線です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥24 km (被写体の実測距離 40 km)、低雲 ≤35%、AOD550 ≤0.45 です。推奨観察時間帯は 08:07 ～ 15:18 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "蘭陽平原與聖稜線白晝遠眺。機位與主體：見晴懷古步道觀景處（海拔未登錄）：主體為鐵道遺構 20–100 m 與 10–40 km 的蘭陽平原／聖稜線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥50 km（主體實測 40 km；安全邊際取 1.25× 距離）、低雲 ≤35%、AOD550 ≤0.45 為判據；建議取景時段 08:07–15:18（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Lanyang Plain and the Holy Ridge are seen in the distance during the day. Camera location and subject: Jianqing Huaigu Trail Viewing Point (elevation not registered): The subject is the railway ruins 20–100 m and the 10–40 km Lanyang Plain/Holy Ridge Line. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥50 km (subject actual measurement 40 km; 1.25× distance margin), low cloud ≤35%, AOD550 ≤0.45; the recommended viewing period is 08:07–15:18 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "日中は蘭陽平原と聖嶺が遠くに見えます。カメラの位置と被写体: 建清懐古歩道展望台 (標高未登録): 被写体は 20 ～ 100 m の鉄道跡と 10 ～ 40 km の蘭陽平原/聖稜線です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥50 km (被写体の実測距離 40 km、距離の1.25倍の安全マージン)、低雲 ≤35%、AOD550 ≤0.45 です。推奨観察時間帯は 08:07 ～ 15:18 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 24.0,
+        "threshold": 50.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥24 km：主體實測 40 km，能見度 24 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 24 km: The surveyed subject distance is 40 km; visibility 24 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥24 km：主体までの実測距離40 km。視程24 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥50 km：主體實測 40 km，門檻取 1.25× 距離 = 50 km 為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 50 km: the surveyed subject distance is 40 km; the gate is 1.25x that distance = 50 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥50 km：主体までの実測距離40 km。門檻は距離の1.25倍 = 50 km を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -228,7 +228,7 @@
           "id": "C-tw-032-P05-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 24.0
+          "value": 50.0
         },
         {
           "id": "C-tw-032-P05-02",
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P04 含遠眺/雲海/鐵道遺構/迷霧；海拔與機位高程缺；視線暫以稜線 15 km 需求代）；門檻重寫：主體視線 40.0 km（主體為鐵道遺構 20–100 m 與 10–40 km 的蘭陽平原／聖稜線）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 24.0；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：1,930 m（SRTM30m 步道節點實測，來源：景點地理調查（https://tps.forest.gov.tw/TPSWeb/wSite/ct?xItem=2964&ctNode=280 | https://tps.forest.gov.tw/TPSWeb/wSite/ct?xItem=2953&ctNode=268，查核日 2026-11-29））；先以平原 10–40 km 的保守 15 km 能見度暫訂，待補海拔後重算"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P04 含遠眺/雲海/鐵道遺構/迷霧；海拔與機位高程缺；視線暫以稜線 15 km 需求代）；門檻重寫：主體視線 40.0 km（主體為鐵道遺構 20–100 m 與 10–40 km 的蘭陽平原／聖稜線）；能見度門檻重寫：≥1.25× 主體視線 40 km = 50 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：1,930 m（SRTM30m 步道節點實測，來源：景點地理調查（https://tps.forest.gov.tw/TPSWeb/wSite/ct?xItem=2964&ctNode=280 | https://tps.forest.gov.tw/TPSWeb/wSite/ct?xItem=2953&ctNode=268，查核日 2026-11-29））；先以平原 10–40 km 的保守 15 km 能見度暫訂，待補海拔後重算"
     }
   ],
   "readiness": {

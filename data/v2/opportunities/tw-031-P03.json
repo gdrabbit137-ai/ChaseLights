@@ -10,9 +10,9 @@
     "ja": "昼間の蘭陽平原と雪山脈の稜線"
   },
   "description_i18n": {
-    "zh-TW": "蘭陽平原與雪山山脈稜線白晝。機位與主體：聖母登山步道稜線（908 m）向北：主體為 5–20 km 的蘭陽平原與雪山山脈北段稜線，白晝拍平原田疇與山影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥20 km（主體實測 20 km）、低雲 ≤35%、AOD550 ≤0.45 為判據；建議取景時段 08:07–15:17（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "The ridgeline of Lanyang Plain and Snow Mountain Range is daytime. Camera position and subject: The ridgeline of the Notre Dame Hiking Trail (908 m) to the north: the ridgeline of the Lanyang Plain and the northern section of the Xueshan Mountains covering an area of ​​5–20 km, taking pictures of plain fields and mountain shadows during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥20 km (subject actual measurement 20 km), low cloud ≤35%, AOD550 ≤0.45; the recommended viewing period is 08:07–15:17 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "蘭陽平原と雪山山脈の稜線は昼間です。カメラの位置と被写体：北のノートルダムハイキングコースの稜線（908メートル）：蘭陽平原の稜線と雪山山脈の北部部分の5〜20キロメートルの範囲をカバーし、日中は平野と山の影を撮影します。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥20 km (被写体の実測値 20 km)、低雲 ≤35%、AOD550 ≤0.45 です。推奨観察時間帯は 08:07 ～ 15:17 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "蘭陽平原與雪山山脈稜線白晝。機位與主體：聖母登山步道稜線（908 m）向北：主體為 5–20 km 的蘭陽平原與雪山山脈北段稜線，白晝拍平原田疇與山影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥25 km（主體實測 20 km；安全邊際取 1.25× 距離）、低雲 ≤35%、AOD550 ≤0.45 為判據；建議取景時段 08:07–15:17（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The ridgeline of Lanyang Plain and Snow Mountain Range is daytime. Camera position and subject: The ridgeline of the Notre Dame Hiking Trail (908 m) to the north: the ridgeline of the Lanyang Plain and the northern section of the Xueshan Mountains covering an area of ​​5–20 km, taking pictures of plain fields and mountain shadows during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥25 km (subject actual measurement 20 km; 1.25× distance margin), low cloud ≤35%, AOD550 ≤0.45; the recommended viewing period is 08:07–15:17 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "蘭陽平原と雪山山脈の稜線は昼間です。カメラの位置と被写体：北のノートルダムハイキングコースの稜線（908メートル）：蘭陽平原の稜線と雪山山脈の北部部分の5〜20キロメートルの範囲をカバーし、日中は平野と山の影を撮影します。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥25 km (被写体の実測距離 20 km、距離の1.25倍の安全マージン)、低雲 ≤35%、AOD550 ≤0.45 です。推奨観察時間帯は 08:07 ～ 15:17 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 20.0,
+        "threshold": 25.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥20 km：主體實測 20 km，能見度 20 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 20 km: The surveyed subject distance is 20 km; visibility 20 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥20 km：主体までの実測距離20 km。視程20 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥25 km：主體實測 20 km，門檻取 1.25× 距離 = 25 km 為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 25 km: the surveyed subject distance is 20 km; the gate is 1.25x that distance = 25 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥25 km：主体までの実測距離20 km。門檻は距離の1.25倍 = 25 km を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -228,7 +228,7 @@
           "id": "C-tw-031-P03-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 20.0
+          "value": 25.0
         },
         {
           "id": "C-tw-031-P03-02",
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01 明載冬季偏濕應以雨後轉晴判斷；P02 為雲霧草坡；門檻重寫：主體視線 20.0 km（主體為 5–20 km 的蘭陽平原與雪山山脈北段稜線）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 20；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；宜蘭冬季東北季風濕，晴朗窗短且集中 11–3 月冷鋒後；平原 20 km 內"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01 明載冬季偏濕應以雨後轉晴判斷；P02 為雲霧草坡；門檻重寫：主體視線 20.0 km（主體為 5–20 km 的蘭陽平原與雪山山脈北段稜線）；能見度門檻重寫：≥1.25× 主體視線 20 km = 25 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；宜蘭冬季東北季風濕，晴朗窗短且集中 11–3 月冷鋒後；平原 20 km 內"
     }
   ],
   "readiness": {

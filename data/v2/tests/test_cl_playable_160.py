@@ -9,6 +9,7 @@ Proves, against the built repository state:
   * the max_tier cap is enforced by the tier derivation, not by copy.
 """
 import json
+import math
 import sys
 import unittest
 from pathlib import Path
@@ -133,6 +134,64 @@ class PlayableCohortTests(unittest.TestCase):
                          "recommend")
         for tier in ("shootable", "not_recommended", None):
             self.assertEqual(bsc.apply_max_tier_cap(tier, [playable])[0], tier)
+
+
+class VisibilityGateRuleTests(unittest.TestCase):
+    """The visibility gate is derived from the real camera-to-subject distance.
+
+    Fix round 2026-12-03: the first publish gated visibility at
+    ``min(distance, 24 km)`` — the Open-Meteo grid ceiling — so contracts on
+    30-80 km subjects asked for 24 km and the copy claimed 24 km "holds the
+    outline".  Contracts are never bent to a data ceiling: gate =
+    max(1, ceil(1.25 x distance)) with the margin stated in all three
+    languages.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.docs, cls.cohort, _ = load()
+
+    def _vis(self, doc):
+        return next(c for c in doc["condition_contract"]["conditions"]
+                    if c["metric"] == "visibility")
+
+    def _distance_km(self, doc):
+        return doc["observation_relations"][0]["distance_m"] / 1000.0
+
+    def test_gate_is_never_below_the_measured_distance(self):
+        bad = [(d["opportunity_id"], self._distance_km(d), self._vis(d)["threshold"])
+               for d in self.cohort if self._vis(d)["threshold"] < self._distance_km(d)]
+        self.assertEqual(bad, [])
+
+    def test_gate_carries_the_stated_1_25_margin(self):
+        bad = []
+        for d in self.cohort:
+            want = float(max(1, math.ceil(1.25 * self._distance_km(d) - 1e-9)))
+            if self._vis(d)["threshold"] != want:
+                bad.append((d["opportunity_id"], self._distance_km(d),
+                            self._vis(d)["threshold"], want))
+        self.assertEqual(bad, [])
+
+    def test_conditions_v2_mirrors_the_gate(self):
+        bad = []
+        for d in self.cohort:
+            value = next(r["value"] for r in d["condition_contract"]["conditions_v2"]["required"]
+                         if r["metric"] == "visibility")
+            if value != self._vis(d)["threshold"]:
+                bad.append(d["opportunity_id"])
+        self.assertEqual(bad, [])
+
+    def test_no_contract_claims_a_24_km_outline_or_ceiling_cap(self):
+        bad = []
+        for d in self.cohort:
+            if "24 km" in json.dumps(d["description_i18n"], ensure_ascii=False):
+                bad.append((d["opportunity_id"], "24 km copy"))
+            if "min(主體距離, 24 km" in d["evidence_claims"][0]["scope_note"]:
+                bad.append((d["opportunity_id"], "min() derivation"))
+            for lang in ("zh-TW", "en", "ja"):
+                if "1.25" not in d["description_i18n"][lang]:
+                    bad.append((d["opportunity_id"], lang))
+        self.assertEqual(bad, [])
 
 
 if __name__ == "__main__":

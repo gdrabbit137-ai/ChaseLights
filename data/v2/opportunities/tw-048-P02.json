@@ -10,9 +10,9 @@
     "ja": "名木と岩の日"
   },
   "description_i18n": {
-    "zh-TW": "名樹與岩稜白晝。機位與主體：池有名樹旁（海拔未登錄）：主體為 10–50 m 的鐵杉與 0.2–3 km 的岩稜脊線，白晝拍樹形剪影與稜線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥3 km（主體實測 3 km）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 08:36–14:51（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Famous trees and rock edges in the daytime. Camera position and subject: Next to the famous tree in Chiyou (elevation not registered): The subject is a hemlock of 10–50 m and a rock ridgeline of 0.2–3 km. The tree silhouette and ridgeline were photographed during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥3 km (subject actual measurement 3 km), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 08:36–14:51 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "昼間の有名な木々や岩の端。カメラ位置と被写体：蚩尤の名木の隣（標高未登録）：被写体は高さ10～50mのツガと0.2～3kmの岩稜線。木のシルエットと稜線は昼間に撮影しました。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥3 km (被写体の実測値 3 km)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 08:36 ～ 14:51 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "名樹與岩稜白晝。機位與主體：池有名樹旁（海拔未登錄）：主體為 10–50 m 的鐵杉與 0.2–3 km 的岩稜脊線，白晝拍樹形剪影與稜線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥4 km（主體實測 3 km；安全邊際取 1.25× 距離）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 08:36–14:51（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Famous trees and rock edges in the daytime. Camera position and subject: Next to the famous tree in Chiyou (elevation not registered): The subject is a hemlock of 10–50 m and a rock ridgeline of 0.2–3 km. The tree silhouette and ridgeline were photographed during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥4 km (subject actual measurement 3 km; 1.25× distance margin), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 08:36–14:51 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "昼間の有名な木々や岩の端。カメラ位置と被写体：蚩尤の名木の隣（標高未登録）：被写体は高さ10～50mのツガと0.2～3kmの岩稜線。木のシルエットと稜線は昼間に撮影しました。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥4 km (被写体の実測距離 3 km、距離の1.25倍の安全マージン)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 08:36 ～ 14:51 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 3.0,
+        "threshold": 4.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥3 km：主體實測 3 km，能見度 3 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 3 km: The surveyed subject distance is 3 km; visibility 3 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥3 km：主体までの実測距離3 km。視程3 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥4 km：主體實測 3 km，門檻取 1.25× 距離（3.75 km 進位至 4 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 4 km: the surveyed subject distance is 3 km; the gate is 1.25x that distance (3.75 km) rounded up to 4 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥4 km：主体までの実測距離3 km。門檻は距離の1.25倍（3.75 km、切り上げ 4 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -228,7 +228,7 @@
           "id": "C-tw-048-P02-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 3.0
+          "value": 4.0
         },
         {
           "id": "C-tw-048-P02-02",
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01；白晝門檻未定義；視線 5 km ← 海拔未登錄；主體稜線 3 km 內；門檻重寫：主體視線 3.0 km（主體為 10–50 m 的鐵杉與 0.2–3 km 的岩稜脊線）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 3；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3,303 m（雪霸國家公園公告標高，來源：景點地理調查（https://www.taiwan.nps.gov.tw/home/zh-tw/topic/18664.html | https://zh.wikipedia.org/wiki/池有山，查核日 2026-11-29））；主體 3 km 內，能見度需求低；樹形題材需避開正午硬光（太陽高度上限 60°）"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01；白晝門檻未定義；視線 5 km ← 海拔未登錄；主體稜線 3 km 內；門檻重寫：主體視線 3.0 km（主體為 10–50 m 的鐵杉與 0.2–3 km 的岩稜脊線）；能見度門檻重寫：≥1.25× 主體視線 3 km = 4 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3,303 m（雪霸國家公園公告標高，來源：景點地理調查（https://www.taiwan.nps.gov.tw/home/zh-tw/topic/18664.html | https://zh.wikipedia.org/wiki/池有山，查核日 2026-11-29））；主體 3 km 內，能見度需求低；樹形題材需避開正午硬光（太陽高度上限 60°）"
     }
   ],
   "readiness": {

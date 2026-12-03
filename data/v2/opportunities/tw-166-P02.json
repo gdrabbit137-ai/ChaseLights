@@ -10,9 +10,9 @@
     "ja": "台西牡蠣場ビーチと遊歩道（昼間）"
   },
   "description_i18n": {
-    "zh-TW": "台西蚵田灘地與木棧道（日間）。機位與主體：機位：台西海園木棧道（海拔約 4 m，海堤上）。主體：蚵棚行列、灘地積水與木棧道欄杆的透視。視線：西向、仰角 0–3°，蚵棚 200 m–3 km。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥3 km（主體實測 3 km）、低雲 ≤52%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 10:55–17:00（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Taixi Oyster Field Beach and Boardwalk (daytime). Aircraft location and main body: Aircraft location: Taixi Haiyuan Boardwalk (elevation about 4 m, on the seawall). Main body: perspective of rows of oyster huts, ponding on the beach and railings of the boardwalk. Line of sight: west, elevation 0–3°, oyster shed 200 m–3 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥3 km (subject actual measurement 3 km), low clouds ≤52%, AOD550 ≤0.45, precipitation <0.2 mm/h; the recommended viewing period is 10:55–17:00 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "台西牡蠣場ビーチと遊歩道（昼間）。機体の位置と本体：機体の位置：台西海源遊歩道（標高約4m、防潮堤上）。本文: 並ぶカキ小屋、浜辺の池、遊歩道の手すりの遠近図。視線: 西、標高 0 ～ 3°、カキ小屋 200 m ～ 3 km。このテーマは、所有者 2026-12 によって承認された日中の撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥3 km (被写体の実測値 3 km)、低い雲 ≤52%、AOD550 ≤0.45、降水量 <0.2 mm/h です。推奨鑑賞時間帯は10:55～17:00（日射角の窓）です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "台西蚵田灘地與木棧道（日間）。機位與主體：機位：台西海園木棧道（海拔約 4 m，海堤上）。主體：蚵棚行列、灘地積水與木棧道欄杆的透視。視線：西向、仰角 0–3°，蚵棚 200 m–3 km。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥4 km（主體實測 3 km；安全邊際取 1.25× 距離）、低雲 ≤52%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 10:55–17:00（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Taixi Oyster Field Beach and Boardwalk (daytime). Aircraft location and main body: Aircraft location: Taixi Haiyuan Boardwalk (elevation about 4 m, on the seawall). Main body: perspective of rows of oyster huts, ponding on the beach and railings of the boardwalk. Line of sight: west, elevation 0–3°, oyster shed 200 m–3 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥4 km (subject actual measurement 3 km; 1.25× distance margin), low clouds ≤52%, AOD550 ≤0.45, precipitation <0.2 mm/h; the recommended viewing period is 10:55–17:00 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "台西牡蠣場ビーチと遊歩道（昼間）。機体の位置と本体：機体の位置：台西海源遊歩道（標高約4m、防潮堤上）。本文: 並ぶカキ小屋、浜辺の池、遊歩道の手すりの遠近図。視線: 西、標高 0 ～ 3°、カキ小屋 200 m ～ 3 km。このテーマは、所有者 2026-12 によって承認された日中の撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥4 km (被写体の実測距離 3 km、距離の1.25倍の安全マージン)、低い雲 ≤52%、AOD550 ≤0.45、降水量 <0.2 mm/h です。推奨鑑賞時間帯は10:55～17:00（日射角の窓）です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 3.0,
+        "threshold": 4.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥3 km：主體實測 3 km，能見度 3 km 才保得住主體輪廓；AOD 另以 air-quality-rules class D 把關。",
-          "en": "Visibility >= 3 km: The surveyed subject distance is 3 km; visibility 3 km is needed to hold its outline. AOD is judged by the injected air-quality class D gate.",
-          "ja": "視程 ≥3 km：主体までの実測距離3 km。視程3 kmで輪郭が保たれる。AODはair-quality-rules class Dの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥4 km：主體實測 3 km，門檻取 1.25× 距離（3.75 km 進位至 4 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class D 把關。",
+          "en": "Visibility >= 4 km: the surveyed subject distance is 3 km; the gate is 1.25x that distance (3.75 km) rounded up to 4 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class D gate.",
+          "ja": "視程 ≥4 km：主体までの実測距離3 km。門檻は距離の1.25倍（3.75 km、切り上げ 4 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Dの注入ゲートで判定。"
         }
       },
       {
@@ -253,7 +253,7 @@
           "id": "C-tw-166-P02-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 3.0
+          "value": 4.0
         },
         {
           "id": "C-tw-166-P02-02",
@@ -283,7 +283,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位座標 23.73170,120.17440（provisional）；機位海拔 4 m（地形/機位高程推定值）。既有契約 tw-166-P01 含正午排除窗（sunset_window），故晴天正午落在建議時段外——本列補的正是這個缺口；門檻重寫：主體視線 3.0 km（蚵棚 200 m–3 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 3；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：2 m（SRTM30m 內插；海埔地 0–3 m，來源：景點地理調查（https://news.ltn.com.tw/news/Yunlin/breakingnews/4837219 | https://news.st-media.com.tw/news/62419，查核日 2026-11-30））；方位西部海岸線為地貌事實；潮位未接源 → 潮時僅作說明不列入門檻；max_tier 建議 PLAYABLE（本列不進 catalog）"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位座標 23.73170,120.17440（provisional）；機位海拔 4 m（地形/機位高程推定值）。既有契約 tw-166-P01 含正午排除窗（sunset_window），故晴天正午落在建議時段外——本列補的正是這個缺口；門檻重寫：主體視線 3.0 km（蚵棚 200 m–3 km）；能見度門檻重寫：≥1.25× 主體視線 3 km = 4 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：2 m（SRTM30m 內插；海埔地 0–3 m，來源：景點地理調查（https://news.ltn.com.tw/news/Yunlin/breakingnews/4837219 | https://news.st-media.com.tw/news/62419，查核日 2026-11-30））；方位西部海岸線為地貌事實；潮位未接源 → 潮時僅作說明不列入門檻；max_tier 建議 PLAYABLE（本列不進 catalog）"
     }
   ],
   "readiness": {

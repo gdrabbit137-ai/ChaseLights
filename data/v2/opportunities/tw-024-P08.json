@@ -10,9 +10,9 @@
     "ja": "昼間の中央山脈稜線と塔山岩壁"
   },
   "description_i18n": {
-    "zh-TW": "中央山脈稜線白晝與塔山岩壁。機位與主體：祝山觀日平台（2451 m）向東南：主體為塔山岩壁 2–6 km 與中央山脈稜線 20–60 km，白晝拍岩壁紋理與稜線層次。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥24 km（主體實測 60 km）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 09:04–14:27（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "The ridgeline of the Central Mountains and the rock face of Tashan Mountain during the day. Camera position and subject: Zhushan sun viewing platform (2451 m) to the southeast: the subject is the Tashan rock wall 2–6 km and the central mountain ridge line 20–60 km. The texture and ridge layer of the rock wall were taken during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥24 km (subject actual measurement 60 km), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 09:04–14:27 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "昼間の中央山脈の稜線と塔山の岩肌。カメラの位置と被写体: 南東の竹山太陽展望台 (2451 m): 被写体は塔山の岩壁 2 ～ 6 km、中央山の稜線 20 ～ 60 km。岩壁の質感と尾根層は日中に撮影されました。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥24 km (被写体の実測距離 60 km)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 09:04 ～ 14:27 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "中央山脈稜線白晝與塔山岩壁。機位與主體：祝山觀日平台（2451 m）向東南：主體為塔山岩壁 2–6 km 與中央山脈稜線 20–60 km，白晝拍岩壁紋理與稜線層次。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥75 km（主體實測 60 km；安全邊際取 1.25× 距離）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 09:04–14:27（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The ridgeline of the Central Mountains and the rock face of Tashan Mountain during the day. Camera position and subject: Zhushan sun viewing platform (2451 m) to the southeast: the subject is the Tashan rock wall 2–6 km and the central mountain ridge line 20–60 km. The texture and ridge layer of the rock wall were taken during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥75 km (subject actual measurement 60 km; 1.25× distance margin), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 09:04–14:27 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "昼間の中央山脈の稜線と塔山の岩肌。カメラの位置と被写体: 南東の竹山太陽展望台 (2451 m): 被写体は塔山の岩壁 2 ～ 6 km、中央山の稜線 20 ～ 60 km。岩壁の質感と尾根層は日中に撮影されました。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥75 km (被写体の実測距離 60 km、距離の1.25倍の安全マージン)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 09:04 ～ 14:27 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 24.0,
+        "threshold": 75.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥24 km：主體實測 60 km，能見度 24 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 24 km: The surveyed subject distance is 60 km; visibility 24 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥24 km：主体までの実測距離60 km。視程24 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥75 km：主體實測 60 km，門檻取 1.25× 距離 = 75 km 為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 75 km: the surveyed subject distance is 60 km; the gate is 1.25x that distance = 75 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥75 km：主体までの実測距離60 km。門檻は距離の1.25倍 = 75 km を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -228,7 +228,7 @@
           "id": "C-tw-024-P08-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 24.0
+          "value": 75.0
         },
         {
           "id": "C-tw-024-P08-02",
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：既有 P01–P07 為日出/雲海/晚霞/星空/星軌/晨霧，白晝岩壁與稜線未定義；門檻重寫：主體視線 60.0 km（主體為塔山岩壁 2–6 km 與中央山脈稜線 20–60 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 24.0；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；園區午後易起雲，故太陽高度上限 65° 且總雲 60%"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：既有 P01–P07 為日出/雲海/晚霞/星空/星軌/晨霧，白晝岩壁與稜線未定義；門檻重寫：主體視線 60.0 km（主體為塔山岩壁 2–6 km 與中央山脈稜線 20–60 km）；能見度門檻重寫：≥1.25× 主體視線 60 km = 75 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；園區午後易起雲，故太陽高度上限 65° 且總雲 60%"
     }
   ],
   "readiness": {

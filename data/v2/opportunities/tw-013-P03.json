@@ -10,9 +10,9 @@
     "ja": "火岩山の礫岩の壁の昼間のテクスチャ（グランドキャニオンセクション）"
   },
   "description_i18n": {
-    "zh-TW": "火炎山礫岩壁白晝紋理（大峽谷段）。機位與主體：大峽谷觀景段步道（602 m）貼谷壁：主體為 0.1–0.5 km 內的礫岩柱與崩塌溝紋，白晝 30–65° 頂光把礫石節理打出陰影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.5 km）、低雲 ≤35%、AOD 不設門檻（近景） 為判據；建議取景時段 09:09–14:23（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Daytime texture of Huoyan Mountain conglomerate wall (Grand Canyon section). Camera position and subject: The Grand Canyon viewing section trail (602 m) is close to the canyon wall: the subject is conglomerate columns and collapse grooves within 0.1–0.5 km. The top light of 30–65° during the day shadows the gravel joints. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.5 km), low cloud ≤35%, and AOD without threshold (close-up view); the recommended viewing period is 09:09–14:23 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "火岩山の礫岩の壁（グランドキャニオンセクション）の昼間のテクスチャ。カメラの位置と被写体: グランド キャニオンのビューイング セクション トレイル (602 m) は峡谷の壁に近く、被写体は 0.1 ～ 0.5 km 以内の礫岩の柱と崩壊溝です。日中は30〜65°のトップライトが砂利目地に影を作ります。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 1 km (被写体の実測値 0.5 km)、下層雲 35% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 09:09 ～ 14:23 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "火炎山礫岩壁白晝紋理（大峽谷段）。機位與主體：大峽谷觀景段步道（602 m）貼谷壁：主體為 0.1–0.5 km 內的礫岩柱與崩塌溝紋，白晝 30–65° 頂光把礫石節理打出陰影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.5 km；安全邊際取 1.25× 距離）、低雲 ≤35%、AOD 不設門檻（近景） 為判據；建議取景時段 09:09–14:23（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Daytime texture of Huoyan Mountain conglomerate wall (Grand Canyon section). Camera position and subject: The Grand Canyon viewing section trail (602 m) is close to the canyon wall: the subject is conglomerate columns and collapse grooves within 0.1–0.5 km. The top light of 30–65° during the day shadows the gravel joints. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.5 km; 1.25× distance margin), low cloud ≤35%, and AOD without threshold (close-up view); the recommended viewing period is 09:09–14:23 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "火岩山の礫岩の壁（グランドキャニオンセクション）の昼間のテクスチャ。カメラの位置と被写体: グランド キャニオンのビューイング セクション トレイル (602 m) は峡谷の壁に近く、被写体は 0.1 ～ 0.5 km 以内の礫岩の柱と崩壊溝です。日中は30〜65°のトップライトが砂利目地に影を作ります。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測距離 0.5 km、距離の1.25倍の安全マージン)、下層雲 35% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 09:09 ～ 14:23 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥1 km：主體僅 0.5 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-          "en": "Visibility >= 1 km: The subject sits 0.5 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-          "ja": "視程 ≥1 km：主体は0.5 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+          "zh-TW": "能見度 ≥1 km：主體僅 0.5 km，1.25× 距離為 0.625 km，取 1 km 作濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: the subject sits 0.5 km away; 1.25x that distance is 0.625 km, rounded up to 1 km as the fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.5 km。距離の1.25倍は0.625 km、切り上げて1 kmを濃霧スクリーンとする。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
         }
       },
       {
@@ -221,7 +221,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 另有外部遠眺機位（tw-013-P02，實測 5427.7 m／方位 15.7°）可作紅壁全景替代；現有 P01 門檻為通用克隆塊；門檻重寫：主體視線 0.5 km（主體為 0.1–0.5 km 內的礫岩柱與崩塌溝紋）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；外部機位距離已實測；紋理主體在 0.5 km 內故能見度壓到 10 km；豪雨後礫石崩落風險主導"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 另有外部遠眺機位（tw-013-P02，實測 5427.7 m／方位 15.7°）可作紅壁全景替代；現有 P01 門檻為通用克隆塊；門檻重寫：主體視線 0.5 km（主體為 0.1–0.5 km 內的礫岩柱與崩塌溝紋）；能見度門檻重寫：≥1.25× 主體視線 0.5 km = 1 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；外部機位距離已實測；紋理主體在 0.5 km 內故能見度壓到 10 km；豪雨後礫石崩落風險主導"
     }
   ],
   "readiness": {

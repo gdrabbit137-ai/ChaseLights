@@ -10,9 +10,9 @@
     "ja": "淡水河河口と台北港白石川の交差点"
   },
   "description_i18n": {
-    "zh-TW": "淡水河口與台北港白晝河海交界。機位與主體：硬漢嶺觀景台（616 m）北望：主體為淡水河口—台北港的河海交界與沙洲線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥7 km（主體實測 6.2 km）、低雲 ≤30%、AOD550 ≤0.45 為判據；建議取景時段 07:42–15:44（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "The mouth of the Tamsui River meets the Baitian River and the sea in Taipei Port. Location and subject: Jianhanling Observation Deck (616 m) Looking north: The subject is the river-sea junction and sandbank line between Tamsui River Estuary and Taipei Port. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥7 km (subject actual measurement 6.2 km), low cloud ≤30%, AOD550 ≤0.45; the recommended viewing period is 07:42–15:44 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "淡水河の河口は白天河と台北港で海に合流します。場所と被写体: 建漢嶺展望台 (616 m) 北方向: 被写体は淡水河河口と台北港の間の川と海の合流点と中州線です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥7 km (被写体の実測値 6.2 km)、低雲 ≤30%、AOD550 ≤0.45 です。推奨観察時間帯は 07:42 ～ 15:44 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "淡水河口與台北港白晝河海交界。機位與主體：硬漢嶺觀景台（616 m）北望：主體為淡水河口—台北港的河海交界與沙洲線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥8 km（主體實測 6.2 km；安全邊際取 1.25× 距離）、低雲 ≤30%、AOD550 ≤0.45 為判據；建議取景時段 07:42–15:44（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The mouth of the Tamsui River meets the Baitian River and the sea in Taipei Port. Location and subject: Jianhanling Observation Deck (616 m) Looking north: The subject is the river-sea junction and sandbank line between Tamsui River Estuary and Taipei Port. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥8 km (subject actual measurement 6.2 km; 1.25× distance margin), low cloud ≤30%, AOD550 ≤0.45; the recommended viewing period is 07:42–15:44 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "淡水河の河口は白天河と台北港で海に合流します。場所と被写体: 建漢嶺展望台 (616 m) 北方向: 被写体は淡水河河口と台北港の間の川と海の合流点と中州線です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥8 km (被写体の実測距離 6.2 km、距離の1.25倍の安全マージン)、低雲 ≤30%、AOD550 ≤0.45 です。推奨観察時間帯は 07:42 ～ 15:44 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 7.0,
+        "threshold": 8.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥7 km：主體實測 6.2 km，能見度 7 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 7 km: The surveyed subject distance is 6.2 km; visibility 7 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥7 km：主体までの実測距離6.2 km。視程7 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥8 km：主體實測 6.2 km，門檻取 1.25× 距離（7.75 km 進位至 8 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 8 km: the surveyed subject distance is 6.2 km; the gate is 1.25x that distance (7.75 km) rounded up to 8 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥8 km：主体までの実測距離6.2 km。門檻は距離の1.25倍（7.75 km、切り上げ 8 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -228,7 +228,7 @@
           "id": "C-tw-008-P04-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 7.0
+          "value": 8.0
         },
         {
           "id": "C-tw-008-P04-02",
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P03 為暮色/夜景/雲海，白晝河海交界未定義；門檻重寫：主體視線 6.2 km（OSM 臺北港 25.1516,121.3680 距機位 25.1359,121.4267 實測 6.2 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 7；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；河口在 6–12 km，河海交界需低雲不壓住出海口"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P03 為暮色/夜景/雲海，白晝河海交界未定義；門檻重寫：主體視線 6.2 km（OSM 臺北港 25.1516,121.3680 距機位 25.1359,121.4267 實測 6.2 km）；能見度門檻重寫：≥1.25× 主體視線 6.2 km = 8 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；河口在 6–12 km，河海交界需低雲不壓住出海口"
     }
   ],
   "readiness": {

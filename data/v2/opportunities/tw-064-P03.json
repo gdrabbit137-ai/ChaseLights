@@ -10,9 +10,9 @@
     "ja": "昼間の慈湖防潮堤と潮間帯"
   },
   "description_i18n": {
-    "zh-TW": "慈湖海堤與潮間帶白晝。機位與主體：慈湖海堤（海拔未登錄）向北：主體為 100–800 m 的堤線、蚵架與潮間帶灘面，白晝拍灘紋與堤影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.8 km）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:48–15:03（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Cihu seawall and intertidal zone during daytime. Camera position and subject: Cihu seawall (elevation not registered) to the north: the main body is the 100-800 m embankment line, oyster shelf and intertidal beach surface, taking pictures of beach patterns and embankment shadows during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.8 km), low cloud ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:48–15:03 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "昼間の慈湖防潮堤と潮間帯。カメラの位置と被写体：北の慈湖護岸（標高未登録）：本体は100～800メートルの堤防線、カキ棚、潮間帯の浜面で、日中に砂浜の模様と堤防の影を撮影します。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.8 km)、低雲 ≤45%、およびしきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:48 ～ 15:03 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "慈湖海堤與潮間帶白晝。機位與主體：慈湖海堤（海拔未登錄）向北：主體為 100–800 m 的堤線、蚵架與潮間帶灘面，白晝拍灘紋與堤影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.8 km；安全邊際取 1.25× 距離）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:48–15:03（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Cihu seawall and intertidal zone during daytime. Camera position and subject: Cihu seawall (elevation not registered) to the north: the main body is the 100-800 m embankment line, oyster shelf and intertidal beach surface, taking pictures of beach patterns and embankment shadows during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.8 km; 1.25× distance margin), low cloud ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:48–15:03 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "昼間の慈湖防潮堤と潮間帯。カメラの位置と被写体：北の慈湖護岸（標高未登録）：本体は100～800メートルの堤防線、カキ棚、潮間帯の浜面で、日中に砂浜の模様と堤防の影を撮影します。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測距離 0.8 km、距離の1.25倍の安全マージン)、低雲 ≤45%、およびしきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:48 ～ 15:03 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥1 km：主體僅 0.8 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-          "en": "Visibility >= 1 km: The subject sits 0.8 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-          "ja": "視程 ≥1 km：主体は0.8 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+          "zh-TW": "能見度 ≥1 km：主體僅 0.8 km，1.25× 距離為 1 km，取 1 km 作濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: the subject sits 0.8 km away; 1.25x that distance is 1 km, rounded up to 1 km as the fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.8 km。距離の1.25倍は1 km、切り上げて1 kmを濃霧スクリーンとする。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
         }
       },
       {
@@ -221,7 +221,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 為落日＋冬候鳥、對岸夜景；白晝灘面未定義；門檻重寫：主體視線 0.8 km（主體為 100–800 m 的堤線）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：0 m（SRTM30m 慈湖濕地與慈堤海平面，來源：景點地理調查（https://www.kmnp.gov.tw/ | https://zh.wikipedia.org/wiki/慈湖_(金門縣)，查核日 2026-11-29））；潮位站未接源；堤與灘 800 m 內，能見度 5 km 級；金門 10–4 月為冬候鳥季（catalog 已載）"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 為落日＋冬候鳥、對岸夜景；白晝灘面未定義；門檻重寫：主體視線 0.8 km（主體為 100–800 m 的堤線）；能見度門檻重寫：≥1.25× 主體視線 0.8 km = 1 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：0 m（SRTM30m 慈湖濕地與慈堤海平面，來源：景點地理調查（https://www.kmnp.gov.tw/ | https://zh.wikipedia.org/wiki/慈湖_(金門縣)，查核日 2026-11-29））；潮位站未接源；堤與灘 800 m 內，能見度 5 km 級；金門 10–4 月為冬候鳥季（catalog 已載）"
     }
   ],
   "readiness": {

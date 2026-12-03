@@ -10,9 +10,9 @@
     "ja": "忠寮山蓮亭、月世界荒地、崗山平原（昼）"
   },
   "description_i18n": {
-    "zh-TW": "中寮山蓮花亭月世界惡地與岡山平原（日間）。機位與主體：機位：中寮山蓮花亭（海拔 421 m）。主體：田寮月世界惡地裸岩與岡山一帶平原的對比，取亭柱/欄杆為前景。視線：西向俯角 6–9°，惡地 2–5 km。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥5 km（主體實測 5 km）、低雲 ≤50%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 10:50–16:45（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Zhongliao Mountain, Lotus Pavilion, Moon World, Badlands and Gangshan Plain (daytime). Camera location and subject: Camera location: Lotus Pavilion in Zhongliao Mountain (elevation 421 m). Main subject: The contrast between the bare rock in the Badland of Tianliao Moon and the plains around Gangshan, with pavilion pillars/railings as the foreground. Line of sight: westward depression 6–9°, badlands 2–5 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥5 km (actually measured 5 km by the subject), low clouds ≤50%, AOD550 ≤0.45, and precipitation <0.2 mm/h; the recommended viewing period is 10:50–16:45 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "忠寮山、蓮亭、月世界、荒地、崗山平原（昼）。カメラの位置と被写体: カメラの位置: 忠寮山の蓮亭 (標高 421 m)。主題: 前景としてパビリオンの柱/欄干を使用した、天寮月の荒地の裸の岩と江山周辺の平原とのコントラスト。視線: 西向きの低気圧 6 ～ 9°、悪地帯 2 ～ 5 km。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥5 km (実際に被写体によって 5 km で測定)、低い雲 ≤50%、AOD550 ≤0.45、および降水量 <0.2 mm/h です。推奨鑑賞時間は10:50～16:45（太陽の角度の窓）です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "中寮山蓮花亭月世界惡地與岡山平原（日間）。機位與主體：機位：中寮山蓮花亭（海拔 421 m）。主體：田寮月世界惡地裸岩與岡山一帶平原的對比，取亭柱/欄杆為前景。視線：西向俯角 6–9°，惡地 2–5 km。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥7 km（主體實測 5 km；安全邊際取 1.25× 距離）、低雲 ≤50%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 10:50–16:45（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Zhongliao Mountain, Lotus Pavilion, Moon World, Badlands and Gangshan Plain (daytime). Camera location and subject: Camera location: Lotus Pavilion in Zhongliao Mountain (elevation 421 m). Main subject: The contrast between the bare rock in the Badland of Tianliao Moon and the plains around Gangshan, with pavilion pillars/railings as the foreground. Line of sight: westward depression 6–9°, badlands 2–5 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥7 km (subject actual measurement 5 km; 1.25× distance margin), low clouds ≤50%, AOD550 ≤0.45, and precipitation <0.2 mm/h; the recommended viewing period is 10:50–16:45 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "忠寮山、蓮亭、月世界、荒地、崗山平原（昼）。カメラの位置と被写体: カメラの位置: 忠寮山の蓮亭 (標高 421 m)。主題: 前景としてパビリオンの柱/欄干を使用した、天寮月の荒地の裸の岩と江山周辺の平原とのコントラスト。視線: 西向きの低気圧 6 ～ 9°、悪地帯 2 ～ 5 km。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥7 km (被写体の実測距離 5 km、距離の1.25倍の安全マージン)、低い雲 ≤50%、AOD550 ≤0.45、および降水量 <0.2 mm/h です。推奨鑑賞時間は10:50～16:45（太陽の角度の窓）です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 5.0,
+        "threshold": 7.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥5 km：主體實測 5 km，能見度 5 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 5 km: The surveyed subject distance is 5 km; visibility 5 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥5 km：主体までの実測距離5 km。視程5 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥7 km：主體實測 5 km，門檻取 1.25× 距離（6.25 km 進位至 7 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 7 km: the surveyed subject distance is 5 km; the gate is 1.25x that distance (6.25 km) rounded up to 7 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥7 km：主体までの実測距離5 km。門檻は距離の1.25倍（6.25 km、切り上げ 7 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -253,7 +253,7 @@
           "id": "C-tw-148-P03-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 5.0
+          "value": 7.0
         },
         {
           "id": "C-tw-148-P03-02",
@@ -283,7 +283,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位座標 22.83022,120.43278（provisional）；機位海拔 421 m（catalog 登錄值）。既有契約 tw-148-P01、tw-148-P02 含正午排除窗（city_night_window、sunset_window），故晴天正午落在建議時段外——本列補的正是這個缺口；門檻重寫：主體視線 5.0 km（惡地 2–5 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 5；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：海拔 421 m（catalog 登錄，OSM peak）；方位西向依月世界位置推定，待現場校準；max_tier 建議 PLAYABLE（本列不進 catalog）"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位座標 22.83022,120.43278（provisional）；機位海拔 421 m（catalog 登錄值）。既有契約 tw-148-P01、tw-148-P02 含正午排除窗（city_night_window、sunset_window），故晴天正午落在建議時段外——本列補的正是這個缺口；門檻重寫：主體視線 5.0 km（惡地 2–5 km）；能見度門檻重寫：≥1.25× 主體視線 5 km = 7 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：海拔 421 m（catalog 登錄，OSM peak）；方位西向依月世界位置推定，待現場校準；max_tier 建議 PLAYABLE（本列不進 catalog）"
     }
   ],
   "readiness": {

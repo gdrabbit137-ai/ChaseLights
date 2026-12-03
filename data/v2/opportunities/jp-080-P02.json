@@ -10,9 +10,9 @@
     "ja": "田貫湖東岸の富士山の昼景"
   },
   "description_i18n": {
-    "zh-TW": "田貫湖東岸から富士山と逆さ富士の昼景。機位與主體：富士山西麓の堰止湖（湖面 660 m）、東岸遊步道 665 m。富士山頂（3,776 m）まで 15.4 km・方位 82°、仰角 12° 弱。南〜西の天子山地（毛無山 1,964 m）が 8 km で朝日を遮るが、北東の富士方向は完全開放。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥16 km（主體實測 15.4 km）、低雲 ≤30%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:28–16:09（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "The daytime view of Mount Fuji and Mount Fuji on the east bank of Lake Tanuki. Location and main body: the Weir Lake at the western foot of Mount Fuji (the lake surface is 660 m), and the east coast trail is 665 m. Mount Fuji (3,776 m) is 15.4 km, azimuth 82°, elevation 12° weak. The Tenko Mountain Range (Momu Mountain 1,964 m) from the south to the west is 8 km away and is fully open in the direction of Asahi Higurashi and Tohoku Fuji. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥16 km (subject actual measurement 15.4 km), low clouds ≤30%, AOD550 ≤0.45, precipitation <0.2 mm/h; the recommended viewing period is 07:28–16:09 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "昼の富士山と田貫湖東岸の富士山。場所と本体：富士山西麓の堰湖（湖面660m）、東海岸トレイルは665m。富士山（3,776m）は15.4km、方位82°、仰角12°弱です。南から西に天子山系（百武山1,964m）が8kmの距離にあり、朝日ひぐらしや東北富士方面に大きく開けています。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥16 km (被写体の実測値 15.4 km)、低い雲 ≤30%、AOD550 ≤0.45、降水量 <0.2 mm/h です。推奨観察時間帯は 07:28 ～ 16:09 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "田貫湖東岸から富士山と逆さ富士の昼景。機位與主體：富士山西麓の堰止湖（湖面 660 m）、東岸遊步道 665 m。富士山頂（3,776 m）まで 15.4 km・方位 82°、仰角 12° 弱。南〜西の天子山地（毛無山 1,964 m）が 8 km で朝日を遮るが、北東の富士方向は完全開放。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥20 km（主體實測 15.4 km；安全邊際取 1.25× 距離）、低雲 ≤30%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:28–16:09（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The daytime view of Mount Fuji and Mount Fuji on the east bank of Lake Tanuki. Location and main body: the Weir Lake at the western foot of Mount Fuji (the lake surface is 660 m), and the east coast trail is 665 m. Mount Fuji (3,776 m) is 15.4 km, azimuth 82°, elevation 12° weak. The Tenko Mountain Range (Momu Mountain 1,964 m) from the south to the west is 8 km away and is fully open in the direction of Asahi Higurashi and Tohoku Fuji. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥20 km (subject actual measurement 15.4 km; 1.25× distance margin), low clouds ≤30%, AOD550 ≤0.45, precipitation <0.2 mm/h; the recommended viewing period is 07:28–16:09 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "昼の富士山と田貫湖東岸の富士山。場所と本体：富士山西麓の堰湖（湖面660m）、東海岸トレイルは665m。富士山（3,776m）は15.4km、方位82°、仰角12°弱です。南から西に天子山系（百武山1,964m）が8kmの距離にあり、朝日ひぐらしや東北富士方面に大きく開けています。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥20 km (被写体の実測距離 15.4 km、距離の1.25倍の安全マージン)、低い雲 ≤30%、AOD550 ≤0.45、降水量 <0.2 mm/h です。推奨観察時間帯は 07:28 ～ 16:09 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 16.0,
+        "threshold": 20.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥16 km：主體實測 15.4 km，能見度 16 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 16 km: The surveyed subject distance is 15.4 km; visibility 16 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥16 km：主体までの実測距離15.4 km。視程16 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥20 km：主體實測 15.4 km，門檻取 1.25× 距離（19.25 km 進位至 20 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 20 km: the surveyed subject distance is 15.4 km; the gate is 1.25x that distance (19.25 km) rounded up to 20 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥20 km：主体までの実測距離15.4 km。門檻は距離の1.25倍（19.25 km、切り上げ 20 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -253,7 +253,7 @@
           "id": "C-jp-080-P02-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 16.0
+          "value": 20.0
         },
         {
           "id": "C-jp-080-P02-02",
@@ -283,7 +283,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：湖面・機位海拔・富士 15.4 km と仰角は jp-profile（DEM 665 m、地形遮蔽記述）；門檻重寫：主體視線 15.4 km（富士山頂まで 15.4 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 16；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。逆さ富士の鏡面成立（風速 <2 m/s）は加分要素。"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：湖面・機位海拔・富士 15.4 km と仰角は jp-profile（DEM 665 m、地形遮蔽記述）；門檻重寫：主體視線 15.4 km（富士山頂まで 15.4 km）；能見度門檻重寫：≥1.25× 主體視線 15.4 km = 20 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。逆さ富士の鏡面成立（風速 <2 m/s）は加分要素。"
     }
   ],
   "readiness": {

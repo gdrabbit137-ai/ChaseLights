@@ -10,9 +10,9 @@
     "ja": "Da Ba Feng BodyとBa Ji Bai Ri"
   },
   "description_i18n": {
-    "zh-TW": "大霸峰體與霸基白晝。機位與主體：霸基（海拔未登錄）：主體為 0.2–2 km 的大霸岩塔峰體與小霸肩部，白晝拍垂直岩壁節理。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥2 km（主體實測 2 km）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 08:36–14:51（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Da Ba Feng Body and Ba Ji Bai Ri. Camera position and subject: Baji (elevation not logged in): The main body is the 0.2–2 km Daba Rock Tower peak and Xiaoba shoulder, taking pictures of vertical rock wall joints during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥2 km (subject actual measurement 2 km), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 08:36–14:51 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "Da Ba Feng BodyとBa Ji Bai Ri。カメラの位置と被写体：八極（標高未ログイン）：本体は0.2～2kmの大巴岩塔の頂上と小巴肩で、日中に垂直な岩壁の継ぎ目を撮影します。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥2 km (被写体の実測値 2 km)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 08:36 ～ 14:51 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "大霸峰體與霸基白晝。機位與主體：霸基（海拔未登錄）：主體為 0.2–2 km 的大霸岩塔峰體與小霸肩部，白晝拍垂直岩壁節理。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥3 km（主體實測 2 km；安全邊際取 1.25× 距離）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 08:36–14:51（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Da Ba Feng Body and Ba Ji Bai Ri. Camera position and subject: Baji (elevation not logged in): The main body is the 0.2–2 km Daba Rock Tower peak and Xiaoba shoulder, taking pictures of vertical rock wall joints during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥3 km (subject actual measurement 2 km; 1.25× distance margin), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 08:36–14:51 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "Da Ba Feng BodyとBa Ji Bai Ri。カメラの位置と被写体：八極（標高未ログイン）：本体は0.2～2kmの大巴岩塔の頂上と小巴肩で、日中に垂直な岩壁の継ぎ目を撮影します。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥3 km (被写体の実測距離 2 km、距離の1.25倍の安全マージン)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 08:36 ～ 14:51 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 2.0,
+        "threshold": 3.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥2 km：主體實測 2 km，能見度 2 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 2 km: The surveyed subject distance is 2 km; visibility 2 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥2 km：主体までの実測距離2 km。視程2 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥3 km：主體實測 2 km，門檻取 1.25× 距離（2.5 km 進位至 3 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 3 km: the surveyed subject distance is 2 km; the gate is 1.25x that distance (2.5 km) rounded up to 3 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥3 km：主体までの実測距離2 km。門檻は距離の1.25倍（2.5 km、切り上げ 3 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -228,7 +228,7 @@
           "id": "C-tw-046-P04-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 2.0
+          "value": 3.0
         },
         {
           "id": "C-tw-046-P04-02",
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P03 為遠眺/霸基/日照金山；白晝峰體未定義；視線 5 km ← 海拔未登錄；峰體 2 km 內；門檻重寫：主體視線 2.0 km（主體為 0.2–2 km 的大霸岩塔峰體與小霸肩部）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 2；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3,492 m（峰頂三角點標高，來源：景點地理調查（https://zh.wikipedia.org/zh-tw/大霸尖山 | https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376440000a_000438，查核日 2026-11-29））；峰體 2 km 內，岩壁節理需 25–60° 側頂光才出立體感"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P03 為遠眺/霸基/日照金山；白晝峰體未定義；視線 5 km ← 海拔未登錄；峰體 2 km 內；門檻重寫：主體視線 2.0 km（主體為 0.2–2 km 的大霸岩塔峰體與小霸肩部）；能見度門檻重寫：≥1.25× 主體視線 2 km = 3 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：3,492 m（峰頂三角點標高，來源：景點地理調查（https://zh.wikipedia.org/zh-tw/大霸尖山 | https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376440000a_000438，查核日 2026-11-29））；峰體 2 km 內，岩壁節理需 25–60° 側頂光才出立體感"
     }
   ],
   "readiness": {

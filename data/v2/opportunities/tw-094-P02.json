@@ -10,9 +10,9 @@
     "ja": "昼間の灯台と岬の建築風景"
   },
   "description_i18n": {
-    "zh-TW": "燈塔與海岬白晝建築景觀。機位與主體：燈塔前平台（64 m）：主體為 20–100 m 的白色塔身與岬角岩盤，背景 2–8 km 的海面與島礁。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.1 km）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:47–14:50（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Architectural view of lighthouse and promontory during daytime. Camera position and main body: The platform in front of the lighthouse (64 m): the main body is the white tower body and the headland rock plate 20-100 m, with the sea surface and islands and reefs 2-8 km in the background. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.1 km), low cloud ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:47–14:50 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "昼間の灯台と岬の建築ビュー。カメラの位置と本体: 灯台 (64 m) 前のプラットフォーム: 本体は 20 ～ 100 m の白い塔本体と岬の岩板で、背景には 2 ～ 8 km の海面と島と岩礁があります。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.1 km)、低雲 ≤45%、およびしきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:47 ～ 14:50 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "燈塔與海岬白晝建築景觀。機位與主體：燈塔前平台（64 m）：主體為 20–100 m 的白色塔身與岬角岩盤，背景 2–8 km 的海面與島礁。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.1 km；安全邊際取 1.25× 距離）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:47–14:50（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Architectural view of lighthouse and promontory during daytime. Camera position and main body: The platform in front of the lighthouse (64 m): the main body is the white tower body and the headland rock plate 20-100 m, with the sea surface and islands and reefs 2-8 km in the background. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.1 km; 1.25× distance margin), low cloud ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:47–14:50 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "昼間の灯台と岬の建築ビュー。カメラの位置と本体: 灯台 (64 m) 前のプラットフォーム: 本体は 20 ～ 100 m の白い塔本体と岬の岩板で、背景には 2 ～ 8 km の海面と島と岩礁があります。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測距離 0.1 km、距離の1.25倍の安全マージン)、低雲 ≤45%、およびしきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:47 ～ 14:50 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥1 km：主體僅 0.1 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-          "en": "Visibility >= 1 km: The subject sits 0.1 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-          "ja": "視程 ≥1 km：主体は0.1 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+          "zh-TW": "能見度 ≥1 km：主體僅 0.1 km，1.25× 距離為 0.125 km，取 1 km 作濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: the subject sits 0.1 km away; 1.25x that distance is 0.125 km, rounded up to 1 km as the fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.1 km。距離の1.25倍は0.125 km、切り上げて1 kmを濃霧スクリーンとする。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
         }
       },
       {
@@ -221,7 +221,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01（星空）；燈塔白晝建築題材未定義；門檻重寫：主體視線 0.1 km（主體為 20–100 m 的白色塔身與岬角岩盤）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；塔與海岬 100 m 內，能見度 17 km 為塔身與海面分界的門檻"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01（星空）；燈塔白晝建築題材未定義；門檻重寫：主體視線 0.1 km（主體為 20–100 m 的白色塔身與岬角岩盤）；能見度門檻重寫：≥1.25× 主體視線 0.1 km = 1 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；塔與海岬 100 m 內，能見度 17 km 為塔身與海面分界的門檻"
     }
   ],
   "readiness": {

@@ -10,9 +10,9 @@
     "ja": "昼間のガロ湖と草原"
   },
   "description_i18n": {
-    "zh-TW": "加羅湖湖面與草原白晝。機位與主體：湖畔北岸（2242 m）：主體為 152 m 外的湖面中心（catalog 實測）與草原盆緣，白晝拍倒影與草原色階。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.15 km）、低雲 ≤40%、AOD 不設門檻（近景）、風 ≤3 m/s 為判據；建議取景時段 08:35–14:50（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Garro Lake surface and grassland during daytime. Camera position and subject: North shore of the lake (2242 m): The subject is the center of the lake 152 m away (actual measurement in the catalog) and the edge of the grassland basin, taking reflections and grassland color levels during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.15 km), low cloud ≤40%, AOD without threshold (close-up view), wind ≤3 m/s; the recommended viewing period is 08:35–14:50 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "昼間のガロ湖面と草原。カメラの位置と被写体: 湖の北岸 (2242 m): 被写体は 152 m 離れた湖の中心 (カタログでの実測値) と草原盆地の端で、日中の反射と草原の色レベルを撮影します。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.15 km)、低雲 ≤40%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 3 m/s です。推奨観察時間帯は 08:35 ～ 14:50 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "加羅湖湖面與草原白晝。機位與主體：湖畔北岸（2242 m）：主體為 152 m 外的湖面中心（catalog 實測）與草原盆緣，白晝拍倒影與草原色階。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.15 km；安全邊際取 1.25× 距離）、低雲 ≤40%、AOD 不設門檻（近景）、風 ≤3 m/s 為判據；建議取景時段 08:35–14:50（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Garro Lake surface and grassland during daytime. Camera position and subject: North shore of the lake (2242 m): The subject is the center of the lake 152 m away (actual measurement in the catalog) and the edge of the grassland basin, taking reflections and grassland color levels during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.15 km; 1.25× distance margin), low cloud ≤40%, AOD without threshold (close-up view), wind ≤3 m/s; the recommended viewing period is 08:35–14:50 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "昼間のガロ湖面と草原。カメラの位置と被写体: 湖の北岸 (2242 m): 被写体は 152 m 離れた湖の中心 (カタログでの実測値) と草原盆地の端で、日中の反射と草原の色レベルを撮影します。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測距離 0.15 km、距離の1.25倍の安全マージン)、低雲 ≤40%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 3 m/s です。推奨観察時間帯は 08:35 ～ 14:50 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥1 km：主體僅 0.15 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-          "en": "Visibility >= 1 km: The subject sits 0.15 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-          "ja": "視程 ≥1 km：主体は0.15 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+          "zh-TW": "能見度 ≥1 km：主體僅 0.15 km，1.25× 距離為 0.1875 km，取 1 km 作濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: the subject sits 0.15 km away; 1.25x that distance is 0.1875 km, rounded up to 1 km as the fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.15 km。距離の1.25倍は0.1875 km、切り上げて1 kmを濃霧スクリーンとする。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
         }
       },
       {
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：VR-tw-057-P01/P02 已實測 152.1 m/172°；既有題材為倒影，白晝門檻未定義；視線 0.152 km ← catalog VR-tw-057-P01 實測 152.1 m / az 172°；門檻重寫：主體視線 0.15 km（主體為 152 m 外的湖面中心（catalog 實測）與草原盆緣）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；VR 距離已實測；catalog VR 實測 152.1 m／方位 172°（camera→湖心）。"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：VR-tw-057-P01/P02 已實測 152.1 m/172°；既有題材為倒影，白晝門檻未定義；視線 0.152 km ← catalog VR-tw-057-P01 實測 152.1 m / az 172°；門檻重寫：主體視線 0.15 km（主體為 152 m 外的湖面中心（catalog 實測）與草原盆緣）；能見度門檻重寫：≥1.25× 主體視線 0.15 km = 1 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；VR 距離已實測；catalog VR 實測 152.1 m／方位 172°（camera→湖心）。"
     }
   ],
   "readiness": {

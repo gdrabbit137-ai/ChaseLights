@@ -10,9 +10,9 @@
     "ja": "昼の津別峠、屈斜路湖、和林山の眺め"
   },
   "description_i18n": {
-    "zh-TW": "津別峠から屈斜路湖と外輪山の昼景。機位與主體：屈斜路カルデラ外輪山南西稜の峠（GSI 5 m DEM 932.7 m、公称 947 m）。湖面 351 m まで 8.2 km・方位 57.6°、俯角は美幌峠より陡。四周はエゾマツ・トドマツ林。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.35 km）、低雲 ≤60%、AOD 不設門檻（近景）、降水 <0.2 mm/h 為判據；建議取景時段 07:36–15:16（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Daytime view of Tsubetsu Pass, Lake Kussharo and Mt. Wairin. The location and main body of the machine: the south west edge of the Wailu Mountain on Kusshaji Road (GSI 5 m DEM 932.7 m, nominal 947 m). The lake surface is 351 m, the length is 8.2 km, the azimuth is 57.6°, and the angle of depression is steep. Surrounded by green forest. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.35 km), low clouds ≤60%, AOD without threshold (close-up view), and precipitation <0.2 mm/h; the recommended viewing period is 07:36–15:16 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "津別峠、屈斜路湖、和林岳の昼景。機械の位置と本体: クシャジ道路の外鹿山の南西端 (地理院 5 メートル DEM 932.7 メートル、公称 947 メートル)。湖面は351m、長さは8.2km、方位角は57.6°、俯角は急です。緑の森に囲まれています。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.35 km)、下層雲 ≤60%、しきい値なしの AOD (クローズアップ ビュー)、および降水量 <0.2 mm/h です。推奨観察時間帯は 07:36 ～ 15:16 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "津別峠から屈斜路湖と外輪山の昼景。機位與主體：屈斜路カルデラ外輪山南西稜の峠（GSI 5 m DEM 932.7 m、公称 947 m）。湖面 351 m まで 8.2 km・方位 57.6°、俯角は美幌峠より陡。四周はエゾマツ・トドマツ林。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.35 km；安全邊際取 1.25× 距離）、低雲 ≤60%、AOD 不設門檻（近景）、降水 <0.2 mm/h 為判據；建議取景時段 07:36–15:16（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Daytime view of Tsubetsu Pass, Lake Kussharo and Mt. Wairin. The location and main body of the machine: the south west edge of the Wailu Mountain on Kusshaji Road (GSI 5 m DEM 932.7 m, nominal 947 m). The lake surface is 351 m, the length is 8.2 km, the azimuth is 57.6°, and the angle of depression is steep. Surrounded by green forest. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.35 km; 1.25× distance margin), low clouds ≤60%, AOD without threshold (close-up view), and precipitation <0.2 mm/h; the recommended viewing period is 07:36–15:16 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "津別峠、屈斜路湖、和林岳の昼景。機械の位置と本体: クシャジ道路の外鹿山の南西端 (地理院 5 メートル DEM 932.7 メートル、公称 947 メートル)。湖面は351m、長さは8.2km、方位角は57.6°、俯角は急です。緑の森に囲まれています。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測距離 0.35 km、距離の1.25倍の安全マージン)、下層雲 ≤60%、しきい値なしの AOD (クローズアップ ビュー)、および降水量 <0.2 mm/h です。推奨観察時間帯は 07:36 ～ 15:16 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥1 km：主體僅 0.35 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-          "en": "Visibility >= 1 km: The subject sits 0.35 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-          "ja": "視程 ≥1 km：主体は0.35 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+          "zh-TW": "能見度 ≥1 km：主體僅 0.35 km，1.25× 距離為 0.4375 km，取 1 km 作濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: the subject sits 0.35 km away; 1.25x that distance is 0.4375 km, rounded up to 1 km as the fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.35 km。距離の1.25倍は0.4375 km、切り上げて1 kmを濃霧スクリーンとする。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
         }
       },
       {
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（附條件）。依據：峠海拔（GSI 5 m DEM 932.7 m／公称 947 m）・湖までの 8.2 km・道路閉鎖期は jp-profile と津別町／北海道道路情報；門檻重寫：主體視線 0.35 km（湖面 351 m まで 8.2 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。閉鎖期の實際日付は年度公告依存（11 月上旬〜5 月下旬）。"
+      "scope_note": "Owner sheet 2026-12-03 核准（附條件）。依據：峠海拔（GSI 5 m DEM 932.7 m／公称 947 m）・湖までの 8.2 km・道路閉鎖期は jp-profile と津別町／北海道道路情報；門檻重寫：主體視線 0.35 km（湖面 351 m まで 8.2 km）；能見度門檻重寫：≥1.25× 主體視線 0.35 km = 1 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。閉鎖期の實際日付は年度公告依存（11 月上旬〜5 月下旬）。"
     }
   ],
   "readiness": {

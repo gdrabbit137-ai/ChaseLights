@@ -10,9 +10,9 @@
     "ja": "立石公園 諏訪湖盆地と北川湖の昼景"
   },
   "description_i18n": {
-    "zh-TW": "立石公園から諏訪湖盆と北アルプスの昼景。機位與主體：立石公園（923 m、DEM 相當）は湖面 759 m より 165 m 高く、湖まで 3.4 km・方位 262°、西〜北西は 20 km 先の霧ヶ峰・北アルプスまで開ける。東南の守屋山前山（1,000–1,200 m）が日出を 30–40 分遅らせる。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥4 km（主體實測 3.4 km）、低雲 ≤30%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:32–16:09（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Tateishi Park's Suwa Lake Basin and North Aquarius Day View. Location and main body: Tateishi Park (923 m, equivalent to DEM), lake surface 759 m, lake 165 m, height 3.4 km, direction 262°, west to northwest 20 km First no mist peak, north アルプスまで开ける. The southeastern Moriya mountain front mountain (1,000–1,200 m) is the sunrise at 30–40 minutes. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥4 km (subject actual measurement 3.4 km), low clouds ≤30%, AOD550 ≤0.45, and precipitation <0.2 mm/h; the recommended viewing period is 07:32–16:09 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "立石公園の諏訪湖盆地と北みずがめ座の日景。場所と本体：立石公園（923m、DEM相当）、湖面759m、湖面165m、高さ3.4km、方位262°、西から北西20km まず霧のない峰、北アルプスまで开ける。守谷山南東前山（1,000～1,200m）の日の出は30～40分。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥4 km (被写体の実測値 3.4 km)、低い雲 ≤30%、AOD550 ≤0.45、および降水量 <0.2 mm/h です。推奨観察時間帯は 07:32 ～ 16:09 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "立石公園から諏訪湖盆と北アルプスの昼景。機位與主體：立石公園（923 m、DEM 相當）は湖面 759 m より 165 m 高く、湖まで 3.4 km・方位 262°、西〜北西は 20 km 先の霧ヶ峰・北アルプスまで開ける。東南の守屋山前山（1,000–1,200 m）が日出を 30–40 分遅らせる。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥5 km（主體實測 3.4 km；安全邊際取 1.25× 距離）、低雲 ≤30%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:32–16:09（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Tateishi Park's Suwa Lake Basin and North Aquarius Day View. Location and main body: Tateishi Park (923 m, equivalent to DEM), lake surface 759 m, lake 165 m, height 3.4 km, direction 262°, west to northwest 20 km First no mist peak, north アルプスまで开ける. The southeastern Moriya mountain front mountain (1,000–1,200 m) is the sunrise at 30–40 minutes. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥5 km (subject actual measurement 3.4 km; 1.25× distance margin), low clouds ≤30%, AOD550 ≤0.45, and precipitation <0.2 mm/h; the recommended viewing period is 07:32–16:09 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "立石公園の諏訪湖盆地と北みずがめ座の日景。場所と本体：立石公園（923m、DEM相当）、湖面759m、湖面165m、高さ3.4km、方位262°、西から北西20km まず霧のない峰、北アルプスまで开ける。守谷山南東前山（1,000～1,200m）の日の出は30～40分。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥5 km (被写体の実測距離 3.4 km、距離の1.25倍の安全マージン)、低い雲 ≤30%、AOD550 ≤0.45、および降水量 <0.2 mm/h です。推奨観察時間帯は 07:32 ～ 16:09 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 4.0,
+        "threshold": 5.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥4 km：主體實測 3.4 km，能見度 4 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 4 km: The surveyed subject distance is 3.4 km; visibility 4 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥4 km：主体までの実測距離3.4 km。視程4 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥5 km：主體實測 3.4 km，門檻取 1.25× 距離（4.25 km 進位至 5 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 5 km: the surveyed subject distance is 3.4 km; the gate is 1.25x that distance (4.25 km) rounded up to 5 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥5 km：主体までの実測距離3.4 km。門檻は距離の1.25倍（4.25 km、切り上げ 5 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -253,7 +253,7 @@
           "id": "C-jp-013-P02-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 4.0
+          "value": 5.0
         },
         {
           "id": "C-jp-013-P02-02",
@@ -283,7 +283,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位・比高 165 m・湖までの距離は jp-profile（catalog 點與 ja.wikipedia 立石公園座標差 0.1 km 以内）；門檻重寫：主體視線 3.4 km（湖まで 3.4 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 4；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。9–11 月の湖面輻射霧は加分要素（同プロファイル記載）。"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位・比高 165 m・湖までの距離は jp-profile（catalog 點與 ja.wikipedia 立石公園座標差 0.1 km 以内）；門檻重寫：主體視線 3.4 km（湖まで 3.4 km）；能見度門檻重寫：≥1.25× 主體視線 3.4 km = 5 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。9–11 月の湖面輻射霧は加分要素（同プロファイル記載）。"
     }
   ],
   "readiness": {

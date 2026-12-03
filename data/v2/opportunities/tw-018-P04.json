@@ -10,9 +10,9 @@
     "ja": "日中の水沙婆湖と対岸の山々の反射"
   },
   "description_i18n": {
-    "zh-TW": "水社壩湖面與對岸群山白晝倒影。機位與主體：水社壩壩頂步道（748 m，開放 09:00–17:00）：主體為 0.3–2 km 的潭面與對岸山壁倒影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥2 km（主體實測 2 km）、低雲 ≤35%、AOD550 ≤0.45、風 ≤3 m/s 為判據；建議取景時段 08:07–15:23（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "The reflection of the Shuisheba Lake and the mountains on the other side during the day. Camera location and main body: Shuishe Dam Top Trail (748 m, open 09:00–17:00): The main body is the reflection of the 0.3–2 km pool surface and the mountain wall on the other side. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥2 km (subject actual measurement 2 km), low cloud ≤35%, AOD550 ≤0.45, wind ≤3 m/s; the recommended viewing period is 08:07–15:23 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "日中の水石巴湖と対岸の山々の反射。カメラの位置と本体: 水社ダム頂上歩道 (748 m、営業時間 09:00 ～ 17:00): 本体は 0.3 ～ 2 km のプール面とその反対側の山壁の反射です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥2 km (被写体の実測値 2 km)、低雲 ≤35%、AOD550 ≤0.45、風 ≤3 m/s です。推奨観察時間帯は 08:07 ～ 15:23 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "水社壩湖面與對岸群山白晝倒影。機位與主體：水社壩壩頂步道（748 m，開放 09:00–17:00）：主體為 0.3–2 km 的潭面與對岸山壁倒影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥3 km（主體實測 2 km；安全邊際取 1.25× 距離）、低雲 ≤35%、AOD550 ≤0.45、風 ≤3 m/s 為判據；建議取景時段 08:07–15:23（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The reflection of the Shuisheba Lake and the mountains on the other side during the day. Camera location and main body: Shuishe Dam Top Trail (748 m, open 09:00–17:00): The main body is the reflection of the 0.3–2 km pool surface and the mountain wall on the other side. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥3 km (subject actual measurement 2 km; 1.25× distance margin), low cloud ≤35%, AOD550 ≤0.45, wind ≤3 m/s; the recommended viewing period is 08:07–15:23 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "日中の水石巴湖と対岸の山々の反射。カメラの位置と本体: 水社ダム頂上歩道 (748 m、営業時間 09:00 ～ 17:00): 本体は 0.3 ～ 2 km のプール面とその反対側の山壁の反射です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥3 km (被写体の実測距離 2 km、距離の1.25倍の安全マージン)、低雲 ≤35%、AOD550 ≤0.45、風 ≤3 m/s です。推奨観察時間帯は 08:07 ～ 15:23 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 2.0,
+        "threshold": 3.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥2 km：主體實測 2 km，能見度 2 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 2 km: The surveyed subject distance is 2 km; visibility 2 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥2 km：主体までの実測距離2 km。視程2 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥3 km：主體實測 2 km，門檻取 1.25× 距離（2.5 km 進位至 3 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 3 km: the surveyed subject distance is 2 km; the gate is 1.25x that distance (2.5 km) rounded up to 3 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥3 km：主体までの実測距離2 km。門檻は距離の1.25倍（2.5 km、切り上げ 3 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -253,7 +253,7 @@
           "id": "C-tw-018-P04-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 2.0
+          "value": 3.0
         },
         {
           "id": "C-tw-018-P04-02",
@@ -283,7 +283,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 已載 09:00–17:00 開放窗（正好排除晨昏）；P01/P02 皆倒影/湖景，缺白晝門檻；門檻重寫：主體視線 2.0 km（主體為 0.3–2 km 的潭面與對岸山壁倒影）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 2；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；開放時段已載；潭面倒影在 2 km 內，故瓶頸是風速不是能見度"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 已載 09:00–17:00 開放窗（正好排除晨昏）；P01/P02 皆倒影/湖景，缺白晝門檻；門檻重寫：主體視線 2.0 km（主體為 0.3–2 km 的潭面與對岸山壁倒影）；能見度門檻重寫：≥1.25× 主體視線 2 km = 3 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；開放時段已載；潭面倒影在 2 km 內，故瓶頸是風速不是能見度"
     }
   ],
   "readiness": {

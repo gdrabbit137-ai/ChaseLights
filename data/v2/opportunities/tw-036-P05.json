@@ -10,9 +10,9 @@
     "ja": "三日月砂利のビーチと昼間の北向きの崖"
   },
   "description_i18n": {
-    "zh-TW": "月牙礫灘與北望斷崖白晝。機位與主體：七星潭海堤（海拔未登錄）：主體為礫灘月牙弧線 0.2–2 km 與北向 5–15 km 的清水斷崖山壁。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥15 km（主體實測 15 km）、低雲 ≤45%、AOD550 ≤0.45 為判據；建議取景時段 08:33–14:52（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Crescent gravel beach and the cliff looking north at daytime. Camera location and main body: Qixingtan Seawall (elevation not registered): The main body is the crescent arc of the gravel beach 0.2–2 km and the Qingshui cliff mountain wall 5–15 km northward. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥15 km (subject actual measurement 15 km), low cloud ≤45%, AOD550 ≤0.45; the recommended viewing period is 08:33–14:52 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "三日月形の砂利のビーチと昼間の北側の崖。カメラの位置と本体: 七星潭防波堤 (標高未登録): 本体は北に 0.2 ～ 2 km の砂利浜と 5 ～ 15 km の清水断崖の山壁の三日月弧です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥15 km (被写体の実測値 15 km)、低雲 ≤45%、AOD550 ≤0.45 です。推奨観察時間帯は 08:33 ～ 14:52 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "月牙礫灘與北望斷崖白晝。機位與主體：七星潭海堤（海拔未登錄）：主體為礫灘月牙弧線 0.2–2 km 與北向 5–15 km 的清水斷崖山壁。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥19 km（主體實測 15 km；安全邊際取 1.25× 距離）、低雲 ≤45%、AOD550 ≤0.45 為判據；建議取景時段 08:33–14:52（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Crescent gravel beach and the cliff looking north at daytime. Camera location and main body: Qixingtan Seawall (elevation not registered): The main body is the crescent arc of the gravel beach 0.2–2 km and the Qingshui cliff mountain wall 5–15 km northward. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥19 km (subject actual measurement 15 km; 1.25× distance margin), low cloud ≤45%, AOD550 ≤0.45; the recommended viewing period is 08:33–14:52 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "三日月形の砂利のビーチと昼間の北側の崖。カメラの位置と本体: 七星潭防波堤 (標高未登録): 本体は北に 0.2 ～ 2 km の砂利浜と 5 ～ 15 km の清水断崖の山壁の三日月弧です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥19 km (被写体の実測距離 15 km、距離の1.25倍の安全マージン)、低雲 ≤45%、AOD550 ≤0.45 です。推奨観察時間帯は 08:33 ～ 14:52 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 15.0,
+        "threshold": 19.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥15 km：主體實測 15 km，能見度 15 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 15 km: The surveyed subject distance is 15 km; visibility 15 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥15 km：主体までの実測距離15 km。視程15 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥19 km：主體實測 15 km，門檻取 1.25× 距離（18.75 km 進位至 19 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 19 km: the surveyed subject distance is 15 km; the gate is 1.25x that distance (18.75 km) rounded up to 19 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥19 km：主体までの実測距離15 km。門檻は距離の1.25倍（18.75 km、切り上げ 19 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -228,7 +228,7 @@
           "id": "C-tw-036-P05-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 15.0
+          "value": 19.0
         },
         {
           "id": "C-tw-036-P05-02",
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P03/P04 為日出與北望山海；P02 為星空；門檻重寫：主體視線 15.0 km（主體為礫灘月牙弧線 0.2–2 km 與北向 5–15 km 的清水斷崖山壁）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 15；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：13 m（SRTM30m 海堤/停車區；礫灘面 3–5 m，來源：景點地理調查（https://www.taiwan.net.tw/ | https://www.hl.gov.tw/，查核日 2026-11-29））；灘弧 2 km 內、北向斷崖 15 km，能見度 8 km 為兩者同時可辨的值"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P03/P04 為日出與北望山海；P02 為星空；門檻重寫：主體視線 15.0 km（主體為礫灘月牙弧線 0.2–2 km 與北向 5–15 km 的清水斷崖山壁）；能見度門檻重寫：≥1.25× 主體視線 15 km = 19 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：13 m（SRTM30m 海堤/停車區；礫灘面 3–5 m，來源：景點地理調查（https://www.taiwan.net.tw/ | https://www.hl.gov.tw/，查核日 2026-11-29））；灘弧 2 km 內、北向斷崖 15 km，能見度 8 km 為兩者同時可辨的值"
     }
   ],
   "readiness": {

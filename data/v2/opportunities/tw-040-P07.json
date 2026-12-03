@@ -10,9 +10,9 @@
     "ja": "玉山の山頂と砂利の斜面の昼間の地形"
   },
   "description_i18n": {
-    "zh-TW": "玉山群峰與碎石坡白晝地形。機位與主體：主峰頂（3402 m）環景：主體為 1–3 km 的碎石坡與 8–40 km 的玉山群峰岩稜，白晝拍岩稜幾何與陰影面。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥24 km（主體實測 40 km）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 09:03–14:26（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Daytime terrain of Yushan peaks and gravel slopes. Camera position and subject: The main peak (3402 m). The surrounding scenery: the main part is the gravel slope of 1-3 km and the rock edge of the Yushan peaks of 8-40 km. The geometry and shadow surface of the rock edge were taken during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥24 km (subject actual measurement 40 km), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 09:03–14:26 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "玉山の頂上と砂利の斜面の昼間の地形。カメラ位置と被写体：主峰（3402m）。周囲の風景：主な部分は1〜3キロの砂利の斜面と8〜40キロの玉山峰の岩の端です。岩の端の形状と影の表面は日中に撮影されました。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥24 km (被写体の実測距離 40 km)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 09:03 ～ 14:26 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "玉山群峰與碎石坡白晝地形。機位與主體：主峰頂（3402 m）環景：主體為 1–3 km 的碎石坡與 8–40 km 的玉山群峰岩稜，白晝拍岩稜幾何與陰影面。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥50 km（主體實測 40 km；安全邊際取 1.25× 距離）、低雲 ≤40%、AOD550 ≤0.45 為判據；建議取景時段 09:03–14:26（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Daytime terrain of Yushan peaks and gravel slopes. Camera position and subject: The main peak (3402 m). The surrounding scenery: the main part is the gravel slope of 1-3 km and the rock edge of the Yushan peaks of 8-40 km. The geometry and shadow surface of the rock edge were taken during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥50 km (subject actual measurement 40 km; 1.25× distance margin), low cloud ≤40%, AOD550 ≤0.45; the recommended viewing period is 09:03–14:26 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "玉山の頂上と砂利の斜面の昼間の地形。カメラ位置と被写体：主峰（3402m）。周囲の風景：主な部分は1〜3キロの砂利の斜面と8〜40キロの玉山峰の岩の端です。岩の端の形状と影の表面は日中に撮影されました。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥50 km (被写体の実測距離 40 km、距離の1.25倍の安全マージン)、低雲 ≤40%、AOD550 ≤0.45 です。推奨観察時間帯は 09:03 ～ 14:26 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 24.0,
+        "threshold": 50.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥24 km：主體實測 40 km，能見度 24 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 24 km: The surveyed subject distance is 40 km; visibility 24 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥24 km：主体までの実測距離40 km。視程24 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥50 km：主體實測 40 km，門檻取 1.25× 距離 = 50 km 為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 50 km: the surveyed subject distance is 40 km; the gate is 1.25x that distance = 50 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥50 km：主体までの実測距離40 km。門檻は距離の1.25倍 = 50 km を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -228,7 +228,7 @@
           "id": "C-tw-040-P07-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 24.0
+          "value": 50.0
         },
         {
           "id": "C-tw-040-P07-02",
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P06 為日出/全景/雪稜/雲海/夕照/星空，白晝岩稜地形未定義；門檻重寫：主體視線 40.0 km（主體為 1–3 km 的碎石坡與 8–40 km 的玉山群峰岩稜）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 24.0；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；入園需申請；岩稜在 40 km 內，能見度 50 km 已足；5–9 月雨季對比差"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P06 為日出/全景/雪稜/雲海/夕照/星空，白晝岩稜地形未定義；門檻重寫：主體視線 40.0 km（主體為 1–3 km 的碎石坡與 8–40 km 的玉山群峰岩稜）；能見度門檻重寫：≥1.25× 主體視線 40 km = 50 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；入園需申請；岩稜在 40 km 內，能見度 50 km 已足；5–9 月雨季對比差"
     }
   ],
   "readiness": {

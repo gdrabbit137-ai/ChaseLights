@@ -10,9 +10,9 @@
     "ja": "カラフルな家と港の昼間の反射"
   },
   "description_i18n": {
-    "zh-TW": "彩色屋與港池白晝倒影。機位與主體：正濱漁港對岸碼頭（海拔未登錄）：主體為 40–120 m 的彩色屋立面與港池倒影，白晝拍色塊與水面鏡面。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.12 km）、低雲 ≤45%、AOD 不設門檻（近景）、風 ≤4 m/s 為判據；建議取景時段 08:37–14:47（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Colorful houses and reflections in the harbor during the day. Camera position and subject: The pier on the opposite side of Zhengbin Fishing Port (elevation not registered): the subject is the colorful house facade and the reflection of the harbor pool at 40-120 m, and the color blocks and water surface mirrors were taken during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.12 km), low cloud ≤45%, AOD without threshold (close-up view), wind ≤4 m/s; the recommended viewing period is 08:37–14:47 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "日中はカラフルな家々が港に映り込みます。カメラの位置と被写体：正浜漁港の反対側の桟橋（標高未登録）：被写体はカラフルな家のファサードと40〜120メートルの港のプールの反射で、カラーブロックと水面ミラーは日中に撮影されました。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測値 0.12 km)、低雲 ≤45%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 4 m/s です。推奨観察時間帯は 08:37 ～ 14:47 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "彩色屋與港池白晝倒影。機位與主體：正濱漁港對岸碼頭（海拔未登錄）：主體為 40–120 m 的彩色屋立面與港池倒影，白晝拍色塊與水面鏡面。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.12 km；安全邊際取 1.25× 距離）、低雲 ≤45%、AOD 不設門檻（近景）、風 ≤4 m/s 為判據；建議取景時段 08:37–14:47（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Colorful houses and reflections in the harbor during the day. Camera position and subject: The pier on the opposite side of Zhengbin Fishing Port (elevation not registered): the subject is the colorful house facade and the reflection of the harbor pool at 40-120 m, and the color blocks and water surface mirrors were taken during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.12 km; 1.25× distance margin), low cloud ≤45%, AOD without threshold (close-up view), wind ≤4 m/s; the recommended viewing period is 08:37–14:47 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "日中はカラフルな家々が港に映り込みます。カメラの位置と被写体：正浜漁港の反対側の桟橋（標高未登録）：被写体はカラフルな家のファサードと40〜120メートルの港のプールの反射で、カラーブロックと水面ミラーは日中に撮影されました。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測距離 0.12 km、距離の1.25倍の安全マージン)、低雲 ≤45%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 4 m/s です。推奨観察時間帯は 08:37 ～ 14:47 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥1 km：主體僅 0.12 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-          "en": "Visibility >= 1 km: The subject sits 0.12 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-          "ja": "視程 ≥1 km：主体は0.12 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+          "zh-TW": "能見度 ≥1 km：主體僅 0.12 km，1.25× 距離為 0.15 km，取 1 km 作濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: the subject sits 0.12 km away; 1.25x that distance is 0.15 km, rounded up to 1 km as the fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.12 km。距離の1.25倍は0.15 km、切り上げて1 kmを濃霧スクリーンとする。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
         }
       },
       {
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 為倒影（daylight）與藍調夜景；門檻重寫：主體視線 0.12 km（主體為 40–120 m 的彩色屋立面與港池倒影）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：4 m（碼頭面實際約 3–5 m；SRTM30m 受後方丘陵混樣為 13 m，來源：景點地理調查（https://www.klcg.gov.tw/tw/klcg1/973-95929.html | https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376570000a_000008，查核日 2026-11-29））；立面 120 m 內，能見度 5 km 級；港池風速 4 m/s 以上倒影即碎"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 為倒影（daylight）與藍調夜景；門檻重寫：主體視線 0.12 km（主體為 40–120 m 的彩色屋立面與港池倒影）；能見度門檻重寫：≥1.25× 主體視線 0.12 km = 1 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：4 m（碼頭面實際約 3–5 m；SRTM30m 受後方丘陵混樣為 13 m，來源：景點地理調查（https://www.klcg.gov.tw/tw/klcg1/973-95929.html | https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376570000a_000008，查核日 2026-11-29））；立面 120 m 內，能見度 5 km 級；港池風速 4 m/s 以上倒影即碎"
     }
   ],
   "readiness": {

@@ -10,9 +10,9 @@
     "ja": "氷川丸と横浜港の昼景"
   },
   "description_i18n": {
-    "zh-TW": "氷川丸と横浜港の昼景。機位與主體：山下公園の海岸線（2.3 m、DEM 5 m レーザ）。氷川丸（全長 163 m、マスト 40 m）まで 0.4 km・方位 106°。海側は完全に開け、陸側はホテルと船体が西〜南西の低角を切る。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.4 km）、低雲 ≤50%、AOD 不設門檻（近景）、降水 <0.5 mm/h、RH925 ≤95% 為判據；建議取景時段 07:24–16:05（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Daytime view of Hikawa Maru and Yokohama Port. Camera location and subject: Yamashita Park’s coastline (2.3 m, DEM 5 m レーザ). Hikawa Maru (total length 163 m, masu 40 m), 0.4 km, azimuth 106°. The sea side is completely open, and the land side is a low angle cut from the west to the south west of the hull. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.4 km), low clouds ≤50%, AOD without threshold (close-up view), precipitation <0.5 mm/h, RH925 ≤95%; the recommended viewing period is 07:24–16:05 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "氷川丸と横浜港の昼の景色。撮影場所と被写体：山下公園の海岸線（2.3m、DEM 5mレーザー）。氷川丸（全長163m、枡40m）、0.4km、方位106°。海側は完全にオープン、陸側は船体の西から南西にかけてローアングルでカットされています。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測値 0.4 km)、低い雲 ≤50%、しきい値なしの AOD (クローズアップ ビュー)、降水量 < 0.5 mm/h、RH925 ≤95% です。推奨観察時間帯は 07:24 ～ 16:05 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "氷川丸と横浜港の昼景。機位與主體：山下公園の海岸線（2.3 m、DEM 5 m レーザ）。氷川丸（全長 163 m、マスト 40 m）まで 0.4 km・方位 106°。海側は完全に開け、陸側はホテルと船体が西〜南西の低角を切る。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.4 km；安全邊際取 1.25× 距離）、低雲 ≤50%、AOD 不設門檻（近景）、降水 <0.5 mm/h、RH925 ≤95% 為判據；建議取景時段 07:24–16:05（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Daytime view of Hikawa Maru and Yokohama Port. Camera location and subject: Yamashita Park’s coastline (2.3 m, DEM 5 m レーザ). Hikawa Maru (total length 163 m, masu 40 m), 0.4 km, azimuth 106°. The sea side is completely open, and the land side is a low angle cut from the west to the south west of the hull. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.4 km; 1.25× distance margin), low clouds ≤50%, AOD without threshold (close-up view), precipitation <0.5 mm/h, RH925 ≤95%; the recommended viewing period is 07:24–16:05 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "氷川丸と横浜港の昼の景色。撮影場所と被写体：山下公園の海岸線（2.3m、DEM 5mレーザー）。氷川丸（全長163m、枡40m）、0.4km、方位106°。海側は完全にオープン、陸側は船体の西から南西にかけてローアングルでカットされています。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥1 km (被写体の実測距離 0.4 km、距離の1.25倍の安全マージン)、低い雲 ≤50%、しきい値なしの AOD (クローズアップ ビュー)、降水量 < 0.5 mm/h、RH925 ≤95% です。推奨観察時間帯は 07:24 ～ 16:05 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥1 km：主體僅 0.4 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-          "en": "Visibility >= 1 km: The subject sits 0.4 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-          "ja": "視程 ≥1 km：主体は0.4 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+          "zh-TW": "能見度 ≥1 km：主體僅 0.4 km，1.25× 距離為 0.5 km，取 1 km 作濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: the subject sits 0.4 km away; 1.25x that distance is 0.5 km, rounded up to 1 km as the fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.4 km。距離の1.25倍は0.5 km、切り上げて1 kmを濃霧スクリーンとする。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
         }
       },
       {
@@ -283,7 +283,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位・船体マスト高・海側開放は jp-profile（DEM 5 m レーザ 2.3 m）；門檻重寫：主體視線 0.4 km（氷川丸まで 0.4 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位・船体マスト高・海側開放は jp-profile（DEM 5 m レーザ 2.3 m）；門檻重寫：主體視線 0.4 km（氷川丸まで 0.4 km）；能見度門檻重寫：≥1.25× 主體視線 0.4 km = 1 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。"
     }
   ],
   "readiness": {

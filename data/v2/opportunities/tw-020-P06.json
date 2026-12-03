@@ -10,9 +10,9 @@
     "ja": "魚池盆地と日光の山々"
   },
   "description_i18n": {
-    "zh-TW": "魚池盆地與層巒白晝。機位與主體：金龍山三座觀景亭（820 m）西望：主體為 8–20 km 的盆地底與層巒交界，白晝看盆地亮度與山脊陰影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥20 km（主體實測 20 km）、低雲 ≤30%、AOD550 ≤0.45 為判據；建議取景時段 08:35–14:55（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Fish pond basin and mountains of daylight. Camera position and main body: Three viewing pavilions (820 m) on Jinlong Mountain. Looking west: The main body is the junction of the basin bottom and the mountain ranges of 8–20 km. During the day, you can see the brightness of the basin and the shadow of the ridges. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥20 km (subject actual measurement 20 km), low cloud ≤30%, AOD550 ≤0.45; the recommended viewing period is 08:35–14:55 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "魚のいる池の盆地と日光の山。カメラの位置と本体: 金龍山にある 3 つの展望パビリオン (820 m)。西側を見る：本体は盆地の底と8〜20kmの山脈の接合部です。日中は盆地の明るさと尾根の影が見えます。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥20 km (被写体の実測値 20 km)、低雲 ≤30%、AOD550 ≤0.45 です。推奨観察時間帯は 08:35 ～ 14:55 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "魚池盆地與層巒白晝。機位與主體：金龍山三座觀景亭（820 m）西望：主體為 8–20 km 的盆地底與層巒交界，白晝看盆地亮度與山脊陰影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥25 km（主體實測 20 km；安全邊際取 1.25× 距離）、低雲 ≤30%、AOD550 ≤0.45 為判據；建議取景時段 08:35–14:55（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Fish pond basin and mountains of daylight. Camera position and main body: Three viewing pavilions (820 m) on Jinlong Mountain. Looking west: The main body is the junction of the basin bottom and the mountain ranges of 8–20 km. During the day, you can see the brightness of the basin and the shadow of the ridges. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥25 km (subject actual measurement 20 km; 1.25× distance margin), low cloud ≤30%, AOD550 ≤0.45; the recommended viewing period is 08:35–14:55 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "魚のいる池の盆地と日光の山。カメラの位置と本体: 金龍山にある 3 つの展望パビリオン (820 m)。西側を見る：本体は盆地の底と8〜20kmの山脈の接合部です。日中は盆地の明るさと尾根の影が見えます。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥25 km (被写体の実測距離 20 km、距離の1.25倍の安全マージン)、低雲 ≤30%、AOD550 ≤0.45 です。推奨観察時間帯は 08:35 ～ 14:55 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 20.0,
+        "threshold": 25.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥20 km：主體實測 20 km，能見度 20 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 20 km: The surveyed subject distance is 20 km; visibility 20 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥20 km：主体までの実測距離20 km。視程20 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥25 km：主體實測 20 km，門檻取 1.25× 距離 = 25 km 為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 25 km: the surveyed subject distance is 20 km; the gate is 1.25x that distance = 25 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥25 km：主体までの実測距離20 km。門檻は距離の1.25倍 = 25 km を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -228,7 +228,7 @@
           "id": "C-tw-020-P06-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 20.0
+          "value": 25.0
         },
         {
           "id": "C-tw-020-P06-02",
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P05 為晨曦/雲海/琉璃光/夜景，白晝盆地題材未定義；門檻重寫：主體視線 20.0 km（主體為 8–20 km 的盆地底與層巒交界）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 20；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；盆地底在 8–20 km，低雲 30% 依盆地被低雲填滿的上下界"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P05 為晨曦/雲海/琉璃光/夜景，白晝盆地題材未定義；門檻重寫：主體視線 20.0 km（主體為 8–20 km 的盆地底與層巒交界）；能見度門檻重寫：≥1.25× 主體視線 20 km = 25 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；盆地底在 8–20 km，低雲 30% 依盆地被低雲填滿的上下界"
     }
   ],
   "readiness": {

@@ -10,9 +10,9 @@
     "ja": "雪のない日の、木氷の平らな尾根を持つ森吉山、鳥海山、岩木山の眺め"
   },
   "description_i18n": {
-    "zh-TW": "樹氷平稜線から森吉山と鳥海山・岩木山の無雪期昼景。機位與主體：森吉山（1,454 m）北西斜面の風衝地、1,208 m。稜線の西北は完全開放、東南は森吉山本体が遮り日出を 30–40 分遅らせる。主體まで 1.9 km・方位 88°。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥2 km（主體實測 1.9 km）、低雲 ≤40%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:36–15:45（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "The snow-free day view of Mt. Moriyoshi, Mt. Chokai, and Mt. Iwaki with flat ridges of tree ice. Location and main body: Wind rush land on the northwest slope of Mount Moriyoshi (1,454 m), 1,208 m. The northwest part of the ridge is completely open, and the southeast part of Moriyoshiyama's main body is covered by the sunrise, which is 30-40 minutes away. The main body is 1.9 km and the bearing is 88°. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥2 km (subject actual measurement 1.9 km), low cloud ≤40%, AOD550 ≤0.45, precipitation <0.2 mm/h; the recommended viewing period is 07:36–15:45 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "雪のない日の森吉山、鳥海山、岩木山の平坦な稜線と木氷の眺め。場所と本体：森吉山（1,454m）1,208mの北西斜面のウインドラッシュランド。尾根の北西部は完全に開けており、森吉山本体の南東部は30～40分の日の出に覆われます。本体は1.9km、方位は88°です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥2 km (被写体の実測値 1.9 km)、低雲 ≤40%、AOD550 ≤0.45、降水量 <0.2 mm/h です。推奨観察時間帯は 07:36 ～ 15:45 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "樹氷平稜線から森吉山と鳥海山・岩木山の無雪期昼景。機位與主體：森吉山（1,454 m）北西斜面の風衝地、1,208 m。稜線の西北は完全開放、東南は森吉山本体が遮り日出を 30–40 分遅らせる。主體まで 1.9 km・方位 88°。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥3 km（主體實測 1.9 km；安全邊際取 1.25× 距離）、低雲 ≤40%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:36–15:45（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The snow-free day view of Mt. Moriyoshi, Mt. Chokai, and Mt. Iwaki with flat ridges of tree ice. Location and main body: Wind rush land on the northwest slope of Mount Moriyoshi (1,454 m), 1,208 m. The northwest part of the ridge is completely open, and the southeast part of Moriyoshiyama's main body is covered by the sunrise, which is 30-40 minutes away. The main body is 1.9 km and the bearing is 88°. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥3 km (subject actual measurement 1.9 km; 1.25× distance margin), low cloud ≤40%, AOD550 ≤0.45, precipitation <0.2 mm/h; the recommended viewing period is 07:36–15:45 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "雪のない日の森吉山、鳥海山、岩木山の平坦な稜線と木氷の眺め。場所と本体：森吉山（1,454m）1,208mの北西斜面のウインドラッシュランド。尾根の北西部は完全に開けており、森吉山本体の南東部は30～40分の日の出に覆われます。本体は1.9km、方位は88°です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥3 km (被写体の実測距離 1.9 km、距離の1.25倍の安全マージン)、低雲 ≤40%、AOD550 ≤0.45、降水量 <0.2 mm/h です。推奨観察時間帯は 07:36 ～ 15:45 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 2.0,
+        "threshold": 3.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥2 km：主體實測 1.9 km，能見度 2 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 2 km: The surveyed subject distance is 1.9 km; visibility 2 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥2 km：主体までの実測距離1.9 km。視程2 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥3 km：主體實測 1.9 km，門檻取 1.25× 距離（2.375 km 進位至 3 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 3 km: the surveyed subject distance is 1.9 km; the gate is 1.25x that distance (2.375 km) rounded up to 3 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥3 km：主体までの実測距離1.9 km。門檻は距離の1.25倍（2.375 km、切り上げ 3 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -253,7 +253,7 @@
           "id": "C-jp-042-P03-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 2.0
+          "value": 3.0
         },
         {
           "id": "C-jp-042-P03-02",
@@ -283,7 +283,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（附條件）。依據：稜線海拔・遮蔽・ゴンドラ期は jp-profile（catalog 點は山麓 660.9 m 級のため座標修正済み）と阿仁スキー場公告；門檻重寫：主體視線 1.9 km（主體まで 1.9 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 2；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證（座標修正済み）。無雪期ゴンドラの實際運行日は年度公告依存。"
+      "scope_note": "Owner sheet 2026-12-03 核准（附條件）。依據：稜線海拔・遮蔽・ゴンドラ期は jp-profile（catalog 點は山麓 660.9 m 級のため座標修正済み）と阿仁スキー場公告；門檻重寫：主體視線 1.9 km（主體まで 1.9 km）；能見度門檻重寫：≥1.25× 主體視線 1.9 km = 3 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證（座標修正済み）。無雪期ゴンドラの實際運行日は年度公告依存。"
     }
   ],
   "readiness": {

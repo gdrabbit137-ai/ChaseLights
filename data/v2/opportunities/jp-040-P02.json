@@ -10,9 +10,9 @@
     "ja": "美幌峠、屈斜路湖のパノラマと斜里岳の昼景"
   },
   "description_i18n": {
-    "zh-TW": "美幌峠から屈斜路湖全景と斜里岳の昼景。機位與主體：屈斜路カルデラ外輪山北西肩の峠（488.9 m、DEM 1 m）、國道 243 号沿い。湖と湖心の中島まで 6.3 km・方位 124°、遠く斜里岳。西は美幌市街と網走方向。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥7 km（主體實測 6.3 km）、低雲 ≤60%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:36–15:15（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "The panoramic view of Lake Kussharo and the daytime view of Mt. Shari at Mihoro Pass. The location and main body of the machine: the pass on the north west shoulder of Wailu Mountain on Kusharo Road (488.9 m, DEM 1 m), along National Highway No. 243. The island in the middle of the lake is 6.3 km, the direction is 124°, and Mount Shari is far away. Nishimihoro City Street and Abashiri direction. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥7 km (actual measurement of the subject: 6.3 km), low clouds ≤60%, AOD550 ≤0.45, and precipitation <0.2 mm/h; the recommended viewing period is 07:36–15:15 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "屈斜路湖のパノラマと美幌峠の斜里岳の昼景。設置場所と本体：国道243号線沿い、屈沙路道路外鹿山の北西肩の峠（488.9m、DEM1m）。湖の真ん中にある島までは6.3km、方位は124度、斜里岳は遠くにあります。西見幌市通り・網走方面。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥7 km (被写体の実測値: 6.3 km)、下層雲 ≤60%、AOD550 ≤0.45、および降水量 <0.2 mm/h です。推奨観察時間帯は 07:36 ～ 15:15 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "美幌峠から屈斜路湖全景と斜里岳の昼景。機位與主體：屈斜路カルデラ外輪山北西肩の峠（488.9 m、DEM 1 m）、國道 243 号沿い。湖と湖心の中島まで 6.3 km・方位 124°、遠く斜里岳。西は美幌市街と網走方向。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥8 km（主體實測 6.3 km；安全邊際取 1.25× 距離）、低雲 ≤60%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:36–15:15（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The panoramic view of Lake Kussharo and the daytime view of Mt. Shari at Mihoro Pass. The location and main body of the machine: the pass on the north west shoulder of Wailu Mountain on Kusharo Road (488.9 m, DEM 1 m), along National Highway No. 243. The island in the middle of the lake is 6.3 km, the direction is 124°, and Mount Shari is far away. Nishimihoro City Street and Abashiri direction. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥8 km (subject actual measurement 6.3 km; 1.25× distance margin), low clouds ≤60%, AOD550 ≤0.45, and precipitation <0.2 mm/h; the recommended viewing period is 07:36–15:15 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "屈斜路湖のパノラマと美幌峠の斜里岳の昼景。設置場所と本体：国道243号線沿い、屈沙路道路外鹿山の北西肩の峠（488.9m、DEM1m）。湖の真ん中にある島までは6.3km、方位は124度、斜里岳は遠くにあります。西見幌市通り・網走方面。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥8 km (被写体の実測距離 6.3 km、距離の1.25倍の安全マージン)、下層雲 ≤60%、AOD550 ≤0.45、および降水量 <0.2 mm/h です。推奨観察時間帯は 07:36 ～ 15:15 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 7.0,
+        "threshold": 8.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥7 km：主體實測 6.3 km，能見度 7 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 7 km: The surveyed subject distance is 6.3 km; visibility 7 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥7 km：主体までの実測距離6.3 km。視程7 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥8 km：主體實測 6.3 km，門檻取 1.25× 距離（7.875 km 進位至 8 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 8 km: the surveyed subject distance is 6.3 km; the gate is 1.25x that distance (7.875 km) rounded up to 8 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥8 km：主体までの実測距離6.3 km。門檻は距離の1.25倍（7.875 km、切り上げ 8 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -253,7 +253,7 @@
           "id": "C-jp-040-P02-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 7.0
+          "value": 8.0
         },
         {
           "id": "C-jp-040-P02-02",
@@ -283,7 +283,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：峠海拔・湖までの 6.3 km・通年通行は jp-profile（DEM 1 m 488.9 m）と美幌町／北海道開発局道路情報；門檻重寫：主體視線 6.3 km（湖と湖心の中島まで 6.3 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 7；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：峠海拔・湖までの 6.3 km・通年通行は jp-profile（DEM 1 m 488.9 m）と美幌町／北海道開発局道路情報；門檻重寫：主體視線 6.3 km（湖と湖心の中島まで 6.3 km）；能見度門檻重寫：≥1.25× 主體視線 6.3 km = 8 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。"
     }
   ],
   "readiness": {

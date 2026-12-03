@@ -10,9 +10,9 @@
     "ja": "昼間の太平洋の海岸線と鉄道弧"
   },
   "description_i18n": {
-    "zh-TW": "太平洋海岸線與鐵道弧線白晝。機位與主體：多良觀景台（海拔未登錄）：主體為 200–800 m 的鐵道弧線與月台，背景為 5–15 km 的太平洋海岸線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.8 km）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:30–15:00（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Pacific coastline and railroad arc daytime. Location and subject: Duoliang Observation Deck (elevation not registered): The subject is the railway arc and platform 200–800 m, and the background is the Pacific coastline 5–15 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.8 km), low clouds ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:30–15:00 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "太平洋の海岸線と鉄道の弧の昼間。場所と主題: 多良展望台 (標高未登録): 主題は鉄道の弧とプラットホーム 200 ～ 800 m、背景は太平洋の海岸線 5 ～ 15 km です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 1 km (被写体の実測値 0.8 km)、下層雲 45% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:30 ～ 15:00 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "太平洋海岸線與鐵道弧線白晝。機位與主體：多良觀景台（海拔未登錄）：主體為 200–800 m 的鐵道弧線與月台，背景為 5–15 km 的太平洋海岸線。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.8 km；安全邊際取 1.25× 距離）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 08:30–15:00（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Pacific coastline and railroad arc daytime. Location and subject: Duoliang Observation Deck (elevation not registered): The subject is the railway arc and platform 200–800 m, and the background is the Pacific coastline 5–15 km. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.8 km; 1.25× distance margin), low clouds ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 08:30–15:00 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "太平洋の海岸線と鉄道の弧の昼間。場所と主題: 多良展望台 (標高未登録): 主題は鉄道の弧とプラットホーム 200 ～ 800 m、背景は太平洋の海岸線 5 ～ 15 km です。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測距離 0.8 km、距離の1.25倍の安全マージン)、下層雲 45% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:30 ～ 15:00 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥1 km：主體僅 0.8 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-          "en": "Visibility >= 1 km: The subject sits 0.8 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-          "ja": "視程 ≥1 km：主体は0.8 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+          "zh-TW": "能見度 ≥1 km：主體僅 0.8 km，1.25× 距離為 1 km，取 1 km 作濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: the subject sits 0.8 km away; 1.25x that distance is 1 km, rounded up to 1 km as the fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.8 km。距離の1.25倍は1 km、切り上げて1 kmを濃霧スクリーンとする。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
         }
       },
       {
@@ -221,7 +221,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01 明載依列車通過時刻、乾季海色較佳；門檻重寫：主體視線 0.8 km（主體為 200–800 m 的鐵道弧線與月台）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：41 m（SRTM30m 觀景台實測，來源：景點地理調查（https://zh.wikipedia.org/wiki/多良車站_(台灣) | https://curly.com.tw/duoliang-station/，查核日 2026-11-29））；能見度 5 km 已足；列車時刻是主導變數（catalog 已載）"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01 明載依列車通過時刻、乾季海色較佳；門檻重寫：主體視線 0.8 km（主體為 200–800 m 的鐵道弧線與月台）；能見度門檻重寫：≥1.25× 主體視線 0.8 km = 1 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：41 m（SRTM30m 觀景台實測，來源：景點地理調查（https://zh.wikipedia.org/wiki/多良車站_(台灣) | https://curly.com.tw/duoliang-station/，查核日 2026-11-29））；能見度 5 km 已足；列車時刻是主導變數（catalog 已載）"
     }
   ],
   "readiness": {

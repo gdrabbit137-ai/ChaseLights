@@ -10,9 +10,9 @@
     "ja": "清流の舞台と京都盆地の昼景"
   },
   "description_i18n": {
-    "zh-TW": "清水の舞台から京都盆地の昼景。機位與主體：音羽山西向斜面中腹の舞台（116.3 m、DEM 1 m）。舞台（0.1 km 先の本堂）の先に西の京都盆地が完全に開け、市街中心まで 2–5 km、東山稜線（300–500 m）が日出を約 1 小時遅らせる。昼景の主體は舞台ではなく「舞台越しの盆地」。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥2 km（主體實測 2 km）、低雲 ≤30%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:38–16:21（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "The stage of clear water is the daytime view of Kyoto Basin. Camera position and main body: The stage in the middle of the slope facing Otowa Shanxi (116.3 m, DEM 1 m). The stage (0.1 km from the main hall) is completely open to the west of the Kyoto basin, the center of the city is 2–5 km, and the Higashiyama Ridgeline (300–500 m) is about 1 hour from the sunrise. The main body of the day scene is the stage of the stage \"Stage Etsu no Basin\". This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥2 km (subject actual measurement 2 km), low clouds ≤30%, AOD550 ≤0.45, precipitation <0.2 mm/h; the recommended viewing period is 07:38–16:21 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "清流の舞台は京都盆地の昼景。カメラの位置と本体：音羽山西（116.3m、DEM1m）に面した坂の中腹のステージ。舞台（本堂から0.1km）は京都盆地の西側に完全に開けており、市内中心部までは2～5km、東山稜線（300～500m）は日の出から約1時間の距離にあります。この日のシーンの本体は、舞台「ステージ越の盆地」のステージ。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥2 km (被写体の実測値 2 km)、低い雲 ≤30%、AOD550 ≤0.45、降水量 <0.2 mm/h です。推奨観察時間帯は 07:38 ～ 16:21 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "清水の舞台から京都盆地の昼景。機位與主體：音羽山西向斜面中腹の舞台（116.3 m、DEM 1 m）。舞台（0.1 km 先の本堂）の先に西の京都盆地が完全に開け、市街中心まで 2–5 km、東山稜線（300–500 m）が日出を約 1 小時遅らせる。昼景の主體は舞台ではなく「舞台越しの盆地」。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥3 km（主體實測 2 km；安全邊際取 1.25× 距離）、低雲 ≤30%、AOD550 ≤0.45、降水 <0.2 mm/h 為判據；建議取景時段 07:38–16:21（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The stage of clear water is the daytime view of Kyoto Basin. Camera position and main body: The stage in the middle of the slope facing Otowa Shanxi (116.3 m, DEM 1 m). The stage (0.1 km from the main hall) is completely open to the west of the Kyoto basin, the center of the city is 2–5 km, and the Higashiyama Ridgeline (300–500 m) is about 1 hour from the sunrise. The main body of the day scene is the stage of the stage \"Stage Etsu no Basin\". This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥3 km (subject actual measurement 2 km; 1.25× distance margin), low clouds ≤30%, AOD550 ≤0.45, precipitation <0.2 mm/h; the recommended viewing period is 07:38–16:21 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "清流の舞台は京都盆地の昼景。カメラの位置と本体：音羽山西（116.3m、DEM1m）に面した坂の中腹のステージ。舞台（本堂から0.1km）は京都盆地の西側に完全に開けており、市内中心部までは2～5km、東山稜線（300～500m）は日の出から約1時間の距離にあります。この日のシーンの本体は、舞台「ステージ越の盆地」のステージ。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は、視程 ≥3 km (被写体の実測距離 2 km、距離の1.25倍の安全マージン)、低い雲 ≤30%、AOD550 ≤0.45、降水量 <0.2 mm/h です。推奨観察時間帯は 07:38 ～ 16:21 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 2.0,
+        "threshold": 3.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥2 km：主體實測 2 km，能見度 2 km 才保得住主體輪廓；AOD 另以 air-quality-rules class A 把關。",
-          "en": "Visibility >= 2 km: The surveyed subject distance is 2 km; visibility 2 km is needed to hold its outline. AOD is judged by the injected air-quality class A gate.",
-          "ja": "視程 ≥2 km：主体までの実測距離2 km。視程2 kmで輪郭が保たれる。AODはair-quality-rules class Aの注入ゲートで判定。"
+          "zh-TW": "能見度 ≥3 km：主體實測 2 km，門檻取 1.25× 距離（2.5 km 進位至 3 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class A 把關。",
+          "en": "Visibility >= 3 km: the surveyed subject distance is 2 km; the gate is 1.25x that distance (2.5 km) rounded up to 3 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class A gate.",
+          "ja": "視程 ≥3 km：主体までの実測距離2 km。門檻は距離の1.25倍（2.5 km、切り上げ 3 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Aの注入ゲートで判定。"
         }
       },
       {
@@ -253,7 +253,7 @@
           "id": "C-jp-023-P02-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 2.0
+          "value": 3.0
         },
         {
           "id": "C-jp-023-P02-02",
@@ -283,7 +283,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位・舞台標高・東西の遮蔽は jp-profile（DEM 1 m 116.3 m、地形遮蔽記述）。拝観 6:00–18:00 は清水寺公式；門檻重寫：主體視線 2.0 km（市街中心まで 2–5 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 2；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。主體座標は地圖判讀 ±50 m。"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：機位・舞台標高・東西の遮蔽は jp-profile（DEM 1 m 116.3 m、地形遮蔽記述）。拝観 6:00–18:00 は清水寺公式；門檻重寫：主體視線 2.0 km（市街中心まで 2–5 km）；能見度門檻重寫：≥1.25× 主體視線 2 km = 3 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：幾何已查證。主體座標は地圖判讀 ±50 m。"
     }
   ],
   "readiness": {

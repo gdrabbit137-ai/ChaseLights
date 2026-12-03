@@ -10,9 +10,9 @@
     "ja": "昼間の湖面と池周辺の山陰"
   },
   "description_i18n": {
-    "zh-TW": "湖面與環潭山影白晝。機位與主體：環潭步道北岸（海拔未登錄）：主體為 200–800 m 的湖面與環潭山影，白晝拍山影倒影與水色。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.8 km）、低雲 ≤45%、AOD 不設門檻（近景）、風 ≤4 m/s 為判據；建議取景時段 08:33–14:52（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "The lake surface and the mountains surrounding the pond are shadowed in daylight. Camera position and subject: North bank of the Huantan Trail (elevation not logged in): The main subject is the lake surface and the shadow of the Huantan Mountain at 200-800 m. Take pictures of the reflection of the mountain shadow and the water color during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.8 km), low cloud ≤45%, AOD without threshold (close-up view), wind ≤4 m/s; the recommended viewing period is 08:33–14:52 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "湖面と池を囲む山々は日光の下で影になります。カメラの位置と被写体: 環潭歩道の北岸 (標高未ログイン): 主な被写体は湖面と標高 200 ～ 800 m の環潭山の影です。日中に映る山の影や水の色を写真に撮ってみましょう。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測値 0.8 km)、低雲 ≤45%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 4 m/s です。推奨観察時間帯は 08:33 ～ 14:52 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "湖面與環潭山影白晝。機位與主體：環潭步道北岸（海拔未登錄）：主體為 200–800 m 的湖面與環潭山影，白晝拍山影倒影與水色。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.8 km；安全邊際取 1.25× 距離）、低雲 ≤45%、AOD 不設門檻（近景）、風 ≤4 m/s 為判據；建議取景時段 08:33–14:52（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The lake surface and the mountains surrounding the pond are shadowed in daylight. Camera position and subject: North bank of the Huantan Trail (elevation not logged in): The main subject is the lake surface and the shadow of the Huantan Mountain at 200-800 m. Take pictures of the reflection of the mountain shadow and the water color during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.8 km; 1.25× distance margin), low cloud ≤45%, AOD without threshold (close-up view), wind ≤4 m/s; the recommended viewing period is 08:33–14:52 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "湖面と池を囲む山々は日光の下で影になります。カメラの位置と被写体: 環潭歩道の北岸 (標高未ログイン): 主な被写体は湖面と標高 200 ～ 800 m の環潭山の影です。日中に映る山の影や水の色を写真に撮ってみましょう。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測距離 0.8 km、距離の1.25倍の安全マージン)、低雲 ≤45%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 4 m/s です。推奨観察時間帯は 08:33 ～ 14:52 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥1 km：主體僅 0.8 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-          "en": "Visibility >= 1 km: The subject sits 0.8 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-          "ja": "視程 ≥1 km：主体は0.8 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+          "zh-TW": "能見度 ≥1 km：主體僅 0.8 km，1.25× 距離為 1 km，取 1 km 作濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: the subject sits 0.8 km away; 1.25x that distance is 1 km, rounded up to 1 km as the fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.8 km。距離の1.25倍は1 km、切り上げて1 kmを濃霧スクリーンとする。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
         }
       },
       {
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P08 含倒影/湖光/日落/螢火蟲/生態；白晝漫射與風速門檻未定義；視線 5 km ← 湖面 800 m 內（海拔未登錄）；門檻重寫：主體視線 0.8 km（主體為 200–800 m 的湖面與環潭山影）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：137 m（SRTM30m 湖畔實測，來源：景點地理調查（https://zh.wikipedia.org/wiki/鯉魚潭_(花蓮縣) | https://www.tad.gov.tw/m1.aspx?sNo=0001016&id=3，查核日 2026-11-29））；湖面 800 m 內，能見度 5 km 級；湖面 4 m/s 以上起皺，倒影消失"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P08 含倒影/湖光/日落/螢火蟲/生態；白晝漫射與風速門檻未定義；視線 5 km ← 湖面 800 m 內（海拔未登錄）；門檻重寫：主體視線 0.8 km（主體為 200–800 m 的湖面與環潭山影）；能見度門檻重寫：≥1.25× 主體視線 0.8 km = 1 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：137 m（SRTM30m 湖畔實測，來源：景點地理調查（https://zh.wikipedia.org/wiki/鯉魚潭_(花蓮縣) | https://www.tad.gov.tw/m1.aspx?sNo=0001016&id=3，查核日 2026-11-29））；湖面 800 m 內，能見度 5 km 級；湖面 4 m/s 以上起皺，倒影消失"
     }
   ],
   "readiness": {

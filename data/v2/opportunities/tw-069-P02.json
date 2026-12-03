@@ -10,9 +10,9 @@
     "ja": "東清湾外輪船と湾の昼間"
   },
   "description_i18n": {
-    "zh-TW": "東清灣拼板舟與海灣白晝。機位與主體：東清灣岸邊（海拔未登錄）：主體為 20–200 m 的拼板舟群與灣弧，背景 2–6 km 海面與岬角。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.2 km）、低雲 ≤48%、AOD 不設門檻（近景） 為判據；建議取景時段 08:26–14:59（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Dongqing Bay canoeing and bay daytime. Camera location and main body: The shore of Dongqing Bay (elevation not logged in): The main body is the group of paddle boats and the bay arc at 20-200 m, with the sea surface and headland of 2-6 km in the background. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.2 km), low cloud ≤48%, and AOD without threshold (close-up view); the recommended viewing period is 08:26–14:59 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "東清湾のカヌーと湾の昼間。カメラの位置と本体: 東清湾の海岸 (標高未ログイン): 本体は外輪ボートのグループと 20 ～ 200 m の湾弧であり、背景には 2 ～ 6 km の海面と岬があります。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 1 km (被写体の実測値 0.2 km)、低雲 48% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:26 ～ 14:59 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "東清灣拼板舟與海灣白晝。機位與主體：東清灣岸邊（海拔未登錄）：主體為 20–200 m 的拼板舟群與灣弧，背景 2–6 km 海面與岬角。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.2 km；安全邊際取 1.25× 距離）、低雲 ≤48%、AOD 不設門檻（近景） 為判據；建議取景時段 08:26–14:59（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Dongqing Bay canoeing and bay daytime. Camera location and main body: The shore of Dongqing Bay (elevation not logged in): The main body is the group of paddle boats and the bay arc at 20-200 m, with the sea surface and headland of 2-6 km in the background. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.2 km; 1.25× distance margin), low cloud ≤48%, and AOD without threshold (close-up view); the recommended viewing period is 08:26–14:59 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "東清湾のカヌーと湾の昼間。カメラの位置と本体: 東清湾の海岸 (標高未ログイン): 本体は外輪ボートのグループと 20 ～ 200 m の湾弧であり、背景には 2 ～ 6 km の海面と岬があります。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測距離 0.2 km、距離の1.25倍の安全マージン)、低雲 48% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 08:26 ～ 14:59 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥1 km：主體僅 0.2 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-          "en": "Visibility >= 1 km: The subject sits 0.2 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-          "ja": "視程 ≥1 km：主体は0.2 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+          "zh-TW": "能見度 ≥1 km：主體僅 0.2 km，1.25× 距離為 0.25 km，取 1 km 作濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: the subject sits 0.2 km away; 1.25x that distance is 0.25 km, rounded up to 1 km as the fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.2 km。距離の1.25倍は0.25 km、切り上げて1 kmを濃霧スクリーンとする。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
         }
       },
       {
@@ -221,7 +221,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01（晨曦＋拼板舟）；門檻重寫：主體視線 0.2 km（主體為 20–200 m 的拼板舟群與灣弧）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：5 m（SRTM30m 6 m / ASTER30m 2 m，來源：景點地理調查（https://api.opentopodata.org/v1/srtm30m | https://www.openstreetmap.org/，查核日 2026-11-29））；舟群 200 m 內，能見度 5 km 級；蘭嶼 6–9 月颱風季海況不穩"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog 僅 P01（晨曦＋拼板舟）；門檻重寫：主體視線 0.2 km（主體為 20–200 m 的拼板舟群與灣弧）；能見度門檻重寫：≥1.25× 主體視線 0.2 km = 1 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：5 m（SRTM30m 6 m / ASTER30m 2 m，來源：景點地理調查（https://api.opentopodata.org/v1/srtm30m | https://www.openstreetmap.org/，查核日 2026-11-29））；舟群 200 m 內，能見度 5 km 級；蘭嶼 6–9 月颱風季海況不穩"
     }
   ],
   "readiness": {

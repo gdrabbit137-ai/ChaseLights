@@ -10,9 +10,9 @@
     "ja": "昼間のウスネア湖流域と草の茂った湿地"
   },
   "description_i18n": {
-    "zh-TW": "松蘿湖湖盆與草澤白晝。機位與主體：湖畔草澤邊（海拔未登錄）：主體為 50–300 m 的湖面與草澤弧線，白晝拍湖色與林緣倒影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.3 km）、低雲 ≤45%、AOD 不設門檻（近景）、風 ≤3 m/s 為判據；建議取景時段 08:36–14:49（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "The basin and grassland of Usnea Lake during the day. Camera position and subject: Lakeside grass edge (elevation not registered): The subject is the lake surface and grass arc at 50-300 m, taking pictures of the lake color and forest edge reflection during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.3 km), low cloud ≤45%, AOD without threshold (close-up view), wind ≤3 m/s; the recommended viewing period is 08:36–14:49 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "日中のウスネア湖の盆地と草原。カメラの位置と被写体: 湖畔の草縁 (標高未登録): 被写体は 50 ～ 300 m の湖面と草弧で、日中の湖の色と林縁の反射を撮影します。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測値 0.3 km)、低雲 ≤45%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 3 m/s です。推奨観察時間帯は 08:36 ～ 14:49 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "松蘿湖湖盆與草澤白晝。機位與主體：湖畔草澤邊（海拔未登錄）：主體為 50–300 m 的湖面與草澤弧線，白晝拍湖色與林緣倒影。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.3 km；安全邊際取 1.25× 距離）、低雲 ≤45%、AOD 不設門檻（近景）、風 ≤3 m/s 為判據；建議取景時段 08:36–14:49（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "The basin and grassland of Usnea Lake during the day. Camera position and subject: Lakeside grass edge (elevation not registered): The subject is the lake surface and grass arc at 50-300 m, taking pictures of the lake color and forest edge reflection during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.3 km; 1.25× distance margin), low cloud ≤45%, AOD without threshold (close-up view), wind ≤3 m/s; the recommended viewing period is 08:36–14:49 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "日中のウスネア湖の盆地と草原。カメラの位置と被写体: 湖畔の草縁 (標高未登録): 被写体は 50 ～ 300 m の湖面と草弧で、日中の湖の色と林縁の反射を撮影します。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測距離 0.3 km、距離の1.25倍の安全マージン)、低雲 ≤45%、しきい値なしの AOD (クローズアップ ビュー)、風 ≤ 3 m/s です。推奨観察時間帯は 08:36 ～ 14:49 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥1 km：主體僅 0.3 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-          "en": "Visibility >= 1 km: The subject sits 0.3 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-          "ja": "視程 ≥1 km：主体は0.3 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+          "zh-TW": "能見度 ≥1 km：主體僅 0.3 km，1.25× 距離為 0.375 km，取 1 km 作濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 1 km: the subject sits 0.3 km away; 1.25x that distance is 0.375 km, rounded up to 1 km as the fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥1 km：主体は0.3 km。距離の1.25倍は0.375 km、切り上げて1 kmを濃霧スクリーンとする。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
         }
       },
       {
@@ -252,7 +252,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 為湖面+草澤晨景與倒影；視線 5 km ← 湖盆主體 300 m 內（海拔未登錄）；門檻重寫：主體視線 0.3 km（主體為 50–300 m 的湖面與草澤弧線）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：1,230 m（宜蘭縣府/維基湖面海拔，來源：景點地理調查（https://zh.wikipedia.org/wiki/松蘿湖 | https://travel.yilan.gov.tw/zh-tw/attraction/374/，查核日 2026-11-29））；湖盆封閉、日照時數短，故太陽高度上限 55°；湖面 3 m/s 以上起皺"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01/P02 為湖面+草澤晨景與倒影；視線 5 km ← 湖盆主體 300 m 內（海拔未登錄）；門檻重寫：主體視線 0.3 km（主體為 50–300 m 的湖面與草澤弧線）；能見度門檻重寫：≥1.25× 主體視線 0.3 km = 1 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：altitude_m 已補齊：1,230 m（宜蘭縣府/維基湖面海拔，來源：景點地理調查（https://zh.wikipedia.org/wiki/松蘿湖 | https://travel.yilan.gov.tw/zh-tw/attraction/374/，查核日 2026-11-29））；湖盆封閉、日照時數短，故太陽高度上限 55°；湖面 3 m/s 以上起皺"
     }
   ],
   "readiness": {

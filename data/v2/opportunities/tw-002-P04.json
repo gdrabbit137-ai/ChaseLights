@@ -10,9 +10,9 @@
     "ja": "昼間の台北 101 と信義のスカイラインのファサード"
   },
   "description_i18n": {
-    "zh-TW": "台北101與信義天際線白晝立面。機位與主體：六巨石／攝手平台（170 m）向西 305° 對 101 與信義天際線：主體僅 0.91 km，白晝考驗的不是能見度而是頂部低雲與背光反差。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.9 km）、低雲 ≤40%、AOD 不設門檻（近景） 為判據；建議取景時段 07:41–15:44（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Taipei 101 and Xinyi skyline facade during daytime. Camera position and subject: Six Boulders/Photographer Platform (170 m) 305° to the west to 101 and Xinyi Skyline: The subject is only 0.91 km away. The test during the day is not the visibility but the contrast between the low clouds at the top and the backlight. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.9 km), low clouds ≤40%, and AOD without threshold (close-up view); the recommended viewing period is 07:41–15:44 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "日中の台北 101 と信義のスカイラインのファサード。カメラの位置と被写体: Six Boulders/カメラマンプラットフォーム (170 m) 西に 305 度の 101 および信義スカイライン: 被写体はわずか 0.91 km の距離にあります。日中のテストは視認性ではなく、頂上の低い雲と逆光のコントラストです。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 1 km (被写体の実測値 0.9 km)、下層雲 40% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 07:41 ～ 15:44 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+    "zh-TW": "台北101與信義天際線白晝立面。機位與主體：六巨石／攝手平台（170 m）向西 305° 對 101 與信義天際線：主體僅 0.91 km，白晝考驗的不是能見度而是頂部低雲與背光反差。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥2 km（主體實測 0.9 km；安全邊際取 1.25× 距離）、低雲 ≤40%、AOD 不設門檻（近景） 為判據；建議取景時段 07:41–15:44（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+    "en": "Taipei 101 and Xinyi skyline facade during daytime. Camera position and subject: Six Boulders/Photographer Platform (170 m) 305° to the west to 101 and Xinyi Skyline: The subject is only 0.91 km away. The test during the day is not the visibility but the contrast between the low clouds at the top and the backlight. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥2 km (subject actual measurement 0.9 km; 1.25× distance margin), low clouds ≤40%, and AOD without threshold (close-up view); the recommended viewing period is 07:41–15:44 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+    "ja": "日中の台北 101 と信義のスカイラインのファサード。カメラの位置と被写体: Six Boulders/カメラマンプラットフォーム (170 m) 西に 305 度の 101 および信義スカイライン: 被写体はわずか 0.91 km の距離にあります。日中のテストは視認性ではなく、頂上の低い雲と逆光のコントラストです。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥2 km (被写体の実測距離 0.9 km、距離の1.25倍の安全マージン)、下層雲 40% 以下、しきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 07:41 ～ 15:44 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
   },
   "camera_contexts": [
     {
@@ -123,7 +123,7 @@
         "capability": "CONDITIONS",
         "metric": "visibility",
         "operator": "gte",
-        "threshold": 1.0,
+        "threshold": 2.0,
         "unit": "km",
         "unknown_policy": "propagate_unknown",
         "claim_refs": [
@@ -135,9 +135,9 @@
         "threshold_source": "evidence_review",
         "calibration_status": "provisional",
         "rationale_i18n": {
-          "zh-TW": "能見度 ≥1 km：主體僅 0.9 km，能見度 1 km 是濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
-          "en": "Visibility >= 1 km: The subject sits 0.9 km away; visibility 1 km is a fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
-          "ja": "視程 ≥1 km：主体は0.9 km。視程1 kmは濃霧スクリーン。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
+          "zh-TW": "能見度 ≥2 km：主體僅 0.9 km，1.25× 距離為 1.125 km，取 2 km 作濃霧篩；氣膠不改變近景對比，故不設 AOD 門檻。",
+          "en": "Visibility >= 2 km: the subject sits 0.9 km away; 1.25x that distance is 1.125 km, rounded up to 2 km as the fog screen. Aerosol does not change near-field contrast, so no AOD term is set.",
+          "ja": "視程 ≥2 km：主体は0.9 km。距離の1.25倍は1.125 km、切り上げて2 kmを濃霧スクリーンとする。エアロゾルは近景コントラストを変えないためAOD項は設けない。"
         }
       },
       {
@@ -203,7 +203,7 @@
           "id": "C-tw-002-P04-01",
           "metric": "visibility",
           "op": "gte",
-          "value": 1.0
+          "value": 2.0
         },
         {
           "id": "C-tw-002-P04-02",
@@ -221,7 +221,7 @@
       "claim_type": "existence",
       "evidence_refs": [],
       "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：觀測關係 911 m/304.9° 為 catalog 實測；現有題材皆夜景/藍調，白晝僅缺光線角度定義；視線 0.91 km ← catalog VR-tw-002-P01 實測 911 m / az 304.9°；門檻重寫：主體視線 0.91 km（主體僅 0.91 km）；能見度門檻取 min(主體距離, 24 km Open-Meteo 格點上限) = 1；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；VR 距離已實測；catalog VR-tw-002-P01 實測 911 m、方位 304.9°；近距主體 → 能見度非瓶頸，門檻改由低雲與太陽高度主導"
+      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：觀測關係 911 m/304.9° 為 catalog 實測；現有題材皆夜景/藍調，白晝僅缺光線角度定義；視線 0.91 km ← catalog VR-tw-002-P01 實測 911 m / az 304.9°；門檻重寫：主體視線 0.91 km（主體僅 0.91 km）；能見度門檻重寫：≥1.25× 主體視線 0.9 km = 2 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class A；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；VR 距離已實測；catalog VR-tw-002-P01 實測 911 m、方位 304.9°；近距主體 → 能見度非瓶頸，門檻改由低雲與太陽高度主導"
     }
   ],
   "readiness": {
