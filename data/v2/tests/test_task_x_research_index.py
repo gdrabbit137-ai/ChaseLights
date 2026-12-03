@@ -53,7 +53,7 @@ class ResearchIndexTests(unittest.TestCase):
         ids=[b['opportunity_id'] for b in self.index['opportunities']]
         self.assertEqual(expected_places,set(actual));self.assertEqual(len(actual),len(set(actual)))
         self.assertEqual(set(self.docs),set(ids));self.assertEqual(len(ids),len(set(ids)))
-        self.assertEqual((459,724),(len(actual),len(ids)))  # CL-DATA-134 re-anchor: 721 -> 724 (three city_night additions; places unchanged at 459)
+        self.assertEqual((459, 884), (len(actual), len(ids)))  # CL-PLAYABLE-160 re-anchor: 724 -> 884 (+160 owner-approved daylight PLAYABLE contracts; places unchanged at 459)
         self.assertEqual(3,sum(b['place_id']=='tw-026' for b in self.index['opportunities']))
 
     def test_real_canonical_blob_sha256_identity_and_revision(self):

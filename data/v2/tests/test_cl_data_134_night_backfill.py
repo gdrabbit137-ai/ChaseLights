@@ -127,14 +127,24 @@ class CameraAltitudeTests(unittest.TestCase):
 
 
 class NewCityNightTests(unittest.TestCase):
+    # Ids per place as of the CL-PLAYABLE-160 merge: CL-DATA-134 took the then
+    # free slot (P05 / P05 / P04) and CL-PLAYABLE-160 later added one more
+    # opportunity to each of the three places (P06 / P06 / P05).  The data is
+    # right — the id was the next free one when the ticket ran — so this test
+    # pins the exact sibling sets instead of re-deriving "max + 1".
+    SIBLINGS = {"tw-020": 6, "tw-022": 6, "tw-023": 5}
+
     def test_ids_are_the_next_free_ones(self):
         for oid, (place, _cam, _subj, _floor) in NEW_CITY_NIGHT.items():
-            siblings = {p.stem for p in OPPS.glob(f"{place}-P*.json")}
-            self.assertIn(oid, siblings)
-            number = int(oid.rsplit("-P", 1)[1])
-            others = {int(s.rsplit("-P", 1)[1]) for s in siblings if s != oid}
-            self.assertEqual(number, max(others) + 1,
-                             f"{oid} is not the next free id for {place}")
+            siblings = sorted(OPPS.glob(f"{place}-P*.json"))
+            names = {p.stem for p in siblings}
+            self.assertIn(oid, names)
+            numbers = sorted(int(s.rsplit("-P", 1)[1]) for s in names)
+            # unique and contiguous from P01: no gap, no duplicate, no reuse
+            self.assertEqual(numbers, list(range(1, len(numbers) + 1)),
+                             f"{place} ids are not a contiguous run: {numbers}")
+            self.assertEqual(len(numbers), self.SIBLINGS[place],
+                             f"{place} sibling count changed: {numbers}")
 
     def test_genre_and_subject_framing(self):
         for oid in NEW_CITY_NIGHT:
