@@ -22,8 +22,8 @@ const crossCheck=(label,actual,expected,aFile,bFile)=>{
     `${label} mismatch: ${aFile} says ${actual} but ${bFile} says ${expected}`);
 };
 test('W2 index and canonical sources remain source pinned',()=>{
-  assert.equal(sha256(rawIndex),'332c3d1dd87ebeeb1b8c0603f5572c2cd059e9b0d179cdbdeeee8ae8174c0f29',`browse-index.v2.json bytes changed; if the regeneration was intended, update this pin: ${sha256(rawIndex)}`);
-  assert.equal(sha256(rawCatalog),'78eaedc9d486aef90a0ab89e6734d4c41b2810ca019cf0ffee4edd8a6beef1fc',`catalog.v2.json catalog bytes changed; if the regeneration was intended, update this pin: ${sha256(rawCatalog)}`);
+  assert.equal(sha256(rawIndex),'26bba9a3c477736444ce4ecc871b5f1e0bcd8e0afc07ff0f4c90e2a192fff887',`browse-index.v2.json bytes changed; if the regeneration was intended, update this pin: ${sha256(rawIndex)}`);
+  assert.equal(sha256(rawCatalog),'88daaf2b9de6ebadcdbbaa0508e68a6026de093030b18c8f0bdaca8b4ccd4e1b',`catalog.v2.json catalog bytes changed; if the regeneration was intended, update this pin: ${sha256(rawCatalog)}`);
   assert.equal(validateBrowseIndex(index,catalog),index);
   crossCheck('opportunity count',source.opportunities.length,index.place_index.opportunities.length,
     'catalog.v2.json','browse-index.v2.json');
@@ -37,7 +37,13 @@ test('W2 index and canonical sources remain source pinned',()=>{
   // reflection contract a0ad3da55) moved these canonicals past their W2
   // review-freeze bytes; per the CL-DATA-57 pattern the index row (built from
   // the source-lock canonical pins) must match the LIVE canonical bytes.
-  const evolvedCanonical=['tw-016-P01','tw-026-P01','tw-026-P02','tw-082-P01','jp-010-P01'];
+  // CL-CLONE+SIGHTLINE: tw-034-P02 is a task-s reviewed record whose live
+  // canonical now carries a place-specific cloud_cover_low rationale (the
+  // template's copied 2026-10-26 prose was replaced; see
+  // data/v2/tools/cl_clone_overlook_rationales.json). Same CL-DATA-57/72/83
+  // pattern: the index row must match the LIVE canonical bytes, not the frozen
+  // review fixture.
+  const evolvedCanonical=['tw-034-P02','tw-016-P01','tw-026-P01','tw-026-P02','tw-082-P01','jp-010-P01'];
   // CL-DATA-83: jp-010-P01 evolved past its task-s review bytes via the owner-
   // ruled semantic correction (REQUIRED civil light_window, CL-DATA-19 missed
   // follow-up); its index row must match the LIVE canonical bytes, per the

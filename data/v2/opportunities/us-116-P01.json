@@ -199,9 +199,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "The Waipio valley lookout overlooks the valley floor and the Kohala wall behind it (same point; elevation honestly empty; 0 m). Valley low cloud is trade-wind cloud piling at the valley head plus marine low cloud: <=30% is what keeps the taro patches and the waterfall lines; the valley opens to the sea, and cloud pushed in from offshore seals the head waterfalls first.",
+     "ja": "ワイピオ渓谷の展望点は谷底と背後のKohalaの壁を見下ろす（同一点、標高は空欄、距離0m）。渓谷の下層雲は貿易風が谷首に溜める雲と海上の低層雲で、≤30%なら谷底のタロ畑と瀑布の線が残る。谷は海に開き、沖から雲が押し込まれると谷首の瀑布が最初に閉ざされる。",
+     "zh-TW": "威皮歐山谷觀景點俯瞰 Waipio 谷與其後的 Kohala 山壁（契約相機與被攝點同位、海拔誠實留空、距離 0 m）。山谷低雲是信風在谷首堆積的雲與海上的低層雲：≤30% 才看得到谷底的芋田與瀑布線；谷口開向海，雲從海上被推進來時最先封住的就是谷首的瀑布。"
     },
     "notes_i18n": {
      "zh-TW": "2026-12-02 P1 死閘修復：門檻補回 30%（模板 overlook V3 的 owner 修正值），原為 null 導致 168 小時全 UNKNOWN。",

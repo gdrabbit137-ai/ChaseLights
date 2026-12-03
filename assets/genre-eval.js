@@ -147,6 +147,9 @@
     visibility: {'zh-TW':'預報資料未涵蓋','en':'Outside forecast coverage','ja':'予報範囲外'},
     wind_speed_10m: {'zh-TW':'預報資料未涵蓋','en':'Outside forecast coverage','ja':'予報範囲外'},
     aod_550nm: {'zh-TW':'預報資料未涵蓋','en':'Outside forecast coverage','ja':'予報範囲外'},
+    /* 2026-12-03 業主裁定：雲海雲底無法由單一格點建立，判據誠實棄判。
+       未評估格點必須說出「無法驗證」，不得沿用「逆溫濕層不足」這種否決詞。 */
+    cloud_sea_inversion: {'zh-TW':'雲海雲底無法驗證（缺谷地格點）','en':'Cloud-sea deck unverifiable (no valley grid)','ja':'雲海の雲底は検証不能（谷のグリッドなし）'},
     golden_hour_window: {'zh-TW':'天文時段資料未接入','en':'Astronomy-window data not connected','ja':'天文時間帯データ未接続'},
     city_night_window: {'zh-TW':'天文時段資料未接入','en':'Astronomy-window data not connected','ja':'天文時間帯データ未接続'},
     astronomical_darkness: {'zh-TW':'天文時段資料未接入','en':'Astronomy-window data not connected','ja':'天文時間帯データ未接続'},

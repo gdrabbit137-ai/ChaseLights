@@ -189,9 +189,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "The Kanjian Lalu platform stands by the Shuishedam at 748 m on Sun Moon Lake, the sightline skimming the 7.9 km2 water toward Lalu island (contract: camera inside the subject area, 0 m). Low cloud here is basin morning fog laying a thin sheet on the lake: <=30% is what keeps the island silhouette separate from the water; when the fog fills, a 748 m viewpoint has nothing but grey. Total cloud is useless - high cloud on the peaks does not spoil a lake shot.",
+     "ja": "看見拉魯平台は標高748mの日月潭・水社ダム脇にあり、視線は7.9km2の湖面をなめて拉魯島へ向かう（契約はカメラが被写体範囲内・距離0m）。下層雲は盆地の朝霧が湖面に敷く薄い幕で、≤30%で島影と水面の境界が残る。霧が満ちれば748mの視点は灰色だけになる。峰を覆う高層雲は湖の撮影を妨げないため、全雲量は無意味である。",
+     "zh-TW": "看見拉魯平台在海拔 748 m 的日月潭水社壩一帶，視線貼著 7.9 km² 的湖面望向拉魯島（契約記錄相機在被攝範圍內、距離 0 m）。這裡的低雲是盆地晨霧在湖面鋪開的薄幕：≤30% 才留得住島影與潭面的分界；霧一滿，748 m 的視角只剩一片灰白。總雲判據在此無用——遮住山頭的高雲不妨礙拍湖。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

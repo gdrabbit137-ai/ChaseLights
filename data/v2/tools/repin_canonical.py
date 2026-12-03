@@ -21,6 +21,17 @@ def blob(raw):
     return hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
 
 
+def committed_blob(commit_sha, path):
+    """Blob id of `path` at `commit_sha`, or None when the commit lacks it."""
+    try:
+        out = subprocess.check_output(
+            ["git", "-C", str(ROOT), "ls-tree", commit_sha, path],
+            stderr=subprocess.DEVNULL).decode().strip()
+    except subprocess.CalledProcessError:
+        return None
+    return out.split()[2] if out else None
+
+
 def main():
     lock = json.loads(LOCK.read_text(encoding="utf-8"))
     head = subprocess.check_output(
@@ -32,6 +43,14 @@ def main():
         if hashlib.sha256(raw).hexdigest() != rec["sha256"] or blob(raw) != rec["blob_sha"]:
             rec["sha256"] = hashlib.sha256(raw).hexdigest()
             rec["blob_sha"] = blob(raw)
+            rec["commit_sha"] = head
+            changed.append(rec["path"])
+        elif committed_blob(rec["commit_sha"], rec["path"]) != rec["blob_sha"]:
+            # Bytes are already pinned but the pinned commit does not actually
+            # carry them (a repin that ran before the commit landed, or a later
+            # commit that rewrote the file without re-pinning). The pin is then
+            # not provenance, and research_index rejects it as commit:path
+            # mismatch; point it at the commit that now holds these bytes.
             rec["commit_sha"] = head
             changed.append(rec["path"])
     LOCK.write_text(json.dumps(lock, ensure_ascii=False, indent=2) + "\n",

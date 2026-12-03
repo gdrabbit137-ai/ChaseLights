@@ -185,9 +185,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "The Horseshoe Bend viewpoint hangs about 300 m above the Colorado's great bend on a sandstone rim, the sightline dropping vertically into the U (same point, 0 m). Low cloud on this desert plateau is rare but decisive: one thin deck erases the river's reflection 300 m below; <=30% means the bend curve and the water both survive. Cirrus here changes colour temperature, not whether the bend is visible.",
+     "ja": "ホースシューベンドの展望点はコロラド川の大湾曲の約300m上、砂岩の崖頂に懸かり、視線はU字へ垂直に落ちる（同一点、距離0m）。砂漠高原の下層雲は稀だが決定的で、薄い層一枚が300m下の水面の反射を消す。≤30%なら湾曲の線と水面が残る。巻雲は色温度に影響するだけで、湾曲の可視性には関与しない。",
+     "zh-TW": "馬蹄灣的觀景點懸在科羅拉多河大彎上方約 300 m 的砂岩崖頂，視線垂直落入 U 形河灣（契約相機與被攝點同位、距離 0 m）。沙漠高原的低雲罕見但致命：一層薄低雲就能把 300 m 下的河面反光抹掉；≤30% 代表河灣的曲線與水面都還在。高卷雲在此只影響色溫，不影響河灣是否可見。"
     },
     "notes_i18n": {
      "zh-TW": "2026-12-02 P1 死閘修復：門檻補回 30%（模板 overlook V3 的 owner 修正值），原為 null 導致 168 小時全 UNKNOWN。",

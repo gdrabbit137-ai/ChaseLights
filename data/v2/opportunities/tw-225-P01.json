@@ -185,9 +185,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量 ≤30%（2026-10-26 owner 修正，取代原總雲 70%）：俯瞰的主體在地面，真正擋住目標的是雲底低於視線路徑的低雲/霧層；高卷雲飄在天空是構圖元素、不該否決。總雲判據物理上分不開這兩種情況（65% 全低雲幕全景已毀、85% 全高雲全景很好），故改以 cloud_cover_low 為主判據，中高雲退出否決鏈。30% 語意：目標區上空基本淨空、允許零星雲影。provisional，與 AOD 0.4 並列校準第一優先。",
-     "en": "Low cloud <= 30% (owner correction 2026-10-26, replacing the original 70% total-cloud gate): the subject of an overlook lies on the ground, and what actually blocks it is low cloud/fog with a base below the sightline; high cirrus floats in the sky as a compositional element and must not veto. A total-cloud threshold cannot separate the two cases (65% all-low deck ruins the panorama, 85% all-high cloud leaves it fine), so cloud_cover_low becomes the main criterion and mid/high clouds leave the veto chain. 30% reads as 'target area essentially clear, scattered cloud shadows allowed'. Provisional, top calibration priority alongside AOD 0.4.",
-     "ja": "下層雲≤30%（2026-10-26 オーナー修正、従来の全雲量70%に代わる）。俯瞰の主題は地面にあり、邪魔するのは視線より低い雲底の下層雲/霧。高層雲は構図要素で否決しない。全雲量では両者を区別できないため cloud_cover_low を主判断とし、中上層雲は否決チェーンから外す。30%は「対象域ほぼ晴透、点在する雲影は許容」。暫定値。"
+     "en": "The Duli mountain trail's three-loop spiral railway and the gorge suspension bridge are the subject, the path hugging the lower slopes of the Alishan forest railway (same point; elevation honestly empty; 0 m). Low cloud is gorge fog and mist along the line: <=30% is what keeps the spiral's curves and the bridge visible; when valley fog rises, the three-loop layering vanishes first, since that composition exists precisely on a height difference.",
+     "ja": "独立山古道の螺旋鉄道三迴旋と渓谷の吊橋が主題で、歩道は阿里山森林鉄道の下層山腹に沿う（同一点、標高は空欄、距離0m）。下層雲は渓谷の霧と沿線の林霧で、≤30%なら螺旋の線と吊橋が見える。谷霧が上がれば三迴旋の層が最初に消える。この構図は高低差の上に成立しているからだ。",
+     "zh-TW": "獨立山古道的螺旋鐵道三迴旋與溪谷吊橋是主體，步道貼著阿里山森林鐵路的下層山腹（契約相機與被攝點同位、海拔誠實留空，距離 0 m）。低雲是溪谷霧與鐵道沿線的林霧：≤30% 才看得到鐵道迴旋的線條與吊橋；谷地霧起時，三迴旋的層次最先消失，因為它正是靠高度差成立的構圖。"
     },
     "notes_i18n": {
      "zh-TW": "2026-11-06 CL-DATA-12 全面稽查（batch a）：低雲門檻原為機讀 null（owner 2026-10-26 已裁定修正值 30、lte，僅未落入本欄位）——補上 threshold=30、operator=lte。稽查來源：CL-DATA-12 契約語義修正第一波全面稽查。本筆為語意修正，layering parity gate 豁免，理由記於本註記。",

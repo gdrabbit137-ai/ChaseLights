@@ -83,13 +83,13 @@
    "camera_context_id": "CZ-tw-124-P01-01",
    "target_id": "SG-tw-124-P01-01",
    "type": "foreground_background",
-   "geometry_mode": "unknown",
+   "geometry_mode": "static_derived",
    "azimuth_deg": null,
    "elevation_deg": null,
-   "distance_m": null,
+   "distance_m": 8.8,
    "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "CL-DATA-64 admission reference; angles unknown pending field survey."
+   "derivation_method": "OSM coastline distance, measured 2026-12-03: nearest segment of natural=coastline way 660517201 lies 8.8 m horizontally from the mapped Dahan strongpoint camera point (26.140628, 119.92906), where the Tieban rocky shore meets the sea (WGS84 haversine on the Overpass geometry of the way).",
+   "uncertainty_note": "Horizontal map distance only: the strongpoint platform stands roughly 10 m above the water, so the true line of sight is ~13 m and steeply down. The rocky waterline is fixed (cliffs, not sand), which is why this is the tightest of the four."
   }
  ],
  "navigation_targets": [
