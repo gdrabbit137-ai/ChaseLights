@@ -1,0 +1,374 @@
+{
+  "schema_version": "0.1.0",
+  "ticket": "CL-COORD-01",
+  "purpose": "Places whose V2 camera repair (CL-P0-COORDS and successors) left the V1 weather fetch on the superseded point. The gate permits these exact divergences and fails on any new one; entries are removed as per-place tickets land.",
+  "generated_by": "ops/v2/coordinate_consistency.py --write then reviewed by the CL-COORD-01 owner",
+  "places": [
+    {
+      "place_id": "jp-037",
+      "name": "雲海テラス（トマム）",
+      "region": "jp",
+      "offset_m": 2591.0,
+      "altitude_delta_m": 0.0,
+      "v1": {
+        "lat": 43.0617,
+        "lon": 142.6228
+      },
+      "v2": {
+        "lat": 43.07712,
+        "lon": 142.598886
+      },
+      "ticket": "CL-COORD-02",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "jp-047",
+      "name": "八甲田山樹氷（八甲田ロープウェー）",
+      "region": "jp",
+      "offset_m": 2355.2,
+      "altitude_delta_m": 0.0,
+      "v1": {
+        "lat": 40.6808,
+        "lon": 140.8317
+      },
+      "v2": {
+        "lat": 40.675856,
+        "lon": 140.858858
+      },
+      "ticket": "CL-COORD-03",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "jp-066",
+      "name": "新倉山淺間公園",
+      "region": "jp",
+      "offset_m": 19480.0,
+      "altitude_delta_m": -595.0,
+      "v1": {
+        "lat": 35.3631,
+        "lon": 138.6692
+      },
+      "v2": {
+        "lat": 35.501287,
+        "lon": 138.801356
+      },
+      "ticket": "CL-COORD-04",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "jp-068",
+      "name": "立山みくりが池／雪之大谷",
+      "region": "jp",
+      "offset_m": 1153.9,
+      "altitude_delta_m": -187.0,
+      "v1": {
+        "lat": 36.5702,
+        "lon": 137.5964
+      },
+      "v2": {
+        "lat": 36.580556,
+        "lon": 137.597222
+      },
+      "ticket": "CL-COORD-05",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "tw-023",
+      "name": "頂石棹",
+      "region": "tw",
+      "offset_m": 557.6,
+      "altitude_delta_m": 188.0,
+      "v1": {
+        "lat": 23.474492,
+        "lon": 120.701277
+      },
+      "v2": {
+        "lat": 23.479216,
+        "lon": 120.70311
+      },
+      "ticket": "CL-COORD-06",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "tw-047",
+      "name": "北大武山",
+      "region": "tw",
+      "offset_m": 2717.2,
+      "altitude_delta_m": -942.0,
+      "v1": {
+        "lat": 22.627056,
+        "lon": 120.76139
+      },
+      "v2": {
+        "lat": 22.61478,
+        "lon": 120.7385
+      },
+      "ticket": "CL-COORD-07",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "tw-052",
+      "name": "小崗山雲臺",
+      "region": "tw",
+      "offset_m": 1903.6,
+      "altitude_delta_m": null,
+      "v1": {
+        "lat": 22.8229,
+        "lon": 120.3497
+      },
+      "v2": {
+        "lat": 22.81278,
+        "lon": 120.33472
+      },
+      "ticket": "CL-COORD-08",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "tw-095",
+      "name": "塔塔加夫妻樹／鹿林山觀景點",
+      "region": "tw",
+      "offset_m": 2829.1,
+      "altitude_delta_m": 131.0,
+      "v1": {
+        "lat": 23.512592,
+        "lon": 120.890634
+      },
+      "v2": {
+        "lat": 23.487168,
+        "lon": 120.889577
+      },
+      "ticket": "CL-COORD-09",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "tw-151",
+      "name": "內洞國家森林遊樂區",
+      "region": "tw",
+      "offset_m": 2448.8,
+      "altitude_delta_m": -330.0,
+      "v1": {
+        "lat": 24.8165785,
+        "lon": 121.5478222
+      },
+      "v2": {
+        "lat": 24.8276994,
+        "lon": 121.5268794
+      },
+      "ticket": "CL-COORD-10",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "us-041",
+      "name": "迪納利國家公園",
+      "region": "us",
+      "offset_m": 17224.1,
+      "altitude_delta_m": 679.6,
+      "v1": {
+        "lat": 63.73209,
+        "lon": -148.90273
+      },
+      "v2": {
+        "lat": 63.738321,
+        "lon": -149.252487
+      },
+      "ticket": "CL-COORD-11",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "us-065",
+      "name": "楚加奇州立公園",
+      "region": "us",
+      "offset_m": 1638.4,
+      "altitude_delta_m": null,
+      "v1": {
+        "lat": 61.10489,
+        "lon": -149.68461
+      },
+      "v2": {
+        "lat": 61.107222,
+        "lon": -149.71472
+      },
+      "ticket": "CL-COORD-12",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "us-119",
+      "name": "波浪谷（The Wave）",
+      "region": "us",
+      "offset_m": 37985.6,
+      "altitude_delta_m": -71.3,
+      "v1": {
+        "lat": 36.8617,
+        "lon": -112.398
+      },
+      "v2": {
+        "lat": 36.998224,
+        "lon": -112.006259
+      },
+      "ticket": "CL-COORD-13",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "us-121",
+      "name": "比克斯比溪橋（大瑟爾）",
+      "region": "us",
+      "offset_m": 33330.2,
+      "altitude_delta_m": 85.0,
+      "v1": {
+        "lat": 36.0727,
+        "lon": -121.9046
+      },
+      "v2": {
+        "lat": 36.372441,
+        "lon": -121.902676
+      },
+      "ticket": "CL-COORD-14",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "us-122",
+      "name": "麥克威瀑布（朱莉婭·菲佛州立公園）",
+      "region": "us",
+      "offset_m": 35009.0,
+      "altitude_delta_m": 61.0,
+      "v1": {
+        "lat": 36.3586,
+        "lon": -121.9762
+      },
+      "v2": {
+        "lat": 36.159919,
+        "lon": -121.673307
+      },
+      "ticket": "CL-COORD-15",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "us-123",
+      "name": "褐鈴山（馬倫湖倒影）",
+      "region": "us",
+      "offset_m": 3613.7,
+      "altitude_delta_m": -705.2,
+      "v1": {
+        "lat": 39.0975,
+        "lon": -106.9886
+      },
+      "v2": {
+        "lat": 39.09717,
+        "lon": -106.946726
+      },
+      "ticket": "CL-COORD-16",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "us-127",
+      "name": "白口袋（朱紅斷崖國家紀念地）",
+      "region": "us",
+      "offset_m": 953.9,
+      "altitude_delta_m": 9.5,
+      "v1": {
+        "lat": 36.9561,
+        "lon": -111.9043
+      },
+      "v2": {
+        "lat": 36.955041,
+        "lon": -111.893647
+      },
+      "ticket": "CL-COORD-17",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "us-128",
+      "name": "反射峽谷（鮑威爾湖）",
+      "region": "us",
+      "offset_m": 1979.0,
+      "altitude_delta_m": 96.8,
+      "v1": {
+        "lat": 37.1746,
+        "lon": -110.9038
+      },
+      "v2": {
+        "lat": 37.187579,
+        "lon": -110.919085
+      },
+      "ticket": "CL-COORD-18",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "us-140",
+      "name": "冰湖盆地",
+      "region": "us",
+      "offset_m": 1591.6,
+      "altitude_delta_m": 294.0,
+      "v1": {
+        "lat": 37.8114,
+        "lon": -107.7899
+      },
+      "v2": {
+        "lat": 37.812902,
+        "lon": -107.807918
+      },
+      "ticket": "CL-COORD-19",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "us-156",
+      "name": "哈特拉斯角燈塔",
+      "region": "us",
+      "offset_m": 4463.7,
+      "altitude_delta_m": 2.4,
+      "v1": {
+        "lat": 35.2113,
+        "lon": -75.5213
+      },
+      "v2": {
+        "lat": 35.251065,
+        "lon": -75.528031
+      },
+      "ticket": "CL-COORD-20",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "us-158",
+      "name": "哈丁冰原（奇奈峽灣）",
+      "region": "us",
+      "offset_m": 20592.1,
+      "altitude_delta_m": 151.0,
+      "v1": {
+        "lat": 59.995,
+        "lon": -149.69
+      },
+      "v2": {
+        "lat": 60.180013,
+        "lon": -149.706169
+      },
+      "ticket": "CL-COORD-21",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "us-161",
+      "name": "基勞亞口熔岩紅光夜拍（基勞亞展望台）",
+      "region": "us",
+      "offset_m": 1791.3,
+      "altitude_delta_m": 201.5,
+      "v1": {
+        "lat": 19.4071,
+        "lon": -155.285
+      },
+      "v2": {
+        "lat": 19.423185,
+        "lon": -155.284061
+      },
+      "ticket": "CL-COORD-22",
+      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    }
+  ],
+  "unpaired": [
+    "tw-068",
+    "tw-083",
+    "tw-084",
+    "us-075",
+    "us-076",
+    "us-077"
+  ],
+  "unpaired_note": "V2 contracts whose place is not an active V1 weather spot (retired from the legacy catalog). The evaluator scores them; the legacy card does not exist. Owner decision needed per place: restore to the V1 catalog or retire the contract."
+}
