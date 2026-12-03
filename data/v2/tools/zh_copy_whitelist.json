@@ -1,0 +1,12 @@
+{
+  "_doc": "CL-COPY-03: Japanese strings that are legitimate in a SHORT zh-TW field (name_i18n / label_i18n / title). Matched as a COMPLETE string — never a substring — so `伊根の舟屋` passes while `伊根の舟屋展望台` stays a violation. A human adds a name here; the lint code does not change. Long-form fields are handled by 「」 quoting instead and are NOT covered by this file.",
+  "short_titles": {
+    "幻の橋映り込み": "jp-046-P01 — 「幻の橋」 is the local name of the Taushubetsu river bridge; the title is a name, not a sentence",
+    "伊根の舟屋": "jp-054-P01 — official name of the Ine boathouse row",
+    "血の池地獄": "jp-093-P01 — official name of the Beppu jigoku",
+    "祖谷のかずら橋": "jp-062-P01 — official name of the Iya vine bridge",
+    "みくりが池": "jp-068-P02 — official pond name (Mikurigaike, Tateyama)",
+    "美瑛パッチワークの路": "jp-069-P01 — official scenic-road name (Biei Patchwork Road)",
+    "大石公園・逆さ富士": "jp-010-P02 — official park name plus the standard name of the reflected-Fuji view"
+  }
+}
