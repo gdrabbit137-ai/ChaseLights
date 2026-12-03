@@ -926,6 +926,10 @@ def river_flow_levels(hours, trailing_past_mm):
 FOG_PRESENT_MIN_KM = 0.05
 FOG_PRESENT_MAX_KM = 0.5
 FOG_NO_FOG_KM = 1.0
+# CL-PHYS-12 (owner ruling 2026-12-03, option C): the saturation candidate band
+# is judged up to this visibility. Beyond it the hour is no_fog regardless of
+# humidity. Per-contract overrides are deliberately deferred — see fog_states().
+FOG_CANDIDATE_MAX_KM = 2.5
 FOG_FORMING_RH_PCT = 95.0
 FOG_FORMING_DEW_SPREAD_C = 1.0
 FOG_LEVELS = ("fog", "forming", "not_forming", "no_fog")
@@ -953,18 +957,28 @@ def fog_states(hours):
         if vis is None:
             states_out.append({"state": "UNKNOWN", "value": None})
             continue
+        # CL-PHYS-12 (owner ruling 2026-12-03, option C): judge dense fog FIRST,
+        # then the saturation candidate band, and only then no_fog. The old
+        # order tested `vis > FOG_NO_FOG_KM -> no_fog` before saturation, so a
+        # 0.6–2.5 km humid hour could never become `forming` — an ordering bug,
+        # not a threshold question. Per-contract params are deliberately NOT
+        # read here yet: one shared fog_state cell per place/hour cannot serve
+        # two contracts at the same place carrying different params.
         if FOG_PRESENT_MIN_KM <= vis <= FOG_PRESENT_MAX_KM:
             level = "fog"
-        elif vis > FOG_NO_FOG_KM:
-            level = "no_fog"
         else:
             rh = _cell_value(values, "relative_humidity_2m")
             temp = _cell_value(values, "temperature_2m")
             dew = _cell_value(values, "dew_point_2m")
-            forming = (rh is not None and rh >= FOG_FORMING_RH_PCT
-                       and temp is not None and dew is not None
-                       and (temp - dew) < FOG_FORMING_DEW_SPREAD_C)
-            level = "forming" if forming else "not_forming"
+            saturated = (rh is not None and rh >= FOG_FORMING_RH_PCT
+                         and temp is not None and dew is not None
+                         and (temp - dew) < FOG_FORMING_DEW_SPREAD_C)
+            if vis <= FOG_CANDIDATE_MAX_KM and saturated:
+                level = "forming"
+            elif vis > FOG_CANDIDATE_MAX_KM:
+                level = "no_fog"
+            else:
+                level = "not_forming"
         states_out.append({"state": "AVAILABLE", "value": level})
     return states_out
 

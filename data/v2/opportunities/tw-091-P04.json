@@ -1,271 +1,306 @@
 {
-  "schema_version": "2.2.0",
-  "opportunity_id": "tw-091-P04",
-  "place_id": "tw-091",
-  "revision": 1,
-  "lifecycle_status": "draft",
-  "name_i18n": {
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-091-P04",
+ "place_id": "tw-091",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "部落谷地與霧林白晝",
+  "en": "Tribal valley and foggy forest during daytime",
+  "ja": "昼間の部族の谷と霧の森"
+ },
+ "description_i18n": {
+  "zh-TW": "部落谷地與霧林白晝。機位與主體：部落觀景點（1591 m）：主體為 200–800 m 的部落谷地與 2–15 km 的霧林稜線，白晝拍谷地亮度與林冠質感。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥19 km（主體實測 15 km；安全邊際取 1.25× 距離）、低雲 ≤45%、AOD550 ≤0.45 為判據；建議取景時段 08:36–14:51（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
+  "en": "Tribal valley and foggy forest at daytime. Camera position and subject: Tribal viewing point (1591 m): The subject is the tribal valley of 200–800 m and the fog forest ridgeline of 2–15 km. The brightness of the valley and the texture of the forest canopy are photographed during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥19 km (subject actual measurement 15 km; 1.25× distance margin), low cloud ≤45%, AOD550 ≤0.45; the recommended viewing period is 08:36–14:51 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
+  "ja": "部族の谷と昼間の霧の森。カメラの位置と被写体: 部族の視点 (1591 m): 被写体は 200 ～ 800 m の部族の谷と 2 ～ 15 km の霧の森の稜線です。渓谷の明るさや林冠の質感を日中に撮影しています。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥19 km (被写体の実測距離 15 km、距離の1.25倍の安全マージン)、低雲 ≤45%、AOD550 ≤0.45 です。推奨観察時間帯は 08:36 ～ 14:51 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-091-P04-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "verified",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.33237,
+      24.579507
+     ]
+    },
+    "uncertainty_m": 25,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 15 km and camera altitude 1591.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [],
+   "access_notes_i18n": {
+    "zh-TW": "存取資訊沿用該遊樂區／步道既有入口記錄；清晨拍霧請先確認入園與道路開放時間。",
+    "en": "Access reuses the recreation area / trail's existing entrance records; confirm park entry and road opening hours before pre-dawn fog shoots.",
+    "ja": "アクセスは当該遊楽区・遊歩道の既存入口情報に従う。早朝の霧撮影の前に入園・道路開放時間を確認すること。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "霧中能見度低，請結伴、穿亮色衣物並攜照明；濕滑步道小心。",
+    "en": "Visibility inside fog is low: hike in company, wear bright clothing, carry a light; beware slippery trail sections.",
+    "ja": "霧中は視界が悪い。同行者を連れ、目立つ服装とライトを携行し、滑りやすい遊歩道に注意すること。"
+   },
+   "altitude_m": 1591.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-091-P04-01",
+   "kind": "multi_component",
+   "name_i18n": {
     "zh-TW": "部落谷地與霧林白晝",
     "en": "Tribal valley and foggy forest during daytime",
     "ja": "昼間の部族の谷と霧の森"
-  },
-  "description_i18n": {
-    "zh-TW": "部落谷地與霧林白晝。機位與主體：部落觀景點（1591 m）：主體為 200–800 m 的部落谷地與 2–15 km 的霧林稜線，白晝拍谷地亮度與林冠質感。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥19 km（主體實測 15 km；安全邊際取 1.25× 距離）、低雲 ≤45%、AOD550 ≤0.45 為判據；建議取景時段 08:36–14:51（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-    "en": "Tribal valley and foggy forest at daytime. Camera position and subject: Tribal viewing point (1591 m): The subject is the tribal valley of 200–800 m and the fog forest ridgeline of 2–15 km. The brightness of the valley and the texture of the forest canopy are photographed during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥19 km (subject actual measurement 15 km; 1.25× distance margin), low cloud ≤45%, AOD550 ≤0.45; the recommended viewing period is 08:36–14:51 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-    "ja": "部族の谷と昼間の霧の森。カメラの位置と被写体: 部族の視点 (1591 m): 被写体は 200 ～ 800 m の部族の谷と 2 ～ 15 km の霧の森の稜線です。渓谷の明るさや林冠の質感を日中に撮影しています。このテーマは、所有者 2026-12 によって承認された日中撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥19 km (被写体の実測距離 15 km、距離の1.25倍の安全マージン)、低雲 ≤45%、AOD550 ≤0.45 です。推奨観察時間帯は 08:36 ～ 14:51 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
-  },
-  "camera_contexts": [
-    {
-      "id": "CZ-tw-091-P04-01",
-      "kind": "area",
-      "geometry": {
-        "kind": "point",
-        "status": "verified",
-        "geojson": {
-          "type": "Point",
-          "coordinates": [
-            121.33237,
-            24.579507
-          ]
-        },
-        "uncertainty_m": 25,
-        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 15 km and camera altitude 1591.0 m.",
-        "source_geometry_revision": null,
-        "reason_if_absent": null
-      },
-      "verification_status": "provisional",
-      "evidence_refs": [],
-      "access_notes_i18n": {
-        "zh-TW": "存取資訊沿用該遊樂區／步道既有入口記錄；清晨拍霧請先確認入園與道路開放時間。",
-        "en": "Access reuses the recreation area / trail's existing entrance records; confirm park entry and road opening hours before pre-dawn fog shoots.",
-        "ja": "アクセスは当該遊楽区・遊歩道の既存入口情報に従う。早朝の霧撮影の前に入園・道路開放時間を確認すること。"
-      },
-      "safety_notes_i18n": {
-        "zh-TW": "霧中能見度低，請結伴、穿亮色衣物並攜照明；濕滑步道小心。",
-        "en": "Visibility inside fog is low: hike in company, wear bright clothing, carry a light; beware slippery trail sections.",
-        "ja": "霧中は視界が悪い。同行者を連れ、目立つ服装とライトを携行し、滑りやすい遊歩道に注意すること。"
-      },
-      "altitude_m": 1591.0
-    }
-  ],
-  "targets": [
-    {
-      "id": "SG-tw-091-P04-01",
-      "kind": "multi_component",
-      "name_i18n": {
-        "zh-TW": "部落谷地與霧林白晝",
-        "en": "Tribal valley and foggy forest during daytime",
-        "ja": "昼間の部族の谷と霧の森"
-      },
-      "geometry": {
-        "kind": "point",
-        "status": "verified",
-        "geojson": {
-          "type": "Point",
-          "coordinates": [
-            121.33237,
-            24.579507
-          ]
-        },
-        "uncertainty_m": 25,
-        "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 15 km and camera altitude 1591.0 m.",
-        "source_geometry_revision": null,
-        "reason_if_absent": null
-      },
-      "phenomenon_model_id": null,
-      "evidence_refs": [],
-      "components": []
-    }
-  ],
-  "observation_relations": [
-    {
-      "id": "VR-tw-091-P04-01",
-      "camera_context_id": "CZ-tw-091-P04-01",
-      "target_id": "SG-tw-091-P04-01",
-      "type": "foreground_background",
-      "geometry_mode": "unknown",
-      "azimuth_deg": null,
-      "elevation_deg": null,
-      "distance_m": 15000.0,
-      "evidence_refs": [],
-      "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 15 km; camera altitude 1591.0 m.",
-      "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
-    }
-  ],
-  "navigation_targets": [
-    {
-      "id": "NAV-tw-091-P04-01",
-      "status": "needs_review",
-      "target_type": "other",
-      "lat": 24.579507,
-      "lon": 121.33237,
-      "label_i18n": {
-        "zh-TW": "部落谷地與霧林白晝",
-        "en": "Tribal valley and foggy forest during daytime",
-        "ja": "昼間の部族の谷と霧の森"
-      },
-      "evidence_refs": [],
-      "confidence": "low"
-    }
-  ],
-  "condition_contract": {
-    "contract_id": "CC-tw-091-P04-v1",
-    "status": "draft",
-    "genre_template": "misty_forest",
-    "template_version": null,
-    "recommendation_policy_version": null,
-    "conditions": [
-      {
-        "id": "C-tw-091-P04-01",
-        "role": "REQUIRED",
-        "domain": "WEATHER",
-        "evaluation_mode": "GUIDANCE",
-        "capability": "CONDITIONS",
-        "metric": "visibility",
-        "operator": "gte",
-        "threshold": 19.0,
-        "unit": "km",
-        "unknown_policy": "propagate_unknown",
-        "claim_refs": [
-          "tw-091-P04-claim-01"
-        ],
-        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-        "validation_status": "provisional",
-        "condition_tier": "MAIN",
-        "threshold_source": "evidence_review",
-        "calibration_status": "provisional",
-        "rationale_i18n": {
-          "zh-TW": "能見度 ≥19 km：主體實測 15 km，門檻取 1.25× 距離（18.75 km 進位至 19 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class D 把關。",
-          "en": "Visibility >= 19 km: the surveyed subject distance is 15 km; the gate is 1.25x that distance (18.75 km) rounded up to 19 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class D gate.",
-          "ja": "視程 ≥19 km：主体までの実測距離15 km。門檻は距離の1.25倍（18.75 km、切り上げ 19 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Dの注入ゲートで判定。"
-        }
-      },
-      {
-        "id": "C-tw-091-P04-02",
-        "role": "REQUIRED",
-        "domain": "WEATHER",
-        "evaluation_mode": "GUIDANCE",
-        "capability": "CONDITIONS",
-        "metric": "aod_550nm",
-        "operator": "lte",
-        "threshold": 0.45,
-        "unit": null,
-        "unknown_policy": "propagate_unknown",
-        "claim_refs": [
-          "tw-091-P04-claim-01"
-        ],
-        "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
-        "validation_status": "provisional",
-        "condition_tier": "MAIN",
-        "threshold_source": "evidence_review",
-        "calibration_status": "provisional",
-        "rationale_i18n": {
-          "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class D；主體在 15 km，氣膠厚度直接吃掉遠距對比。",
-          "en": "AOD550 <= 0.45: aligned with air-quality-rules class D; at 15 km the aerosol load directly eats long-range contrast.",
-          "ja": "AOD550 ≤0.45：air-quality-rules class Dに整合。主体まで15 kmでエアロゾルが遠景コントラストを直接落とす。"
-        }
-      },
-      {
-        "id": "C-tw-091-P04-03",
-        "role": "REQUIRED",
-        "domain": "WEATHER",
-        "evaluation_mode": "GUIDANCE",
-        "capability": "CONDITIONS",
-        "metric": "cloud_cover_low",
-        "operator": "lte",
-        "threshold": 45.0,
-        "unit": "%",
-        "unknown_policy": "propagate_unknown",
-        "claim_refs": [
-          "tw-091-P04-claim-01"
-        ],
-        "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
-        "validation_status": "provisional",
-        "condition_tier": "MAIN",
-        "threshold_source": "evidence_review",
-        "calibration_status": "provisional",
-        "rationale_i18n": {
-          "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-          "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-          "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
-        }
-      },
-      {
-        "id": "C-tw-091-P04-04",
-        "role": "REQUIRED",
-        "domain": "ASTRONOMY",
-        "evaluation_mode": "GUIDANCE",
-        "capability": "CONDITIONS",
-        "metric": "light_window",
-        "operator": "none",
-        "threshold": null,
-        "unit": null,
-        "unknown_policy": "propagate_unknown",
-        "claim_refs": [
-          "tw-091-P04-claim-01"
-        ],
-        "model_binding": null,
-        "validation_status": "provisional",
-        "condition_tier": "MAIN",
-        "threshold_source": "computed",
-        "calibration_status": "provisional",
-        "rationale_i18n": {
-          "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:36–14:51（owner 實算日光角度窗），實際請依季節核對。",
-          "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:36–14:51 (recompute for the season).",
-          "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:36–14:51（季節に応じて再確認）。"
-        }
-      }
-    ],
-    "windows": {
-      "time_of_day": [
-        "civil_daylight"
-      ],
-      "seasonal": null
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "verified",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.33237,
+      24.579507
+     ]
     },
-    "conditions_v2": {
-      "required": [
-        {
-          "id": "C-tw-091-P04-01",
-          "metric": "visibility",
-          "op": "gte",
-          "value": 19.0
-        },
-        {
-          "id": "C-tw-091-P04-02",
-          "metric": "aod_550nm",
-          "op": "lte",
-          "value": 0.45
-        },
-        {
-          "id": "C-tw-091-P04-03",
-          "metric": "cloud_cover_low",
-          "op": "lte",
-          "value": 45.0
-        }
-      ],
-      "quality": []
-    }
-  },
-  "evidence_claims": [
-    {
-      "claim_id": "tw-091-P04-claim-01",
-      "claim_type": "existence",
-      "evidence_refs": [],
-      "audit_status": "UNKNOWN",
-      "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P03 為雲海/星空/霧林部落；白晝谷地未定義；門檻重寫：主體視線 15.0 km（主體為 200–800 m 的部落谷地與 2–15 km 的霧林稜線）；能見度門檻重寫：≥1.25× 主體視線 15 km = 19 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；谷地在 15 km 內，能見度 25 km；午後山谷易起霧，故太陽高度上限 55°"
-    }
-  ],
-  "readiness": {
-    "research_level": "R1",
-    "gaps": [
-      "RESEARCH_GAP"
-    ]
-  },
-  "provenance": {
-    "source_catalog": "owner_approved_playable_20261203",
-    "source_revision": "cl-playable-160/tw-091",
-    "imported_at": "2026-12-03T00:00:00Z",
-    "review_status": "pending",
-    "reviewed_by": null
+    "uncertainty_m": 25,
+    "derivation_method": "CL-PLAYABLE-160 2026-12-03: camera geometry inherited from the place's canonical opportunity; owner survey measured the subject sightline 15 km and camera altitude 1591.0 m.",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
   }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-091-P04-01",
+   "camera_context_id": "CZ-tw-091-P04-01",
+   "target_id": "SG-tw-091-P04-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": 15000.0,
+   "evidence_refs": [],
+   "derivation_method": "Owner survey 2026-11-29/12-01: subject sightline measured 15 km; camera altitude 1591.0 m.",
+   "uncertainty_note": "Distance/altitude are survey-measured; horizontal angle is carried only where the row states it."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-091-P04-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 24.579507,
+   "lon": 121.33237,
+   "label_i18n": {
+    "zh-TW": "部落谷地與霧林白晝",
+    "en": "Tribal valley and foggy forest during daytime",
+    "ja": "昼間の部族の谷と霧の森"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-091-P04-v1",
+  "status": "draft",
+  "genre_template": "overlook",
+  "template_version": null,
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-091-P04-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 19.0,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-091-P04-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度條件：視程必須達到門檻，確保遠處主體仍可辨識。",
+     "en": "Visibility gate: visibility must reach the threshold so the distant subject stays legible.",
+     "ja": "視程条件：視程が閾値以上であること（遠景の主体が判別できること）。"
+    }
+   },
+   {
+    "id": "C-tw-091-P04-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.45,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-091-P04-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "氣膠光學厚度條件：AOD 必須不超過門檻，避免霾害降低對比。",
+     "en": "Aerosol gate: AOD must stay at or below the threshold so haze does not flatten contrast.",
+     "ja": "エアロゾル条件：AOD が閾値以下であること（霾によるコントラスト低下を避ける）。"
+    }
+   },
+   {
+    "id": "C-tw-091-P04-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 45.0,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-091-P04-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲量條件：低層雲量需落在指定範圍，兼顧霧層來源與主體可見度。",
+     "en": "Low-cloud gate: low-level cloud cover must stay inside the declared range, balancing fog supply against subject visibility.",
+     "ja": "下層雲量条件：下層雲量が指定範囲内であること（霧の供給と主体の可視性の両立）。"
+    }
+   },
+   {
+    "id": "C-tw-091-P04-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "precipitation",
+    "operator": "lt",
+    "threshold": 0.2,
+    "unit": "mm/h",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-091-P04-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "降水條件：降水強度必須低於門檻，避免雨幕遮蔽主體。",
+     "en": "Precipitation gate: intensity must stay below the threshold so rain does not veil the subject.",
+     "ja": "降水条件：降水強度が閾値未満であること（雨幕による遮蔽を避ける）。"
+    }
+   },
+   {
+    "id": "C-tw-091-P04-05",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-091-P04-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "光窗條件：取樣時段必須整段落在民用日光內。",
+     "en": "Light window: every sampled instant must fall inside civil daylight.",
+     "ja": "光窓条件：サンプル時刻のすべてが民用薄明の範囲内であること。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-091-P04-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 19.0
+    },
+    {
+     "id": "C-tw-091-P04-02",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.45
+    },
+    {
+     "id": "C-tw-091-P04-03",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 45.0
+    },
+    {
+     "id": "C-tw-091-P04-04",
+     "metric": "precipitation",
+     "op": "lt",
+     "value": 0.2
+    },
+    {
+     "id": "C-tw-091-P04-05",
+     "metric": "light_window"
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-091-P04-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "Owner sheet 2026-12-03 核准（無條件）。依據：catalog P01–P03 為雲海/星空/霧林部落；白晝谷地未定義；門檻重寫：主體視線 15.0 km（主體為 200–800 m 的部落谷地與 2–15 km 的霧林稜線）；能見度門檻重寫：≥1.25× 主體視線 15 km = 19 km（距離乘 1.25 的實際安全邊際，不以資料欄位上限壓低）；AOD 對齊 air-quality-rules class D；雲量/降水/時段沿用本列實測事實。  DATA_STATUS：metadata COMPLETE；谷地在 15 km 內，能見度 25 km；午後山谷易起霧，故太陽高度上限 55°"
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "owner_approved_playable_20261203",
+  "source_revision": "cl-playable-160/tw-091",
+  "imported_at": "2026-12-03T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ }
 }

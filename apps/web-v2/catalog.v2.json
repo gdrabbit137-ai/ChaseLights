@@ -4,7 +4,7 @@
   "forecast_available": false,
   "selected_date_recommendation_eligible": false,
   "source_index_commit_sha": "c3e8ea7fd859b1794c623bc1bb98fb1dba8a985b",
-  "source_index_revision": "sha256:64199528e07cc5184e0782ea82b76a2d0eed66739d92943704d0faf32dddb433",
+  "source_index_revision": "sha256:0e3f889efd7bb6ec474a469201a538bcf24061b80f2e6b2bca2dc4c57b9651df",
   "source_pins": {
     "jp-001-P01": {
       "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
@@ -2833,9 +2833,9 @@
       "revision": 1
     },
     "tw-091-P04": {
-      "source_commit_sha": "e0a3c9533630e0b0644ed03989ac9f3b4b270b08",
+      "source_commit_sha": "ed181167ad7cd57260c581f8a0150386a0662e8f",
       "source_path": "data/v2/opportunities/tw-091-P04.json",
-      "source_blob_sha": "1ed2d8162854b39417381d09104943185178fdfb",
+      "source_blob_sha": "52cb163ecfb6cf779db53630806e0b3abd8d809e",
       "revision": 1
     },
     "tw-093-P01": {
@@ -3415,9 +3415,9 @@
       "revision": 1
     },
     "tw-144-P01": {
-      "source_commit_sha": "a6929017864e5101e135a59e592006e49507cd56",
+      "source_commit_sha": "ed181167ad7cd57260c581f8a0150386a0662e8f",
       "source_path": "data/v2/opportunities/tw-144-P01.json",
-      "source_blob_sha": "5afbae2ac20369287c258223e06f0c31cf947e1f",
+      "source_blob_sha": "34f6599e8f953f385c257a439eaec2b1d0b10e09",
       "revision": 1
     },
     "tw-144-P02": {
@@ -3439,9 +3439,9 @@
       "revision": 2
     },
     "tw-146-P01": {
-      "source_commit_sha": "a6929017864e5101e135a59e592006e49507cd56",
+      "source_commit_sha": "ed181167ad7cd57260c581f8a0150386a0662e8f",
       "source_path": "data/v2/opportunities/tw-146-P01.json",
-      "source_blob_sha": "5003876cc6861251a52ba452db04e37f91efa281",
+      "source_blob_sha": "169f795aba686e9f856207e852987e6db673862e",
       "revision": 1
     },
     "tw-147-P01": {
@@ -4393,9 +4393,9 @@
       "revision": 3
     },
     "us-020-P02": {
-      "source_commit_sha": "d69686982be4ff2f65f033a5df0b106b3f8e6d68",
+      "source_commit_sha": "ed181167ad7cd57260c581f8a0150386a0662e8f",
       "source_path": "data/v2/opportunities/us-020-P02.json",
-      "source_blob_sha": "b08cd855fb04b555129cf205c25d1d37ddfff35f",
+      "source_blob_sha": "64809f23cd357e8ce0c93774f8a8dc4e55dd7f45",
       "revision": 4
     },
     "us-021-P01": {
@@ -173827,7 +173827,7 @@
       "condition_contract": {
         "contract_id": "CC-tw-091-P04-v1",
         "status": "draft",
-        "genre_template": "misty_forest",
+        "genre_template": "overlook",
         "template_version": null,
         "recommendation_policy_version": null,
         "conditions": [
@@ -173845,15 +173845,15 @@
             "claim_refs": [
               "tw-091-P04-claim-01"
             ],
-            "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+            "model_binding": null,
             "validation_status": "provisional",
             "condition_tier": "MAIN",
-            "threshold_source": "evidence_review",
+            "threshold_source": "formula_derived",
             "calibration_status": "provisional",
             "rationale_i18n": {
-              "zh-TW": "能見度 ≥19 km：主體實測 15 km，門檻取 1.25× 距離（18.75 km 進位至 19 km）為安全邊際——低於此值主體輪廓即不可靠，不以資料欄位上限壓低。AOD 另以 air-quality-rules class D 把關。",
-              "en": "Visibility >= 19 km: the surveyed subject distance is 15 km; the gate is 1.25x that distance (18.75 km) rounded up to 19 km, so the outline survives — it is not lowered to a data-field ceiling. AOD is judged by the injected air-quality class D gate.",
-              "ja": "視程 ≥19 km：主体までの実測距離15 km。門檻は距離の1.25倍（18.75 km、切り上げ 19 km）を安全マージンとして確保し、データ欄の上限に合わせて下げない。AODはair-quality-rules class Dの注入ゲートで判定。"
+              "zh-TW": "能見度條件：視程必須達到門檻，確保遠處主體仍可辨識。",
+              "en": "Visibility gate: visibility must reach the threshold so the distant subject stays legible.",
+              "ja": "視程条件：視程が閾値以上であること（遠景の主体が判別できること）。"
             }
           },
           {
@@ -173870,15 +173870,15 @@
             "claim_refs": [
               "tw-091-P04-claim-01"
             ],
-            "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+            "model_binding": null,
             "validation_status": "provisional",
             "condition_tier": "MAIN",
-            "threshold_source": "evidence_review",
+            "threshold_source": "formula_derived",
             "calibration_status": "provisional",
             "rationale_i18n": {
-              "zh-TW": "AOD550 ≤0.45：對齊 air-quality-rules class D；主體在 15 km，氣膠厚度直接吃掉遠距對比。",
-              "en": "AOD550 <= 0.45: aligned with air-quality-rules class D; at 15 km the aerosol load directly eats long-range contrast.",
-              "ja": "AOD550 ≤0.45：air-quality-rules class Dに整合。主体まで15 kmでエアロゾルが遠景コントラストを直接落とす。"
+              "zh-TW": "氣膠光學厚度條件：AOD 必須不超過門檻，避免霾害降低對比。",
+              "en": "Aerosol gate: AOD must stay at or below the threshold so haze does not flatten contrast.",
+              "ja": "エアロゾル条件：AOD が閾値以下であること（霾によるコントラスト低下を避ける）。"
             }
           },
           {
@@ -173895,21 +173895,46 @@
             "claim_refs": [
               "tw-091-P04-claim-01"
             ],
-            "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+            "model_binding": null,
             "validation_status": "provisional",
             "condition_tier": "MAIN",
-            "threshold_source": "evidence_review",
+            "threshold_source": "formula_derived",
             "calibration_status": "provisional",
             "rationale_i18n": {
-              "zh-TW": "低雲 ≤45%：低雲壓到主體高度就抹掉輪廓；超過此值即否決該小時。",
-              "en": "Low cloud <= 45%: a low deck at subject height erases the outline; above this the hour is vetoed.",
-              "ja": "下層雲 ≤45%：主体高度まで下層雲が下りると輪郭が消える。これを超える時間は否決。"
+              "zh-TW": "低雲量條件：低層雲量需落在指定範圍，兼顧霧層來源與主體可見度。",
+              "en": "Low-cloud gate: low-level cloud cover must stay inside the declared range, balancing fog supply against subject visibility.",
+              "ja": "下層雲量条件：下層雲量が指定範囲内であること（霧の供給と主体の可視性の両立）。"
             }
           },
           {
             "id": "C-tw-091-P04-04",
             "role": "REQUIRED",
-            "domain": "ASTRONOMY",
+            "domain": "WEATHER",
+            "evaluation_mode": "GUIDANCE",
+            "capability": "CONDITIONS",
+            "metric": "precipitation",
+            "operator": "lt",
+            "threshold": 0.2,
+            "unit": "mm/h",
+            "unknown_policy": "propagate_unknown",
+            "claim_refs": [
+              "tw-091-P04-claim-01"
+            ],
+            "model_binding": null,
+            "validation_status": "provisional",
+            "condition_tier": "MAIN",
+            "threshold_source": "formula_derived",
+            "calibration_status": "provisional",
+            "rationale_i18n": {
+              "zh-TW": "降水條件：降水強度必須低於門檻，避免雨幕遮蔽主體。",
+              "en": "Precipitation gate: intensity must stay below the threshold so rain does not veil the subject.",
+              "ja": "降水条件：降水強度が閾値未満であること（雨幕による遮蔽を避ける）。"
+            }
+          },
+          {
+            "id": "C-tw-091-P04-05",
+            "role": "REQUIRED",
+            "domain": "WEATHER",
             "evaluation_mode": "GUIDANCE",
             "capability": "CONDITIONS",
             "metric": "light_window",
@@ -173923,12 +173948,12 @@
             "model_binding": null,
             "validation_status": "provisional",
             "condition_tier": "MAIN",
-            "threshold_source": "computed",
+            "threshold_source": "formula_derived",
             "calibration_status": "provisional",
             "rationale_i18n": {
-              "zh-TW": "必要光線窗：全日可見光題材只在民用光（太陽仰角 > −6°）內成立；本列建議取景 08:36–14:51（owner 實算日光角度窗），實際請依季節核對。",
-              "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:36–14:51 (recompute for the season).",
-              "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:36–14:51（季節に応じて再確認）。"
+              "zh-TW": "光窗條件：取樣時段必須整段落在民用日光內。",
+              "en": "Light window: every sampled instant must fall inside civil daylight.",
+              "ja": "光窓条件：サンプル時刻のすべてが民用薄明の範囲内であること。"
             }
           }
         ],
@@ -173957,6 +173982,16 @@
               "metric": "cloud_cover_low",
               "op": "lte",
               "value": 45.0
+            },
+            {
+              "id": "C-tw-091-P04-04",
+              "metric": "precipitation",
+              "op": "lt",
+              "value": 0.2
+            },
+            {
+              "id": "C-tw-091-P04-05",
+              "metric": "light_window"
             }
           ],
           "quality": []
@@ -206652,7 +206687,7 @@
       "condition_contract": {
         "contract_id": "CC-tw-144-P01-v1",
         "status": "draft",
-        "genre_template": "cloud_sea",
+        "genre_template": "misty_forest",
         "template_version": "cloud_sea-v0.1",
         "recommendation_policy_version": null,
         "conditions": [
@@ -206662,118 +206697,9 @@
             "domain": "WEATHER",
             "evaluation_mode": "GUIDANCE",
             "capability": "CONDITIONS",
-            "metric": "relative_humidity_925hpa",
-            "operator": "gte",
-            "threshold": 85,
-            "unit": "%",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "tw-144-P01-claim-01"
-            ],
-            "model_binding": null,
-            "validation_status": "provisional",
-            "condition_tier": "MAIN",
-            "threshold_source": "formula_derived",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "zh-TW": "低層（925 hPa）相對濕度達飽和邊緣，盆地內才有雲在生成。85% 留緩衝：85–95% 區間已可堆積淺積雲。",
-              "en": "Near-saturation relative humidity at 925 hPa means cloud is forming inside the basin; 85% leaves buffer for shallow cumulus buildup.",
-              "ja": "925 hPaの相対湿度が飽和近くになると盆地内で雲が生成され始める。85%は浅い積雲の蓄積を見込んだ緩衝値。"
-            }
-          },
-          {
-            "id": "C-tw-144-P01-02",
-            "role": "REQUIRED",
-            "domain": "WEATHER",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "relative_humidity_850hpa",
-            "operator": "gte",
-            "threshold": 55,
-            "unit": "%",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "tw-144-P01-claim-01"
-            ],
-            "model_binding": null,
-            "validation_status": "provisional",
-            "condition_tier": "MAIN",
-            "threshold_source": "formula_derived",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "zh-TW": "濕層厚度的關鍵：925 濕而 850 乾只有淺霧或零星低雲；兩層連續飽和才可能形成有厚度的雲海。",
-              "en": "Wet-layer thickness hinge: moist at 925 but dry at 850 gives only shallow fog or scattered low cloud; continuous saturation across both levels is what makes a deep cloud sea.",
-              "ja": "湿層の厚さの要：925が湿っても850が乾いていれば浅い霧か散在する低雲に留まる。両層が連続して飽和して初めて厚みのある雲海になる。"
-            }
-          },
-          {
-            "id": "C-tw-144-P01-03",
-            "role": "REQUIRED",
-            "domain": "WEATHER",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "lcl_height_m_agl",
-            "operator": "lt",
-            "threshold": 892,
-            "unit": "m",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "tw-144-P01-claim-01"
-            ],
-            "model_binding": null,
-            "validation_status": "provisional",
-            "condition_tier": "MAIN",
-            "threshold_source": "computed",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "zh-TW": "雲底須低於視線（觀點 1,092 m − 200 m ＝ 892 m 餘量），雲海才出現在眼前而非腳邊。LCL 為雲底代理。",
-              "en": "The cloud base must sit below the sightline (viewpoint 1,092 m minus a 200 m margin = 892 m) for the sea of clouds to appear in front of the viewer, not at their feet. LCL proxies the cloud base.",
-              "ja": "雲底が視線より低いこと（視点1,092mから200mの余裕＝892m）で、雲海が足元ではなく眼前に現れる。LCLは雲底の代理指標。"
-            },
-            "notes_i18n": {
-              "zh-TW": "2026-11-06 CL-DATA-15（公開權威值校正）：大屯山主峰海拔 1,092 m（zh.wikipedia 大屯山），取代 CL-DATA-14 之 DEM 估計值 1,082 m；門檻 892 m ＝ 1,092 − 200（owner 公式），camera_contexts.altitude_m 已同步 1092。",
-              "en": "2026-11-06 CL-DATA-15 (public authoritative value correction): Mt. Datun main-peak elevation 1,092 m (zh.wikipedia Datun), replacing the CL-DATA-14 DEM estimate of 1,082 m; threshold 892 m = 1,092 - 200 (owner formula); camera_contexts.altitude_m synced to 1092.",
-              "ja": "2026-11-06 CL-DATA-15（公開権威値による校正）：大屯山主峰の標高 1,092 m（zh.wikipedia 大屯山、CL-DATA-14 の DEM 推定値 1,082 m を差し替え）；閾値 892 m ＝ 1,092 − 200（オーナー式）、camera_contexts.altitude_m は 1092 に同期。"
-            }
-          },
-          {
-            "id": "C-tw-144-P01-04",
-            "role": "REQUIRED",
-            "domain": "WEATHER",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "cloud_cover_low",
-            "operator": "gte",
-            "threshold": 60,
-            "unit": "%",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "tw-144-P01-claim-01"
-            ],
-            "model_binding": null,
-            "validation_status": "provisional",
-            "condition_tier": "MAIN",
-            "threshold_source": "formula_derived",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "zh-TW": "零星雲塊不成海；取「觀點下方盆地格點帶」的低雲覆蓋而非觀點格點。",
-              "en": "Scattered patches do not make a sea; low-cloud coverage is sampled over the basin grid cells below the viewpoint, not at the viewpoint cell.",
-              "ja": "点在する雲塊は海にならない。低雲の被覆率は視点のセルではなく、視点の下方にある盆地のグリッドで評価する。"
-            },
-            "binding": {
-              "strategy": "nearest_gridpoint",
-              "gridpoint_selector": "basin_cells_below_viewpoint"
-            }
-          },
-          {
-            "id": "C-tw-144-P01-05",
-            "role": "REQUIRED",
-            "domain": "WEATHER",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "aod_550nm",
-            "operator": "lte",
-            "threshold": 0.4,
+            "metric": "fog_state",
+            "operator": "none",
+            "threshold": null,
             "unit": null,
             "unknown_policy": "propagate_unknown",
             "claim_refs": [
@@ -206785,106 +206711,15 @@
             "threshold_source": "formula_derived",
             "calibration_status": "provisional",
             "rationale_i18n": {
-              "zh-TW": "越過雲頂看盆地輪廓的清晰度由整層氣膠（AOD）決定；不可用地面能見度——雲海形成時地表能見度自然轉差，會誤判。",
-              "en": "Clarity looking across the deck top is governed by the column aerosol optical depth; ground visibility must not be used, because the very formation of the cloud sea degrades it and would false-trigger.",
-              "ja": "雲海の上越しに盆地の輪郭を見通す明瞭さは気柱エアロゾル光学的厚み（AOD）で決まる。地上視程は雲海の形成自体が下げるため誤判定の元で使えない。"
+              "zh-TW": "森林霧判據：能見度落在濃霧帶，或視程進入候選帶且濕度與露點差同時達到飽和，才計為成立。",
+              "en": "Forest-fog gate: satisfied when visibility sits in the dense-fog band, or when visibility is inside the candidate band and both humidity and dew-point spread reach saturation.",
+              "ja": "森林霧の判定：視程が濃霧帯にあるか、視程が候補帯にあり湿度と露点差が同時に飽和に達した場合に成立とする。"
             }
           },
           {
-            "id": "C-tw-144-P01-06",
+            "id": "C-tw-144-P01-02",
             "role": "REQUIRED",
             "domain": "WEATHER",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "visibility",
-            "operator": "gte",
-            "threshold": 1,
-            "unit": "km",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "tw-144-P01-claim-01"
-            ],
-            "model_binding": null,
-            "validation_status": "provisional",
-            "condition_tier": "MAIN",
-            "threshold_source": "formula_derived",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "zh-TW": "只排除「觀點本身在濃霧中」。門檻刻意低（1 km 而非 10 km）：雲海越好，地面能見度越差，10 km 會反過來懲罰成功條件。",
-              "en": "Only excludes the viewer standing inside fog. The threshold is deliberately low (1 km, not 10 km): the better the cloud sea, the worse the ground visibility, so 10 km would punish the very success case.",
-              "ja": "撮影者が濃霧の中に立っていないことだけを判定。閾値は意図的に低く（10kmでなく1km）：雲海が良くなるほど地上視程は悪化するため、10kmでは成功例を罰してしまう。"
-            },
-            "binding": {
-              "strategy": "nearest_gridpoint",
-              "gridpoint_selector": "viewpoint_cell"
-            }
-          },
-          {
-            "id": "C-tw-144-P01-07",
-            "role": "QUALITY",
-            "domain": "WEATHER",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "temperature_delta_850_925_c",
-            "operator": "gte",
-            "threshold": 0.0,
-            "unit": "°C",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "tw-144-P01-claim-01"
-            ],
-            "model_binding": null,
-            "validation_status": "provisional",
-            "condition_tier": "MODIFIER",
-            "threshold_source": "formula_derived",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "zh-TW": "逆溫封蓋：上層不比下層冷（Δ≥0 °C）即視為蓋子存在——等溫或弱逆溫已足以把水氣壓在下方，門檻由 ≥2.0 °C 放寬以降低漏報。屬加分項，不否決。氣壓層依景點高度綁定；缺欄位時誠實 not_evaluatable。",
-              "en": "Inversion lid: as soon as the upper level is not colder than the lower one (delta >= 0 C) a lid exists - isothermal or weakly inverted air already traps moisture below; the threshold was relaxed from 2.0 C to cut false negatives. Advisory bonus, never a veto. Pressure levels are bound to the spot elevation; missing columns stay honestly not_evaluatable.",
-              "ja": "逆転層の蓋：上位面が下位面より寒くなければ（Δ≥0 ℃）蓋があるとみなす——等温や弱い逆転でも下の湿気を押さえるには十分で、誤否定を減らすため閾値を2.0 ℃から緩和。加点項であり単独では否決しない。気圧面は地点の標高に応じて選定し、欠損時は正直にnot_evaluatable。"
-            }
-          },
-          {
-            "id": "C-tw-144-P01-08",
-            "role": "QUALITY",
-            "domain": "WEATHER",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "wind_speed_850hpa",
-            "operator": "lt",
-            "threshold": 12.0,
-            "unit": "m/s",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "tw-144-P01-claim-01"
-            ],
-            "model_binding": null,
-            "validation_status": "provisional",
-            "condition_tier": "MODIFIER",
-            "threshold_source": "formula_derived",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "zh-TW": "邊界層微風（<12 m/s）有利雲海存續：風是雲海的侵蝕媒介，強風時此加分項不成立（修正項，不單獨否決）。氣壓層依景點高度綁定；地表 10 m 風不使用（三腳架作業屬攝影師判斷）。",
-              "en": "Light boundary-layer wind (<12 m/s) favours persistence: wind erodes a sea of clouds, so in strong wind this bonus does not apply (advisory, never a lone veto). The pressure level is bound to the spot elevation; surface 10 m wind is excluded - tripod handling is the photographer own call.",
-              "ja": "境界層の微風（<12 m/s）は雲海の維持に有利：風は雲海を侵食するため、強風時はこの加点は成立しない（参考項、単独では否決しない）。気圧面は地点標高に応じて選定。地上10m風は使用しない（三脚対応は撮影者の裁量）。"
-            },
-            "binding": {
-              "strategy": "height_bound",
-              "candidate_levels_hpa": [
-                925,
-                850
-              ],
-              "target_height_expression": "deck_top_estimate + 200m"
-            },
-            "modifier_activation": {
-              "when_condition": "C-tw-001-P02-07",
-              "mode": "when_not_met"
-            }
-          },
-          {
-            "id": "C-tw-144-P01-LW1",
-            "role": "REQUIRED",
-            "domain": "ASTRONOMY",
             "evaluation_mode": "GUIDANCE",
             "capability": "CONDITIONS",
             "metric": "light_window",
@@ -206898,17 +206733,87 @@
             "model_binding": null,
             "validation_status": "provisional",
             "condition_tier": "MAIN",
-            "threshold_source": "computed",
+            "threshold_source": "formula_derived",
             "calibration_status": "provisional",
             "rationale_i18n": {
-              "zh-TW": "光線窗（必要條件）：整小時每一時點太陽仰角都必須 > −6°（民用光線）。雲海只在民用光線下可拍；夜間一律不符合（owner 澄清 2026-11-05：月光例外取消，不採用月照 metric）。",
-              "en": "Light window (necessary condition): sun elevation must be above -6 deg (civil light) at EVERY instant of the hour bucket. A sea of clouds is only shootable in civil light; night hours never qualify (owner clarification 2026-11-05: the moonlight exception was a rhetorical question, not a ruling — no moon metric is used).",
-              "ja": "光の窓（必要条件）：時間バケット内の全時点で太陽高度 > -6°（市民光）。雲海は市民光の中でのみ撮影可能で、夜間は一律成立しない（オーナー確認 2026-11-05：月光の例外は撤回、月照指標は使用しない）。"
-            },
-            "notes_i18n": {
-              "zh-TW": "2026-11-05 owner 裁定＋澄清（CL-DATA-11）：「晚上除非有月光否則看不到雲海」，隨後澄清月光例外取消——light_window 唯一語義為民用光線（太陽仰角 > −6°），夜間一律不符合，不引月照 metric。threshold_source=computed。本筆為語意修正，layering parity gate 豁免，理由記於本 revision note。",
-              "en": "2026-11-05 owner ruling + clarification (CL-DATA-11): \"a cloud sea is invisible at night unless there is moonlight\", then clarified — the moonlight exception is withdrawn: light_window means civil light only (sun elevation > -6 deg), night hours never qualify, and no moon-illumination metric is consulted. threshold_source=computed. Semantic correction: the layering parity gate is exempt for this record; the change is documented in this revision note.",
-              "ja": "2026-11-05 オーナー裁定＋確認（CL-DATA-11）：「月光のない夜、雲海は見えない」の後、月光の例外は撤回——light_window の唯一の語義は市民光（太陽高度 > -6°）で、夜間は一律成立せず、月照指標は使用しない。threshold_source=computed。意味修正のため layering parity ゲートは本レコードを免除し、変更はこのリビジョンノートに記録。"
+              "zh-TW": "光窗條件：取樣時段必須整段落在民用日光內。",
+              "en": "Light window: every sampled instant must fall inside civil daylight.",
+              "ja": "光窓条件：サンプル時刻のすべてが民用薄明の範囲内であること。"
+            }
+          },
+          {
+            "id": "C-tw-144-P01-03",
+            "role": "REQUIRED",
+            "domain": "WEATHER",
+            "evaluation_mode": "GUIDANCE",
+            "capability": "CONDITIONS",
+            "metric": "precipitation",
+            "operator": "lt",
+            "threshold": 0.2,
+            "unit": "mm/h",
+            "unknown_policy": "propagate_unknown",
+            "claim_refs": [
+              "tw-144-P01-claim-01"
+            ],
+            "model_binding": null,
+            "validation_status": "provisional",
+            "condition_tier": "MAIN",
+            "threshold_source": "formula_derived",
+            "calibration_status": "provisional",
+            "rationale_i18n": {
+              "zh-TW": "降水條件：降水強度必須低於門檻，避免雨幕遮蔽主體。",
+              "en": "Precipitation gate: intensity must stay below the threshold so rain does not veil the subject.",
+              "ja": "降水条件：降水強度が閾値未満であること（雨幕による遮蔽を避ける）。"
+            }
+          },
+          {
+            "id": "C-tw-144-P01-04",
+            "role": "REQUIRED",
+            "domain": "WEATHER",
+            "evaluation_mode": "GUIDANCE",
+            "capability": "CONDITIONS",
+            "metric": "wind_speed_10m",
+            "operator": "lte",
+            "threshold": 3.5,
+            "unit": "m/s",
+            "unknown_policy": "propagate_unknown",
+            "claim_refs": [
+              "tw-144-P01-claim-01"
+            ],
+            "model_binding": null,
+            "validation_status": "provisional",
+            "condition_tier": "MAIN",
+            "threshold_source": "formula_derived",
+            "calibration_status": "provisional",
+            "rationale_i18n": {
+              "zh-TW": "地面風速條件：風速必須不超過門檻，否則霧層被吹散、枝葉晃動影響成像。",
+              "en": "Surface-wind gate: wind must stay at or below the threshold, otherwise the fog layer is dispersed and foliage blurs the frame.",
+              "ja": "地上風速条件：風速が閾値以下であること（霧層の吹散と枝葉のぶれを避ける）。"
+            }
+          },
+          {
+            "id": "C-tw-144-P01-05",
+            "role": "REQUIRED",
+            "domain": "WEATHER",
+            "evaluation_mode": "GUIDANCE",
+            "capability": "CONDITIONS",
+            "metric": "temperature_2m",
+            "operator": "gt",
+            "threshold": 0.0,
+            "unit": "°C",
+            "unknown_policy": "propagate_unknown",
+            "claim_refs": [
+              "tw-144-P01-claim-01"
+            ],
+            "model_binding": null,
+            "validation_status": "provisional",
+            "condition_tier": "MAIN",
+            "threshold_source": "formula_derived",
+            "calibration_status": "provisional",
+            "rationale_i18n": {
+              "zh-TW": "氣溫條件：氣溫必須高於 0 °C，避免降水以雪或霜的形式出現。",
+              "en": "Temperature gate: air temperature must stay above 0 °C so precipitation does not fall as snow or rime.",
+              "ja": "気温条件：気温が 0 °C を超えること（雪や霧氷として降ることを避ける）。"
             }
           }
         ],
@@ -206922,71 +206827,32 @@
           "required": [
             {
               "id": "C-tw-144-P01-01",
-              "metric": "relative_humidity_925hpa",
-              "op": "gte",
-              "value": 85
+              "metric": "fog_state"
             },
             {
               "id": "C-tw-144-P01-02",
-              "metric": "relative_humidity_850hpa",
-              "op": "gte",
-              "value": 55
+              "metric": "light_window"
             },
             {
               "id": "C-tw-144-P01-03",
-              "metric": "lcl_height_m_agl",
+              "metric": "precipitation",
               "op": "lt",
-              "value": 892
+              "value": 0.2
             },
             {
               "id": "C-tw-144-P01-04",
-              "metric": "cloud_cover_low",
-              "op": "gte",
-              "value": 60
+              "metric": "wind_speed_10m",
+              "op": "lte",
+              "value": 3.5
             },
             {
               "id": "C-tw-144-P01-05",
-              "metric": "aod_550nm",
-              "op": "lte",
-              "value": 0.4
-            },
-            {
-              "id": "C-tw-144-P01-06",
-              "metric": "visibility",
-              "op": "gte",
-              "value": 1
+              "metric": "temperature_2m",
+              "op": "gt",
+              "value": 0.0
             }
           ],
-          "quality": [
-            {
-              "id": "C-tw-144-P01-07",
-              "metric": "temperature_delta_850_925_c",
-              "weight": 1.0,
-              "ideal": [
-                0.0,
-                null
-              ],
-              "acceptable": [
-                0.0,
-                null
-              ],
-              "provisional": true
-            },
-            {
-              "id": "C-tw-144-P01-08",
-              "metric": "wind_speed_850hpa",
-              "weight": 1.0,
-              "ideal": [
-                0.0,
-                12.0
-              ],
-              "acceptable": [
-                0.0,
-                18.0
-              ],
-              "provisional": true
-            }
-          ]
+          "quality": []
         }
       },
       "evidence_claims": [
@@ -208237,7 +208103,7 @@
       "condition_contract": {
         "contract_id": "CC-tw-146-P01-v1",
         "status": "draft",
-        "genre_template": "cloud_sea",
+        "genre_template": "misty_forest",
         "template_version": "cloud_sea-v0.1",
         "recommendation_policy_version": null,
         "conditions": [
@@ -208247,232 +208113,7 @@
             "domain": "WEATHER",
             "evaluation_mode": "GUIDANCE",
             "capability": "CONDITIONS",
-            "metric": "relative_humidity_925hpa",
-            "operator": "gte",
-            "threshold": 85,
-            "unit": "%",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "tw-146-P01-claim-01"
-            ],
-            "model_binding": null,
-            "validation_status": "provisional",
-            "condition_tier": "MAIN",
-            "threshold_source": "formula_derived",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "zh-TW": "低層（925 hPa）相對濕度達飽和邊緣，盆地內才有雲在生成。85% 留緩衝：85–95% 區間已可堆積淺積雲。",
-              "en": "Near-saturation relative humidity at 925 hPa means cloud is forming inside the basin; 85% leaves buffer for shallow cumulus buildup.",
-              "ja": "925 hPaの相対湿度が飽和近くになると盆地内で雲が生成され始める。85%は浅い積雲の蓄積を見込んだ緩衝値。"
-            }
-          },
-          {
-            "id": "C-tw-146-P01-02",
-            "role": "REQUIRED",
-            "domain": "WEATHER",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "relative_humidity_850hpa",
-            "operator": "gte",
-            "threshold": 55,
-            "unit": "%",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "tw-146-P01-claim-01"
-            ],
-            "model_binding": null,
-            "validation_status": "provisional",
-            "condition_tier": "MAIN",
-            "threshold_source": "formula_derived",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "zh-TW": "濕層厚度的關鍵：925 濕而 850 乾只有淺霧或零星低雲；兩層連續飽和才可能形成有厚度的雲海。",
-              "en": "Wet-layer thickness hinge: moist at 925 but dry at 850 gives only shallow fog or scattered low cloud; continuous saturation across both levels is what makes a deep cloud sea.",
-              "ja": "湿層の厚さの要：925が湿っても850が乾いていれば浅い霧か散在する低雲に留まる。両層が連続して飽和して初めて厚みのある雲海になる。"
-            }
-          },
-          {
-            "id": "C-tw-146-P01-03",
-            "role": "REQUIRED",
-            "domain": "WEATHER",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "lcl_height_m_agl",
-            "operator": "lt",
-            "threshold": 892,
-            "unit": "m",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "tw-146-P01-claim-01"
-            ],
-            "model_binding": null,
-            "validation_status": "provisional",
-            "condition_tier": "MAIN",
-            "threshold_source": "computed",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "zh-TW": "雲底須低於視線（觀點 1,092 m − 200 m ＝ 892 m 餘量），雲海才出現在眼前而非腳邊。LCL 為雲底代理。",
-              "en": "The cloud base must sit below the sightline (viewpoint 1,092 m minus a 200 m margin = 892 m) for the sea of clouds to appear in front of the viewer, not at their feet. LCL proxies the cloud base.",
-              "ja": "雲底が視線より低いこと（視点1,092mから200mの余裕＝892m）で、雲海が足元ではなく眼前に現れる。LCLは雲底の代理指標。"
-            },
-            "notes_i18n": {
-              "zh-TW": "2026-11-06 CL-DATA-15（公開權威值校正）：大屯山主峰海拔 1,092 m（zh.wikipedia 大屯山），取代 CL-DATA-14 之 DEM 估計值 1,082 m；門檻 892 m ＝ 1,092 − 200（owner 公式），camera_contexts.altitude_m 已同步 1092。",
-              "en": "2026-11-06 CL-DATA-15 (public authoritative value correction): Mt. Datun main-peak elevation 1,092 m (zh.wikipedia Datun), replacing the CL-DATA-14 DEM estimate of 1,082 m; threshold 892 m = 1,092 - 200 (owner formula); camera_contexts.altitude_m synced to 1092.",
-              "ja": "2026-11-06 CL-DATA-15（公開権威値による校正）：大屯山主峰の標高 1,092 m（zh.wikipedia 大屯山、CL-DATA-14 の DEM 推定値 1,082 m を差し替え）；閾値 892 m ＝ 1,092 − 200（オーナー式）、camera_contexts.altitude_m は 1092 に同期。"
-            }
-          },
-          {
-            "id": "C-tw-146-P01-04",
-            "role": "REQUIRED",
-            "domain": "WEATHER",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "cloud_cover_low",
-            "operator": "gte",
-            "threshold": 60,
-            "unit": "%",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "tw-146-P01-claim-01"
-            ],
-            "model_binding": null,
-            "validation_status": "provisional",
-            "condition_tier": "MAIN",
-            "threshold_source": "formula_derived",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "zh-TW": "零星雲塊不成海；取「觀點下方盆地格點帶」的低雲覆蓋而非觀點格點。",
-              "en": "Scattered patches do not make a sea; low-cloud coverage is sampled over the basin grid cells below the viewpoint, not at the viewpoint cell.",
-              "ja": "点在する雲塊は海にならない。低雲の被覆率は視点のセルではなく、視点の下方にある盆地のグリッドで評価する。"
-            },
-            "binding": {
-              "strategy": "nearest_gridpoint",
-              "gridpoint_selector": "basin_cells_below_viewpoint"
-            }
-          },
-          {
-            "id": "C-tw-146-P01-05",
-            "role": "REQUIRED",
-            "domain": "WEATHER",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "aod_550nm",
-            "operator": "lte",
-            "threshold": 0.4,
-            "unit": null,
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "tw-146-P01-claim-01"
-            ],
-            "model_binding": null,
-            "validation_status": "provisional",
-            "condition_tier": "MAIN",
-            "threshold_source": "formula_derived",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "zh-TW": "越過雲頂看盆地輪廓的清晰度由整層氣膠（AOD）決定；不可用地面能見度——雲海形成時地表能見度自然轉差，會誤判。",
-              "en": "Clarity looking across the deck top is governed by the column aerosol optical depth; ground visibility must not be used, because the very formation of the cloud sea degrades it and would false-trigger.",
-              "ja": "雲海の上越しに盆地の輪郭を見通す明瞭さは気柱エアロゾル光学的厚み（AOD）で決まる。地上視程は雲海の形成自体が下げるため誤判定の元で使えない。"
-            }
-          },
-          {
-            "id": "C-tw-146-P01-06",
-            "role": "REQUIRED",
-            "domain": "WEATHER",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "visibility",
-            "operator": "gte",
-            "threshold": 1,
-            "unit": "km",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "tw-146-P01-claim-01"
-            ],
-            "model_binding": null,
-            "validation_status": "provisional",
-            "condition_tier": "MAIN",
-            "threshold_source": "formula_derived",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "zh-TW": "只排除「觀點本身在濃霧中」。門檻刻意低（1 km 而非 10 km）：雲海越好，地面能見度越差，10 km 會反過來懲罰成功條件。",
-              "en": "Only excludes the viewer standing inside fog. The threshold is deliberately low (1 km, not 10 km): the better the cloud sea, the worse the ground visibility, so 10 km would punish the very success case.",
-              "ja": "撮影者が濃霧の中に立っていないことだけを判定。閾値は意図的に低く（10kmでなく1km）：雲海が良くなるほど地上視程は悪化するため、10kmでは成功例を罰してしまう。"
-            },
-            "binding": {
-              "strategy": "nearest_gridpoint",
-              "gridpoint_selector": "viewpoint_cell"
-            }
-          },
-          {
-            "id": "C-tw-146-P01-07",
-            "role": "QUALITY",
-            "domain": "WEATHER",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "temperature_delta_850_925_c",
-            "operator": "gte",
-            "threshold": 0.0,
-            "unit": "°C",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "tw-146-P01-claim-01"
-            ],
-            "model_binding": null,
-            "validation_status": "provisional",
-            "condition_tier": "MODIFIER",
-            "threshold_source": "formula_derived",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "zh-TW": "逆溫封蓋：上層不比下層冷（Δ≥0 °C）即視為蓋子存在——等溫或弱逆溫已足以把水氣壓在下方，門檻由 ≥2.0 °C 放寬以降低漏報。屬加分項，不否決。氣壓層依景點高度綁定；缺欄位時誠實 not_evaluatable。",
-              "en": "Inversion lid: as soon as the upper level is not colder than the lower one (delta >= 0 C) a lid exists - isothermal or weakly inverted air already traps moisture below; the threshold was relaxed from 2.0 C to cut false negatives. Advisory bonus, never a veto. Pressure levels are bound to the spot elevation; missing columns stay honestly not_evaluatable.",
-              "ja": "逆転層の蓋：上位面が下位面より寒くなければ（Δ≥0 ℃）蓋があるとみなす——等温や弱い逆転でも下の湿気を押さえるには十分で、誤否定を減らすため閾値を2.0 ℃から緩和。加点項であり単独では否決しない。気圧面は地点の標高に応じて選定し、欠損時は正直にnot_evaluatable。"
-            }
-          },
-          {
-            "id": "C-tw-146-P01-08",
-            "role": "QUALITY",
-            "domain": "WEATHER",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "wind_speed_850hpa",
-            "operator": "lt",
-            "threshold": 12.0,
-            "unit": "m/s",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "tw-146-P01-claim-01"
-            ],
-            "model_binding": null,
-            "validation_status": "provisional",
-            "condition_tier": "MODIFIER",
-            "threshold_source": "formula_derived",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "zh-TW": "邊界層微風（<12 m/s）有利雲海存續：風是雲海的侵蝕媒介，強風時此加分項不成立（修正項，不單獨否決）。氣壓層依景點高度綁定；地表 10 m 風不使用（三腳架作業屬攝影師判斷）。",
-              "en": "Light boundary-layer wind (<12 m/s) favours persistence: wind erodes a sea of clouds, so in strong wind this bonus does not apply (advisory, never a lone veto). The pressure level is bound to the spot elevation; surface 10 m wind is excluded - tripod handling is the photographer own call.",
-              "ja": "境界層の微風（<12 m/s）は雲海の維持に有利：風は雲海を侵食するため、強風時はこの加点は成立しない（参考項、単独では否決しない）。気圧面は地点標高に応じて選定。地上10m風は使用しない（三脚対応は撮影者の裁量）。"
-            },
-            "binding": {
-              "strategy": "height_bound",
-              "candidate_levels_hpa": [
-                925,
-                850
-              ],
-              "target_height_expression": "deck_top_estimate + 200m"
-            },
-            "modifier_activation": {
-              "when_condition": "C-tw-001-P02-07",
-              "mode": "when_not_met"
-            }
-          },
-          {
-            "id": "C-tw-146-P01-LW1",
-            "role": "REQUIRED",
-            "domain": "ASTRONOMY",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "light_window",
+            "metric": "fog_state",
             "operator": "none",
             "threshold": null,
             "unit": null,
@@ -208483,17 +208124,112 @@
             "model_binding": null,
             "validation_status": "provisional",
             "condition_tier": "MAIN",
-            "threshold_source": "computed",
+            "threshold_source": "formula_derived",
             "calibration_status": "provisional",
             "rationale_i18n": {
-              "zh-TW": "光線窗（必要條件）：整小時每一時點太陽仰角都必須 > −6°（民用光線）。雲海只在民用光線下可拍；夜間一律不符合（owner 澄清 2026-11-05：月光例外取消，不採用月照 metric）。",
-              "en": "Light window (necessary condition): sun elevation must be above -6 deg (civil light) at EVERY instant of the hour bucket. A sea of clouds is only shootable in civil light; night hours never qualify (owner clarification 2026-11-05: the moonlight exception was a rhetorical question, not a ruling — no moon metric is used).",
-              "ja": "光の窓（必要条件）：時間バケット内の全時点で太陽高度 > -6°（市民光）。雲海は市民光の中でのみ撮影可能で、夜間は一律成立しない（オーナー確認 2026-11-05：月光の例外は撤回、月照指標は使用しない）。"
-            },
-            "notes_i18n": {
-              "zh-TW": "2026-11-05 owner 裁定＋澄清（CL-DATA-11）：「晚上除非有月光否則看不到雲海」，隨後澄清月光例外取消——light_window 唯一語義為民用光線（太陽仰角 > −6°），夜間一律不符合，不引月照 metric。threshold_source=computed。本筆為語意修正，layering parity gate 豁免，理由記於本 revision note。",
-              "en": "2026-11-05 owner ruling + clarification (CL-DATA-11): \"a cloud sea is invisible at night unless there is moonlight\", then clarified — the moonlight exception is withdrawn: light_window means civil light only (sun elevation > -6 deg), night hours never qualify, and no moon-illumination metric is consulted. threshold_source=computed. Semantic correction: the layering parity gate is exempt for this record; the change is documented in this revision note.",
-              "ja": "2026-11-05 オーナー裁定＋確認（CL-DATA-11）：「月光のない夜、雲海は見えない」の後、月光の例外は撤回——light_window の唯一の語義は市民光（太陽高度 > -6°）で、夜間は一律成立せず、月照指標は使用しない。threshold_source=computed。意味修正のため layering parity ゲートは本レコードを免除し、変更はこのリビジョンノートに記録。"
+              "zh-TW": "森林霧判據：能見度落在濃霧帶，或視程進入候選帶且濕度與露點差同時達到飽和，才計為成立。",
+              "en": "Forest-fog gate: satisfied when visibility sits in the dense-fog band, or when visibility is inside the candidate band and both humidity and dew-point spread reach saturation.",
+              "ja": "森林霧の判定：視程が濃霧帯にあるか、視程が候補帯にあり湿度と露点差が同時に飽和に達した場合に成立とする。"
+            }
+          },
+          {
+            "id": "C-tw-146-P01-02",
+            "role": "REQUIRED",
+            "domain": "WEATHER",
+            "evaluation_mode": "GUIDANCE",
+            "capability": "CONDITIONS",
+            "metric": "soft_light_window",
+            "operator": "none",
+            "threshold": null,
+            "unit": null,
+            "unknown_policy": "propagate_unknown",
+            "claim_refs": [
+              "tw-146-P01-claim-01"
+            ],
+            "model_binding": null,
+            "validation_status": "provisional",
+            "condition_tier": "MAIN",
+            "threshold_source": "formula_derived",
+            "calibration_status": "provisional",
+            "rationale_i18n": {
+              "zh-TW": "柔光窗條件：整段需落在民用日光內，且太陽高度不超過柔光上限。",
+              "en": "Soft-light window: every sampled instant must be inside civil daylight with the sun below the soft-light elevation cap.",
+              "ja": "柔光窓条件：すべてのサンプル時刻が民用薄明内で、太陽高度が柔光上限以下であること。"
+            }
+          },
+          {
+            "id": "C-tw-146-P01-03",
+            "role": "REQUIRED",
+            "domain": "WEATHER",
+            "evaluation_mode": "GUIDANCE",
+            "capability": "CONDITIONS",
+            "metric": "precipitation",
+            "operator": "lt",
+            "threshold": 0.2,
+            "unit": "mm/h",
+            "unknown_policy": "propagate_unknown",
+            "claim_refs": [
+              "tw-146-P01-claim-01"
+            ],
+            "model_binding": null,
+            "validation_status": "provisional",
+            "condition_tier": "MAIN",
+            "threshold_source": "formula_derived",
+            "calibration_status": "provisional",
+            "rationale_i18n": {
+              "zh-TW": "降水條件：降水強度必須低於門檻，避免雨幕遮蔽主體。",
+              "en": "Precipitation gate: intensity must stay below the threshold so rain does not veil the subject.",
+              "ja": "降水条件：降水強度が閾値未満であること（雨幕による遮蔽を避ける）。"
+            }
+          },
+          {
+            "id": "C-tw-146-P01-04",
+            "role": "REQUIRED",
+            "domain": "WEATHER",
+            "evaluation_mode": "GUIDANCE",
+            "capability": "CONDITIONS",
+            "metric": "wind_speed_10m",
+            "operator": "lte",
+            "threshold": 3.0,
+            "unit": "m/s",
+            "unknown_policy": "propagate_unknown",
+            "claim_refs": [
+              "tw-146-P01-claim-01"
+            ],
+            "model_binding": null,
+            "validation_status": "provisional",
+            "condition_tier": "MAIN",
+            "threshold_source": "formula_derived",
+            "calibration_status": "provisional",
+            "rationale_i18n": {
+              "zh-TW": "地面風速條件：風速必須不超過門檻，否則霧層被吹散、枝葉晃動影響成像。",
+              "en": "Surface-wind gate: wind must stay at or below the threshold, otherwise the fog layer is dispersed and foliage blurs the frame.",
+              "ja": "地上風速条件：風速が閾値以下であること（霧層の吹散と枝葉のぶれを避ける）。"
+            }
+          },
+          {
+            "id": "C-tw-146-P01-05",
+            "role": "REQUIRED",
+            "domain": "WEATHER",
+            "evaluation_mode": "GUIDANCE",
+            "capability": "CONDITIONS",
+            "metric": "temperature_2m",
+            "operator": "gt",
+            "threshold": 0.0,
+            "unit": "°C",
+            "unknown_policy": "propagate_unknown",
+            "claim_refs": [
+              "tw-146-P01-claim-01"
+            ],
+            "model_binding": null,
+            "validation_status": "provisional",
+            "condition_tier": "MAIN",
+            "threshold_source": "formula_derived",
+            "calibration_status": "provisional",
+            "rationale_i18n": {
+              "zh-TW": "氣溫條件：氣溫必須高於 0 °C，避免降水以雪或霜的形式出現。",
+              "en": "Temperature gate: air temperature must stay above 0 °C so precipitation does not fall as snow or rime.",
+              "ja": "気温条件：気温が 0 °C を超えること（雪や霧氷として降ることを避ける）。"
             }
           }
         ],
@@ -208507,71 +208243,32 @@
           "required": [
             {
               "id": "C-tw-146-P01-01",
-              "metric": "relative_humidity_925hpa",
-              "op": "gte",
-              "value": 85
+              "metric": "fog_state"
             },
             {
               "id": "C-tw-146-P01-02",
-              "metric": "relative_humidity_850hpa",
-              "op": "gte",
-              "value": 55
+              "metric": "soft_light_window"
             },
             {
               "id": "C-tw-146-P01-03",
-              "metric": "lcl_height_m_agl",
+              "metric": "precipitation",
               "op": "lt",
-              "value": 892
+              "value": 0.2
             },
             {
               "id": "C-tw-146-P01-04",
-              "metric": "cloud_cover_low",
-              "op": "gte",
-              "value": 60
+              "metric": "wind_speed_10m",
+              "op": "lte",
+              "value": 3.0
             },
             {
               "id": "C-tw-146-P01-05",
-              "metric": "aod_550nm",
-              "op": "lte",
-              "value": 0.4
-            },
-            {
-              "id": "C-tw-146-P01-06",
-              "metric": "visibility",
-              "op": "gte",
-              "value": 1
+              "metric": "temperature_2m",
+              "op": "gt",
+              "value": 0.0
             }
           ],
-          "quality": [
-            {
-              "id": "C-tw-146-P01-07",
-              "metric": "temperature_delta_850_925_c",
-              "weight": 1.0,
-              "ideal": [
-                0.0,
-                null
-              ],
-              "acceptable": [
-                0.0,
-                null
-              ],
-              "provisional": true
-            },
-            {
-              "id": "C-tw-146-P01-08",
-              "metric": "wind_speed_850hpa",
-              "weight": 1.0,
-              "ideal": [
-                0.0,
-                12.0
-              ],
-              "acceptable": [
-                0.0,
-                18.0
-              ],
-              "provisional": true
-            }
-          ]
+          "quality": []
         }
       },
       "evidence_claims": [
@@ -259681,7 +259378,7 @@
       "condition_contract": {
         "contract_id": "CC-us-020-P02-v1",
         "status": "draft",
-        "genre_template": "cloud_sea",
+        "genre_template": "misty_forest",
         "template_version": "cloud_sea-v0.1",
         "recommendation_policy_version": null,
         "conditions": [
@@ -259691,67 +259388,7 @@
             "domain": "WEATHER",
             "evaluation_mode": "GUIDANCE",
             "capability": "CONDITIONS",
-            "metric": "relative_humidity_925hpa",
-            "operator": "gte",
-            "threshold": 85,
-            "unit": "%",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "us-020-P02-claim-01"
-            ],
-            "model_binding": "dataset:cwa_wrf3|field:relative_humidity_925hpa_percent|role:SHORT_HQ|level:925hpa",
-            "validation_status": "provisional",
-            "condition_tier": "MAIN",
-            "threshold_source": "formula_derived",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "en": "Near-saturation low-level humidity is required for fog/mist to form. provisional (atmosphere subject).",
-              "ja": "下層の飽和に近い湿度は霧・薄霧生成の必要条件。暫定（雰囲気題材）。",
-              "zh-TW": "低層近飽和為霧/薄霧生成的必要條件。provisional（氛圍題材）。"
-            },
-            "notes_i18n": {
-              "zh-TW": "2026-11-01 manager 依既有已審模板訂立，未校準。",
-              "en": "Established 2026-11-01 by the manager from already-reviewed template values; not calibrated.",
-              "ja": "2026-11-01、マネージャーが承認済みテンプレート値に基づき設定。未校正。"
-            }
-          },
-          {
-            "id": "C-us-020-P02-02",
-            "role": "REQUIRED",
-            "domain": "WEATHER",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "precipitation",
-            "operator": "lt",
-            "threshold": 0.3,
-            "unit": "mm/h",
-            "unknown_policy": "propagate_unknown",
-            "claim_refs": [
-              "us-020-P02-claim-01"
-            ],
-            "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
-            "validation_status": "provisional",
-            "condition_tier": "MAIN",
-            "threshold_source": "formula_derived",
-            "calibration_status": "provisional",
-            "rationale_i18n": {
-              "en": "Heavy rain ruins the shot; drizzle/mist is the subject itself. provisional.",
-              "ja": "大雨は撮影を壊す。霧雨や霧はむしろ主体。暫定。",
-              "zh-TW": "大雨破壞拍攝；毛毛雨/霧反而是主體。provisional。"
-            },
-            "notes_i18n": {
-              "zh-TW": "2026-11-01 manager 依既有已審模板訂立，未校準。",
-              "en": "Established 2026-11-01 by the manager from already-reviewed template values; not calibrated.",
-              "ja": "2026-11-01、マネージャーが承認済みテンプレート値に基づき設定。未校正。"
-            }
-          },
-          {
-            "id": "C-us-020-P02-LW1",
-            "role": "REQUIRED",
-            "domain": "ASTRONOMY",
-            "evaluation_mode": "GUIDANCE",
-            "capability": "CONDITIONS",
-            "metric": "light_window",
+            "metric": "fog_state",
             "operator": "none",
             "threshold": null,
             "unit": null,
@@ -259762,17 +259399,87 @@
             "model_binding": null,
             "validation_status": "provisional",
             "condition_tier": "MAIN",
-            "threshold_source": "computed",
+            "threshold_source": "formula_derived",
             "calibration_status": "provisional",
             "rationale_i18n": {
-              "zh-TW": "光線窗（必要條件）：整小時每一時點太陽仰角都必須 > −6°（民用光線）。雲海只在民用光線下可拍；夜間一律不符合（owner 澄清 2026-11-05：月光例外取消，不採用月照 metric）。",
-              "en": "Light window (necessary condition): sun elevation must be above -6 deg (civil light) at EVERY instant of the hour bucket. A sea of clouds is only shootable in civil light; night hours never qualify (owner clarification 2026-11-05: the moonlight exception was a rhetorical question, not a ruling — no moon metric is used).",
-              "ja": "光の窓（必要条件）：時間バケット内の全時点で太陽高度 > -6°（市民光）。雲海は市民光の中でのみ撮影可能で、夜間は一律成立しない（オーナー確認 2026-11-05：月光の例外は撤回、月照指標は使用しない）。"
-            },
-            "notes_i18n": {
-              "zh-TW": "2026-11-05 owner 裁定＋澄清（CL-DATA-11）：「晚上除非有月光否則看不到雲海」，隨後澄清月光例外取消——light_window 唯一語義為民用光線（太陽仰角 > −6°），夜間一律不符合，不引月照 metric。threshold_source=computed。本筆為語意修正，layering parity gate 豁免，理由記於本 revision note。",
-              "en": "2026-11-05 owner ruling + clarification (CL-DATA-11): \"a cloud sea is invisible at night unless there is moonlight\", then clarified — the moonlight exception is withdrawn: light_window means civil light only (sun elevation > -6 deg), night hours never qualify, and no moon-illumination metric is consulted. threshold_source=computed. Semantic correction: the layering parity gate is exempt for this record; the change is documented in this revision note.",
-              "ja": "2026-11-05 オーナー裁定＋確認（CL-DATA-11）：「月光のない夜、雲海は見えない」の後、月光の例外は撤回——light_window の唯一の語義は市民光（太陽高度 > -6°）で、夜間は一律成立せず、月照指標は使用しない。threshold_source=computed。意味修正のため layering parity ゲートは本レコードを免除し、変更はこのリビジョンノートに記録。"
+              "zh-TW": "森林霧判據：能見度落在濃霧帶，或視程進入候選帶且濕度與露點差同時達到飽和，才計為成立。",
+              "en": "Forest-fog gate: satisfied when visibility sits in the dense-fog band, or when visibility is inside the candidate band and both humidity and dew-point spread reach saturation.",
+              "ja": "森林霧の判定：視程が濃霧帯にあるか、視程が候補帯にあり湿度と露点差が同時に飽和に達した場合に成立とする。"
+            }
+          },
+          {
+            "id": "C-us-020-P02-02",
+            "role": "REQUIRED",
+            "domain": "WEATHER",
+            "evaluation_mode": "GUIDANCE",
+            "capability": "CONDITIONS",
+            "metric": "soft_light_window",
+            "operator": "none",
+            "threshold": null,
+            "unit": null,
+            "unknown_policy": "propagate_unknown",
+            "claim_refs": [
+              "us-020-P02-claim-01"
+            ],
+            "model_binding": null,
+            "validation_status": "provisional",
+            "condition_tier": "MAIN",
+            "threshold_source": "formula_derived",
+            "calibration_status": "provisional",
+            "rationale_i18n": {
+              "zh-TW": "柔光窗條件：整段需落在民用日光內，且太陽高度不超過柔光上限。",
+              "en": "Soft-light window: every sampled instant must be inside civil daylight with the sun below the soft-light elevation cap.",
+              "ja": "柔光窓条件：すべてのサンプル時刻が民用薄明内で、太陽高度が柔光上限以下であること。"
+            }
+          },
+          {
+            "id": "C-us-020-P02-03",
+            "role": "REQUIRED",
+            "domain": "WEATHER",
+            "evaluation_mode": "GUIDANCE",
+            "capability": "CONDITIONS",
+            "metric": "precipitation",
+            "operator": "lt",
+            "threshold": 0.5,
+            "unit": "mm/h",
+            "unknown_policy": "propagate_unknown",
+            "claim_refs": [
+              "us-020-P02-claim-01"
+            ],
+            "model_binding": null,
+            "validation_status": "provisional",
+            "condition_tier": "MAIN",
+            "threshold_source": "formula_derived",
+            "calibration_status": "provisional",
+            "rationale_i18n": {
+              "zh-TW": "降水條件：降水強度必須低於門檻，避免雨幕遮蔽主體。",
+              "en": "Precipitation gate: intensity must stay below the threshold so rain does not veil the subject.",
+              "ja": "降水条件：降水強度が閾値未満であること（雨幕による遮蔽を避ける）。"
+            }
+          },
+          {
+            "id": "C-us-020-P02-04",
+            "role": "REQUIRED",
+            "domain": "WEATHER",
+            "evaluation_mode": "GUIDANCE",
+            "capability": "CONDITIONS",
+            "metric": "wind_speed_10m",
+            "operator": "lte",
+            "threshold": 6.5,
+            "unit": "m/s",
+            "unknown_policy": "propagate_unknown",
+            "claim_refs": [
+              "us-020-P02-claim-01"
+            ],
+            "model_binding": null,
+            "validation_status": "provisional",
+            "condition_tier": "MAIN",
+            "threshold_source": "formula_derived",
+            "calibration_status": "provisional",
+            "rationale_i18n": {
+              "zh-TW": "地面風速條件：風速必須不超過門檻，否則霧層被吹散、枝葉晃動影響成像。",
+              "en": "Surface-wind gate: wind must stay at or below the threshold, otherwise the fog layer is dispersed and foliage blurs the frame.",
+              "ja": "地上風速条件：風速が閾値以下であること（霧層の吹散と枝葉のぶれを避ける）。"
             }
           }
         ],
@@ -259786,15 +259493,23 @@
           "required": [
             {
               "id": "C-us-020-P02-01",
-              "metric": "relative_humidity_925hpa",
-              "op": "gte",
-              "value": 85
+              "metric": "fog_state"
             },
             {
               "id": "C-us-020-P02-02",
+              "metric": "soft_light_window"
+            },
+            {
+              "id": "C-us-020-P02-03",
               "metric": "precipitation",
               "op": "lt",
-              "value": 0.3
+              "value": 0.5
+            },
+            {
+              "id": "C-us-020-P02-04",
+              "metric": "wind_speed_10m",
+              "op": "lte",
+              "value": 6.5
             }
           ],
           "quality": []
