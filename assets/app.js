@@ -1242,6 +1242,10 @@
       const now=clui115LocalParts(timezone,nowMs);
       if(!now.date||now.date!==date)return null;
       return [{time:`${date} ${hour}`,local_date:date,weather_code:e.wmo,temp:e.temp_c,visibility:e.vis_km,
+        // CL-VIS-SRC: the leg marker travels with the number, so a sidecar hour
+        // is labelled exactly like a shard hour (and an older sidecar without
+        // the field renders the real value, never an unproven cap).
+        visibility_source:e.visibility_source,
         // CL-UI-124: the air-quality fields ride through verbatim when the
         // publisher ships them; a sidecar without them stays exactly as today.
         air_quality_class:e.air_quality_class,pm2_5:e.pm2_5,dust:e.dust,aod_550nm:e.aod_550nm,
@@ -2546,15 +2550,17 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
     // CL-UI-14: timezone labels are unified to the GMT±n form (the page header's
     // single convention). "CST" is ambiguous (China/US-Central standard time),
     // so it and "UTC+8" are never shown to users.
-    // CL-VIS-UNCAPPED: 24.1 km is where gfs_seamless used to clamp, not a
-    // property of the merged value. The shard now marks each hour with
-    // visibility_source; only hours that FELL BACK to gfs (or a legacy shard
-    // with no marker at all) are still at the model ceiling, and only those
-    // keep the 「≥ 24 km」 label. A best_match hour prints its real number —
-    // 56.9 km is 56.9 km.
+    // CL-VIS-UNCAPPED / CL-VIS-SRC: 24.1 km is where the legacy gfs_seamless
+    // leg clamps, not a property of the merged value. The shard and the now
+    // sidecar mark each hour with `visibility_source`; the cap label is printed
+    // only for a KNOWN capped leg (`gfs_seamless`, or any marked leg that is not
+    // best_match). A best_match hour prints its real number — 62.9 km is
+    // 62.9 km — and so does an hour whose leg is ABSENT: a missing marker means
+    // we cannot prove the value sits on a model ceiling, and asserting a cap we
+    // cannot prove is the same lie as hiding the real number.
     const VIS_GFS_CEILING_KM=24.1;
     function tzAbbrLabel(abbr){const s=String(abbr||'');if(s==='CST')return'GMT+8';if(s==='JST')return'GMT+9';return s;}
-    function visibilityText(km,src){if(km===null||km===undefined||km==='')return null;const n=Number(km);if(!Number.isFinite(n))return null;if(n>=VIS_GFS_CEILING_KM&&src!=='best_match')return d().vis_cap;return `${n} km`;}
+    function visibilityText(km,src){if(km===null||km===undefined||km==='')return null;const n=Number(km);if(!Number.isFinite(n))return null;if(n>=VIS_GFS_CEILING_KM&&src&&src!=='best_match')return d().vis_cap;return `${n} km`;}
     // CL-UI-79 + design-review-1 P1-1: in the hourly table the visibility cell
     // is a fixed 88px column — the 「（資料上限）」 note would clip at the
     // modal's right edge, so the cap renders as 「≥ 24 km」 with the note as a

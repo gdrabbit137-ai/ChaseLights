@@ -982,6 +982,23 @@ def _cell_value(values, name):
     return None
 
 
+def _cell_source(values, name):
+    """The provenance marker of one cell's model leg (CL-VIS-SRC).
+
+    The adapter stamps the leg on the cell it normalised (`source`), so the
+    marker travels with the value through any merge or re-publication and this
+    reader never has to assume it. A cell from a producer that declares no leg
+    (a legacy shard, an older fixture) yields None — the consumer must then
+    print the real number rather than a cap label it cannot prove.
+    """
+    cell = (values or {}).get(name)
+    if isinstance(cell, dict):
+        source = cell.get("source")
+        if isinstance(source, str) and source:
+            return source
+    return None
+
+
 def _cell_raw_value(values, name):
     """The raw AVAILABLE cell value — numbers, but also categorical strings.
 
@@ -2262,6 +2279,11 @@ def air_quality_assessment(values, genre=None, subject_class=None,
         "dust": numbers.get("dust"),
         "aod_550nm": numbers.get("aod_550nm"),
         "visibility": numbers["visibility"],
+        # CL-VIS-SRC: the model leg the visibility NUMBER came from. Nothing
+        # else in the document says whether 62.9 km is a real reading or a
+        # clamped 24.1 km, and the client may only print the cap label for a
+        # known non-best_match leg — so the marker is published beside it.
+        "visibility_source": _cell_source(values, "visibility"),
         "altitude_m": altitude_m,
         "sightline_m": sightline_m,
         # Which transparency inputs were unavailable (public detail, so the UI
@@ -2329,6 +2351,10 @@ def air_quality_hour_fields(assessment):
     `air_quality_class` is null exactly when the judgement abstained (missing
     inputs) — consumers must render 資料不足 for that hour rather than a
     default "clean".
+
+    CL-VIS-SRC: `visibility_source` names the model leg the visibility number
+    came from (`best_match` for the v2 adapter, `gfs_seamless` for a clamped
+    shard value, None when the producer declared none). Frozen name too.
     """
     return {
         "air_quality_class": assessment.get("air_quality_class"),
@@ -2336,6 +2362,7 @@ def air_quality_hour_fields(assessment):
         "dust": assessment.get("dust"),
         "aod_550nm": assessment.get("aod_550nm"),
         "visibility": assessment.get("visibility"),
+        "visibility_source": assessment.get("visibility_source"),
     }
 
 
@@ -2353,6 +2380,10 @@ def air_quality_detail(assessment):
         "dust": assessment.get("dust"),
         "aod_550nm": assessment.get("aod_550nm"),
         "visibility": assessment.get("visibility"),
+        # CL-VIS-SRC: the leg marker rides the detail too, so a reader of the
+        # details hour knows whether the number is a real reading or a model
+        # ceiling without cross-referencing the hour row.
+        "visibility_source": assessment.get("visibility_source"),
         "missing_inputs": list(assessment.get("missing_inputs") or []),
         "labels": (AIR_QUALITY_LABELS.get(assessment.get("air_quality_class"))
                    if assessment.get("air_quality_class") else None),
@@ -3464,10 +3495,17 @@ def detail_hour_rows(hour_row, local_stamp, status, conditions_eval,
     # the class, the four numbers, and (when it abstained) the reason.
     aq = ({"air_quality": air_quality_detail(air_quality)}
           if isinstance(air_quality, dict) else {})
+    # CL-VIS-SRC: the leg marker also sits at the HOUR level, beside the
+    # visibility number the card layer reads, so a consumer that flattens the
+    # air_quality block into a row gets the pair the renderer's
+    # visibilityText(km, src) expects — and never has to guess the leg.
+    vis_src = ({"visibility_source": air_quality.get("visibility_source")}
+               if isinstance(air_quality, dict) else {})
     rows = [{
         "utc": hour_row["valid_at_utc"],
         "local": local_stamp.strftime("%H:%M"),
         "status": status,
+        **vis_src,
         **night,
         **aq,
         "conditions": conditions,
@@ -3482,6 +3520,7 @@ def detail_hour_rows(hour_row, local_stamp, status, conditions_eval,
             "sub_hour_of_bucket": local_stamp.strftime("%H:%M"),
             "sample_offset_min": precise_off,
             "status": status,
+            **vis_src,
             **night,
             **aq,
             "conditions": conditions,

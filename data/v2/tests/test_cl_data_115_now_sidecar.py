@@ -146,7 +146,11 @@ class NowSidecarTests(unittest.TestCase):
         self.assertEqual(sorted(payload["places"]), ["tw-001", "us-112"])
         self.assertEqual(payload["places"]["tw-001"],
                          {"local_date": "2026-11-27", "hour": "10:00", "wmo": 61,
-                          "temp_c": 24.5, "vis_km": 8.0, "is_today": True})
+                          "temp_c": 24.5, "vis_km": 8.0, "is_today": True,
+                          # CL-VIS-SRC: the leg marker is part of the published
+                          # row. This shard carries no marker, so the row says
+                          # None — never a default leg.
+                          "visibility_source": None})
         self.assertEqual(payload["places"]["us-112"]["local_date"], "2026-11-26",
                          "Honolulu is still on 11/26 at 02:44Z: pick follows the shard zone")
         self.assertEqual(payload["places"]["us-112"]["hour"], "16:00")
@@ -460,7 +464,8 @@ class NowSidecarTests(unittest.TestCase):
                          ["artifact_version", "generated_at", "hours", "places", "source_bundle"])
         self.assertEqual(payload["artifact_version"], "now-sidecar@1")
         for row in payload["places"].values():
-            self.assertEqual(sorted(row), ["hour", "is_today", "local_date", "temp_c", "vis_km", "wmo"])
+            self.assertEqual(sorted(row), ["hour", "is_today", "local_date", "temp_c",
+                                           "vis_km", "visibility_source", "wmo"])
             self.assertRegex(row["hour"], r"^\d{2}:00$")
             self.assertRegex(row["local_date"], r"^\d{4}-\d{2}-\d{2}$")
             self.assertIs(row["is_today"], True)

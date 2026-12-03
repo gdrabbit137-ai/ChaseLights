@@ -257,6 +257,16 @@ def _wmo(value):
     return int(num) if num is not None else None
 
 
+def _source(value):
+    """A visibility leg marker as published, or None when undeclared.
+
+    CL-VIS-SRC: the marker is passed through verbatim — never defaulted to a
+    leg the shard did not name, because a default would let the client print a
+    cap label for an hour nobody can prove came from the capped series.
+    """
+    return value if isinstance(value, str) and value else None
+
+
 # ---------------------------------------------------------------- derivation
 def bundle_index(bundle):
     """place_id → declared display timezone (iana), from one bundle."""
@@ -570,6 +580,13 @@ def derive(bundle, weather_dir, now=None, stats: dict | None = None,
             "wmo": _wmo(row.get("weather_code")),
             "temp_c": _number(row.get("temp")),
             "vis_km": _number(row.get("visibility")),
+            # CL-VIS-SRC: the shard marks every hour with the leg its
+            # visibility came from (`best_match` = unclamped provider value,
+            # `gfs_seamless` = clamped fallback, absent = legacy shard). The
+            # card may only print the cap label for a KNOWN capped leg, so the
+            # marker must survive into this artifact — dropping it here is how
+            # a real 62.9 km reading gets labelled 「≥ 24 km」.
+            "visibility_source": _source(row.get("visibility_source")),
             "is_today": True,
             # CL-PHYS-08 / CL-UI-124: the grouped reading + badge inputs. A row
             # whose cells are unavailable carries class null, which the client

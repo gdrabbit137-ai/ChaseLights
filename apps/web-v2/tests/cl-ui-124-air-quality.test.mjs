@@ -242,7 +242,11 @@ const DIALOG_PLACE = 'tw-001';
 function sidecarBody() {
   const today = tpeDate(), hour = tpeHour(), places = {};
   for (const f of FIXTURE) {
-    const e = {local_date: today, hour, wmo: 3, temp_c: 21.5, vis_km: f.vis, is_today: true};
+    const e = {local_date: today, hour, wmo: 3, temp_c: 21.5, vis_km: f.vis,
+      // CL-VIS-SRC: a 28 km reading cannot come from the 24.14 km-clamped
+      // gfs leg, so the sidecar marks it best_match — and the card must print
+      // 28 km, never 「≥ 24 km」.
+      visibility_source: 'best_match', is_today: true};
     if (sidecarAq) Object.assign(e, {air_quality_class: f.cls, pm2_5: f.pm, aod_550nm: f.aod, dust: 8});
     places[f.id] = e;
   }
@@ -532,7 +536,7 @@ for (const [w, h] of [[1440, 900], [393, 852]]) {
 
     const good = by['fx124-good'];
     assert.match(good.text, /能見度|Visibility/, 'the group carries the visibility label (or the documented 393 px degrade)');
-    assert.match(good.text, /≥ 24 km/, 'the number AND unit survive (the shipped ≥24 km cap)');
+    assert.match(good.text, /28 km/, 'the real 28 km reading survives — never a ≥24 km cap it did not come from');
     assert.match(good.text, /空氣良|Good air/, 'the air word rides the same reading');
 
     const look = by['fx124-look'];
@@ -549,13 +553,13 @@ for (const [w, h] of [[1440, 900], [393, 852]]) {
     }
     if (w === 393) {
       assert.equal(look.lblShown, false, 'documented degrade: the ✦ group drops the word 能見度 first at 393 px');
-      assert.match(look.text, /≥ 24 km · ✦ 大氣極澄澈/, 'the degraded group keeps number + unit + the badge');
+      assert.match(look.text, /28 km · ✦ 大氣極澄澈/, 'the degraded group keeps the real number + the badge');
       assert.equal(good.lblShown, true, 'a non-badge group keeps its 能見度 label at 393 px');
     } else {
       // the 410 px 3-column card is as tight as the phone: the badge group drops
       // the word 能見度 here too (measured 49 px row vs 22 px single line)
       assert.equal(look.lblShown, false, 'at 1440 the badge group also drops the redundant 能見度 label');
-      assert.match(look.text, /≥ 24 km · ✦ 大氣極澄澈/);
+      assert.match(look.text, /28 km · ✦ 大氣極澄澈/);
     }
 
     // the badge: class-A card YES, waterfall at the SAME class NO
@@ -627,7 +631,7 @@ browserTest('CL-UI-124 B (old bundle): no air_quality_class → today\'s UI exac
       for (const r of rows) {
         assert.equal(r.groupRects, 0, `${w}: ${r.id} has no grouped reading (older bundle)`);
         assert.equal(r.badge, '', `${w}: ${r.id} shows no badge`);
-        assert.match(r.text, /≥ 24 km/, `${w}: ${r.id} keeps today's visibility chip`);
+        assert.match(r.text, /28 km/, `${w}: ${r.id} keeps today's visibility chip with its real number`);
         assert.ok(!r.text.includes('✦'), `${w}: no ✦ on the fallback row`);
         assert.equal(r.chipsH, 22, `${w}: ${r.id} row height unchanged`);
       }
@@ -654,7 +658,7 @@ browserTest('CL-UI-124 C (sidecar withdrawn): the degraded page invents no air r
   // the fixture rows are what a serving shard would hand the card.
   for (const r of await measure()) {
     assert.equal(r.groupRects, 1, `${r.id}: the shard path still renders the group as one line`);
-    assert.ok(r.text.includes('≥ 24 km'), `${r.id}: visibility rides inside the group (${r.text})`);
+    assert.ok(r.text.includes('28 km'), `${r.id}: visibility rides inside the group (${r.text})`);
     assert.ok(/空氣|澄澈|✦/.test(r.text), `${r.id}: the air word/badge survives the withdrawn artifact (${r.text})`);
   }
   assert.equal(pageErrors.length, 0, `no page exceptions (${pageErrors.join(' | ')})`);
