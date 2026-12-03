@@ -1950,15 +1950,51 @@ def prefetch_weather_batches(spots, chunk_size=None, log=print):
 # The request mirrors the V2 adapter's request identity (no `models`, no
 # `elevation`, cell_selection=land) so both surfaces quote the same provider
 # number for the same hour. It is batched one request per chunk exactly like
-# the forecast leg, and a failure is NEVER fatal: the gfs value is kept for
-# that Place and labelled as the capped fallback.
+# the forecast leg (at most two, counting the single Retry-After retry), and a
+# failure is NEVER fatal: the gfs value is kept for that Place and labelled as
+# the capped fallback, and the failed chunk is not requested again this run.
 #
 # Honesty rules: the published value is the provider's own number. A 25.0 km
 # provider hour stays 25.0; a 24.1 that came from gfs is never relabelled as
 # decapped — it keeps `visibility_source = "gfs_seamless"`.
+#
+# BUDGET (CL-VIS-UNCAPPED quota guard): a failed or 429'd chunk is remembered
+# for the whole run. Without that memory the ~25 Places of a failed chunk each
+# re-issue their own single-place request on the cache miss in
+# `_visibility_series_for_spot`, which is 25 x 3 attempts x 20 chunks ≈ 1 500
+# calls on the exact path that is meant to be harmless. With the negative cache
+# a chunk is requested at most `_VISIBILITY_REQUEST_ATTEMPTS` (2) times — one
+# attempt plus one Retry-After-honouring retry — and never again, so the leg
+# cannot exceed 2 x ceil(places / WEATHER_BATCH_SIZE) requests, plus the single
+# spatial-visibility request. Every Place of a failed chunk keeps its gfs value
+# and is published as `status=unavailable` with the recorded reason.
 VISIBILITY_PROVIDER = "best_match"  # provider default when `models` is omitted
 VISIBILITY_HOURLY_VARIABLES = "visibility"
+_VISIBILITY_REQUEST_ATTEMPTS = 2  # first attempt + one Retry-After retry, per chunk
 _VISIBILITY_RESPONSE_CACHE = {}
+# Negative caches, both cleared only with the process (one run = one process):
+#   _VISIBILITY_FAILED_KEYS   place cache key -> reason it must not be asked for
+#   _VISIBILITY_FAILED_CHUNKS chunk key       -> reason the chunk is dead
+_VISIBILITY_FAILED_KEYS = {}
+_VISIBILITY_FAILED_CHUNKS = {}
+
+
+class VisibilityUnavailable(RuntimeError):
+    """A visibility chunk already failed this run; do not ask again."""
+
+
+def _visibility_chunk_key(spots):
+    """Identity of one batched visibility chunk: its ordered place keys."""
+    return tuple(_visibility_cache_key(s) for s in spots)
+
+
+def _remember_visibility_failure(spots, chunk_key, reason):
+    """Negative-cache a whole failed chunk so no Place re-requests it."""
+    text = str(reason) or reason.__class__.__name__
+    if chunk_key is not None:
+        _VISIBILITY_FAILED_CHUNKS[chunk_key] = text
+    for spot in spots:
+        _VISIBILITY_FAILED_KEYS[_visibility_cache_key(spot)] = text
 
 
 def _visibility_cache_key(spot):
@@ -2057,24 +2093,49 @@ def _split_batched_visibility_response(spots, payload):
 def prefetch_visibility_batches(spots, chunk_size=None, log=print):
     """Warm _VISIBILITY_RESPONSE_CACHE with batched visibility-only calls.
 
-    Returns a stats dict: places, requests, cached, failed_spot_ids. A failed
-    chunk keeps the gfs visibility for its Places and is reported; the run
-    continues.
+    One request per chunk (at most two, counting the single Retry-After retry
+    of `_VISIBILITY_REQUEST_ATTEMPTS`). A chunk that fails, 429s, or omits a
+    Place is negative-cached for the rest of the run: its Places keep the gfs
+    visibility, are reported as failed, and are NEVER re-requested one by one
+    from `_visibility_series_for_spot`. That is what keeps the worst case at
+    2 x ceil(places / chunk) requests instead of places x attempts.
+
+    Returns a stats dict: places, requests, cached, failed_spot_ids,
+    skipped_chunks.
     """
     size = max(1, int(chunk_size or WEATHER_BATCH_SIZE or 1))
     pending = [s for s in spots if s.get("lat") is not None and s.get("lon") is not None]
-    stats = {"places": len(pending), "requests": 0, "cached": 0, "failed_spot_ids": []}
+    stats = {
+        "places": len(pending), "requests": 0, "cached": 0,
+        "failed_spot_ids": [], "skipped_chunks": 0,
+    }
     for start in range(0, len(pending), size):
         chunk = pending[start:start + size]
-        todo = [s for s in chunk if _visibility_cache_key(s) not in _VISIBILITY_RESPONSE_CACHE]
+        chunk_key = _visibility_chunk_key(chunk)
+        if chunk_key in _VISIBILITY_FAILED_CHUNKS:
+            stats["skipped_chunks"] += 1
+            stats["failed_spot_ids"].extend(s.get("spot_id") for s in chunk)
+            continue
+        todo = [
+            s for s in chunk
+            if _visibility_cache_key(s) not in _VISIBILITY_RESPONSE_CACHE
+            and _visibility_cache_key(s) not in _VISIBILITY_FAILED_KEYS
+        ]
         if not todo:
+            if any(_visibility_cache_key(s) in _VISIBILITY_FAILED_KEYS for s in chunk):
+                stats["skipped_chunks"] += 1
+                stats["failed_spot_ids"].extend(s.get("spot_id") for s in chunk)
             continue
         stats["requests"] += 1
         try:
-            payload = _request_json(build_batched_visibility_url(todo))
+            payload = _request_json(
+                build_batched_visibility_url(todo),
+                attempts=_VISIBILITY_REQUEST_ATTEMPTS,
+            )
             mapped = _split_batched_visibility_response(todo, payload)
         except Exception as exc:  # noqa: BLE001 — supplementary leg is never fatal
             log(f"  ↳ visibility request failed for {len(todo)} place(s): {exc}")
+            _remember_visibility_failure(todo, _visibility_chunk_key(todo), exc)
             stats["failed_spot_ids"].extend(s.get("spot_id") for s in todo)
             continue
         missing = []
@@ -2085,19 +2146,40 @@ def prefetch_visibility_batches(spots, chunk_size=None, log=print):
                 continue
             _VISIBILITY_RESPONSE_CACHE[_visibility_cache_key(spot)] = series
             stats["cached"] += 1
-        stats["failed_spot_ids"].extend(missing)
+        if missing:
+            # The chunk answered, but not for these Places: remember the miss
+            # too, or each of them would retry alone on its own cache miss.
+            _remember_visibility_failure(
+                [s for s in todo if s.get("spot_id") in set(missing)],
+                None,
+                "visibility chunk returned no series for this place",
+            )
+            stats["failed_spot_ids"].extend(missing)
         log(f"  ↳ visibility batch {stats['requests']}: "
             f"{len(todo) - len(missing)}/{len(todo)} place(s)")
     return stats
 
 
 def _visibility_series_for_spot(spot):
-    """{unix timestamp: metres} from the visibility-only (best_match) request."""
+    """{unix timestamp: metres} from the visibility-only (best_match) request.
+
+    A Place whose chunk already failed this run raises `VisibilityUnavailable`
+    with the recorded reason instead of issuing another request; the caller
+    keeps gfs and publishes `status=unavailable`.
+    """
     key = _visibility_cache_key(spot)
     if key in _VISIBILITY_RESPONSE_CACHE:
         return _VISIBILITY_RESPONSE_CACHE[key]
-    raw = _request_json(_build_visibility_url(spot))
-    series = _index_visibility_series(raw)
+    if key in _VISIBILITY_FAILED_KEYS:
+        raise VisibilityUnavailable(_VISIBILITY_FAILED_KEYS[key])
+    try:
+        raw = _request_json(
+            _build_visibility_url(spot), attempts=_VISIBILITY_REQUEST_ATTEMPTS
+        )
+        series = _index_visibility_series(raw)
+    except Exception as exc:
+        _remember_visibility_failure([spot], None, exc)
+        raise
     _VISIBILITY_RESPONSE_CACHE[key] = series
     return series
 
