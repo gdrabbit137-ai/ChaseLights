@@ -172,11 +172,13 @@ test('CL-UI-78 (6): ≤768px card layout + audit anchors (CSS)', () => {
 
 test('CL-UI-87 re-anchor (6b): audit app.js anchors — short vis cell + collapsible card', () => {
   // P1-1: capped visibility renders the SHORT value with the note as tooltip
-  assert.ok(appSource.includes('function visCellHtml(km)'), 'visCellHtml helper');
+  // CL-VIS-SRC: the helper takes the hour's leg marker as its second argument —
+  // a cell alone cannot say whether 「≥ 24 km」 is a cap or a real reading.
+  assert.ok(appSource.includes('function visCellHtml(km,src)'), 'visCellHtml helper (km, src)');
   // CL-UI-87: the vis value now lives in the kv detail row (mockup n2c)
   const kvIdx = appSource.indexOf('const kvHtml=');
   const kv = appSource.slice(kvIdx, appSource.indexOf('let nowAnchorAssigned', kvIdx));
-  assert.ok(kv.includes('${visCellHtml(item.visibility)}'), 'desktop row uses the short vis cell');
+  assert.ok(kv.includes('${visCellHtml(item.visibility,item.visibility_source)}'), 'desktop row uses the short vis cell with its leg marker');
   assert.ok(kv.includes('class="key-metric td-vis"'), 'vis cell carries the fixed-width class');
   // P1-3 + CL-UI-82: card face = time (64px col) / mainline subject verdict /
   // plain-language weather line; raw values collapse into <details>.
