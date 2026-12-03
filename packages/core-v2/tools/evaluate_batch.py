@@ -1285,15 +1285,6 @@ def cloud_sea_inversion_state(values, viewpoint_elevation_m=None):
                        "cell, never a deck below the ridge)")}
 
 
-def cloud_sea_inversion_abstain(values, viewpoint_elevation_m=None):
-    """The published (reason, detail) pair for the cloud-sea deck abstain.
-
-    Single source of truth so the hour row and the details row cannot drift.
-    """
-    cell = cloud_sea_inversion_state(values, viewpoint_elevation_m)
-    return cell.get("reason_code"), cell.get("detail")
-
-
 def phys_gate_state(condition, values, local_start_min=None, local_date=None):
     """Derived cell for one CL-PHYS-02/03 gate condition."""
     metric = condition.get("metric")
@@ -1603,7 +1594,8 @@ def phys_gates_for(contract, viewpoint_elevation_m):
 
     in_cloud_fog  — all subjects except the dedicated fog genres (§2);
     data_contradiction — all subjects (§3);
-    cloud_sea_inversion — cloud_sea subjects only (§4).
+    cloud_sea_inversion — cloud_sea subjects only; ABSTAINS by design (§4,
+    owner ruling 2026-12-03) because the deck geometry is unverifiable.
     """
     genre = contract.get("genre_template")
     gates = []
