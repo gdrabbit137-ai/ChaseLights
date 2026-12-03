@@ -240,7 +240,7 @@ class CapStillBindsTests(unittest.TestCase):
     def tearDown(self):
         bsc.WEATHER_SNAPSHOT = self._saved
 
-    def derive(self, oid):
+    def derive(self, oid, genre="overlook"):
         name = {"zh-TW": "細岡展望台 晝景", "en": "Hosooka deck", "ja": "細岡展望台"}
         bundle = {
             "_source_path": "/tmp/bundle-test.json", "_source_sha256": "0" * 64,
@@ -248,7 +248,7 @@ class CapStillBindsTests(unittest.TestCase):
                 "place_id": "jp-003", "coordinate": [42.985, 144.382],
                 "timezone_display": {"utc_offset_hours": 9},
                 "opportunities": [{
-                    "opportunity_id": oid, "genre_template": "overlook",
+                    "opportunity_id": oid, "genre_template": genre,
                     "name_i18n": dict(name),
                     "days": [{"local_date": self.DATE,
                               "state": "GUIDANCE_SATISFIED",
@@ -274,6 +274,17 @@ class CapStillBindsTests(unittest.TestCase):
         entry = day["suitable"][0]
         self.assertEqual(entry["opportunity_id"], self.CAPPED)
         self.assertNotIn("max_tier", entry)
+        # The chip keeps the genre dictionary entry (CL-UI-62/63): a cap never
+        # swaps a long contract name into subject_short, which is what made the
+        # card render a sentence instead of a label.
+        self.assertEqual(entry["subject_short"], self.genres["overlook"])
+        self.assertEqual(entry["name"], name)
+
+    def test_capped_general_subject_never_becomes_a_chip(self):
+        """`general` is the baseline genre — no chip, capped or not (CL-UI-65 §4)."""
+        self.CAPPED_GENERAL = "jp-005-P03"   # capped, genre_template "general"
+        day, _ = self.derive(self.CAPPED_GENERAL, genre="general")
+        self.assertEqual(day["suitable"], [])
 
     def test_uncapped_subject_still_reaches_recommend(self):
         day, _ = self.derive(self.UNCAPPED)

@@ -21,6 +21,14 @@ const cardsFile = (appSource.match(/V2_SUBJECT_CARDS_FILE='([^']+)'/) || [])[1];
 assert.ok(cardsFile, 'subject-cards filename pinned in app.js');
 const artifact = JSON.parse(readFileSync(
   join(ROOT, 'data', 'v2', 'evaluations', cardsFile), 'utf8'));
+// CL-PLAYABLE-160: the per-subject ○ 可拍 ceiling lives in the owner policy
+// table (it must never ride on the W1-pinned evaluation bundle). A suitable
+// entry names its capped subject through `opportunity_id`; the test resolves
+// the cap from the SAME table the builder reads instead of trusting a flag.
+const capsPolicy = JSON.parse(readFileSync(
+  join(ROOT, 'data', 'v2', 'policy', 'max-tier-caps.json'), 'utf8'));
+const caps = capsPolicy.caps || {};
+const isCapped = (s) => s && caps[s.opportunity_id] === 'PLAYABLE';
 
 const grab = (start, end) => {
   const i = appSource.indexOf(start);
@@ -79,8 +87,23 @@ test('CL-UI-65 (1): every derived row carries tier + general_baseline (corpus-wi
       // that ceiling explicitly instead of demanding `recommend` for it —
       // this is stricter than the old rule, which only knew one direction.
       const allMarginal = (row.suitable || []).every(s => s && s.marginal);
+      // CL-PLAYABLE-160: the SECOND ceiling. When every qualifying subject of
+      // the day is capped at ○ 可拍 by the owner policy table, the day must
+      // publish `shootable` — never `recommend` — and the reason must name the
+      // capped subject (its contract name, carried as `name`), because the
+      // card renders 「○ 可拍 · <subject name>」. Repeated here rather than
+      // trusting the builder: an unenforced cap is the whole failure mode.
+      const allCapped = (row.suitable || []).every(isCapped);
       if (allMarginal) assert.equal(row.tier, 'shootable',
         `${pid} ${dt}: a marginal-only day is shootable, never recommend (${row.tier})`);
+      else if (allCapped) {
+        assert.equal(row.tier, 'shootable',
+          `${pid} ${dt}: an all-capped day is shootable, never recommend (${row.tier})`);
+        const names = (row.suitable || []).map(s => s && s.name).filter(Boolean);
+        assert.ok(names.length, `${pid} ${dt}: a capped subject carries its name`);
+        assert.ok(names.some(n => JSON.stringify(n) === JSON.stringify(row.tier_reason)),
+          `${pid} ${dt}: the cap reason names the capped subject (${JSON.stringify(row.tier_reason)})`);
+      }
       else assert.equal(row.tier, 'recommend',
         `${pid} ${dt}: a row with suitable subjects is recommend (${row.tier})`);
     }
@@ -115,6 +138,49 @@ test('CL-UI-65 (1c): a suitable-empty ✗ 不宜 row always carries a short reas
       assert.ok(reason, `${pid} ${dt} ✗ 不宜 row carries a short reason`);
     }
   });
+
+// CL-PLAYABLE-160: prove BOTH directions from the corpus the generation
+// actually carries — the capped day publishes ○ 可拍 named by its subject, and
+// a day whose suitable subject is NOT in the policy table still reaches
+// ✓ 推薦. A one-direction flip (only asserting the capped case) cannot tell a
+// working ceiling from a builder that demotes every suitable day.
+const cappedRows = corpusRows.filter(({row}) => (row.suitable || []).length
+  && row.tier_basis !== 'remaining'
+  && !(row.suitable || []).every(s => s && s.marginal)
+  && (row.suitable || []).every(isCapped));
+const uncappedRows = corpusRows.filter(({row}) => (row.suitable || []).length
+  && row.tier_basis !== 'remaining'
+  && !(row.suitable || []).every(s => s && s.marginal)
+  && !(row.suitable || []).every(isCapped));
+
+test('CL-PLAYABLE-160: a capped suitable subject caps the day; an uncapped one still recommends',
+  {skip: (!cappedRows.length || !uncappedRows.length)
+    ? `no exemplar in this generation: capped=${cappedRows.length}, uncapped=${uncappedRows.length}`
+    : false},
+  () => {
+    const {pid: cpid, dt: cdt, row: crow} = cappedRows[0];
+    assert.equal(crow.tier, 'shootable',
+      `${cpid} ${cdt}: a day whose only suitable subjects are PLAYABLE-capped is shootable`);
+    const cappedEntry = crow.suitable.find(isCapped);
+    assert.ok(caps[cappedEntry.opportunity_id] === 'PLAYABLE',
+      `${cappedEntry.opportunity_id}: the cap is declared by the owner policy table`);
+    assert.deepEqual(crow.tier_reason, cappedEntry.name,
+      `${cpid} ${cdt}: the ○ 可拍 reason names the capped subject`);
+    // the chip itself still resolves to a trilingual dictionary entry — the
+    // cap renames the tier, never the chip (CL-UI-62/63)
+    const genreDict = artifact.dictionaries.genre_short_names;
+    const canon = (o) => JSON.stringify([o.en, o.ja, o['zh-TW']]);
+    const allowed = new Set(Object.values(genreDict).map(canon));
+    assert.ok(allowed.has(canon(cappedEntry.subject_short)),
+      `${cpid} ${cdt}: the capped chip is a genre dictionary entry`);
+
+    const {pid: upid, dt: udt, row: urow} = uncappedRows[0];
+    assert.equal(urow.tier, 'recommend',
+      `${upid} ${udt}: a day with an uncapped suitable subject stays recommend`);
+    assert.ok(urow.suitable.some(s => !isCapped(s) && !s.opportunity_id),
+      `${upid} ${udt}: the uncapped subject carries no cap key`);
+  });
+
 
 test('CL-UI-65 (2): three-tier second line renders per tier', () => {
   const h = makeHelpers(artifact);

@@ -207,7 +207,11 @@ def apply_max_tier_cap(tier, suitable, caps=None):
     caps = max_tier_caps() if caps is None else caps
     if any(not is_playable_capped(e.get("opportunity_id"), caps) for e in entries):
         return tier, None
-    name = entries[0].get("subject_short")
+    # The cap reason names the CAPPED SUBJECT (「○ 可拍 · <subject name>」), not
+    # the chip label: a capped entry carries its contract name in `name` while
+    # `subject_short` stays the genre dictionary entry every chip must resolve
+    # to (CL-UI-62/63). Older callers that only pass `subject_short` still work.
+    name = entries[0].get("name") or entries[0].get("subject_short")
     return "shootable", (dict(name) if isinstance(name, dict) else None)
 
 # CL-DATA-68 time-aware tier (owner-approved plan, single tier truth):
@@ -701,15 +705,22 @@ def derive_place_days(bundle, genres, fails):
             # never by a key on the evaluation bundle (which stays W1-clean).
             opportunity_id = opp.get("opportunity_id")
             playable_cap = is_playable_capped(opportunity_id)
-            if genre == "general" and not playable_cap:
+            if genre == "general":
                 # CL-UI-65 owner ruling: the general subject is never a curated
                 # chip — the mounted P99 general opportunity is superseded by
                 # the derived general_baseline/tier in this layer. Its days
                 # still anchor place-day rows (a general-only place keeps its
                 # date coverage); they contribute no chips and no votes.
-                # CL-PLAYABLE-160: an owner-approved PLAYABLE general subject
-                # is a named daylight subject, not the generic fallback, so it
-                # stays in the card pipeline (and is capped below).
+                #
+                # CL-PLAYABLE-160 fix 2026-12-03: this holds for a CAPPED
+                # general subject too. "general" is the baseline genre (its
+                # dictionary short name is 「可拍」), so admitting it would put
+                # a non-subject word in the chip row (CL-UI-65 §4) and make
+                # CL-UI-62's suitable-count cross-check disagree with the
+                # bundle. The cap is not lost by skipping it: a general-only
+                # day is already capped at shootable by the tier ladder (it
+                # can only be recommend through a curated chip), so a general
+                # entry can never lift a day to ✓ 推薦.
                 for day in opp.get("days", []):
                     by_date.setdefault(day["local_date"], {
                         "status": STATUS_CLEAR, "suitable": [], "votes": {},
@@ -752,17 +763,26 @@ def derive_place_days(bundle, genres, fails):
                         # buckets can reference the artifact-level dictionary
                         # instead of duplicating trilingual dicts per hour.
                         "genre": genre,
-                        # CL-PLAYABLE-160: a PLAYABLE subject is capped below
-                        # ✓ 推薦; label it with its own contract name so the
-                        # capped verdict reads 「○ 可拍 · <name>」.
-                        "subject_short": (dict(opp.get("name_i18n") or genre_short)
-                                          if playable_cap else dict(genre_short)),
+                        # CL-PLAYABLE-160 (fix 2026-12-03): the CHIP label is
+                        # ALWAYS the genre dictionary entry. The capped branch
+                        # used to swap in the contract's name_i18n here; that
+                        # is a long description ("Lighthouse and coral reef
+                        # meadow daytime landscape"), not a genre short name,
+                        # so CL-UI-62/63 rightly rejected it (a chip that no
+                        # dictionary resolves renders a sentence, or blank).
+                        # The subject's own name rides in `name` (the same
+                        # label-override field CL-E2E-131 uses, which the card
+                        # already prefers over subject_short) and names the
+                        # capped 「○ 可拍 · <subject>」 tier reason.
+                        "subject_short": dict(genre_short),
                         # CL-PLAYABLE-160: the capped subject carries its
                         # opportunity id so the tier derivation resolves the
                         # cap from the policy table — never from a bundle key.
                         # Absent for uncapped rows, so they stay byte-identical
                         # to the pre-cohort artifact.
-                        **({"opportunity_id": opportunity_id} if playable_cap else {}),
+                        **({"opportunity_id": opportunity_id,
+                            "name": dict(opp.get("name_i18n") or genre_short)}
+                           if playable_cap else {}),
                         "window": list(day["good_hours"]),
                         # CL-PHYS-05 §2: a window made ONLY of near-miss
                         # (marginal) hours is ○ 可拍, never ✓ 推薦 — the day
