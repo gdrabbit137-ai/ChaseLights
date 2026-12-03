@@ -264,7 +264,7 @@ test('CL-UI-91 (8): the empty state keys off the actual result count only', () =
 });
 
 test('CL-UI-91 (9): cache-bust stamp — app.js + app.css advanced to clui102', () => {
-  assert.match(indexSource, /assets\/app\.js\?v=clui154/);
-  assert.match(indexSource, /assets\/app\.css\?v=clui154/);
+  assert.match(indexSource, /assets\/app\.js\?v=clui155/);
+  assert.match(indexSource, /assets\/app\.css\?v=clui155/);
   assert.equal((indexSource.match(/\?v=clui102/g) || []).length,2, 'feedback-ui stamps (app.js + app.css advanced to clui120); app.js alone advanced to clui118 (CL-UI-110)');
 });

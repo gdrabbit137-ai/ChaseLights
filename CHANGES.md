@@ -1,3 +1,23 @@
+# ChaseLights schema 11 — uncapped visibility (2026-12-03)
+
+- Legacy weather shards (timeline modal, card pill, spatial text) read
+  visibility from the `gfs_seamless` payload, whose field is clamped at
+  24 140 m; the V2 card read `best_match` and quoted the real value.
+- Every non-visibility field stays on `gfs_seamless` (switching the payload
+  moves cloud cover 17.6–27.8 pp and temperature up to 7 °C).
+- Visibility alone is now fetched by one extra batched request with no
+  `models=` parameter, merged per hour as the display value and labelled
+  `visibility_source` (`best_match` | `gfs_seamless`) plus a per-Place
+  `visibility_model` (`best_match` | `mixed` | `gfs_seamless`) and
+  `visibility_status`. A failed supplementary leg keeps the gfs value, marks
+  it, and never fails the run. No value is ever lifted or rescaled.
+- The directional spatial text uses the same visibility-only leg for its grid
+  samples.
+- Shard `schema_version` moves 10 → 11. The frontend already accepts 7–11;
+  schema-10 shards stay readable during cache turnover, and their unmarked
+  hours keep the 「≥ 24 km」 cap label.
+- See `B60_SCHEMA11_PAYLOAD_MIGRATION.md` for the reader-first cutover.
+
 # ChaseLights R4.2 Navigation Target Update — 2026-09-25
 
 - Replaced the V5.2 behavior that preferred free-text `map_query` for Google Maps navigation.

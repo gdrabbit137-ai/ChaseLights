@@ -35,7 +35,7 @@ const SUMMARY = JSON.parse(readFileSync(join(APP, 'tw_weather.json'), 'utf8'));
 // one stub `esc`, no DOM. This is the same extracted-function harness the rest
 // of the suite uses, so a wording/format change is caught without a browser.
 const dictBlock = appSource.slice(appSource.indexOf('const i18nDict = {'), appSource.indexOf('const categoryKeys'));
-const helperBlock = appSource.slice(appSource.indexOf('const VIS_CAP_KM=24.1;'), appSource.indexOf('function clui82VisWord'));
+const helperBlock = appSource.slice(appSource.indexOf('const VIS_GFS_CEILING_KM=24.1;'), appSource.indexOf('function clui82VisWord'));
 assert.ok(dictBlock.includes('const i18nDict'), 'i18nDict block found');
 assert.ok(helperBlock.includes('function clui124AirGroupHtml'), 'CL-UI-124 helper block found');
 
@@ -114,7 +114,7 @@ test('CL-UI-124 A4: no air_quality_class → today\'s UI exactly (no group, no b
   assert.equal(zh.clui124BadgeHtml(spotOf('mountain_view'), old, null), '', 'no badge');
   const cells = zh.clui124KvAir(old);
   assert.equal(cells, '', 'no air cells when the hour carries no class');
-  assert.ok(appSource.includes(`<span><span class="cap">\${esc(d().th_vis)}</span> <b class="key-metric td-vis">\${visCellHtml(item.visibility)}</b></span>\${clui124KvAir(item)}`),
+  assert.ok(appSource.includes(`<span><span class="cap">\${esc(d().th_vis)}</span> <b class="key-metric td-vis">\${visCellHtml(item.visibility,item.visibility_source)}</b></span>\${clui124KvAir(item)}`),
     'the shipped visibility cell stays in the kv row, with the air cells appended after it');
   assert.equal(zh.clui124MobileVis(old), '20 km');
 });
@@ -195,15 +195,17 @@ test('CL-UI-124 A7: wiring + no hard-coded Chinese in the render paths', () => {
   assert.ok(appSource.includes('${clui124MobileAir(item)}'), 'the mobile hour tile appends the same group');
   // the sidecar row passes the evaluator fields through verbatim
   assert.ok(appSource.includes('air_quality_class:e.air_quality_class,pm2_5:e.pm2_5,dust:e.dust,aod_550nm:e.aod_550nm'), 'sidecar → row mapping');
-  // no threshold was touched
-  assert.ok(appSource.includes('const VIS_CAP_KM=24.1;'), 'visibility cap unchanged');
+  // CL-VIS-UNCAPPED: the ceiling constant only drives the fallback label now;
+  // a best_match hour is never capped.
+  assert.ok(appSource.includes('const VIS_GFS_CEILING_KM=24.1;'), 'gfs ceiling constant');
+  assert.ok(appSource.includes("src!=='best_match'"), 'cap label requires a fallback source');
   // CSS: one group, one line
   assert.match(cssSource, /\.clui124-aq\{display:inline-flex;align-items:center;gap:2px;white-space:nowrap\}/, 'the group cannot wrap internally');
   assert.match(cssSource, /\.clui124-aq\.clui124-aq-badge \.clui124-aq-lbl\{display:none\}/, 'the measured degrade drops the word 能見度 first');
   assert.match(cssSource, /@media \(max-width:430px\) \{\s*\/\* phone widths[\s\S]{0,400}\.clui124-badge\{padding:0 2px\}/, 'the phone rule tightens the badge pill to fit 393 px');
   // cache-bust bump on the page this ticket edits
-  assert.match(htmlSource, /assets\/app\.js\?v=clui154/);
-  assert.match(htmlSource, /assets\/app\.css\?v=clui154/);
+  assert.match(htmlSource, /assets\/app\.js\?v=clui155/);
+  assert.match(htmlSource, /assets\/app\.css\?v=clui155/);
 });
 
 // ------------------------------------------------------------- C. Chromium

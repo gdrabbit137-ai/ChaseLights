@@ -112,7 +112,7 @@ jobs:
           manifest = json.loads(Path("runtime_catalog_manifest_r4_2.json").read_text(encoding="utf-8"))
           expected_count = manifest["regions"]["tw"]["counts"]["spots"]
           assert not Path("tw_weather_details.json").exists(), "regional detail file must remain retired"
-          assert summary.get("schema_version") == 10, summary.get("schema_version")
+          assert summary.get("schema_version") == 11, summary.get("schema_version")
           assert isinstance(summary_spots, list), type(summary_spots)
 
           assert len(summary_spots) == expected_count, f"summary expected {expected_count}, got {len(summary_spots)}"

@@ -14,7 +14,10 @@ from fetch_data import (
     fetch_noaa_kp,
     fetch_noaa_kp_series,
     prefetch_air_quality_batches,
+    prefetch_visibility_batches,
     prefetch_weather_batches,
+    OPEN_METEO_WEATHER_MODEL,
+    VISIBILITY_PROVIDER,
     I18N_MESSAGES,
     FACTOR_TEMPLATES,
 )
@@ -241,6 +244,24 @@ def _day_weather_block(items, winner=None):
             return round(vals[mid], 1)
         return round((vals[mid - 1] + vals[mid]) / 2, 1)
 
+    def _vis_model(subset):
+        """Which provider the median visibility came from (CL-VIS-UNCAPPED).
+
+        "best_match" = every contributing hour is an unclamped provider value;
+        "mixed" = some hours fell back to the capped gfs series; "gfs_seamless"
+        = the whole subset is the capped fallback. A consumer keeps the cap
+        label for anything that is not "best_match".
+        """
+        sources = {h.get("visibility_source") for h in subset
+                   if isinstance(h.get("visibility"), (int, float))}
+        if not sources:
+            return None
+        if sources == {VISIBILITY_PROVIDER}:
+            return VISIBILITY_PROVIDER
+        if VISIBILITY_PROVIDER in sources:
+            return "mixed"
+        return OPEN_METEO_WEATHER_MODEL
+
     def _hour(h):
         return str(h.get("time", ""))[-5:]
 
@@ -251,6 +272,7 @@ def _day_weather_block(items, winner=None):
         "daytime": {
             "weather_code": _dominant_code(daytime),
             "visibility_km": _median_vis(daytime),
+            "visibility_model": _vis_model(daytime),
         },
         "window": None,
     }
@@ -265,6 +287,7 @@ def _day_weather_block(items, winner=None):
                     "end": we,
                     "weather_code": _dominant_code(win_items),
                     "visibility_km": _median_vis(win_items),
+                    "visibility_model": _vis_model(win_items),
                 }
     return block
 
@@ -468,6 +491,13 @@ def analyze_spot(spot, kp_rows=None):
         "dark_sky_score": spot.get("dark_sky_score"),
         "light_pollution_source": spot.get("light_pollution_source"),
         "light_pollution_confidence": spot.get("light_pollution_confidence"),
+        # CL-VIS-UNCAPPED: provenance for this Place's visibility column.
+        # "best_match" = unclamped provider values; "gfs_seamless"/"mixed" =
+        # (some) hours fell back to the capped gfs series. Published so a
+        # consumer can tell a real 24.1 from a ceiling.
+        "visibility_model": raw.get("visibility_model"),
+        "visibility_status": raw.get("visibility_status"),
+        "visibility_reason": raw.get("visibility_reason"),
     }
     hourly = raw.get("hourly_forecast", [])
     local_today = None
@@ -569,6 +599,15 @@ def main():
         f"🌫 {region}: air quality prefetched for {aq_stats['cached']}/"
         f"{aq_stats['places']} place(s) in {aq_stats['requests']} batched request(s)"
     )
+    # CL-VIS-UNCAPPED: one batched visibility-only (best_match) request per
+    # chunk — the forecast payload stays on gfs_seamless for every other field.
+    # A failed chunk keeps gfs visibility for its Places and marks them; it
+    # never fails the run.
+    vis_stats = prefetch_visibility_batches(spots)
+    print(
+        f"👁 {region}: visibility (best_match) prefetched for {vis_stats['cached']}/"
+        f"{vis_stats['places']} place(s) in {vis_stats['requests']} batched request(s)"
+    )
 
     summaries, details = [], []
     fresh_spot_ids, stale_spot_ids, skipped_spot_ids = [], [], []
@@ -637,7 +676,11 @@ def main():
         print(f"⚠ stale Place ids ({len(stale_spot_ids)}): {', '.join(sorted(stale_spot_ids))}")
 
     base_meta = {
-        "schema_version": 10,
+        # CL-VIS-UNCAPPED: schema 11 adds `visibility_model` provenance and
+        # per-hour `visibility_source` to the summary/detail shards. Readers
+        # already accept 7-11 (assets/app.js MIN/MAX_SCHEMA_VERSION), so old
+        # cached schema-10 shards stay readable during CDN turnover.
+        "schema_version": 11,
         "updated_at": now_utc_str,
         "region": region,
         "latest_kp": kp_info.get("kp_index") if kp_info else None,

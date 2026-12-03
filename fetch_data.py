@@ -2102,6 +2102,21 @@ def _visibility_series_for_spot(spot):
     return series
 
 
+def _display_visibility(gfs_metres, best_metres):
+    """(metres, provider) for one hour — never lifted, never rescaled.
+
+    A provider value is published exactly as the provider sent it (25.0 stays
+    25.0, 24.1 stays 24.1 and is NOT marked as capped). Only when the
+    supplementary leg has no value for this hour is the gfs value kept, and it
+    is labelled gfs_seamless so the UI can keep an honest cap label.
+    """
+    if best_metres is not None:
+        return float(best_metres), VISIBILITY_PROVIDER
+    if gfs_metres is not None:
+        return float(gfs_metres), OPEN_METEO_WEATHER_MODEL
+    return 10000.0, None
+
+
 # --- CL-PHYS-08 air-quality fetch (AOD + PM2.5 + dust) ----------------------
 # The V2 evaluator already carries AOD from the air-quality API, but the
 # published V1 per-Place shards had NO air-quality call at all, so the card
@@ -2622,17 +2637,11 @@ def fetch_weather_for_spot(spot, lang="zh-TW", kp_rows=None, snapshot_sink=None)
             # label it. Never rescaled, never lifted — 25.0 stays 25.0.
             gfs_vis_m = gfs_vis_series[i] if i < len(gfs_vis_series) else None
             best_vis_m = (visibility_series or {}).get(int(ts))
-            if best_vis_m is not None:
-                vis_m = float(best_vis_m)
-                vis_source = VISIBILITY_PROVIDER
+            vis_m, vis_source = _display_visibility(gfs_vis_m, best_vis_m)
+            if vis_source == VISIBILITY_PROVIDER:
                 vis_best_hours += 1
-            elif gfs_vis_m is not None:
-                vis_m = float(gfs_vis_m)
-                vis_source = OPEN_METEO_WEATHER_MODEL
+            elif vis_source == OPEN_METEO_WEATHER_MODEL:
                 vis_gfs_hours += 1
-            else:
-                vis_m = 10000.0
-                vis_source = None
 
             item_data = {
                 "spot_id": spot.get("spot_id"),

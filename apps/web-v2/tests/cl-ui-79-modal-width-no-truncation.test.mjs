@@ -45,8 +45,8 @@ test('CL-UI-79 (1): source contract — 560px subject-panel modal, max-content g
   assert.match(cssSource, /\.timeline-table-wrap\{overflow-x:auto\}/);
   assert.doesNotMatch(cssSource, /min-width:1080px/);
   assert.match(cssSource, /\.terminal-table td\.td-vis\{width:88px;min-width:88px;max-width:88px\}/);
-  assert.match(appSource, /function visCellHtml\(km\)/);
-  assert.match(appSource, /class="key-metric td-vis">\$\{visCellHtml\(item\.visibility\)\}/);
+  assert.match(appSource, /function visCellHtml\(km,src\)/);
+  assert.match(appSource, /class="key-metric td-vis">\$\{visCellHtml\(item\.visibility,item\.visibility_source\)\}/);
   assert.match(appSource, /class="vis-cap" title="\$\{esc\(d\(\)\.tip_vis\)\}">≥ 24 km<\/span>/);
   const mediaEnd = cssSource.indexOf('\n}', cssSource.indexOf('@media (min-width:768px){'));
   const desk = cssSource.slice(cssSource.indexOf('@media (min-width:768px){'), mediaEnd + 1);
@@ -59,8 +59,8 @@ test('CL-UI-79 (1): source contract — 560px subject-panel modal, max-content g
   assert.doesNotMatch(appSource, /<a class="place-hourly-link"/);
   assert.match(appSource, /id="place-hourly-btn"/);
   // Cache-bust: served HTML carries the new stamp.
-  assert.match(indexSource, /assets\/app\.js\?v=clui154/);
-  assert.match(indexSource, /assets\/app\.css\?v=clui154/);
+  assert.match(indexSource, /assets\/app\.js\?v=clui155/);
+  assert.match(indexSource, /assets\/app\.css\?v=clui155/);
 });
 
 // ---- (2) real-browser probe: 1280 / 1024 / 768 / 390 ------------------------

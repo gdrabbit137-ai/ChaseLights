@@ -75,7 +75,7 @@ jobs:
           summary = json.loads(Path("us_weather.json").read_text(encoding="utf-8"))
           spots = summary.get("spots") if isinstance(summary, dict) else summary
 
-          assert summary.get("schema_version") == 10, summary.get("schema_version")
+          assert summary.get("schema_version") == 11, summary.get("schema_version")
           for spot in spots:
               assert all("themes" not in day for day in (spot.get("daily") or [])), (
                   spot["spot_id"], "published_daily_theme_duplicate"

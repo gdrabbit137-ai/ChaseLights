@@ -34,7 +34,7 @@ const grab = (start, end) => {
 // source with a stubbed dictionary (per-language, trilingual contract).
 function mappingModule(dict) {
   const block = grab('function clui82VisWord', 'function tempChipHtml');
-  const prelude = `const VIS_CAP_KM=24.1;const d=()=>(${JSON.stringify(dict)});`;
+  const prelude = `const VIS_GFS_CEILING_KM=24.1;const d=()=>(${JSON.stringify(dict)});`;
   return new Function(`${prelude}\n${block}\nreturn {sky:clui82SkyWord,plain:clui82PlainWeather,reason:clui82CloudFullReason,bad:clui82BadReasonLabel};`)();
 }
 
@@ -156,7 +156,7 @@ test('CL-UI-89 (7): 詳細氣象 strip never truncates — content-sized flex ce
   // gains the shared glyph prefix.
   assert.ok(cardBlock.includes('<b>${clIconSvg(\'cloud_base\')} ${d().th_cloud_base}</b>'),
     'raw metric inside details: th_cloud_base (cloud_base glyph + i18n label)');
-  assert.ok(cardBlock.includes('${visCellHtml(item.visibility)}'), 'vis value in the details block');
+  assert.ok(cardBlock.includes('${visCellHtml(item.visibility,item.visibility_source)}'), 'vis value in the details block');
 });
 
 test('CL-UI-89 (8): cache-bust stamp advanced to clui102', () => {
