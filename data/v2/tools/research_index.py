@@ -21,8 +21,23 @@ KINDS = ('place-index', 'date-query', 'topic-index', 'local-preferences',
 W1_COMMIT = '168d2981e3628e26a151ad1d7a0a6c67671b07dd'  # CL-DATA-80 stage 4a: W1 pin re-anchor
 
 
+_MARKERS = (b'<<<<<<< ', b'>>>>>>> ')
+
+
 def read(path):
-    return json.loads(Path(path).read_text(encoding='utf-8'))
+    raw = Path(path).read_bytes()
+    # A generated file committed mid-merge (or truncated by a crash) must fail
+    # with a NAMED reason: a bare JSONDecodeError escaping a chain step hides
+    # which artifact and why (markers vs. empty vs. genuinely invalid).
+    for marker in _MARKERS:
+        if any(line.startswith(marker) for line in raw.splitlines()):
+            raise ValueError(f'Unresolved conflict markers in generated file: {path}')
+    if not raw.strip():
+        raise ValueError(f'Generated file is empty: {path}')
+    try:
+        return json.loads(raw.decode('utf-8'))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f'Generated file is not valid JSON: {path}: {exc}') from None
 
 
 def encoded(value):
@@ -82,11 +97,16 @@ def verify_sources(lock, git_provenance=False):
                 raise ValueError('Canonical commit:path mismatch: ' + pin['path'])
         sources[(pin['commit_sha'], pin['path'])] = raw
     for pin in lock['supporting_sources']:
+        commit, path = pin['commit_sha'], pin['path']
         actual = subprocess.check_output(
-            ['git', 'show', f"{pin['commit_sha']}:{pin['path']}"], cwd=ROOT)
+            ['git', 'show', f'{commit}:{path}'], cwd=ROOT)
+        # Empty/unparsable supporting bytes must name the commit:path, never
+        # surface later as a bare JSONDecodeError at char 0.
+        if not actual.strip():
+            raise ValueError(f'Supporting source empty or unparsable: {commit}:{path}')
         if sha256(actual) != pin['sha256'] or blob(actual) != pin['blob_sha']:
-            raise ValueError('Pinned W2 supporting source commit bytes differ: ' + pin['path'])
-        sources[(pin['commit_sha'], pin['path'])] = actual
+            raise ValueError('Pinned W2 supporting source commit bytes differ: ' + path)
+        sources[(commit, path)] = actual
     actual = {p.stem for p in (DATA / 'opportunities').glob('*.json')}
     expected = {p['opportunity_id'] for p in lock['canonical_records']}
     if actual != expected or len(expected) != len(lock['canonical_records']):
@@ -146,7 +166,11 @@ def assemble(w1_root, lock=None, curation=None):
                     raise ValueError('Direct name source not uniquely pinned: ' + path)
                 commit, _ = match[0]
                 pin = supporting[(commit, path)]
-                raw_doc = json.loads(sources[(commit, path)])
+                try:
+                    raw_doc = json.loads(sources[(commit, path)])
+                except (KeyError, json.JSONDecodeError, UnicodeDecodeError):
+                    raise ValueError(
+                        f'Supporting source empty or unparsable: {commit}:{path}') from None
                 doc = {s['spot_id']: s for s in raw_doc.get('spots', [])} \
                     if isinstance(raw_doc.get('spots'), list) else raw_doc
                 if doc.get(selection['spot_id'], {}).get('name_i18n', {}).get(lang) is None:

@@ -135,52 +135,22 @@ class ResearchIndexTests(unittest.TestCase):
             # CL-DATA-134 merged-tree re-pin (altitudes + the three city_night
             # additions) — the merge gate re-pins to the merged tree.
             'e6ceb0cb210e0f611e4e7849e8e22f01fb76e3fc',
-<<<<<<< HEAD
-            # CL-PLAYABLE-160 re-anchor: the 160 owner-approved daylight
-            # contracts were re-pinned to 969b1e0abb after the visibility-gate
-            # rework and the place-name repair byte-changed every one of them
-            # (blob+sha256 identity per record verified above).
-            '969b1e0abb87376bda5509be409db2dcd88084b7',
-            # CL-PLAYABLE-160 gate fix: tw-089-P03's visibility gate moved to
-            # its true 80 km distance (the 1.25x = 100 km gate was past the
-            # data reach and could never fire), so that record is pinned to
-            # 225eb95dd5, the commit carrying the new bytes (blob+sha256
-            # identity per record verified above).
-            '225eb95dd53376bfef7e6e08929e95af8bd1cf75',
-            # Restored lineage: these holders own records in the lock (the
-            # us-* / jp-* / tw-* batches below) but had dropped out of this
-            # literal — 79f8b545 was in main's set and the 884-contract
-            # publish rewrote the block without it; the other three landed on
-            # main without re-anchoring. Set equality is the point of this
-            # assertion, so the literal now carries every real holder.
-            '79f8b545120ccf470b3f2aa61a9d0ca27298e13f',  # 10 us-* records
-            'eb5bd417c047413c610bb3076a1844acd6f1f5bb',  # 8 records (jp-051/078, tw-015/026/059/060)
-            '18b0cdfdd6d8df284318ec236b1ef04b850f3c2c',  # 14 us-* records
-            '3f6110fb7fdc74914ae2ace0032b0f62cf1120c6',  # 5 records (jp-076/080/086/088, us-075)
-=======
-            # Superseded holders, recorded rather than deleted (2026-12-03).
-            # These three once held records and no longer hold any:
-            # no canonical record in source-lock.json pins to any of them (0/738).
-            # 4b77207ed re-pinned their records to the CL-CLONE+SIGHTLINE
-            # contract-edit commit below, whose tree carries the identical
-            # bytes (blob+sha256 per record verified above), so they cannot
-            # appear in this set - but the ownership lineage stays on the
-            # record:
-            #   405466719  CL-UX-01 Part A  -> tw-082-P01
-            #   a4ecd5ba0  auto-sync pin    -> tw-002-P03
-            #   58c66054a  CL-CI-143 merge  -> jp-069/070/071/073/074-P01
-            # P0 coordinate repair (79f8b5451) holds seven records and had
-            # landed without re-anchoring this set (blob+sha256 identity per
-            # record verified above).
-            '79f8b545120ccf470b3f2aa61a9d0ca27298e13f',
             # CL-CLONE+SIGHTLINE re-anchor: the blue_tears sightline edits and
-            # the per-place overlook rationales re-pinned 101 records, and
-            # repin_canonical now also re-points 15 records whose pinned commit
-            # did not actually contain the pinned blob (stale provenance left by
-            # earlier tickets). All 116 hold at the contract-edit commit;
-            # blob+sha256 identity is verified per record above.
+            # the per-place overlook rationales re-pinned 101 records to the
+            # contract-edit commit 6440183e (blob+sha256 identity per record
+            # verified above), so that holder joins the set.
             '6440183ec3060ce03886314178abe6bdaf37cab5',
->>>>>>> origin/main
+            # P0 coordinate repair (79f8b5451) still holds seven records; the
+            # superseded holders (405466719 / a4ecd5ba0 / 58c66054a) no longer
+            # hold any and stay recorded on the records' lineage only.
+            '79f8b545120ccf470b3f2aa61a9d0ca27298e13f',
+            # CL-PLAYABLE-160 re-anchor: the 160 owner-approved daylight
+            # contracts (visibility gates incl. tw-089-P03's true 80 km gate,
+            # plus the place-name repair) are pinned to e0a3c9533, the
+            # merged-tree commit that carries their bytes (blob+sha256 identity
+            # per record verified above). The intermediate 969b1e0abb /
+            # 225eb95dd5 holders no longer hold any record.
+            'e0a3c9533630e0b0644ed03989ac9f3b4b270b08',
         }, {p['commit_sha'] for p in self.lock['canonical_records']})
         p01=next(p for p in self.lock['canonical_records'] if p['opportunity_id']=='tw-026-P01')
         # CL-DATA-72: tw-026-P01 canonical evolved past the 2026-11-02 owner
@@ -362,6 +332,27 @@ class ResearchIndexTests(unittest.TestCase):
                 x.load_w1(Path(tmp),self.lock)
         bad=copy.deepcopy(self.lock);bad['w1']['commit_sha']='0'*40
         with self.assertRaisesRegex(ValueError,'Unreviewed W1'):x.load_w1(self.w1_root,bad)
+
+    def test_empty_supporting_source_raises_named_error(self):
+        # A pinned supporting source whose bytes are empty must fail with a
+        # NAMED reason carrying commit:path — never a bare JSONDecodeError at
+        # char 0 escaping the chain step (see CL-PLAYABLE-160 merge blocker).
+        lock=copy.deepcopy(self.lock)
+        pin=lock['supporting_sources'][0]
+        commit,path=pin['commit_sha'],pin['path']
+        pin.update(sha256=x.sha256(b''),blob_sha=x.blob(b''))  # pin agrees with the hole
+        with patch.object(x.subprocess,'check_output',return_value=b''):
+            with self.assertRaises(ValueError) as caught:
+                x.verify_sources(lock)
+        self.assertNotIsInstance(caught.exception,json.JSONDecodeError)
+        self.assertEqual(f'Supporting source empty or unparsable: {commit}:{path}',str(caught.exception))
+
+    def test_conflict_markers_in_generated_artifact_are_named(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad=Path(tmp)/'date-query.json'
+            bad.write_text('<<<<<<< HEAD\n{}\n=======\n{}\n>>>>>>> origin/main\n',encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'Unresolved conflict markers in generated file'):
+                x.read(bad)
 
     def test_query_preferences_capabilities_are_test_only_and_no_favorable(self):
         manifest=x.read(x.INDEX/'manifest.json')

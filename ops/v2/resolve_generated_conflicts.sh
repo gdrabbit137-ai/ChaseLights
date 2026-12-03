@@ -36,6 +36,14 @@ if [ -n "$LEFT" ]; then
   exit 3
 fi
 
+echo "== conflict-marker scan"
+MARKED=$(git grep -l -E '^(<<<<<<< |=======$|>>>>>>> )' -- data/v2 apps/web-v2 2>/dev/null || true)
+if [ -n "$MARKED" ]; then
+  echo "STOP: tracked files still carry conflict markers (they must be resolved/regenerated, never committed):" >&2
+  printf '%s\n' "$MARKED" >&2
+  exit 10
+fi
+
 echo "== repin"
 "$PY" data/v2/tools/repin_canonical.py . || exit 4
 echo "== research index"
@@ -62,6 +70,11 @@ fi
 
 echo "== web catalog + digests"
 "$PY" data/v2/migration/build_web_catalog.py || exit 6
+echo "== display contracts"
+# CL-CI-144: opportunity-contracts.json is generated from the catalog too; it
+# was missing from this chain, so a merge that added opportunities shipped a
+# stale 724-contract artifact (CL-PLAYABLE-160: 160 contracts absent).
+"$PY" data/v2/tools/make_display_contracts.py || exit 11
 echo "== locales"
 "$PY" scripts/i18n_extract.py || exit 7
 echo "== integration pins"
@@ -72,6 +85,10 @@ git add -A >/dev/null 2>&1
 H1=$(git write-tree)
 "$PY" data/v2/tools/research_index.py build --w1-root "$CHASELIGHTS_W1_SPEC_ROOT" >/dev/null 2>&1
 "$PY" data/v2/migration/build_web_catalog.py >/dev/null 2>&1
+# make_display_contracts.py stamps "generated_at" with the wall clock, so a
+# second run can never be byte-identical; its content is gated by CL-CI-144
+# and by postmerge_verify instead of this tree-hash check.
+
 git add -A >/dev/null 2>&1
 H2=$(git write-tree)
 if [ "$H1" = "$H2" ]; then
