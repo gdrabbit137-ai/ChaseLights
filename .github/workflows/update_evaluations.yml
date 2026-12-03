@@ -33,6 +33,13 @@ jobs:
           python-version: '3.12'
       - name: Install schema validator
         run: python -m pip install jsonschema
+      # CL-COORD-01 §D — fail FIRST, before any fetch or evaluation, so a
+      # conflicted artifact or a truncated JSON bundle can never be read into
+      # the evaluator and published. Both checks live in ops/v2/preflight_gates.py
+      # and run verbatim locally, so local-green cannot diverge from CI-green.
+      # Budget: <30 s (7 s against 3,794 tracked source files).
+      - name: Pre-flight — conflict markers + generated JSON parse
+        run: python ops/v2/preflight_gates.py
       - name: Hydrate weather_details from R2
         # CL-CI-43: weather_details/ left git (CL-PAGES-09) and the public data
         # repo owns the refresh. build_subject_cards still derives its
@@ -52,6 +59,12 @@ jobs:
           shards=$(find weather_details -name '*.json' | wc -l)
           echo "hydrated weather_details shards: $shards"
           test "$shards" -ge 400
+      # CL-COORD-01 — the dual-track gate. V1 (regions.get_spots -> *_weather.json)
+      # and V2 (camera_contexts[0].geometry.geojson) must name the same point, or
+      # one surface says 18.2 km and the other 88.3 km for the same hour. Fails
+      # naming every place id; ~2 s, no network.
+      - name: Gate — V1 fetch coordinate == V2 canonical coordinate
+        run: python ops/v2/coordinate_consistency.py --check
       - name: Run batch evaluation
         run: python packages/core-v2/tools/evaluate_batch.py --forecast-hours 168
       - name: Validate bundle against schema
