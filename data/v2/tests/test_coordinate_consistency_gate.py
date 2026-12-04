@@ -38,8 +38,8 @@ class CoordinateConsistencyGateTest(unittest.TestCase):
 
     def test_scan_covers_every_index_place(self):
         report = cc.build_report()
-        self.assertEqual(report["summary"]["places_in_index"], 459)
-        self.assertEqual(report["summary"]["places_compared"], 459,
+        self.assertEqual(report["summary"]["places_in_index"], 456)  # CL-OVERCAST 2026-12
+        self.assertEqual(report["summary"]["places_compared"], 456,
                          "every one of the 459 index places must be compared")
         uncompared = sorted(r["place_id"] for r in report["coordinate_offsets"]
                             if r["in_place_index"] and r["offset_m"] is None)

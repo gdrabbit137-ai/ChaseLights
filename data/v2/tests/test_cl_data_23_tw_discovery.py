@@ -146,7 +146,7 @@ class TestCLData23TWDiscoveryShortlist(unittest.TestCase):
         places = [p["place_id"] for p in self.catalog["places"]]
         for c in self.shortlist["candidates"]:
             self.assertNotIn(c["id"], places)
-        self.assertEqual(len(self.catalog["places"]), 459,
+        self.assertEqual(len(self.catalog["places"]), 456,  # CL-OVERCAST 2026-12: 3 overcast_soft-only places deleted
                          "catalog place count pinned (CL-INT-135 merged re-anchor: 344 active + 13 CL-DATA-64 + 103 CL-DATA-66 − us-111 retired CL-DATA-76)")
 
     def test_pipeline_tool_rerun_is_deterministic(self):

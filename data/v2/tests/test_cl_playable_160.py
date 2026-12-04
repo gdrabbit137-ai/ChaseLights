@@ -71,9 +71,10 @@ class PlayableCohortTests(unittest.TestCase):
         # contracts left the cap table (160 -> 153), keeping distinct places.
         self.assertEqual(len(self.cohort), 153)
         self.assertEqual(len({d["place_id"] for d in self.cohort}), 153)
-        self.assertEqual(len({d["place_id"] for d in self.active}), 459)
-        # Owner 2026-12 waterfall dedupe: 884 - 3 retired duplicated ids = 881.
-        self.assertEqual(len(self.active), 881)
+        # CL-OVERCAST 2026-12: 3 overcast_soft-only places deleted -> 456.
+        self.assertEqual(len({d["place_id"] for d in self.active}), 456)
+        # 881 - 11 overcast_soft contracts deleted -> 870.
+        self.assertEqual(len(self.active), 870)
 
     def test_rejects_absent(self):
         places = {d["place_id"] for d in self.cohort}

@@ -116,7 +116,7 @@ test('CL-UI-42 B6: lang dropdown options carry data-i18n keys in all three dicts
 const contracts=JSON.parse(readFileSync(new URL('../opportunity-contracts.json',import.meta.url),'utf8'));
 const HIGH_EXPOSURE=new Set([
   'tw-035-P01','tw-035-P02','tw-035-P03','tw-035-P04','tw-035-P05','tw-035-P06','tw-035-P07','tw-035-P08','tw-035-P09','tw-035-P10',
-  'tw-082-P02','tw-082-P03','tw-082-P04','tw-082-P05','tw-082-P07','tw-082-P08','tw-082-P09',
+  'tw-082-P02','tw-082-P03','tw-082-P04','tw-082-P05','tw-082-P09',  // CL-OVERCAST: P07/P08 deleted
   'tw-019-P01','tw-019-P02','tw-019-P03','tw-019-P04','tw-019-P05','tw-019-P06',
   'tw-040-P01','tw-040-P02','tw-040-P03','tw-040-P04','tw-040-P05','tw-040-P06',
   'tw-024-P01','tw-024-P02','tw-024-P03','tw-024-P04','tw-024-P05',
