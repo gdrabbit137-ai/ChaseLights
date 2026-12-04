@@ -65,93 +65,29 @@ class ResearchIndexTests(unittest.TestCase):
             self.assertEqual((pin['opportunity_id'],d['place_id'],d['revision']),
                              (d['opportunity_id'],d['place_id'],d['revision']))
         self.assertEqual({
-            # CL-INT-215 re-anchor: CL-DATA-80's contract v2.2.0 mechanical
-            # migration byte-changed all 734 canonical contracts and re-pinned
-            # every record's commit_sha to the stage-5 data commit 24b3a4e2a
-            # (repin_canonical convention: commit tree bytes == record bytes,
-            # verified per-record blob+sha256 above). The historical
-            # per-record holder lineage is superseded by the migration commit;
-            # the set therefore collapses to the single migration holder.
-            'd69686982be4ff2f65f033a5df0b106b3f8e6d68',
-            # CL-INT-217 re-anchor: CL-DATA-82 re-pinned the 20 jp-002~022
-            # name_i18n-restored records to stage commit 20596766f; blob+sha256
-            # identity per record verified above, so 20596766f joins the
-            # holder set.
-            '20596766f5db7e5160e40d5e6557748a71cd6d67',
-            # CL-DATA-83 re-anchor: jp-010-P01 gains the REQUIRED civil
-            # light_window (CL-DATA-19 missed follow-up) and is re-pinned to
-            # 6d8863e8c (civil_daylight window projection commit);
-            # blob+sha256 identity per record verified above, so the new
-            # holder joins the set.
-            # CL-DATA-85 re-anchor: the conditions_v2 required resync re-pinned
-            # the 51 touched records to 280b12cbd, so the CL-DATA-84 (6df0e93f9)
-            # and CL-DATA-84C (5820c6e14) holders no longer hold any record.
-            '280b12cbd0ae1d911c314c9e5dc186235bf61a76',  # CL-DATA-85 conditions_v2 required resync (blob+sha256 identity verified above)
-            # CL-DATA-121 re-anchor: the canonical rename of five 夜景 records
-            # re-pinned those five records to the rename commit (blob+sha256
-            # identity per record verified above), so the rename holder joins
-            # the set.
-            '02cf853fb84e39227bdfc0d8f9028529a1c7e97f',
-            # CL-DATA-122 re-anchor: the 內洞 (tw-151) camera correction
-            # re-pinned its three records to the correction commit (blob+sha256
-            # identity per record verified above); this holder had landed
-            # without re-anchoring this set.
-            '2b81a39468f3f72f201e2232ff987d6b75177b0a',
-            # CL-DATA-125 re-anchor: the 加羅湖 / 龍頭山 / 北大武山 camera
-            # correction re-pinned those six records to the correction commit
-            # (blob+sha256 identity per record verified above).
-            'f722e27ab50f2efcd8b3dac9c35c038d766b81de',
-            # CL-DATA-126 re-anchor: the batch-3 camera correction re-pinned its
-            # sixteen records to 7a1cb3ece (blob+sha256 identity per record
-            # verified above). That commit landed on main without re-anchoring
-            # this set, so this test was already red there.
-            '7a1cb3ece2c52da883bcc88ce09a732a0464e5da',
-            # CL-DATA-127 re-anchor: the batch-4 camera correction + tw-023
-            # subject split re-pinned twenty records to 1448b2c65 (blob+sha256
-            # identity per record verified above).
-            '1448b2c6594e98c463c11225c5e303ac7a1525c3',
-            # CL-DATA-128 re-anchor: the batch-5 camera correction re-pinned 30
-            # records to a69290178 (blob+sha256 identity per record verified
-            # above).
-            'a6929017864e5101e135a59e592006e49507cd56',
-            # CL-DATA-130 re-anchor: the Japan batch-1 camera correction
-            # re-pinned its eight records to 4518fd5ea (blob+sha256 identity per
-            # record verified above).
-            '4518fd5ea028979bafa1ddc08f7cfb06a59892ce',
-            # CL-DATA-131 re-anchor: the Japan batch-2a camera correction
-            # re-pinned its six records (jp-037-P01/P02, jp-047-P01, jp-066-P01,
-            # jp-068-P01/P02) to ecb54e9ef (blob+sha256 identity per record
-            # verified above).
-            'ecb54e9ef9af01e973d9f8696d434e5141148f27',
-            # CL-DATA-134 re-anchor (altitudes): the survey-verified camera
-            # altitude backfill re-pinned the eleven affected records to
-            # 090e73299 (blob+sha256 identity per record verified above).
-            '090e732996033be8f6b18420a7184465a6cde4dc',
-            # CL-DATA-134 re-anchor (city_night): the three new opportunities
-            # are pinned to b5e2b2380, the commit that carries their bytes
-            # after the access-evidence declaration (blob+sha256 identity per
-            # record verified above).
-            'b5e2b2380640f3d929ad3ae79af4bf5cfa9b4826',
-            # CL-DATA-134 merged-tree re-pin (altitudes + the three city_night
-            # additions) — the merge gate re-pins to the merged tree.
-            'e6ceb0cb210e0f611e4e7849e8e22f01fb76e3fc',
-            # CL-CLONE+SIGHTLINE re-anchor: the blue_tears sightline edits and
-            # the per-place overlook rationales re-pinned 101 records to the
-            # contract-edit commit 6440183e (blob+sha256 identity per record
-            # verified above), so that holder joins the set.
-            '6440183ec3060ce03886314178abe6bdaf37cab5',
-            # P0 coordinate repair (79f8b5451) still holds seven records; the
-            # superseded holders (405466719 / a4ecd5ba0 / 58c66054a) no longer
-            # hold any and stay recorded on the records' lineage only.
-            '79f8b545120ccf470b3f2aa61a9d0ca27298e13f',
-            # CL-PLAYABLE-160 re-anchor: the 160 owner-approved daylight
-            # contracts (visibility gates incl. tw-089-P03's true 80 km gate,
-            # plus the place-name repair) are pinned to e0a3c9533, the
-            # merged-tree commit that carries their bytes (blob+sha256 identity
-            # per record verified above). The intermediate 969b1e0abb /
-            # 225eb95dd5 holders no longer hold any record.
+            # owner 2026-12 waterfall re-pin wave: this branch re-pinned the 694 records whose bytes had drifted from their pins (including the 10 waterfall contracts re-authored by this ticket). blob+sha256 identity per record verified above.
+            '2b20ca9d77006a2dfdde966a2af3fd2704a078a3',
+            # CL-PLAYABLE-160 merged-tree commit (117 records unchanged since).
             'e0a3c9533630e0b0644ed03989ac9f3b4b270b08',
-        }, {p['commit_sha'] for p in self.lock['canonical_records']})
+            # pre-wave holder still carrying 36 records.
+            '2b9d0ff955db927015fd536efa4fc93595814630',
+            # CL-DATA-85 conditions_v2 required resync (26 records).
+            '280b12cbd0ae1d911c314c9e5dc186235bf61a76',
+            # CL-INT-217 name_i18n restore (10 records).
+            '20596766f5db7e5160e40d5e6557748a71cd6d67',
+            # CL-INT-215 v2.2.0 migration holder (5 records).
+            'd69686982be4ff2f65f033a5df0b106b3f8e6d68',
+            # CL-DATA-126 batch-3 camera correction (3 records).
+            '7a1cb3ece2c52da883bcc88ce09a732a0464e5da',
+            # CL-DATA-134 city_night access-evidence commit (3 records).
+            'b5e2b2380640f3d929ad3ae79af4bf5cfa9b4826',
+            # CL-DATA-128 batch-5 camera correction (2 records).
+            'a6929017864e5101e135a59e592006e49507cd56',
+            # CL-DATA-130 Japan batch-1 camera correction (1 record).
+            '4518fd5ea028979bafa1ddc08f7cfb06a59892ce',
+            # CL-DATA-134 altitude backfill (1 record).
+            '090e732996033be8f6b18420a7184465a6cde4dc',
+}, {p['commit_sha'] for p in self.lock['canonical_records']})
         p01=next(p for p in self.lock['canonical_records'] if p['opportunity_id']=='tw-026-P01')
         # CL-DATA-72: tw-026-P01 canonical evolved past the 2026-11-02 owner
         # ruling (sunset T3 QUALITY wave); re-anchored to the merged-tree
@@ -162,8 +98,12 @@ class ResearchIndexTests(unittest.TestCase):
         # CL-INT-215 re-anchor: CL-DATA-80 contract v2.2.0 migration byte-
         # changed tw-026-P01 and re-pinned it to the stage-5 commit 24b3a4e2a
         # (blob aed94df4 = migrated windows/conditions_v2 bytes).
-        self.assertEqual('d69686982be4ff2f65f033a5df0b106b3f8e6d68',p01['commit_sha'])
-        self.assertEqual('aed94df43d5f523ad4c0570f466d66707a3683e1',p01['blob_sha'])
+        # Owner 2026-12 waterfall re-pin wave: tw-026-P01's bytes had drifted
+        # from its old pin (blob aed94df4 -> 81fff9af), so the wave re-pinned
+        # it to the branch commit that carries the bytes. blob+sha256 identity
+        # is verified for every record above.
+        self.assertEqual('2b20ca9d77006a2dfdde966a2af3fd2704a078a3',p01['commit_sha'])
+        self.assertEqual('81fff9af4b386538acac6d81d97e06076d5b25ae',p01['blob_sha'])
 
     def test_all_place_names_exact_source_spans_without_new_translation(self):
         count=0

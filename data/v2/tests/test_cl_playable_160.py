@@ -63,7 +63,8 @@ class PlayableCohortTests(unittest.TestCase):
         self.assertEqual(len(self.cohort), 160)
         self.assertEqual(len({d["place_id"] for d in self.cohort}), 160)
         self.assertEqual(len({d["place_id"] for d in self.active}), 459)
-        self.assertEqual(len(self.active), 884)
+        # Owner 2026-12 waterfall dedupe: 884 - 3 retired duplicated ids = 881.
+        self.assertEqual(len(self.active), 881)
 
     def test_rejects_absent(self):
         places = {d["place_id"] for d in self.cohort}

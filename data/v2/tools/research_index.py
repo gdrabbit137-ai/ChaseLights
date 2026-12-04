@@ -144,7 +144,13 @@ def assemble(w1_root, lock=None, curation=None):
                           if d.get('lifecycle_status') == 'retired')
     docs = {oid: d for oid, d in docs.items() if oid not in retired_oids}
     place_ids = sorted({d['place_id'] for d in docs.values()})
-    retired_pids = {read(ROOT / pins[oid]['path'])['place_id'] for oid in retired_oids}
+    # A retirement is per-OPPORTUNITY since owner 2026-12 (a duplicated
+    # waterfall contract is retired while the Place keeps its other subjects).
+    # A place therefore leaves the index only when NOTHING at it is active;
+    # subtracting every retired id's place would drop a live place.
+    retired_doc_pids = {read(ROOT / pins[oid]['path'])['place_id'] for oid in retired_oids}
+    retired_pids = retired_doc_pids - set(place_ids)
+
     if set(curation['names']) - retired_pids != set(place_ids) or \
             set(curation['classifications']) - set(retired_oids) != set(docs):
         raise ValueError('Curation must exactly cover Canonical Places/Opportunities')
