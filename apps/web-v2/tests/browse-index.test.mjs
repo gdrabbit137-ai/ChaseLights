@@ -22,8 +22,8 @@ const crossCheck=(label,actual,expected,aFile,bFile)=>{
     `${label} mismatch: ${aFile} says ${actual} but ${bFile} says ${expected}`);
 };
 test('W2 index and canonical sources remain source pinned',()=>{
-  assert.equal(sha256(rawIndex),'d637432fe28aa782c6d2aa2a3078edf2fcc7c030c5891ccfda67660b80adb37b',`browse-index.v2.json bytes changed; if the regeneration was intended, update this pin: ${sha256(rawIndex)}`);
-  assert.equal(sha256(rawCatalog),'0220d0abb27ee63f3f5f28d022a07b4562e6ae124c876ed93c7f2c405fdd1038',`catalog.v2.json catalog bytes changed; if the regeneration was intended, update this pin: ${sha256(rawCatalog)}`);
+  assert.equal(sha256(rawIndex),'3ae8c6b1097bb895959ad1e5317cc5f05feca0f86fa19bb81c0db401363d76a3',`browse-index.v2.json bytes changed; if the regeneration was intended, update this pin: ${sha256(rawIndex)}`);
+  assert.equal(sha256(rawCatalog),'fa766797d68b9799e22ffaf92341e981c37bd7d57a421f536762d6aaae3b874f',`catalog.v2.json catalog bytes changed; if the regeneration was intended, update this pin: ${sha256(rawCatalog)}`);
   assert.equal(validateBrowseIndex(index,catalog),index);
   crossCheck('opportunity count',source.opportunities.length,index.place_index.opportunities.length,
     'catalog.v2.json','browse-index.v2.json');
