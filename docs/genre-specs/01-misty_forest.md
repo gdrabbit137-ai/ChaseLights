@@ -84,3 +84,20 @@
 4. `ops/v2/preflight_gates.py`、`ops/v2/coordinate_consistency.py --check`、Python 測試、`lint_zh_copy.py`、衍生鏈、`v2-pin-sync` 全綠。
 5. `tw-144-P01`、`tw-146-P01`、`us-020-P02` 的雲海 `abstain` 必須解除（不再是 `CLOUD_SEA_DECK_UNVERIFIABLE`）。
 6. 回報 16 筆在現行預報資料下的通過時數變化（修前／修後對照）。
+
+## 7. 2026-12 追加裁決（可拍／推薦分級，取代 §4.1 的 light 條款）
+
+owner 2026-12 定案：12 筆代表景點（本檔第 1–12 列，`tw-091-P04` 與 3 筆
+cloud_sea 改掛不在此輪）採兩層判級：
+
+- **可拍底線（REQUIRED）**：`fog_state` 成立、`precipitation < 0.2 mm/h`、
+  微風（各點約 2.0–3.0 m/s；深谷遮蔽點依實況放寬，如 `tw-151-P03` 4.0）、
+  日光可拍時段（`light_window`，太陽 > −6°）、`temperature_2m > 0.0 °C`；
+  場館時段如有登錄照舊把關。**不得**再加 `visibility ≥ X`、
+  `cloud_cover_low ≤ X`、`aod_550nm`。
+- **推薦加分（QUALITY）**：`soft_light_window`（漫射柔光）與
+  `morning_window`（晨窗）為加分項，永不單獨否決。12 筆中 11 筆雙用；
+  `tw-151-P03` 為深谷遮蔽，單用柔光窗。
+- 太陽幾何沿用既有 `astro_hourly` 計算，不改緯度角度基準。
+- §4.1「全數移除 morning_window」由本節取代；`seasonal_state` 仍不進
+  這 12 筆契約（現況即無）。

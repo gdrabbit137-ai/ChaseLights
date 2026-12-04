@@ -105,10 +105,11 @@ class TemplateRegistryTests(unittest.TestCase):
         self.assertEqual(conds["wind_speed_10m"]["operator"], "lte")
         self.assertEqual(conds["wind_speed_10m"]["threshold"], 3.0)
         self.assertEqual(conds["wind_speed_10m"]["role"], "REQUIRED")
-        # soft light REQUIRED, morning window advisory (PRIORITY)
+        # owner 2026-12 tiering: soft light is a BONUS, never a gate; the
+        # shootable floor is fog + rain + wind + a daylight window.
         self.assertEqual((conds["soft_light_window"]["role"],
                           conds["soft_light_window"]["condition_tier"]),
-                         ("REQUIRED", "MAIN"))
+                         ("QUALITY", "BONUS"))
         self.assertEqual((conds["morning_window"]["role"],
                           conds["morning_window"]["condition_tier"]),
                          ("QUALITY", "MODIFIER"))
@@ -188,7 +189,10 @@ class FogStateDerivationTests(unittest.TestCase):
         self.assertEqual(self._state(vis=0.5)["value"], "fog")
         self.assertEqual(self._state(vis=0.049)["value"], "not_forming")
         self.assertEqual(self._state(vis=1.0)["value"], "not_forming")
-        self.assertEqual(self._state(vis=1.001)["value"], "no_fog")
+        # CL-PHYS-12: the saturation candidate band extends to 2.5 km; beyond
+        # it the hour is no_fog regardless of humidity (pre-2026-12 pin was 1 km).
+        self.assertEqual(self._state(vis=2.5)["value"], "not_forming")
+        self.assertEqual(self._state(vis=2.501)["value"], "no_fog")
 
 
 class LightWindowTests(unittest.TestCase):
@@ -302,11 +306,33 @@ class MountedContractTests(unittest.TestCase):
                                  .read_text(encoding="utf-8"))
                 self.assertEqual(doc["condition_contract"]["genre_template"],
                                  "misty_forest")
-                metrics = [c["metric"]
-                           for c in doc["condition_contract"]["conditions"]]
-                self.assertEqual(metrics, [
-                    "fog_state", "soft_light_window", "morning_window",
-                    "precipitation", "wind_speed_10m", "seasonal_state"])
+                conds = doc["condition_contract"]["conditions"]
+                metrics = [c["metric"] for c in conds]
+                want = ["fog_state", "light_window", "precipitation",
+                        "wind_speed_10m", "temperature_2m", "soft_light_window"]
+                if oid != "tw-151-P03":  # deep shaded valley: soft light only
+                    want.append("morning_window")
+                self.assertEqual(metrics, want, oid)
+                roles = {c["metric"]: (c["role"], c["condition_tier"]) for c in conds}
+                # shootable floor: fog / daylight / rain / wind / temperature
+                for m in ("fog_state", "light_window", "precipitation",
+                          "wind_speed_10m", "temperature_2m"):
+                    self.assertEqual(roles[m][0], "REQUIRED", (oid, m))
+                # light quality: advisory only
+                self.assertEqual(roles["soft_light_window"], ("QUALITY", "BONUS"), oid)
+                if "morning_window" in roles:
+                    self.assertEqual(roles["morning_window"], ("QUALITY", "MODIFIER"), oid)
+                # no proxy gates may come back
+                banned = {"visibility", "cloud_cover_low", "cloud_cover_total",
+                          "aod_550nm"}
+                self.assertFalse(banned & set(metrics), oid)
+                # wind stays in the owner band unless the spot is a sheltered valley
+                wind = next(c["threshold"] for c in conds
+                            if c["metric"] == "wind_speed_10m")
+                if oid == "tw-151-P03":
+                    self.assertEqual(wind, 4.0)
+                else:
+                    self.assertTrue(2.0 <= wind <= 3.0, (oid, wind))
                 self.assertFalse(list(validator.iter_errors(doc)))
 
     def test_mounted_places_are_the_ticket_candidates(self):
