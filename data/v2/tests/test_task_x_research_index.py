@@ -67,6 +67,9 @@ class ResearchIndexTests(unittest.TestCase):
         self.assertEqual({
             # owner 2026-12 waterfall re-pin wave: this branch re-pinned the 694 records whose bytes had drifted from their pins (including the 10 waterfall contracts re-authored by this ticket). blob+sha256 identity per record verified above.
             '2b20ca9d77006a2dfdde966a2af3fd2704a078a3',
+            # Same wave, second pass: the six golden-only waterfall windows were
+            # aligned to the daylight floor and re-pinned to that commit.
+            '08c922aa0002d40080ae12eda0d491d0e53cb601',
             # CL-PLAYABLE-160 merged-tree commit (117 records unchanged since).
             'e0a3c9533630e0b0644ed03989ac9f3b4b270b08',
             # pre-wave holder still carrying 36 records.
