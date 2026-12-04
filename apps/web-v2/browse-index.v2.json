@@ -1,19 +1,19 @@
 {
-  "source_commit_sha": "80903c5e790554b4956dc4c00f6fbe8245a8669a",
+  "source_commit_sha": "9ab07837236f276152038d4eb08fbf1b4263b075",
   "manifest": {
     "format_version": "0.1.0",
     "mode": "RESEARCH_ONLY",
-    "index_revision": "sha256:cd0930d6b2b4fd1869d92a366a7ea99d446a0a4bc50463bb2307c7ddbbabe18f",
+    "index_revision": "sha256:fd2598d53ed6760fbf9249342e0198e8a51423bff9743dade40868b75b880861",
     "taxonomy_revision": "sha256:50c69521d12b2b00a7c52681545a0fd011eda0cca8c2f07518bd0bfac782dbad",
     "w1_contract_commit_sha": "168d2981e3628e26a151ad1d7a0a6c67671b07dd",
     "canonical_source_lock": "source-lock.json",
-    "source_lock_sha256": "8ea068a851c4fd8a54c69584711f5ff058bdc3e7bd347bba9ff8e1153db4f401",
-    "curation_sha256": "0a706969feecdf444a39dedda85d72bc34fbe2ba4873ec2ec1f1b5837403f7bd",
+    "source_lock_sha256": "2907e7f05c5da8e56a41fc47770a1f005c3890a4f5a7c6fd3979ed99c0ff7be9",
+    "curation_sha256": "d8ca6595f41675ac6344686b45379479bec944b2d4f7a5d3b1371dcf32ea6fc9",
     "files": {
-      "place-index.json": "e1e1966af0609a40bdc7f8aa7e1dddd9b321ead9980c00b62786b3d551d569bb",
-      "topic-index.json": "34a1fe05cfad76c90fde1958767e142ab7e8af80698fce33987d926fc4b32690",
-      "field-provenance.json": "43590acb8bbfe14497bb9a397fb186196463f4f6167dd9621448c6e04820cefc",
-      "index-status.json": "eb43ebac2f8d2f2dbd2ac2ab9816a764c4cbee8e6d73ce5e63d48f6d057f2cc0"
+      "place-index.json": "405fd81e8868065746708ca4ffeb26e07b1c8a7e7d5190f3e14f9fa8f4fdd12a",
+      "topic-index.json": "60d8d57d5a39a80a4ab630e80d552a71954095923c4e754712b1b02323ab0900",
+      "field-provenance.json": "738a58534040e28303567b8425acc168cca4fc44387815b7ff91abae39bc4853",
+      "index-status.json": "a1783cec8bcc438fabd7d8f4192168ec9ca55b737ad70282f1e831882adb6351"
     }
   },
   "place_index": {
@@ -4050,30 +4050,6 @@
         "evidence_refs": [
           "e-d37-access-penghu-guanyinting"
         ],
-        "time_zone": {
-          "status": "UNKNOWN",
-          "iana_id": null,
-          "evidence_ref": null
-        }
-      },
-      {
-        "place_id": "tw-062",
-        "name_i18n": {
-          "zh-TW": "金門得月樓",
-          "en": "Kinmen Deyue Tower",
-          "ja": "金門得月楼"
-        },
-        "aliases_i18n": {
-          "zh-TW": [],
-          "en": [],
-          "ja": []
-        },
-        "metadata_status": "PARTIAL",
-        "semantic_review": "PENDING",
-        "country_codes": [],
-        "region_ids": [],
-        "admin_status": "UNKNOWN",
-        "evidence_refs": [],
         "time_zone": {
           "status": "UNKNOWN",
           "iana_id": null,
@@ -8964,32 +8940,6 @@
         }
       },
       {
-        "place_id": "us-035",
-        "name_i18n": {
-          "zh-TW": "沃斯堡牲畜市場",
-          "en": "Fort Worth Stockyards",
-          "ja": "フォートワース・ストックヤード"
-        },
-        "aliases_i18n": {
-          "zh-TW": [],
-          "en": [],
-          "ja": []
-        },
-        "metadata_status": "COMPLETE",
-        "semantic_review": "PENDING",
-        "country_codes": [],
-        "region_ids": [],
-        "admin_status": "UNKNOWN",
-        "evidence_refs": [
-          "e-d38-access-fort-worth-stockyards"
-        ],
-        "time_zone": {
-          "status": "UNKNOWN",
-          "iana_id": null,
-          "evidence_ref": null
-        }
-      },
-      {
         "place_id": "us-036",
         "name_i18n": {
           "zh-TW": "紐約曼哈頓天際線",
@@ -9995,32 +9945,6 @@
         "admin_status": "UNKNOWN",
         "evidence_refs": [
           "e-d39-access-hurricane-ridge-olympic"
-        ],
-        "time_zone": {
-          "status": "UNKNOWN",
-          "iana_id": null,
-          "evidence_ref": null
-        }
-      },
-      {
-        "place_id": "us-088",
-        "name_i18n": {
-          "zh-TW": "霍雨林",
-          "en": "Hoh Rain Forest",
-          "ja": "ホー・レインフォレスト"
-        },
-        "aliases_i18n": {
-          "zh-TW": [],
-          "en": [],
-          "ja": []
-        },
-        "metadata_status": "COMPLETE",
-        "semantic_review": "PENDING",
-        "country_codes": [],
-        "region_ids": [],
-        "admin_status": "UNKNOWN",
-        "evidence_refs": [
-          "e-d39-access-hoh-rain-forest-olympic"
         ],
         "time_zone": {
           "status": "UNKNOWN",
@@ -12255,20 +12179,6 @@
         "source_commit_sha": "2b9d0ff955db927015fd536efa4fc93595814630",
         "source_path": "data/v2/opportunities/jp-013-P02.json",
         "source_blob_sha": "0a22e82ff78586964626fc57f735bac276ebad44",
-        "publication": "RESEARCH_ONLY",
-        "publication_reason_codes": [
-          "CANONICAL_R1_EVIDENCE_REVIEW",
-          "HUMAN_RELEASE_APPROVAL_PENDING"
-        ],
-        "publication_approval_ref": null
-      },
-      {
-        "opportunity_id": "jp-014-P01",
-        "place_id": "jp-014",
-        "revision": 1,
-        "source_commit_sha": "2b20ca9d77006a2dfdde966a2af3fd2704a078a3",
-        "source_path": "data/v2/opportunities/jp-014-P01.json",
-        "source_blob_sha": "fa9bf7be4dfe519947a42351b241b457b5b7d71b",
         "publication": "RESEARCH_ONLY",
         "publication_reason_codes": [
           "CANONICAL_R1_EVIDENCE_REVIEW",
@@ -15945,20 +15855,6 @@
         "publication_approval_ref": null
       },
       {
-        "opportunity_id": "tw-032-P03",
-        "place_id": "tw-032",
-        "revision": 3,
-        "source_commit_sha": "2b20ca9d77006a2dfdde966a2af3fd2704a078a3",
-        "source_path": "data/v2/opportunities/tw-032-P03.json",
-        "source_blob_sha": "6dc9975c201178512834bb9652dae6912d709962",
-        "publication": "RESEARCH_ONLY",
-        "publication_reason_codes": [
-          "CANONICAL_R1_EVIDENCE_REVIEW",
-          "HUMAN_RELEASE_APPROVAL_PENDING"
-        ],
-        "publication_approval_ref": null
-      },
-      {
         "opportunity_id": "tw-032-P04",
         "place_id": "tw-032",
         "revision": 1,
@@ -17513,34 +17409,6 @@
         "publication_approval_ref": null
       },
       {
-        "opportunity_id": "tw-062-P01",
-        "place_id": "tw-062",
-        "revision": 4,
-        "source_commit_sha": "2b20ca9d77006a2dfdde966a2af3fd2704a078a3",
-        "source_path": "data/v2/opportunities/tw-062-P01.json",
-        "source_blob_sha": "47d361d12c39f7bc978a6d1fe729139baeb957cf",
-        "publication": "RESEARCH_ONLY",
-        "publication_reason_codes": [
-          "CANONICAL_R1_EVIDENCE_REVIEW",
-          "HUMAN_RELEASE_APPROVAL_PENDING"
-        ],
-        "publication_approval_ref": null
-      },
-      {
-        "opportunity_id": "tw-062-P02",
-        "place_id": "tw-062",
-        "revision": 1,
-        "source_commit_sha": "e0a3c9533630e0b0644ed03989ac9f3b4b270b08",
-        "source_path": "data/v2/opportunities/tw-062-P02.json",
-        "source_blob_sha": "ccc28448801ba442edafae89bcbcf79a966cadf0",
-        "publication": "RESEARCH_ONLY",
-        "publication_reason_codes": [
-          "CANONICAL_R1_EVIDENCE_REVIEW",
-          "HUMAN_RELEASE_APPROVAL_PENDING"
-        ],
-        "publication_approval_ref": null
-      },
-      {
         "opportunity_id": "tw-064-P01",
         "place_id": "tw-064",
         "revision": 2,
@@ -18159,38 +18027,10 @@
       {
         "opportunity_id": "tw-082-P05",
         "place_id": "tw-082",
-        "revision": 3,
-        "source_commit_sha": "2b20ca9d77006a2dfdde966a2af3fd2704a078a3",
+        "revision": 4,
+        "source_commit_sha": "5481adcf0105e038c285988deb42605083f3d479",
         "source_path": "data/v2/opportunities/tw-082-P05.json",
-        "source_blob_sha": "24bcac1b3541e74a5e0a9efca4dc8039ca788e59",
-        "publication": "RESEARCH_ONLY",
-        "publication_reason_codes": [
-          "CANONICAL_R1_EVIDENCE_REVIEW",
-          "HUMAN_RELEASE_APPROVAL_PENDING"
-        ],
-        "publication_approval_ref": null
-      },
-      {
-        "opportunity_id": "tw-082-P07",
-        "place_id": "tw-082",
-        "revision": 3,
-        "source_commit_sha": "2b20ca9d77006a2dfdde966a2af3fd2704a078a3",
-        "source_path": "data/v2/opportunities/tw-082-P07.json",
-        "source_blob_sha": "5155a23eb5e33bc014093006aa5890c0d915fd9f",
-        "publication": "RESEARCH_ONLY",
-        "publication_reason_codes": [
-          "CANONICAL_R1_EVIDENCE_REVIEW",
-          "HUMAN_RELEASE_APPROVAL_PENDING"
-        ],
-        "publication_approval_ref": null
-      },
-      {
-        "opportunity_id": "tw-082-P08",
-        "place_id": "tw-082",
-        "revision": 3,
-        "source_commit_sha": "2b20ca9d77006a2dfdde966a2af3fd2704a078a3",
-        "source_path": "data/v2/opportunities/tw-082-P08.json",
-        "source_blob_sha": "2bd0a600ded0866a8a00b55b60f5018621b4680f",
+        "source_blob_sha": "00b3876859d7ada689961b320c308aa7b4d2969b",
         "publication": "RESEARCH_ONLY",
         "publication_reason_codes": [
           "CANONICAL_R1_EVIDENCE_REVIEW",
@@ -22133,20 +21973,6 @@
         "publication_approval_ref": null
       },
       {
-        "opportunity_id": "us-020-P01",
-        "place_id": "us-020",
-        "revision": 3,
-        "source_commit_sha": "2b20ca9d77006a2dfdde966a2af3fd2704a078a3",
-        "source_path": "data/v2/opportunities/us-020-P01.json",
-        "source_blob_sha": "188b6f18b4ef9ffdde93e7e381ce939216958c1b",
-        "publication": "RESEARCH_ONLY",
-        "publication_reason_codes": [
-          "CANONICAL_R1_EVIDENCE_REVIEW",
-          "HUMAN_RELEASE_APPROVAL_PENDING"
-        ],
-        "publication_approval_ref": null
-      },
-      {
         "opportunity_id": "us-020-P02",
         "place_id": "us-020",
         "revision": 4,
@@ -22189,20 +22015,6 @@
         "publication_approval_ref": null
       },
       {
-        "opportunity_id": "us-024-P01",
-        "place_id": "us-024",
-        "revision": 3,
-        "source_commit_sha": "2b20ca9d77006a2dfdde966a2af3fd2704a078a3",
-        "source_path": "data/v2/opportunities/us-024-P01.json",
-        "source_blob_sha": "b93cf3cc24f7a24690605c99d1373addc4e1d14f",
-        "publication": "RESEARCH_ONLY",
-        "publication_reason_codes": [
-          "CANONICAL_R1_EVIDENCE_REVIEW",
-          "HUMAN_RELEASE_APPROVAL_PENDING"
-        ],
-        "publication_approval_ref": null
-      },
-      {
         "opportunity_id": "us-024-P02",
         "place_id": "us-024",
         "revision": 1,
@@ -22237,20 +22049,6 @@
         "source_commit_sha": "2b20ca9d77006a2dfdde966a2af3fd2704a078a3",
         "source_path": "data/v2/opportunities/us-025-P02.json",
         "source_blob_sha": "40b9ee79078fb4063613d1a9e9adb11c260da01b",
-        "publication": "RESEARCH_ONLY",
-        "publication_reason_codes": [
-          "CANONICAL_R1_EVIDENCE_REVIEW",
-          "HUMAN_RELEASE_APPROVAL_PENDING"
-        ],
-        "publication_approval_ref": null
-      },
-      {
-        "opportunity_id": "us-026-P01",
-        "place_id": "us-026",
-        "revision": 3,
-        "source_commit_sha": "2b20ca9d77006a2dfdde966a2af3fd2704a078a3",
-        "source_path": "data/v2/opportunities/us-026-P01.json",
-        "source_blob_sha": "3a27fd74cda0610120c7d17211c11a2dbd00e34b",
         "publication": "RESEARCH_ONLY",
         "publication_reason_codes": [
           "CANONICAL_R1_EVIDENCE_REVIEW",
@@ -22349,20 +22147,6 @@
         "source_commit_sha": "2b20ca9d77006a2dfdde966a2af3fd2704a078a3",
         "source_path": "data/v2/opportunities/us-033-P01.json",
         "source_blob_sha": "bf8f19cb14607fd6d86352af85e3cb2bc15d2b1e",
-        "publication": "RESEARCH_ONLY",
-        "publication_reason_codes": [
-          "CANONICAL_R1_EVIDENCE_REVIEW",
-          "HUMAN_RELEASE_APPROVAL_PENDING"
-        ],
-        "publication_approval_ref": null
-      },
-      {
-        "opportunity_id": "us-035-P02",
-        "place_id": "us-035",
-        "revision": 3,
-        "source_commit_sha": "2b20ca9d77006a2dfdde966a2af3fd2704a078a3",
-        "source_path": "data/v2/opportunities/us-035-P02.json",
-        "source_blob_sha": "c015afce06df6595e9ed107069a4d40cced2e4f7",
         "publication": "RESEARCH_ONLY",
         "publication_reason_codes": [
           "CANONICAL_R1_EVIDENCE_REVIEW",
@@ -23147,20 +22931,6 @@
         "source_commit_sha": "2b20ca9d77006a2dfdde966a2af3fd2704a078a3",
         "source_path": "data/v2/opportunities/us-087-P01.json",
         "source_blob_sha": "a4f7b0187e8956cdfdbb7be59b2042757bb18692",
-        "publication": "RESEARCH_ONLY",
-        "publication_reason_codes": [
-          "CANONICAL_R1_EVIDENCE_REVIEW",
-          "HUMAN_RELEASE_APPROVAL_PENDING"
-        ],
-        "publication_approval_ref": null
-      },
-      {
-        "opportunity_id": "us-088-P01",
-        "place_id": "us-088",
-        "revision": 3,
-        "source_commit_sha": "2b20ca9d77006a2dfdde966a2af3fd2704a078a3",
-        "source_path": "data/v2/opportunities/us-088-P01.json",
-        "source_blob_sha": "b94d0d924f7df5fd8485f4e92d74d795c87f14ea",
         "publication": "RESEARCH_ONLY",
         "publication_reason_codes": [
           "CANONICAL_R1_EVIDENCE_REVIEW",
@@ -24289,11 +24059,11 @@
         "publication_approval_ref": null
       }
     ],
-    "index_revision": "sha256:cd0930d6b2b4fd1869d92a366a7ea99d446a0a4bc50463bb2307c7ddbbabe18f"
+    "index_revision": "sha256:fd2598d53ed6760fbf9249342e0198e8a51423bff9743dade40868b75b880861"
   },
   "topic_index": {
     "schema_version": "0.1.0",
-    "index_revision": "sha256:cd0930d6b2b4fd1869d92a366a7ea99d446a0a4bc50463bb2307c7ddbbabe18f",
+    "index_revision": "sha256:fd2598d53ed6760fbf9249342e0198e8a51423bff9743dade40868b75b880861",
     "taxonomy_revision": "sha256:50c69521d12b2b00a7c52681545a0fd011eda0cca8c2f07518bd0bfac782dbad",
     "topics": [
       {
@@ -30610,35 +30380,6 @@
           "source_blob_sha": "be79ad8df194f11936538816a446741f3eb7a562"
         }
       },
-      "tw-062": {
-        "zh-TW": {
-          "direct_source": true,
-          "source_path": "tw_weather.json",
-          "spot_id": "tw-062",
-          "pointer": "/name_i18n/zh-TW",
-          "value": "金門得月樓",
-          "source_commit_sha": "7a20b122e",
-          "source_blob_sha": "be79ad8df194f11936538816a446741f3eb7a562"
-        },
-        "en": {
-          "direct_source": true,
-          "source_path": "tw_weather.json",
-          "spot_id": "tw-062",
-          "pointer": "/name_i18n/en",
-          "value": "Kinmen Deyue Tower",
-          "source_commit_sha": "7a20b122e",
-          "source_blob_sha": "be79ad8df194f11936538816a446741f3eb7a562"
-        },
-        "ja": {
-          "direct_source": true,
-          "source_path": "tw_weather.json",
-          "spot_id": "tw-062",
-          "pointer": "/name_i18n/ja",
-          "value": "金門得月楼",
-          "source_commit_sha": "7a20b122e",
-          "source_blob_sha": "be79ad8df194f11936538816a446741f3eb7a562"
-        }
-      },
       "tw-064": {
         "zh-TW": {
           "direct_source": true,
@@ -36091,35 +35832,6 @@
           "source_blob_sha": "add694c1c2a000515677001d1d10bc2817e084e4"
         }
       },
-      "us-035": {
-        "zh-TW": {
-          "direct_source": true,
-          "source_path": "us_weather.json",
-          "spot_id": "us-035",
-          "pointer": "/name_i18n/zh-TW",
-          "value": "沃斯堡牲畜市場",
-          "source_commit_sha": "e434e0f7b394c87b24f750bd75615dc1533d02f2",
-          "source_blob_sha": "add694c1c2a000515677001d1d10bc2817e084e4"
-        },
-        "en": {
-          "direct_source": true,
-          "source_path": "us_weather.json",
-          "spot_id": "us-035",
-          "pointer": "/name_i18n/en",
-          "value": "Fort Worth Stockyards",
-          "source_commit_sha": "e434e0f7b394c87b24f750bd75615dc1533d02f2",
-          "source_blob_sha": "add694c1c2a000515677001d1d10bc2817e084e4"
-        },
-        "ja": {
-          "direct_source": true,
-          "source_path": "us_weather.json",
-          "spot_id": "us-035",
-          "pointer": "/name_i18n/ja",
-          "value": "フォートワース・ストックヤード",
-          "source_commit_sha": "e434e0f7b394c87b24f750bd75615dc1533d02f2",
-          "source_blob_sha": "add694c1c2a000515677001d1d10bc2817e084e4"
-        }
-      },
       "us-036": {
         "zh-TW": {
           "direct_source": true,
@@ -37247,35 +36959,6 @@
           "spot_id": "us-087",
           "pointer": "/name_i18n/ja",
           "value": "ハリケーン・リッジ",
-          "source_commit_sha": "e434e0f7b394c87b24f750bd75615dc1533d02f2",
-          "source_blob_sha": "add694c1c2a000515677001d1d10bc2817e084e4"
-        }
-      },
-      "us-088": {
-        "zh-TW": {
-          "direct_source": true,
-          "source_path": "us_weather.json",
-          "spot_id": "us-088",
-          "pointer": "/name_i18n/zh-TW",
-          "value": "霍雨林",
-          "source_commit_sha": "e434e0f7b394c87b24f750bd75615dc1533d02f2",
-          "source_blob_sha": "add694c1c2a000515677001d1d10bc2817e084e4"
-        },
-        "en": {
-          "direct_source": true,
-          "source_path": "us_weather.json",
-          "spot_id": "us-088",
-          "pointer": "/name_i18n/en",
-          "value": "Hoh Rain Forest",
-          "source_commit_sha": "e434e0f7b394c87b24f750bd75615dc1533d02f2",
-          "source_blob_sha": "add694c1c2a000515677001d1d10bc2817e084e4"
-        },
-        "ja": {
-          "direct_source": true,
-          "source_path": "us_weather.json",
-          "spot_id": "us-088",
-          "pointer": "/name_i18n/ja",
-          "value": "ホー・レインフォレスト",
           "source_commit_sha": "e434e0f7b394c87b24f750bd75615dc1533d02f2",
           "source_blob_sha": "add694c1c2a000515677001d1d10bc2817e084e4"
         }
@@ -40190,41 +39873,6 @@
           "data/v2/opportunities/jp-013-P02.json#/camera_contexts/0/safety_notes_i18n"
         ],
         "navigation_ref": "data/v2/opportunities/jp-013-P02.json#/navigation_targets"
-      },
-      "jp-014-P01": {
-        "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
-        "classification": {
-          "topic_ids": [],
-          "canonical_pointers": [
-            "/targets/0/name_i18n",
-            "/description_i18n"
-          ],
-          "evidence_claim_id": "jp-014-P01-claim-01",
-          "evidence_refs": [
-            "e-d34-g"
-          ],
-          "classification_basis": "cl_data_34_tailored_subject=overcast_soft"
-        },
-        "classification_excerpts": {
-          "/targets/0/name_i18n": {
-            "zh-TW": "等々力溪谷清流",
-            "en": "Todoroki Valley stream in soft light",
-            "ja": "等々力渓谷の清流"
-          },
-          "/description_i18n": {
-            "zh-TW": "在谷澤川沿線步道拍溪流與綠蔭：溪谷底光線柔和，全雲天（總雲量 ≥70%）的漫射光讓流水絲絹化、綠色層次最豐。",
-            "en": "Shoot the Yazawa stream and its green walls from the valley boardwalk: the gorge bottom wants soft light - full overcast (total cloud ≥70%) gives silky water and the richest greens.",
-            "ja": "谷沢川沿いの遊歩道から渓流と緑の谷壁を撮る。谷底は柔らかい光が適し、全曇（全雲量70%以上）の拡散光が絹のような水流と最も豊かな緑を生む。"
-          }
-        },
-        "description_ref": "data/v2/opportunities/jp-014-P01.json#/description_i18n",
-        "access_advisory_refs": [
-          "data/v2/opportunities/jp-014-P01.json#/camera_contexts/0/access_notes_i18n"
-        ],
-        "safety_refs": [
-          "data/v2/opportunities/jp-014-P01.json#/camera_contexts/0/safety_notes_i18n"
-        ],
-        "navigation_ref": "data/v2/opportunities/jp-014-P01.json#/navigation_targets"
       },
       "jp-014-P02": {
         "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
@@ -49198,39 +48846,6 @@
         ],
         "navigation_ref": "data/v2/opportunities/tw-032-P02.json#/navigation_targets"
       },
-      "tw-032-P03": {
-        "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
-        "classification": {
-          "topic_ids": [],
-          "canonical_pointers": [
-            "/targets/0/name_i18n",
-            "/description_i18n"
-          ],
-          "evidence_claim_id": "tw-032-P03-claim-01",
-          "evidence_refs": [],
-          "classification_basis": "legacy_theme=fog_mist"
-        },
-        "classification_excerpts": {
-          "/targets/0/name_i18n": {
-            "zh-TW": "見晴鐵道遺構＋森林步道",
-            "en": "見晴鐵道遺構＋森林步道",
-            "ja": "見晴鐵道遺構＋森林步道"
-          },
-          "/description_i18n": {
-            "zh-TW": "見晴鐵道遺構＋森林步道（V1 最佳時段：白天；V1 季節：四季候選。V1 遷移骨架；內容待第二輪研究完善。）",
-            "en": "見晴鐵道遺構＋森林步道 (V1 best time: 白天; V1 season: 四季候選 V1 migration skeleton; content to be refined in round 2.)",
-            "ja": "見晴鐵道遺構＋森林步道（V1ベスト時間帯: 白天；V1季節: 四季候選。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
-          }
-        },
-        "description_ref": "data/v2/opportunities/tw-032-P03.json#/description_i18n",
-        "access_advisory_refs": [
-          "data/v2/opportunities/tw-032-P03.json#/camera_contexts/0/access_notes_i18n"
-        ],
-        "safety_refs": [
-          "data/v2/opportunities/tw-032-P03.json#/camera_contexts/0/safety_notes_i18n"
-        ],
-        "navigation_ref": "data/v2/opportunities/tw-032-P03.json#/navigation_targets"
-      },
       "tw-032-P04": {
         "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
         "classification": {
@@ -53028,74 +52643,6 @@
         ],
         "navigation_ref": "data/v2/opportunities/tw-061-P03.json#/navigation_targets"
       },
-      "tw-062-P01": {
-        "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
-        "classification": {
-          "topic_ids": [
-            "topic:mountain-landscape"
-          ],
-          "canonical_pointers": [
-            "/targets/0/name_i18n",
-            "/description_i18n"
-          ],
-          "evidence_claim_id": "tw-062-P01-claim-01",
-          "evidence_refs": [],
-          "classification_basis": "legacy_theme=mountain_view"
-        },
-        "classification_excerpts": {
-          "/targets/0/name_i18n": {
-            "zh-TW": "得月樓與水頭洋樓建築外觀",
-            "en": "得月樓與水頭洋樓建築外觀",
-            "ja": "得月樓與水頭洋樓建築外觀"
-          },
-          "/description_i18n": {
-            "zh-TW": "得月樓與水頭洋樓建築外觀（V1 最佳時段：daylight/golden hour。V1 遷移骨架；內容待第二輪研究完善。）",
-            "en": "得月樓與水頭洋樓建築外觀 (V1 best time: daylight/golden hour V1 migration skeleton; content to be refined in round 2.)",
-            "ja": "得月樓與水頭洋樓建築外觀（V1ベスト時間帯: daylight/golden hour。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
-          }
-        },
-        "description_ref": "data/v2/opportunities/tw-062-P01.json#/description_i18n",
-        "access_advisory_refs": [
-          "data/v2/opportunities/tw-062-P01.json#/camera_contexts/0/access_notes_i18n"
-        ],
-        "safety_refs": [
-          "data/v2/opportunities/tw-062-P01.json#/camera_contexts/0/safety_notes_i18n"
-        ],
-        "navigation_ref": "data/v2/opportunities/tw-062-P01.json#/navigation_targets"
-      },
-      "tw-062-P02": {
-        "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
-        "classification": {
-          "topic_ids": [],
-          "canonical_pointers": [
-            "/targets/0/name_i18n",
-            "/description_i18n"
-          ],
-          "evidence_claim_id": "tw-062-P02-claim-01",
-          "evidence_refs": [],
-          "classification_basis": "owner_approved_playable_160_v1"
-        },
-        "classification_excerpts": {
-          "/targets/0/name_i18n": {
-            "zh-TW": "得月樓與水頭洋樓立面白晝",
-            "en": "Deyue Tower and Shuitou Western-style Building facades in daytime",
-            "ja": "得月樓と水頭洋樓の立面（昼間）"
-          },
-          "/description_i18n": {
-            "zh-TW": "得月樓與水頭洋樓立面白晝。機位與主體：建築前庭（海拔未登錄）：主體為 5–40 m 的洋樓立面與槍樓，白晝用側光讀出泥塑與磚縫。 本題材為 owner 2026-12 核准的白晝可拍題材（max_tier=PLAYABLE）：以能見度 ≥1 km（主體實測 0.04 km；安全邊際取 1.25× 距離）、低雲 ≤45%、AOD 不設門檻（近景） 為判據；建議取景時段 09:18–14:33（太陽角度窗）。最高只會顯示「○ 可拍」，不會列為「✓ 推薦」。",
-            "en": "The facades of Deyue Tower and Shuitou Western-style Building are in daylight. Camera position and main body: Building vestibule (elevation not registered): The main body is the facade and gun building of a 5-40 m old-style building. Use side light to read the clay sculptures and brick joints during the day. This theme is a daytime photographable theme approved by owner 2026-12 (max_tier=PLAYABLE): the criteria are visibility ≥1 km (subject actual measurement 0.04 km; 1.25× distance margin), low clouds ≤45%, and AOD without threshold (close-up view); the recommended viewing period is 09:18–14:33 (sun angle window). The highest number will only display \"○ Available\" and will not be listed as \"✓ Recommended\".",
-            "ja": "徳月塔と水頭洋館のファサードは日光に照らされています。カメラの位置と本体: 建物の玄関 (標高未登録): 本体は 5 ～ 40 メートルの古いスタイルの建物のファサードと銃の建物です。日中は横から光を当てて、粘土の彫刻やレンガの接合部分を読んでください。このテーマは、所有者 2026-12 によって承認された日中の写真撮影可能なテーマです (max_tier=PLAYABLE)。基準は視程 ≥1 km (被写体の実測距離 0.04 km、距離の1.25倍の安全マージン)、低い雲 ≤45%、およびしきい値なしの AOD (クローズアップ ビュー) です。推奨観察時間帯は 09:18 ～ 14:33 (太陽の角度の窓) です。最も高い番号には「○ 利用可能」のみが表示され、「✓ 推奨」は表示されません。"
-          }
-        },
-        "description_ref": "data/v2/opportunities/tw-062-P02.json#/description_i18n",
-        "access_advisory_refs": [
-          "data/v2/opportunities/tw-062-P02.json#/camera_contexts/0/access_notes_i18n"
-        ],
-        "safety_refs": [
-          "data/v2/opportunities/tw-062-P02.json#/camera_contexts/0/safety_notes_i18n"
-        ],
-        "navigation_ref": "data/v2/opportunities/tw-062-P02.json#/navigation_targets"
-      },
       "tw-064-P01": {
         "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
         "classification": {
@@ -54619,9 +54166,9 @@
             "ja": "鯉魚潭鳥類、水鳥與自然生態紀錄"
           },
           "/description_i18n": {
-            "zh-TW": "鯉魚潭鳥類、水鳥與自然生態紀錄（V1 最佳時段：日間；清晨或較安靜時段通常較利觀察；V1 季節：全年。V1 遷移骨架；內容待第二輪研究完善。）",
-            "en": "鯉魚潭鳥類、水鳥與自然生態紀錄 (V1 best time: 日間；清晨或較安靜時段通常較利觀察; V1 season: 全年 V1 migration skeleton; content to be refined in round 2.)",
-            "ja": "鯉魚潭鳥類、水鳥與自然生態紀錄（V1ベスト時間帯: 日間；清晨或較安靜時段通常較利觀察；V1季節: 全年。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
+            "zh-TW": "鯉魚潭（花蓮壽豐）湖畔與環潭步道的一般白天可拍紀錄——湖面、林緣與步道皆可入鏡，不綁定特定活動、水鳥或遊湖主題。判定只看一般白天條件：日光時段、降雨 <0.2 mm/h、能見度 ≥2 km、風 ≤5 m/s；營運與活動資訊不作為氣象否決。本題材設定上限為可拍（max_tier=PLAYABLE），卡片最高顯示 ○ 可拍。",
+            "en": "A general daytime record of Liyu Lake (Shoufeng, Hualien) — the lake surface, forest edge and lakeside trail, with no fixed activity, waterbird or boating theme. The verdict reads only general daylight conditions: a daylight window, rain < 0.2 mm/h, visibility >= 2 km and wind <= 5 m/s; operations and event information never veto the weather. The subject is capped at PLAYABLE, so a card never shows more than ○ shootable.",
+            "ja": "鯉魚潭（花蓮・寿豊）湖畔と環潭歩道の一般的な日中撮影記録——湖面・林縁・歩道を対象とし、特定の活動・水鳥・遊湖を主題に固定しない。判定は一般の日中条件のみ：日中の時間帯、降水 <0.2 mm/h、視程 ≥2 km、風 ≤5 m/s。運営・イベント情報は気象判定に用いない。上限は PLAYABLE のため、カードは最大でも ○ 撮影可 までしか表示しない。"
           }
         },
         "description_ref": "data/v2/opportunities/tw-082-P05.json#/description_i18n",
@@ -54632,76 +54179,6 @@
           "data/v2/opportunities/tw-082-P05.json#/camera_contexts/0/safety_notes_i18n"
         ],
         "navigation_ref": "data/v2/opportunities/tw-082-P05.json#/navigation_targets"
-      },
-      "tw-082-P07": {
-        "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
-        "classification": {
-          "topic_ids": [
-            "topic:mountain-landscape"
-          ],
-          "canonical_pointers": [
-            "/targets/0/name_i18n",
-            "/description_i18n"
-          ],
-          "evidence_claim_id": "tw-082-P07-claim-01",
-          "evidence_refs": [],
-          "classification_basis": "legacy_theme=mountain_view"
-        },
-        "classification_excerpts": {
-          "/targets/0/name_i18n": {
-            "zh-TW": "鯉魚潭環潭步道與森林步道環境攝影",
-            "en": "鯉魚潭環潭步道與森林步道環境攝影",
-            "ja": "鯉魚潭環潭步道與森林步道環境攝影"
-          },
-          "/description_i18n": {
-            "zh-TW": "鯉魚潭環潭步道與森林步道環境攝影（V1 最佳時段：日間；柔光或林下反差較低時；V1 季節：全年。V1 遷移骨架；內容待第二輪研究完善。）",
-            "en": "鯉魚潭環潭步道與森林步道環境攝影 (V1 best time: 日間；柔光或林下反差較低時; V1 season: 全年 V1 migration skeleton; content to be refined in round 2.)",
-            "ja": "鯉魚潭環潭步道與森林步道環境攝影（V1ベスト時間帯: 日間；柔光或林下反差較低時；V1季節: 全年。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
-          }
-        },
-        "description_ref": "data/v2/opportunities/tw-082-P07.json#/description_i18n",
-        "access_advisory_refs": [
-          "data/v2/opportunities/tw-082-P07.json#/camera_contexts/0/access_notes_i18n"
-        ],
-        "safety_refs": [
-          "data/v2/opportunities/tw-082-P07.json#/camera_contexts/0/safety_notes_i18n"
-        ],
-        "navigation_ref": "data/v2/opportunities/tw-082-P07.json#/navigation_targets"
-      },
-      "tw-082-P08": {
-        "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
-        "classification": {
-          "topic_ids": [
-            "topic:mountain-landscape"
-          ],
-          "canonical_pointers": [
-            "/targets/0/name_i18n",
-            "/description_i18n"
-          ],
-          "evidence_claim_id": "tw-082-P08-claim-01",
-          "evidence_refs": [],
-          "classification_basis": "legacy_theme=mountain_view"
-        },
-        "classification_excerpts": {
-          "/targets/0/name_i18n": {
-            "zh-TW": "鯉魚潭遊湖與水上活動紀實",
-            "en": "鯉魚潭遊湖與水上活動紀實",
-            "ja": "鯉魚潭遊湖與水上活動紀實"
-          },
-          "/description_i18n": {
-            "zh-TW": "鯉魚潭遊湖與水上活動紀實（V1 最佳時段：日間；實際水上活動是否出現不可由天氣預報保證；V1 季節：活動依現場營運。V1 遷移骨架；內容待第二輪研究完善。）",
-            "en": "鯉魚潭遊湖與水上活動紀實 (V1 best time: 日間；實際水上活動是否出現不可由天氣預報保證; V1 season: 活動依現場營運 V1 migration skeleton; content to be refined in round 2.)",
-            "ja": "鯉魚潭遊湖與水上活動紀實（V1ベスト時間帯: 日間；實際水上活動是否出現不可由天氣預報保證；V1季節: 活動依現場營運。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
-          }
-        },
-        "description_ref": "data/v2/opportunities/tw-082-P08.json#/description_i18n",
-        "access_advisory_refs": [
-          "data/v2/opportunities/tw-082-P08.json#/camera_contexts/0/access_notes_i18n"
-        ],
-        "safety_refs": [
-          "data/v2/opportunities/tw-082-P08.json#/camera_contexts/0/safety_notes_i18n"
-        ],
-        "navigation_ref": "data/v2/opportunities/tw-082-P08.json#/navigation_targets"
       },
       "tw-082-P09": {
         "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
@@ -64630,41 +64107,6 @@
         ],
         "navigation_ref": "data/v2/opportunities/us-019-P02.json#/navigation_targets"
       },
-      "us-020-P01": {
-        "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
-        "classification": {
-          "topic_ids": [
-            "topic:mountain-landscape"
-          ],
-          "canonical_pointers": [
-            "/targets/0/name_i18n",
-            "/description_i18n"
-          ],
-          "evidence_claim_id": "us-020-P01-claim-01",
-          "evidence_refs": [],
-          "classification_basis": "legacy_theme=mountain_view"
-        },
-        "classification_excerpts": {
-          "/targets/0/name_i18n": {
-            "zh-TW": "Lady Bird Johnson Grove・巨木紅木森林與步道縱深",
-            "en": "Lady Bird Johnson Grove・巨木紅木森林與步道縱深",
-            "ja": "Lady Bird Johnson Grove・巨木紅木森林與步道縱深"
-          },
-          "/description_i18n": {
-            "zh-TW": "Lady Bird Johnson Grove・巨木紅木森林與步道縱深（V1 最佳時段：白天可見光；陰天／柔光亦可成立；V1 季節：全年；冬季風雨與道路／步道狀態仍需查看官方公告。V1 遷移骨架；內容待第二輪研究完善。）",
-            "en": "Lady Bird Johnson Grove・巨木紅木森林與步道縱深 (V1 best time: 白天可見光；陰天／柔光亦可成立; V1 season: 全年；冬季風雨與道路／步道狀態仍需查看官方公告 V1 migration skeleton; content to be refined in round 2.)",
-            "ja": "Lady Bird Johnson Grove・巨木紅木森林與步道縱深（V1ベスト時間帯: 白天可見光；陰天／柔光亦可成立；V1季節: 全年；冬季風雨與道路／步道狀態仍需查看官方公告。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
-          }
-        },
-        "description_ref": "data/v2/opportunities/us-020-P01.json#/description_i18n",
-        "access_advisory_refs": [
-          "data/v2/opportunities/us-020-P01.json#/camera_contexts/0/access_notes_i18n"
-        ],
-        "safety_refs": [
-          "data/v2/opportunities/us-020-P01.json#/camera_contexts/0/safety_notes_i18n"
-        ],
-        "navigation_ref": "data/v2/opportunities/us-020-P01.json#/navigation_targets"
-      },
       "us-020-P02": {
         "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
         "classification": {
@@ -64767,41 +64209,6 @@
           "data/v2/opportunities/us-023-P01.json#/camera_contexts/0/safety_notes_i18n"
         ],
         "navigation_ref": "data/v2/opportunities/us-023-P01.json#/navigation_targets"
-      },
-      "us-024-P01": {
-        "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
-        "classification": {
-          "topic_ids": [
-            "topic:cityscape"
-          ],
-          "canonical_pointers": [
-            "/targets/0/name_i18n",
-            "/description_i18n"
-          ],
-          "evidence_claim_id": "us-024-P01-claim-01",
-          "evidence_refs": [],
-          "classification_basis": "legacy_theme=city_night"
-        },
-        "classification_excerpts": {
-          "/targets/0/name_i18n": {
-            "zh-TW": "Space Needle・Seattle Center地標外觀",
-            "en": "Space Needle・Seattle Center地標外觀",
-            "ja": "Space Needle・Seattle Center地標外觀"
-          },
-          "/description_i18n": {
-            "zh-TW": "Space Needle・Seattle Center地標外觀（V1 最佳時段：白天至藍調／夜間皆可；低角度光或藍調時段更有層次；V1 季節：全年。V1 遷移骨架；內容待第二輪研究完善。）",
-            "en": "Space Needle・Seattle Center地標外觀 (V1 best time: 白天至藍調／夜間皆可；低角度光或藍調時段更有層次; V1 season: 全年 V1 migration skeleton; content to be refined in round 2.)",
-            "ja": "Space Needle・Seattle Center地標外觀（V1ベスト時間帯: 白天至藍調／夜間皆可；低角度光或藍調時段更有層次；V1季節: 全年。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
-          }
-        },
-        "description_ref": "data/v2/opportunities/us-024-P01.json#/description_i18n",
-        "access_advisory_refs": [
-          "data/v2/opportunities/us-024-P01.json#/camera_contexts/0/access_notes_i18n"
-        ],
-        "safety_refs": [
-          "data/v2/opportunities/us-024-P01.json#/camera_contexts/0/safety_notes_i18n"
-        ],
-        "navigation_ref": "data/v2/opportunities/us-024-P01.json#/navigation_targets"
       },
       "us-024-P02": {
         "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
@@ -64907,41 +64314,6 @@
           "data/v2/opportunities/us-025-P02.json#/camera_contexts/0/safety_notes_i18n"
         ],
         "navigation_ref": "data/v2/opportunities/us-025-P02.json#/navigation_targets"
-      },
-      "us-026-P01": {
-        "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
-        "classification": {
-          "topic_ids": [
-            "topic:mountain-landscape"
-          ],
-          "canonical_pointers": [
-            "/targets/0/name_i18n",
-            "/description_i18n"
-          ],
-          "evidence_claim_id": "us-026-P01-claim-01",
-          "evidence_refs": [],
-          "classification_basis": "legacy_theme=mountain_view"
-        },
-        "classification_excerpts": {
-          "/targets/0/name_i18n": {
-            "zh-TW": "Pike Place Market・Public Market Center Clock & Sign",
-            "en": "Pike Place Market・Public Market Center Clock & Sign",
-            "ja": "Pike Place Market・Public Market Center Clock & Sign"
-          },
-          "/description_i18n": {
-            "zh-TW": "Pike Place Market・Public Market Center Clock & Sign（V1 最佳時段：白天至傍晚；以市場公共區域可合法拍攝時段為準；V1 季節：全年；節慶裝飾／活動不得由月份自動推定。V1 遷移骨架；內容待第二輪研究完善。）",
-            "en": "Pike Place Market・Public Market Center Clock & Sign (V1 best time: 白天至傍晚；以市場公共區域可合法拍攝時段為準; V1 season: 全年；節慶裝飾／活動不得由月份自動推定 V1 migration skeleton; content to be refined in round 2.)",
-            "ja": "Pike Place Market・Public Market Center Clock & Sign（V1ベスト時間帯: 白天至傍晚；以市場公共區域可合法拍攝時段為準；V1季節: 全年；節慶裝飾／活動不得由月份自動推定。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
-          }
-        },
-        "description_ref": "data/v2/opportunities/us-026-P01.json#/description_i18n",
-        "access_advisory_refs": [
-          "data/v2/opportunities/us-026-P01.json#/camera_contexts/0/access_notes_i18n"
-        ],
-        "safety_refs": [
-          "data/v2/opportunities/us-026-P01.json#/camera_contexts/0/safety_notes_i18n"
-        ],
-        "navigation_ref": "data/v2/opportunities/us-026-P01.json#/navigation_targets"
       },
       "us-026-P02": {
         "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
@@ -65187,41 +64559,6 @@
           "data/v2/opportunities/us-033-P01.json#/camera_contexts/0/safety_notes_i18n"
         ],
         "navigation_ref": "data/v2/opportunities/us-033-P01.json#/navigation_targets"
-      },
-      "us-035-P02": {
-        "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
-        "classification": {
-          "topic_ids": [
-            "topic:mountain-landscape"
-          ],
-          "canonical_pointers": [
-            "/targets/0/name_i18n",
-            "/description_i18n"
-          ],
-          "evidence_claim_id": "us-035-P02-claim-01",
-          "evidence_refs": [],
-          "classification_basis": "legacy_theme=mountain_view"
-        },
-        "classification_excerpts": {
-          "/targets/0/name_i18n": {
-            "zh-TW": "Fort Worth Herd・Exchange Avenue長角牛遊行",
-            "en": "Fort Worth Herd・Exchange Avenue長角牛遊行",
-            "ja": "Fort Worth Herd・Exchange Avenue長角牛遊行"
-          },
-          "/description_i18n": {
-            "zh-TW": "Fort Worth Herd・Exchange Avenue長角牛遊行（V1 最佳時段：官方當日11:30或16:00 cattle drive；建議提早到場並確認最新取消資訊；V1 季節：2026官方列為全年每日，但Easter Sunday、Thanksgiving、Christmas不舉行，且天候／場地變更可取消。V1 遷移骨架；內容待第二輪研究完善。）",
-            "en": "Fort Worth Herd・Exchange Avenue長角牛遊行 (V1 best time: 官方當日11:30或16:00 cattle drive；建議提早到場並確認最新取消資訊; V1 season: 2026官方列為全年每日，但Easter Sunday、Thanksgiving、Christmas不舉行，且天候／場地變更可取消 V1 migration skeleton; content to be refined in round 2.)",
-            "ja": "Fort Worth Herd・Exchange Avenue長角牛遊行（V1ベスト時間帯: 官方當日11:30或16:00 cattle drive；建議提早到場並確認最新取消資訊；V1季節: 2026官方列為全年每日，但Easter Sunday、Thanksgiving、Christmas不舉行，且天候／場地變更可取消。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
-          }
-        },
-        "description_ref": "data/v2/opportunities/us-035-P02.json#/description_i18n",
-        "access_advisory_refs": [
-          "data/v2/opportunities/us-035-P02.json#/camera_contexts/0/access_notes_i18n"
-        ],
-        "safety_refs": [
-          "data/v2/opportunities/us-035-P02.json#/camera_contexts/0/safety_notes_i18n"
-        ],
-        "navigation_ref": "data/v2/opportunities/us-035-P02.json#/navigation_targets"
       },
       "us-036-P01": {
         "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
@@ -67173,39 +66510,6 @@
           "data/v2/opportunities/us-087-P01.json#/camera_contexts/0/safety_notes_i18n"
         ],
         "navigation_ref": "data/v2/opportunities/us-087-P01.json#/navigation_targets"
-      },
-      "us-088-P01": {
-        "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
-        "classification": {
-          "topic_ids": [],
-          "canonical_pointers": [
-            "/targets/0/name_i18n",
-            "/description_i18n"
-          ],
-          "evidence_claim_id": "us-088-P01-claim-01",
-          "evidence_refs": [],
-          "classification_basis": "legacy_theme=forest"
-        },
-        "classification_excerpts": {
-          "/targets/0/name_i18n": {
-            "zh-TW": "Hoh Rain Forest・苔蘚雨林＋薄霧／漫射光",
-            "en": "Hoh Rain Forest・苔蘚雨林＋薄霧／漫射光",
-            "ja": "Hoh Rain Forest・苔蘚雨林＋薄霧／漫射光"
-          },
-          "/description_i18n": {
-            "zh-TW": "Hoh Rain Forest・苔蘚雨林＋薄霧／漫射光（V1 最佳時段：白天至黃昏；依題材與季節條件；V1 季節：全年；季節道路、潮汐、雪況或現場封閉依官方狀態作 hard gate。V1 遷移骨架；內容待第二輪研究完善。）",
-            "en": "Hoh Rain Forest・苔蘚雨林＋薄霧／漫射光 (V1 best time: 白天至黃昏；依題材與季節條件; V1 season: 全年；季節道路、潮汐、雪況或現場封閉依官方狀態作 hard gate V1 migration skeleton; content to be refined in round 2.)",
-            "ja": "Hoh Rain Forest・苔蘚雨林＋薄霧／漫射光（V1ベスト時間帯: 白天至黃昏；依題材與季節條件；V1季節: 全年；季節道路、潮汐、雪況或現場封閉依官方狀態作 hard gate。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
-          }
-        },
-        "description_ref": "data/v2/opportunities/us-088-P01.json#/description_i18n",
-        "access_advisory_refs": [
-          "data/v2/opportunities/us-088-P01.json#/camera_contexts/0/access_notes_i18n"
-        ],
-        "safety_refs": [
-          "data/v2/opportunities/us-088-P01.json#/camera_contexts/0/safety_notes_i18n"
-        ],
-        "navigation_ref": "data/v2/opportunities/us-088-P01.json#/navigation_targets"
       },
       "us-089-P01": {
         "classification_method": "CURATED_CANONICAL_TARGET_AND_EXISTENCE_EVIDENCE",
@@ -70072,7 +69376,7 @@
   "index_status": {
     "format_version": "0.1.0",
     "mode": "RESEARCH_ONLY",
-    "index_revision": "sha256:cd0930d6b2b4fd1869d92a366a7ea99d446a0a4bc50463bb2307c7ddbbabe18f",
+    "index_revision": "sha256:fd2598d53ed6760fbf9249342e0198e8a51423bff9743dade40868b75b880861",
     "taxonomy_revision": "sha256:50c69521d12b2b00a7c52681545a0fd011eda0cca8c2f07518bd0bfac782dbad",
     "selected_date_recommendation_eligible": false,
     "forecast_available": false,
@@ -70087,8 +69391,8 @@
     "human_release_approval": "PENDING",
     "taxonomy_semantic_review": "PENDING",
     "counts": {
-      "places": 459,
-      "opportunities": 881,
+      "places": 456,
+      "opportunities": 870,
       "topic_ids": 8,
       "opportunity_topic_links": 188,
       "regions": 0,
@@ -70868,11 +70172,6 @@
         "HUMAN_NAME_SEMANTIC_REVIEW_PENDING"
       ],
       "tw-061": [
-        "VERIFIED_COUNTRY_ADMIN_CODES_ABSENT",
-        "PLACE_TIMEZONE_EVIDENCE_ABSENT",
-        "HUMAN_NAME_SEMANTIC_REVIEW_PENDING"
-      ],
-      "tw-062": [
         "VERIFIED_COUNTRY_ADMIN_CODES_ABSENT",
         "PLACE_TIMEZONE_EVIDENCE_ABSENT",
         "HUMAN_NAME_SEMANTIC_REVIEW_PENDING"
@@ -71817,11 +71116,6 @@
         "PLACE_TIMEZONE_EVIDENCE_ABSENT",
         "HUMAN_NAME_SEMANTIC_REVIEW_PENDING"
       ],
-      "us-035": [
-        "VERIFIED_COUNTRY_ADMIN_CODES_ABSENT",
-        "PLACE_TIMEZONE_EVIDENCE_ABSENT",
-        "HUMAN_NAME_SEMANTIC_REVIEW_PENDING"
-      ],
       "us-036": [
         "VERIFIED_COUNTRY_ADMIN_CODES_ABSENT",
         "PLACE_TIMEZONE_EVIDENCE_ABSENT",
@@ -72013,11 +71307,6 @@
         "HUMAN_NAME_SEMANTIC_REVIEW_PENDING"
       ],
       "us-087": [
-        "VERIFIED_COUNTRY_ADMIN_CODES_ABSENT",
-        "PLACE_TIMEZONE_EVIDENCE_ABSENT",
-        "HUMAN_NAME_SEMANTIC_REVIEW_PENDING"
-      ],
-      "us-088": [
         "VERIFIED_COUNTRY_ADMIN_CODES_ABSENT",
         "PLACE_TIMEZONE_EVIDENCE_ABSENT",
         "HUMAN_NAME_SEMANTIC_REVIEW_PENDING"
@@ -72415,7 +71704,6 @@
       "jp-012-P03",
       "jp-013-P01",
       "jp-013-P02",
-      "jp-014-P01",
       "jp-014-P02",
       "jp-014-P03",
       "jp-015-P01",
@@ -72665,7 +71953,6 @@
       "tw-031-P03",
       "tw-032-P01",
       "tw-032-P02",
-      "tw-032-P03",
       "tw-032-P04",
       "tw-032-P05",
       "tw-033-P01",
@@ -72772,8 +72059,6 @@
       "tw-061-P01",
       "tw-061-P02",
       "tw-061-P03",
-      "tw-062-P01",
-      "tw-062-P02",
       "tw-064-P01",
       "tw-064-P02",
       "tw-064-P03",
@@ -72818,8 +72103,6 @@
       "tw-082-P03",
       "tw-082-P04",
       "tw-082-P05",
-      "tw-082-P07",
-      "tw-082-P08",
       "tw-082-P09",
       "tw-082-P10",
       "tw-085-P01",
@@ -72958,15 +72241,12 @@
       "us-018-P02",
       "us-019-P01",
       "us-019-P02",
-      "us-020-P01",
       "us-020-P02",
       "us-021-P01",
       "us-023-P01",
-      "us-024-P01",
       "us-024-P02",
       "us-025-P01",
       "us-025-P02",
-      "us-026-P01",
       "us-026-P02",
       "us-027-P01",
       "us-028-P01",
@@ -72974,7 +72254,6 @@
       "us-030-P01",
       "us-031-P01",
       "us-033-P01",
-      "us-035-P02",
       "us-036-P01",
       "us-037-P02",
       "us-038-P01",
@@ -73030,7 +72309,6 @@
       "us-085-P01",
       "us-086-P01",
       "us-087-P01",
-      "us-088-P01",
       "us-089-P01",
       "us-090-P01",
       "us-091-P01",
