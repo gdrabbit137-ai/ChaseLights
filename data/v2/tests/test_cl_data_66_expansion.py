@@ -527,7 +527,8 @@ class TestRuntime(unittest.TestCase):
         self.assertEqual(len(cat["places"]), 459)  # CL-DATA-76 re-anchor: 460 − us-111 retired = 459
         # CL-PLAYABLE-160 re-anchor: 724 -> 884 (+160 owner-approved daylight
         # PLAYABLE subjects over the existing 459 places).
-        self.assertEqual(len(cat["opportunities"]), 884)
+        # Owner 2026-12 waterfall dedupe: 884 − 3 duplicated ids retired.
+        self.assertEqual(len(cat["opportunities"]), 881)
         oids = {o["opportunity_id"] for o in cat["opportunities"]}
         self.assertTrue(set(WAVE1_CONTRACTS) <= oids)
         self.assertTrue(set(WAVE2_CONTRACTS) <= oids)

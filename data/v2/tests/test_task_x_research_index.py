@@ -53,7 +53,7 @@ class ResearchIndexTests(unittest.TestCase):
         ids=[b['opportunity_id'] for b in self.index['opportunities']]
         self.assertEqual(expected_places,set(actual));self.assertEqual(len(actual),len(set(actual)))
         self.assertEqual(set(self.docs),set(ids));self.assertEqual(len(ids),len(set(ids)))
-        self.assertEqual((459, 884), (len(actual), len(ids)))  # CL-PLAYABLE-160 re-anchor: 724 -> 884 (+160 owner-approved daylight PLAYABLE contracts; places unchanged at 459)
+        self.assertEqual((459, 881), (len(actual), len(ids)))  # CL-PLAYABLE-160 re-anchor: 724 -> 884; owner 2026-12 waterfall dedupe retires 3 duplicated ids -> 881 (places unchanged at 459)
         self.assertEqual(4,sum(b['place_id']=='tw-026' for b in self.index['opportunities']))  # CL-PLAYABLE-160 added tw-026-P04 (tile-pan salt-field grid, daytime); 3 -> 4
 
     def test_real_canonical_blob_sha256_identity_and_revision(self):

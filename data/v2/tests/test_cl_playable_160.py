@@ -25,6 +25,17 @@ REAL_METRICS = {
     "wind_speed_10m", "relative_humidity_925hpa", "light_window",
     "seasonal_state",
 }
+# Owner 2026-12 waterfall spec: the flow-based waterfall contracts were
+# re-authored out of the daylight/visibility cohort shape — their metrics are
+# the trailing-72h flow derivation plus shoot-time rain, with the golden hour
+# kept as an advisory bonus and NO cloud gate. The cohort tests below audit
+# every OTHER contract for the visibility shape; waterfall contracts are
+# audited by test_cl_phys_06_waterfall_flow.py and must be exempt here.
+WATERFALL_METRICS = {"river_flow_state", "precipitation", "golden_hour_window"}
+
+
+def is_waterfall(doc):
+    return (doc.get("condition_contract") or {}).get("genre_template") == "waterfall"
 CONDITIONAL = {"tw-010", "tw-034", "tw-035", "tw-038", "tw-073", "jp-018",
                "jp-037", "jp-039", "jp-042", "jp-043", "jp-070", "jp-081",
                "jp-083"}
@@ -80,6 +91,8 @@ class PlayableCohortTests(unittest.TestCase):
     def test_conditions_use_real_metrics(self):
         bad = []
         for d in self.cohort:
+            if is_waterfall(d):
+                continue
             cc = d["condition_contract"]
             metrics = {c["metric"] for c in cc["conditions"]}
             if not metrics <= REAL_METRICS:
@@ -92,6 +105,30 @@ class PlayableCohortTests(unittest.TestCase):
                 self.assertTrue(d["name_i18n"][lang])
                 self.assertTrue(d["description_i18n"][lang])
         self.assertEqual(bad, [])
+
+    def test_waterfall_cohort_uses_the_flow_spec(self):
+        """The re-authored waterfall contracts carry T1/T2/T3 and no cloud gate."""
+        for d in self.cohort:
+            if not is_waterfall(d):
+                continue
+            cc = d["condition_contract"]
+            metrics = {c["metric"] for c in cc["conditions"]}
+            self.assertEqual(metrics, WATERFALL_METRICS, d["opportunity_id"])
+            self.assertEqual(cc["windows"], {"time_of_day": ["civil_daylight"],
+                                             "seasonal": None})
+            for c in cc["conditions"]:
+                self.assertNotIn(c["metric"],
+                                 {"cloud_cover_total", "cloud_cover_low",
+                                  "cloud_cover_mid"}, d["opportunity_id"])
+                for lang in ("zh-TW", "en", "ja"):
+                    self.assertTrue(c["rationale_i18n"][lang])
+            flow = next(c for c in cc["conditions"]
+                        if c["metric"] == "river_flow_state")
+            self.assertEqual((flow["role"], flow["operator"], flow["threshold"]),
+                             ("REQUIRED", "none", None))
+            for lang in ("zh-TW", "en", "ja"):
+                self.assertNotIn("雲量需", d["description_i18n"][lang])
+                self.assertNotIn("cloud_cover", d["description_i18n"][lang])
 
     def test_thirteen_owner_conditions_traceable(self):
         cal = json.loads((ROOT / "data/v2/seasonal-calendar.json").read_text(encoding="utf-8"))
@@ -169,6 +206,9 @@ class VisibilityGateRuleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.docs, cls.cohort, _ = load()
+        # Waterfall contracts no longer carry a visibility gate (owner 2026-12
+        # flow-based spec); the visibility rule applies to the rest.
+        cls.gated = [d for d in cls.cohort if not is_waterfall(d)]
 
     def _vis(self, doc):
         return next(c for c in doc["condition_contract"]["conditions"]
@@ -179,13 +219,13 @@ class VisibilityGateRuleTests(unittest.TestCase):
 
     def test_gate_is_never_below_the_measured_distance(self):
         bad = [(d["opportunity_id"], self._distance_km(d), self._vis(d)["threshold"])
-               for d in self.cohort if self._vis(d)["threshold"] < self._distance_km(d)]
+               for d in self.gated if self._vis(d)["threshold"] < self._distance_km(d)]
         self.assertEqual(bad, [])
 
     def test_gate_carries_the_stated_1_25_margin(self):
         """159 of 160 sit exactly on the rule; tw-089-P03 is the pinned exception."""
         bad = []
-        for d in self.cohort:
+        for d in self.gated:
             if d["opportunity_id"] == "tw-089-P03":
                 continue  # capped by data reach, see the exception tests below
             want = float(max(1, math.ceil(1.25 * self._distance_km(d) - 1e-9)))
@@ -197,21 +237,21 @@ class VisibilityGateRuleTests(unittest.TestCase):
     def test_gate_is_at_least_1_25x_distance_except_the_data_reach_exception(self):
         """Direction A: the margin must hold — a gate below 1.25x is too weak."""
         bad = [(d["opportunity_id"], self._distance_km(d), self._vis(d)["threshold"])
-               for d in self.cohort
+               for d in self.gated
                if d["opportunity_id"] != "tw-089-P03"
                and self._vis(d)["threshold"] < 1.25 * self._distance_km(d) - 1e-9]
         self.assertEqual(bad, [])
 
     def test_only_tw_089_p03_sits_below_the_1_25x_margin(self):
         """The exception cannot spread: exactly one contract is under-margined."""
-        below = sorted(d["opportunity_id"] for d in self.cohort
+        below = sorted(d["opportunity_id"] for d in self.gated
                        if self._vis(d)["threshold"] < 1.25 * self._distance_km(d) - 1e-9)
         self.assertEqual(below, ["tw-089-P03"])
 
     def test_no_gate_exceeds_the_data_reach(self):
         """Direction B: no gate may sit above what the source can actually report."""
         bad = [(d["opportunity_id"], self._vis(d)["threshold"])
-               for d in self.cohort if self._vis(d)["threshold"] > DATA_REACH_KM]
+               for d in self.gated if self._vis(d)["threshold"] > DATA_REACH_KM]
         self.assertEqual(bad, [])
 
     def test_tw_089_p03_gate_equals_its_true_distance(self):
@@ -224,7 +264,7 @@ class VisibilityGateRuleTests(unittest.TestCase):
 
     def test_conditions_v2_mirrors_the_gate(self):
         bad = []
-        for d in self.cohort:
+        for d in self.gated:
             value = next(r["value"] for r in d["condition_contract"]["conditions_v2"]["required"]
                          if r["metric"] == "visibility")
             if value != self._vis(d)["threshold"]:
@@ -238,6 +278,8 @@ class VisibilityGateRuleTests(unittest.TestCase):
                 bad.append((d["opportunity_id"], "24 km copy"))
             if "min(主體距離, 24 km" in d["evidence_claims"][0]["scope_note"]:
                 bad.append((d["opportunity_id"], "min() derivation"))
+            if is_waterfall(d):
+                continue  # flow spec: no visibility gate, so no 1.25x margin copy
             if d["opportunity_id"] == "tw-089-P03":
                 # the zero-headroom exception must say so, never imply a margin
                 for lang, needle in (("zh-TW", "零餘裕"), ("en", "zero headroom"),
