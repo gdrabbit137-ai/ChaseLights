@@ -393,8 +393,10 @@ class VenueHoursTests(unittest.TestCase):
                                           "jp-036-P04", "jp-081-P02",
                                           "tw-053-P04", "tw-151-P01",
                                           "tw-151-P02", "tw-151-P03"])
+        # CL-OVERCAST-era waterfall rows: tw-053 (Sun-Link-Sea) and jp-036
+        # (Takachiho trail) publish hours, so their places join the table.
         self.assertEqual({v["place_id"] for v in venues.values()},
-                         {"jp-018", "jp-081", "tw-151"})
+                         {"jp-018", "jp-036", "jp-081", "tw-053", "tw-151"})
         gate = eb.policy_gates_for("jp-018-P01", {}, venues)[0]
         self.assertEqual(
             eb.phys_gate_verdict(gate, {}, local_start_min=3 * 60)[0], "FAIL")

@@ -70,6 +70,9 @@ class ResearchIndexTests(unittest.TestCase):
             # Same wave, second pass: the six golden-only waterfall windows were
             # aligned to the daylight floor and re-pinned to that commit.
             '08c922aa0002d40080ae12eda0d491d0e53cb601',
+            # CL-MISTY 2026-12: the 12 misty_forest contracts were re-authored to
+            # the two-tier spec and re-pinned to this commit.
+            'a1761bc1f0ee395c31e2d79338d0606896ca4c5b',
             # Owner 2026-12 ceiling lift: the seven flow-based waterfall records
             # changed copy (the PLAYABLE cap sentence is gone) and were re-pinned
             # to the commit that carries those bytes.
