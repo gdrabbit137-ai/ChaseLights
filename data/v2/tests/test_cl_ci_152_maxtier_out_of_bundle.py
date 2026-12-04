@@ -184,9 +184,11 @@ class PolicyLoaderTests(unittest.TestCase):
         return bsc.load_max_tier_caps(self.write_policy(caps),
                                       opportunity_dir=self.registry)
 
-    def test_real_policy_table_loads_with_160_caps(self):
+    def test_real_policy_table_loads_with_153_caps(self):
         caps = bsc.max_tier_caps()
-        self.assertEqual(len(caps), 160)
+        # Owner 2026-12 waterfall spec: 7 flow-based waterfall contracts were
+        # removed from the policy table (160 -> 153); removing a key lifts the cap.
+        self.assertEqual(len(caps), 153)
         self.assertEqual(set(caps.values()), {bsc.MAX_TIER_PLAYABLE})
         self.assertIn("jp-003-P02", caps)
 

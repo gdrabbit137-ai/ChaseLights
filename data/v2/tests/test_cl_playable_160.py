@@ -1,7 +1,9 @@
 """CL-PLAYABLE-160: the owner-approved daylight PLAYABLE cohort.
 
 Proves, against the built repository state:
-  * exactly 160 new max_tier=PLAYABLE opportunities over existing places
+  * exactly 153 new max_tier=PLAYABLE opportunities over existing places
+    (160 minus the seven flow-based waterfall contracts the owner removed from
+    the cap table in 2026-12, so their water-flow verdict can reach ✓)
     (459 places / 884 active opportunities stay consistent);
   * every contract parses the owner's 建議門檻 into real evaluator metrics and
     cites its measured sightline;
@@ -58,10 +60,17 @@ class PlayableCohortTests(unittest.TestCase):
     def setUpClass(cls):
         cls.docs, cls.cohort, cls.active = load()
         cls.by_place = {d["place_id"]: d for d in cls.cohort}
+        # Every active doc by place, for the policy checks below: places whose
+        # only capped subject left the cohort still need their venue/seasonal
+        # gate audited.
+        cls.doc_by_place = {d["place_id"]: d for d in cls.docs
+                            if d.get("lifecycle_status") != "retired"}
 
     def test_counts(self):
-        self.assertEqual(len(self.cohort), 160)
-        self.assertEqual(len({d["place_id"] for d in self.cohort}), 160)
+        # Owner 2026-12 waterfall spec: the seven flow-based waterfall
+        # contracts left the cap table (160 -> 153), keeping distinct places.
+        self.assertEqual(len(self.cohort), 153)
+        self.assertEqual(len({d["place_id"] for d in self.cohort}), 153)
         self.assertEqual(len({d["place_id"] for d in self.active}), 459)
         # Owner 2026-12 waterfall dedupe: 884 - 3 retired duplicated ids = 881.
         self.assertEqual(len(self.active), 881)
@@ -70,7 +79,10 @@ class PlayableCohortTests(unittest.TestCase):
         places = {d["place_id"] for d in self.cohort}
         self.assertNotIn("tw-016", places)
         self.assertNotIn("tw-110", places)
-        self.assertEqual(places & CONDITIONAL, CONDITIONAL)
+        # The three waterfall places left the cap cohort in 2026-12 (their
+        # flow-based contracts are uncapped now), so they are no longer here.
+        self.assertEqual(places & CONDITIONAL,
+                         CONDITIONAL - {"jp-070", "jp-081", "jp-083"})
 
     def test_every_contract_cites_place_specific_survey(self):
         bad = []
@@ -108,28 +120,45 @@ class PlayableCohortTests(unittest.TestCase):
         self.assertEqual(bad, [])
 
     def test_waterfall_cohort_uses_the_flow_spec(self):
-        """The re-authored waterfall contracts carry T1/T2/T3 and no cloud gate."""
-        for d in self.cohort:
-            if not is_waterfall(d):
+        """The re-authored waterfall contracts carry T1/T2/T3 and no cloud gate.
+
+        Scanned over ALL docs: the seven flow-based waterfall contracts are no
+        longer in the max-tier cohort (their cap was lifted 2026-12), so a
+        cohort scan would silently vacate this test. The seven ticket records
+        are held to the exact spec; the older flow-based waterfall contracts
+        must at least keep flow + rain, a civil-daylight window and no cloud
+        clause.
+        """
+        strict = {"tw-053-P04", "tw-055-P02", "jp-036-P04", "jp-070-P02",
+                  "jp-081-P02", "jp-083-P02", "jp-091-P02"}
+        seen = set()
+        for d in self.docs:
+            if not is_waterfall(d) or d.get("lifecycle_status") == "retired":
                 continue
+            oid = d["opportunity_id"]
             cc = d["condition_contract"]
             metrics = {c["metric"] for c in cc["conditions"]}
-            self.assertEqual(metrics, WATERFALL_METRICS, d["opportunity_id"])
-            self.assertEqual(cc["windows"], {"time_of_day": ["civil_daylight"],
-                                             "seasonal": None})
+            self.assertIn("river_flow_state", metrics, oid)
+            self.assertIn("precipitation", metrics, oid)
+            self.assertFalse(metrics & {"cloud_cover_total", "cloud_cover_low",
+                                        "cloud_cover_mid"}, oid)
+            self.assertIn("civil_daylight", cc["windows"]["time_of_day"], oid)
             for c in cc["conditions"]:
-                self.assertNotIn(c["metric"],
-                                 {"cloud_cover_total", "cloud_cover_low",
-                                  "cloud_cover_mid"}, d["opportunity_id"])
                 for lang in ("zh-TW", "en", "ja"):
-                    self.assertTrue(c["rationale_i18n"][lang])
+                    self.assertTrue(c["rationale_i18n"][lang], oid)
             flow = next(c for c in cc["conditions"]
                         if c["metric"] == "river_flow_state")
             self.assertEqual((flow["role"], flow["operator"], flow["threshold"]),
-                             ("REQUIRED", "none", None))
-            for lang in ("zh-TW", "en", "ja"):
-                self.assertNotIn("雲量需", d["description_i18n"][lang])
-                self.assertNotIn("cloud_cover", d["description_i18n"][lang])
+                             ("REQUIRED", "none", None), oid)
+            if oid in strict:
+                seen.add(oid)
+                self.assertEqual(metrics, WATERFALL_METRICS, oid)
+                self.assertEqual(cc["windows"], {"time_of_day": ["civil_daylight"],
+                                                 "seasonal": None})
+                for lang in ("zh-TW", "en", "ja"):
+                    self.assertNotIn("雲量需", d["description_i18n"][lang])
+                    self.assertNotIn("cloud_cover", d["description_i18n"][lang])
+        self.assertEqual(seen, strict)
 
     def test_thirteen_owner_conditions_traceable(self):
         cal = json.loads((ROOT / "data/v2/seasonal-calendar.json").read_text(encoding="utf-8"))
@@ -138,7 +167,7 @@ class PlayableCohortTests(unittest.TestCase):
         cal_spots = {oid for e in cal["entries"] for oid in e.get("spots", [])}
 
         def note(pid):
-            return self.by_place[pid]["camera_contexts"][0]["access_notes_i18n"]["zh-TW"]
+            return self.doc_by_place[pid]["camera_contexts"][0]["access_notes_i18n"]["zh-TW"]
 
         # explicit copy notes
         for pid, needle in {
@@ -149,16 +178,17 @@ class PlayableCohortTests(unittest.TestCase):
             self.assertIn(needle, note(pid), pid)
         # real seasonal gates
         for pid in ("tw-035", "tw-073", "jp-043"):
-            oid = self.by_place[pid]["opportunity_id"]
-            metrics = {c["metric"] for c in self.by_place[pid]["condition_contract"]["conditions"]}
+            oid = self.doc_by_place[pid]["opportunity_id"]
+            metrics = {c["metric"] for c in self.doc_by_place[pid]["condition_contract"]["conditions"]}
             self.assertIn("seasonal_state", metrics, pid)
             self.assertIn(oid, cal_spots, pid)
         # access-window gates
         for pid in ("jp-037", "jp-039", "jp-070", "jp-083"):
-            self.assertIn(self.by_place[pid]["opportunity_id"], season["windows"], pid)
+            self.assertIn(self.doc_by_place[pid]["opportunity_id"], season["windows"], pid)
         # venue gates
+        # jp-081's capped subject left the cohort but its venue gate must stay.
         for pid in ("jp-018", "jp-081"):
-            self.assertIn(self.by_place[pid]["opportunity_id"], venue["venues"], pid)
+            self.assertIn(self.doc_by_place[pid]["opportunity_id"], venue["venues"], pid)
 
     def test_max_tier_cap_is_enforced_by_engine(self):
         import build_subject_cards as bsc
