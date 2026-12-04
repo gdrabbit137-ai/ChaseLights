@@ -21,8 +21,11 @@ const repo = path.resolve(here, '..', '..', '..');
 const oppDir = path.join(repo, 'data', 'v2', 'opportunities');
 
 const IDS = {
-  overlook: 29, mountain_view: 39, reflection: 25, // re-anchored CL-INT-103 union: overlook +1 (CL-DATA-33 tw-034-P02 light_window joins the CL-DATA-19 marker sweep); reflection 26->25 (2026-12-02 CL-P1-NOSOURCE: tw-015-P02 swapped its civil light_window for the dusk golden-hour window)
-  overcast_soft: 7,  // CL-OVERCAST 2026-12: 11 overcast_soft contracts deleted, tw-082-P05 converted to general geological_landform: 13, seasonal_plant: 13, // CL-FIX-02: geological_landform 15->13 — jp-026-P01 (出雲大社) and tw-066-P01 (東引燈塔) moved to golden_hour under the 2026-11-22 owner ruling; INT-204 re-anchor: seasonal_plant +1 (CL-DATA-83 follow-up jp-010-P01 light_window)
+  overlook: 29, mountain_view: 39, reflection: 25, // CL-INT-103 union
+  // CL-OVERCAST 2026-12: 11 overcast_soft contracts deleted and tw-082-P05
+  // converted to general, leaving seven overcast_soft roster records.
+  overcast_soft: 7,
+  geological_landform: 13, seasonal_plant: 13, // CL-FIX-02 / INT-204 re-anchors
 };
 
 function loadContract(oid) {

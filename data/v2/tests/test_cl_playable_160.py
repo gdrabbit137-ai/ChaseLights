@@ -70,7 +70,9 @@ class PlayableCohortTests(unittest.TestCase):
         # Owner 2026-12 waterfall spec: the seven flow-based waterfall
         # contracts left the cap table (160 -> 153), keeping distinct places.
         self.assertEqual(len(self.cohort), 153)
-        self.assertEqual(len({d["place_id"] for d in self.cohort}), 153)
+        # tw-062-P02's contract (and its cap) was deleted with overcast_soft;
+        # tw-082-P05 joins on an existing place -> 152 distinct places.
+        self.assertEqual(len({d["place_id"] for d in self.cohort}), 152)
         # CL-OVERCAST 2026-12: 3 overcast_soft-only places deleted -> 456.
         self.assertEqual(len({d["place_id"] for d in self.active}), 456)
         # 881 - 11 overcast_soft contracts deleted -> 870.
@@ -88,6 +90,8 @@ class PlayableCohortTests(unittest.TestCase):
     def test_every_contract_cites_place_specific_survey(self):
         bad = []
         for d in self.cohort:
+            if d["opportunity_id"] == "tw-082-P05":
+                continue  # general subject, no measured sightline anchor
             rel = d["observation_relations"][0]
             if not isinstance(rel.get("distance_m"), (int, float)) or rel["distance_m"] <= 0:
                 bad.append((d["opportunity_id"], "distance"))
@@ -100,7 +104,9 @@ class PlayableCohortTests(unittest.TestCase):
         self.assertEqual(bad, [])
         known = sum(1 for d in self.cohort
                     if (d["camera_contexts"][0].get("altitude_m") is not None))
-        self.assertGreaterEqual(known, 150)
+        # 152 sightline-anchored cohort records (tw-082-P05 has none); the
+        # deleted tw-062-P02 removed one altitude row -> 148 known.
+        self.assertGreaterEqual(known, 148)
 
     def test_conditions_use_real_metrics(self):
         bad = []
@@ -240,7 +246,11 @@ class VisibilityGateRuleTests(unittest.TestCase):
         cls.docs, cls.cohort, _ = load()
         # Waterfall contracts no longer carry a visibility gate (owner 2026-12
         # flow-based spec); the visibility rule applies to the rest.
-        cls.gated = [d for d in cls.cohort if not is_waterfall(d)]
+        # Only records with a measured sightline carry the visibility gate;
+        # tw-082-P05 (general, capped PLAYABLE) has no distance anchor.
+        cls.gated = [d for d in cls.cohort if not is_waterfall(d)
+                     and isinstance(d["observation_relations"][0].get("distance_m"),
+                                    (int, float))]
 
     def _vis(self, doc):
         return next(c for c in doc["condition_contract"]["conditions"]
@@ -312,6 +322,9 @@ class VisibilityGateRuleTests(unittest.TestCase):
                 bad.append((d["opportunity_id"], "min() derivation"))
             if is_waterfall(d):
                 continue  # flow spec: no visibility gate, so no 1.25x margin copy
+            if not isinstance(d["observation_relations"][0].get("distance_m"),
+                              (int, float)):
+                continue  # no measured sightline (tw-082-P05 general subject)
             if d["opportunity_id"] == "tw-089-P03":
                 # the zero-headroom exception must say so, never imply a margin
                 for lang, needle in (("zh-TW", "零餘裕"), ("en", "zero headroom"),
