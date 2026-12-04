@@ -70,6 +70,10 @@ class ResearchIndexTests(unittest.TestCase):
             # Same wave, second pass: the six golden-only waterfall windows were
             # aligned to the daylight floor and re-pinned to that commit.
             '08c922aa0002d40080ae12eda0d491d0e53cb601',
+            # Owner 2026-12 ceiling lift: the seven flow-based waterfall records
+            # changed copy (the PLAYABLE cap sentence is gone) and were re-pinned
+            # to the commit that carries those bytes.
+            '2011d2e96af8d2156bb881716bf1320af3ebf4fb',
             # CL-PLAYABLE-160 merged-tree commit (117 records unchanged since).
             'e0a3c9533630e0b0644ed03989ac9f3b4b270b08',
             # pre-wave holder still carrying 36 records.
