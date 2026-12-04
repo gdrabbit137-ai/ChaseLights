@@ -74,3 +74,29 @@ def test_missing_supporting_cells_never_fabricate_forming():
 
 def test_missing_visibility_is_unknown_not_a_guess():
     assert eb.fog_states([{"values": {"visibility": {"state": "UNAVAILABLE"}}}])[0]["state"] == "UNKNOWN"
+
+
+def test_cell_matches_fog_states_at_default_params():
+    """_fog_state_cell at the default params must equal the shared cell."""
+    cases = [
+        hour(vis=0.3),
+        hour(vis=0.5, rh=97.0, temp=10.0, dew=9.5),
+        hour(vis=0.8, rh=96.0, temp=10.0, dew=9.6),
+        hour(vis=1.5, rh=95.0, temp=10.0, dew=9.5),
+        hour(vis=1.5, rh=90.0, temp=10.0, dew=5.0),
+        hour(vis=2.8, rh=93.5, temp=10.0, dew=8.9),
+        hour(vis=9.0, rh=99.0, temp=10.0, dew=9.9),
+        {"values": {}},
+    ]
+    for case in cases:
+        assert (eb._fog_state_cell(case["values"])
+                == eb.fog_states([case])[0]), case
+
+
+def test_cell_honours_per_contract_params():
+    """Same hour, different saturation params -> different verdicts."""
+    values = hour(vis=2.8, rh=93.5, temp=10.0, dew=8.9)["values"]
+    assert eb._fog_state_cell(values, 3.0, 93.0, 1.2)["value"] == "forming"
+    assert eb._fog_state_cell(values, 2.5, 95.0, 1.0)["value"] == "no_fog"
+    assert eb._fog_state_cell(values, 2.8, 93.5, 1.1)["value"] == "forming"
+    assert eb._fog_state_cell(values, 2.7, 93.5, 1.1)["value"] == "no_fog"
