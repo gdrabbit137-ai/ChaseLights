@@ -135,9 +135,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "森林霧判據：能見度落在濃霧帶，或視程進入候選帶且濕度與露點差同時達到飽和，才計為成立。",
-     "en": "Forest-fog gate: satisfied when visibility sits in the dense-fog band, or when visibility is inside the candidate band and both humidity and dew-point spread reach saturation.",
-     "ja": "森林霧の判定：視程が濃霧帯にあるか、視程が候補帯にあり湿度と露点差が同時に飽和に達した場合に成立とする。"
+     "zh-TW": "森林霧判據：能見度進濃霧帶，或視程在候選帶內且濕度與露點差同時達飽和。",
+     "en": "Forest-fog gate: dense-fog visibility, or visibility inside the candidate band with humidity and dew-point spread both at saturation.",
+     "ja": "森林霧の判定：視程が濃霧帯にあるか、候補帯で湿度と露点差が同時に飽和に達した場合。"
     }
    },
    {
@@ -160,9 +160,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "柔光窗條件：整段需落在民用日光內，且太陽高度不超過柔光上限。",
-     "en": "Soft-light window: every sampled instant must be inside civil daylight with the sun below the soft-light elevation cap.",
-     "ja": "柔光窓条件：すべてのサンプル時刻が民用薄明内で、太陽高度が柔光上限以下であること。"
+     "zh-TW": "柔光窗條件：整段在民用日光內，且太陽高度不超過柔光上限。",
+     "en": "Soft-light window: every sampled instant inside civil daylight with the sun below the soft-light cap.",
+     "ja": "柔光窓条件：サンプル時刻のすべてが民用薄明内で、太陽高度が柔光上限以下であること。"
     }
    },
    {
@@ -185,9 +185,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "降水條件：降水強度必須低於門檻，避免雨幕遮蔽主體。",
-     "en": "Precipitation gate: intensity must stay below the threshold so rain does not veil the subject.",
-     "ja": "降水条件：降水強度が閾値未満であること（雨幕による遮蔽を避ける）。"
+     "zh-TW": "降水條件：降水強度低於門檻，避免雨幕遮蔽主體。",
+     "en": "Precipitation gate: intensity below the threshold so rain does not veil the subject.",
+     "ja": "降水条件：降水強度が閾値未満であること。"
     }
    },
    {
@@ -210,9 +210,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "地面風速條件：風速必須不超過門檻，否則霧層被吹散、枝葉晃動影響成像。",
-     "en": "Surface-wind gate: wind must stay at or below the threshold, otherwise the fog layer is dispersed and foliage blurs the frame.",
-     "ja": "地上風速条件：風速が閾値以下であること（霧層の吹散と枝葉のぶれを避ける）。"
+     "zh-TW": "地面風速條件：風速不超過門檻，否則霧層被吹散、枝葉晃動。",
+     "en": "Surface-wind gate: wind at or below the threshold, otherwise the fog disperses and foliage blurs.",
+     "ja": "地上風速条件：風速が閾値以下であること。"
     }
    },
    {
@@ -235,9 +235,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "氣溫條件：氣溫必須高於 0 °C，避免降水以雪或霜的形式出現。",
-     "en": "Temperature gate: air temperature must stay above 0 °C so precipitation does not fall as snow or rime.",
-     "ja": "気温条件：気温が 0 °C を超えること（雪や霧氷として降ることを避ける）。"
+     "zh-TW": "氣溫條件：氣溫高於 0 °C，避免降水以雪或霜出現。",
+     "en": "Temperature gate: air temperature above 0 °C so precipitation does not fall as snow or rime.",
+     "ja": "気温条件：気温が 0 °C を超えること。"
     }
    }
   ],

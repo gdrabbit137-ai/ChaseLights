@@ -135,9 +135,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "能見度條件：視程必須達到門檻，確保遠處主體仍可辨識。",
-     "en": "Visibility gate: visibility must reach the threshold so the distant subject stays legible.",
-     "ja": "視程条件：視程が閾値以上であること（遠景の主体が判別できること）。"
+     "zh-TW": "能見度條件：視程達門檻，確保遠處主體可辨識。",
+     "en": "Visibility gate: visibility reaching the threshold so the distant subject stays legible.",
+     "ja": "視程条件：視程が閾値以上であること。"
     }
    },
    {
@@ -160,9 +160,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "氣膠光學厚度條件：AOD 必須不超過門檻，避免霾害降低對比。",
-     "en": "Aerosol gate: AOD must stay at or below the threshold so haze does not flatten contrast.",
-     "ja": "エアロゾル条件：AOD が閾値以下であること（霾によるコントラスト低下を避ける）。"
+     "zh-TW": "氣膠光學厚度條件：AOD 不超過門檻，避免霾害降低對比。",
+     "en": "Aerosol gate: AOD at or below the threshold so haze does not flatten contrast.",
+     "ja": "エアロゾル条件：AOD が閾値以下であること。"
     }
    },
    {
@@ -185,9 +185,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "低雲量條件：低層雲量需落在指定範圍，兼顧霧層來源與主體可見度。",
-     "en": "Low-cloud gate: low-level cloud cover must stay inside the declared range, balancing fog supply against subject visibility.",
-     "ja": "下層雲量条件：下層雲量が指定範囲内であること（霧の供給と主体の可視性の両立）。"
+     "zh-TW": "低雲量條件：低層雲量需落在指定範圍。",
+     "en": "Low-cloud gate: low-level cloud cover inside the declared range.",
+     "ja": "下層雲量条件：下層雲量が指定範囲内であること。"
     }
    },
    {
@@ -210,9 +210,9 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "降水條件：降水強度必須低於門檻，避免雨幕遮蔽主體。",
-     "en": "Precipitation gate: intensity must stay below the threshold so rain does not veil the subject.",
-     "ja": "降水条件：降水強度が閾値未満であること（雨幕による遮蔽を避ける）。"
+     "zh-TW": "降水條件：降水強度低於門檻，避免雨幕遮蔽主體。",
+     "en": "Precipitation gate: intensity below the threshold so rain does not veil the subject.",
+     "ja": "降水条件：降水強度が閾値未満であること。"
     }
    },
    {
@@ -235,7 +235,7 @@
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "光窗條件：取樣時段必須整段落在民用日光內。",
+     "zh-TW": "光窗條件：整段取樣時刻必須落在民用日光內。",
      "en": "Light window: every sampled instant must fall inside civil daylight.",
      "ja": "光窓条件：サンプル時刻のすべてが民用薄明の範囲内であること。"
     }

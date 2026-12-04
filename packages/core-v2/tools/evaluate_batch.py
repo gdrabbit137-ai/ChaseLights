@@ -408,14 +408,20 @@ def condition_verdict(condition, values, astro_row, month=None,
                   f"<= {SPRING_TIDE_ILLUM_MAX} or >= {SPRING_TIDE_ILLUM_MIN})")
         return ("PASS" if in_band else "FAIL"), detail
     if metric == "fog_state":
-        # CL-DATA-73: the misty-forest decisive condition evaluates the DERIVED
-        # fog-state cell (fog / forming / not_forming / no_fog). The owner
-        # ANY semantics (fog present OR fog forming) is one branch here:
-        # "fog" and "forming" both satisfy; "not_forming" and "no_fog"
-        # fail — visibility > 1 km is the explicit 無霧 failure. The contract
-        # carries no threshold (operator "none"); a malformed operator
-        # degrades to UNKNOWN, never a fabricated verdict.
-        cell = values.get("fog_state") if isinstance(values, dict) else None
+        # CL-PHYS-12: the misty-forest decisive condition. Judged PER CONTRACT:
+        # two contracts at the same place may carry different saturation params
+        # (tw-091-P03 vs P04), so the verdict cannot read the shared per-place
+        # cell alone. Params come from the condition (`params`, falling back to
+        # `binding`), defaulting to 2.5 km / 95 % / 1.0 °C.
+        params = {}
+        for key in ("params", "binding"):
+            if isinstance(condition.get(key), dict):
+                params = condition[key]
+                break
+        cell = _fog_state_cell(values,
+                               params.get("max_vis_km", FOG_CANDIDATE_MAX_KM),
+                               params.get("min_rh_pct", FOG_FORMING_RH_PCT),
+                               params.get("max_dew_spread_c", FOG_FORMING_DEW_SPREAD_C))
         if not isinstance(cell, dict) or cell.get("state") != "AVAILABLE":
             return "UNKNOWN", "FOG_STATE_DERIVATION_UNAVAILABLE"
         level = cell.get("value")
@@ -933,6 +939,44 @@ FOG_CANDIDATE_MAX_KM = 2.5
 FOG_FORMING_RH_PCT = 95.0
 FOG_FORMING_DEW_SPREAD_C = 1.0
 FOG_LEVELS = ("fog", "forming", "not_forming", "no_fog")
+
+
+def _fog_state_cell(values, max_vis_km=FOG_CANDIDATE_MAX_KM,
+                    min_rh_pct=FOG_FORMING_RH_PCT,
+                    max_dew_spread_c=FOG_FORMING_DEW_SPREAD_C):
+    """One hour's fog level under EXPLICIT saturation parameters (CL-PHYS-12).
+
+    Same ordering as fog_states(): dense fog, then the candidate band judged on
+    saturation, then no_fog beyond `max_vis_km`, else not_forming. fog_states()
+    remains the shared per-place cell at the default parameters; this helper is
+    what a CONTRACT evaluates so two contracts at one place can differ. A test
+    pins that both agree when the parameters are the defaults.
+    """
+    values = values or {}
+    cell = values.get("visibility")
+    vis = None
+    if (isinstance(cell, dict) and cell.get("state") == "AVAILABLE"
+            and isinstance(cell.get("value"), (int, float))
+            and not isinstance(cell.get("value"), bool)
+            and cell["value"] >= 0):
+        vis = float(cell["value"])
+    if vis is None:
+        return {"state": "UNKNOWN", "value": None}
+    if FOG_PRESENT_MIN_KM <= vis <= FOG_PRESENT_MAX_KM:
+        return {"state": "AVAILABLE", "value": "fog"}
+    rh = _cell_value(values, "relative_humidity_2m")
+    temp = _cell_value(values, "temperature_2m")
+    dew = _cell_value(values, "dew_point_2m")
+    saturated = (rh is not None and rh >= min_rh_pct
+                 and temp is not None and dew is not None
+                 and (temp - dew) < max_dew_spread_c)
+    if vis <= max_vis_km and saturated:
+        level = "forming"
+    elif vis > max_vis_km:
+        level = "no_fog"
+    else:
+        level = "not_forming"
+    return {"state": "AVAILABLE", "value": level}
 
 
 def fog_states(hours):
