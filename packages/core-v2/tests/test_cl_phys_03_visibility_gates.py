@@ -386,8 +386,12 @@ class VenueHoursTests(unittest.TestCase):
         # by the 13 conditional subjects: the second Nagoya Castle day subject
         # (jp-018-P03) and the 鍋瀑布 moccasin-bush subject (jp-081-P02). The
         # table still holds one row per gated opportunity, nothing invented.
+        # Owner 2026-12 waterfall spec added the two venues that publish hours
+        # (tw-053-P04 Sun-Link-Sea 07:00-21:00, jp-036-P04 Takachiho trail
+        # 08:30-17:00); one row per gated opportunity, nothing invented.
         self.assertEqual(sorted(venues), ["jp-018-P01", "jp-018-P03",
-                                          "jp-081-P02", "tw-151-P01",
+                                          "jp-036-P04", "jp-081-P02",
+                                          "tw-053-P04", "tw-151-P01",
                                           "tw-151-P02", "tw-151-P03"])
         self.assertEqual({v["place_id"] for v in venues.values()},
                          {"jp-018", "jp-081", "tw-151"})
