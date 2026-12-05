@@ -94,6 +94,12 @@ jobs:
             /migrations/
             # Root modules imported by packages/core-v2 tests via sys.path[ROOT]
             /lunar_ephemeris.py
+            # 2026-12 red-debt: data/v2/tests/test_cl_phys_08_shard_air_quality
+            # imports analyze_weather at module load (it reads the published
+            # air-quality projection helpers). Without it the whole suite
+            # module died as a loader ERROR (ModuleNotFoundError) and the w2
+            # group could never report a clean count.
+            /analyze_weather.py
             # CL-CI-25: test_cl_data_23 lazily does `import regions` (5km
             # differentiation vs the live tw catalog) and discover_spots.py
             # rerun does the same inside its subprocess — regions ->
