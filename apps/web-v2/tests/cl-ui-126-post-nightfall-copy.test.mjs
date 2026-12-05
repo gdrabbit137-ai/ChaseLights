@@ -35,7 +35,8 @@ const COPY = {
   v2_day_over: '今日可拍時段已結束',
   v2_day_next: '下一波推薦：{t}',
   nw_rel_0: '今天', nw_rel_1: '明天', nw_rel_2: '後天', nw_rel_3: '大後天',
-  eval2_d0: '今天', eval2_d1: '明天', eval2_d2: '後天'
+  eval2_d0: '今天', eval2_d1: '明天', eval2_d2: '後天',
+  clui117_forecast_note: '依 {t} 預報資料，非即時'
 };
 
 const factory = new Function([
@@ -44,6 +45,9 @@ const factory = new Function([
   "const DAY_OFFSETS={today:0,tomorrow:1,after_tomorrow:2,day3:3,day4:4,day5:5,day6:6};",
   "const isFarDay=k=>typeof DAY_OFFSETS[k]==='number'&&DAY_OFFSETS[k]>=3;",
   "const currentLang='zh-TW';",
+  'let __staleAge=null;',
+  'function clui117ArtifactAgeMs(){return __staleAge;}',
+  "function clui117DataClockText(){return '08:00';}",
   'const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;");',
   `const d=()=>(${JSON.stringify(COPY)});`,
   grab('function selectedDayOffset', 'function localDateString'),
@@ -53,10 +57,10 @@ const factory = new Function([
   grab('function nextWindowStamp', 'function evalDayLabels'),
   grab('const v2NoneSubjectKey', '// CL-UI-126 (owner phone report)'),
   grab('function v2NoWindowLine', '// Place names are the one intentional'),
-  'return {v2NoWindowLine,localDateString,setDay:k=>{currentDayFilter=k;}};'
+  'return {v2NoWindowLine,localDateString,setDay:k=>{currentDayFilter=k;},setStale:a=>{__staleAge=a;}};'
 ].join('\n'));
 
-const { v2NoWindowLine, localDateString, setDay } = factory();
+const { v2NoWindowLine, localDateString, setDay, setStale } = factory();
 const TZ = 'Asia/Taipei';
 const T0 = localDateString(TZ, 0);
 const T1 = localDateString(TZ, 1);
@@ -127,4 +131,16 @@ test('CL-UI-126 (7): the new copy is i18n in all three locales (no Chinese in lo
   const helper = grab('function v2NoWindowLine', '// Place names are the one intentional');
   assert.ok(!/[\u4e00-\u9fff]/.test(helper.split('\n').filter((l) => !/^\s*\/\//.test(l)).join('\n')),
     'the helper body carries no hardcoded Chinese (comment lines excluded)');
+});
+
+test('CL-UI-TIME: a stale artifact never applies the device clock to the day verdict', () => {
+  setDay('today');
+  setStale(2 * 3600 * 1000);
+  const html = v2NoWindowLine(spot, best());
+  assert.match(html, /依 08:00 預報資料，非即時/, `forecast note expected, got: ${html}`);
+  assert.ok(!html.includes('今日可拍時段已結束'),
+    'a >1 h old artifact must not claim today is over from the device clock');
+  assert.match(html, /下一個符合時段：/, 'the next window is still offered');
+  setStale(null);
+  assert.match(v2NoWindowLine(spot, best()), /今日可拍時段已結束/, 'fresh data keeps the day-over verdict');
 });

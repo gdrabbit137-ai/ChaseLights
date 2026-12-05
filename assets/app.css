@@ -3079,6 +3079,12 @@ body:not([data-cp-has-private="1"]) .cl-cp-view-bar{display:none}
 }
 .now-fog-reason{color:var(--cl-amber-text);font-weight:600}
 .now-fog-reason--marginal{color:var(--cl-text-2);font-weight:500;font-style:normal}
+/* CL-UI-TIME: a >1 h old row is a forecast. Keep the chip readable but make the
+   tense explicit — the hour span carries 「預報」 and the artifact stamp
+   (generated_at) rides in a muted suffix so the reader can see the data age. */
+.now-wx.now-forecast{border-style:dashed}
+.now-wx.now-forecast .now-hour{font-weight:600}
+.now-gen{margin-left:6px;font-size:11px;color:var(--cl-text-3);white-space:nowrap}
 /* Subject-window panel: one row per subject, one cell per day. A cell always
    carries a window or an explicit 「no qualifying window」 string. */
 .sw-windows{display:flex;flex-direction:column;gap:var(--cl-sp-2);margin-bottom:var(--cl-sp-4)}

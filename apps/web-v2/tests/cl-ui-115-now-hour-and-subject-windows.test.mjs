@@ -33,7 +33,8 @@ const DICT={
   clui115_fog_now:'目前起霧，能見度低',clui115_fog_marginal:'預報易霧，能見度偏低',clui115_no_window_today:'今日無符合時段',clui115_no_window_day:'無符合時段',
   clui115_sw_title:'題材時段（今天起 7 天）',eval2_unk:'資料不足',nw_rel_0:'今天',nw_rel_1:'明天',nw_rel_2:'後天',
   wmo_clear:'晴',wmo_mostly_clear:'晴時多雲',wmo_partly:'多雲',wmo_overcast:'陰',wmo_fog:'霧',wmo_drizzle:'毛毛雨',
-  wmo_rain:'雨',wmo_showers:'陣雨',wmo_snow:'雪',wmo_snow_showers:'陣雪',wmo_thunder:'雷雨',vis_cap:'≥ 24 km（資料上限）'
+  wmo_rain:'雨',wmo_showers:'陣雨',wmo_snow:'雪',wmo_snow_showers:'陣雪',wmo_thunder:'雷雨',vis_cap:'≥ 24 km（資料上限）',
+  clui117_forecast:'預報',clui117_data_at:'資料 {t}',clui117_forecast_note:'依 {t} 預報資料，非即時'
 };
 
 function slice(start,end){
@@ -62,7 +63,7 @@ function build(cards){
   const rowFn=slice('function v2SubjectCardRow','// CL-UI-63: dedup short subject names');
   const factory=new Function('v2SubjectCards','currentLang','DICT',[
     PRELUDE,rowFn,body,
-    'return {clui115LocalParts,clui115HourRows,clui115NowHourRow,clui115NowFog,clui115NowChipHtml,clui115NowSkewTier,clui115SubjectWindowDates,clui115SubjectWindowRows,clui115SubjectWindowsHtml,clui115NowHourLabel};'
+    'return {clui115LocalParts,clui115HourRows,clui115NowHourRow,clui115NowFog,clui115NowChipHtml,clui115NowSkewTier,clui115SubjectWindowDates,clui115SubjectWindowRows,clui115SubjectWindowsHtml,clui115NowHourLabel,setClk:(iso)=>{clui117Sidecar=iso?{generated_at:iso}:null;}};'
   ].join('\n'));
   return factory({places:cards.places,dictionaries:cards.dictionaries},'zh-TW',DICT);
 }
@@ -133,7 +134,7 @@ test('CL-UI-117 §5: the THREE-TIER hour policy — now / stale / dropped',()=>{
   const stale=api.clui115NowChipHtml(rowsFor('2026-11-27',['06']),TPE,AT_1020);
   assert.match(stale,/now-wx now-stale/,'a 260 min old row is still rendered');
   assert.match(stale,/data-now-stale="1"/);
-  assert.match(stale,/<span class="now-hour">06:00<\/span> · /,'its own hour LEADS the label');
+  assert.match(stale,/<span class="now-hour">06:00 預報<\/span> · /,'its own hour LEADS the label, labelled as a forecast');
   assert.match(stale,/18\.4°C/,'the observation itself is still shown');
   assert.doesNotMatch(stale,/現在|now"|>now</,'a stale row is never labelled as a present tense');
   // Both sides of the 6 h boundary: 360 min renders stale, 361 min is dropped.
@@ -196,6 +197,21 @@ test('CL-UI-115 §5: the hour is picked from the PASSED instant, never a fresh D
   assert.match(labelFn,/pick\.hhmm/,'it returns the picked hour');
 });
 
+
+test('CL-UI-TIME: a >1 h old now row is labelled as a forecast with its data stamp',()=>{
+  const rows=rowsFor('2026-11-27',['10']);
+  // Artifact stamped 08:00 local (00:00Z); the chip is rendered at 10:20 local.
+  api.setClk('2026-11-27T00:00:00Z');
+  const html=api.clui115NowChipHtml(rows,TPE,AT_1020);
+  assert.match(html,/now-forecast/,'the forecast state is a CLASS');
+  assert.match(html,/data-now-forecast="1"/);
+  assert.match(html,/10:00 預報/,'the hour span carries 預報');
+  assert.match(html,/資料 08:00/,'the artifact generated_at rides the chip');
+  api.setClk(null);
+  const fresh=api.clui115NowChipHtml(rows,TPE,AT_1020);
+  assert.doesNotMatch(fresh,/now-forecast/,'a fresh row is not a forecast');
+  assert.doesNotMatch(fresh,/預報/);
+});
 
 test('CL-UI-115 §2 (fog): fog and forecast-haze are distinct chip states',()=>{
   // CL-UI-115-FIX: a sub-1 km hour WITHOUT a fog code is a forecast of haze,
