@@ -2,7 +2,7 @@
  "schema_version": "2.2.0",
  "opportunity_id": "us-079-P01",
  "place_id": "us-079",
- "revision": 3,
+ "revision": 4,
  "lifecycle_status": "draft",
  "name_i18n": {
   "zh-TW": "Snoqualmie Falls・瀑布全景＋水霧",
@@ -10,9 +10,9 @@
   "ja": "Snoqualmie Falls・瀑布全景＋水霧"
  },
  "description_i18n": {
-  "zh-TW": "Snoqualmie Falls・瀑布全景＋水霧（V1 最佳時段：日出至日落；高流量與柔光／水霧條件優先；V1 季節：全年。V1 遷移骨架；內容待第二輪研究完善。）",
-  "en": "Snoqualmie Falls・瀑布全景＋水霧 (V1 best time: 日出至日落；高流量與柔光／水霧條件優先; V1 season: 全年 V1 migration skeleton; content to be refined in round 2.)",
-  "ja": "Snoqualmie Falls・瀑布全景＋水霧（V1ベスト時間帯: 日出至日落；高流量與柔光／水霧條件優先；V1季節: 全年。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
+  "zh-TW": "Snoqualmie Falls 瀑布全景與水霧——高落差瀑布落入河谷，長曝水霧與谷景同框。水量型契約：以過去 72 小時累積雨量推導的水量狀態為主判據（枯水仍為 ○ 可拍），拍攝時降雨 <0.3 mm/h；漫射柔光（陰天水霧層次）與金色時刻為加分項。",
+  "en": "Snoqualmie Falls panorama and spray — the high fall drops into the river valley, framing long-exposure spray with the gorge. Flow-based contract: the state derived from trailing 72 h rainfall is the criterion (thin water stays ○ shootable), shoot-time rain < 0.3 mm/h; diffuse soft light (richer spray layers under overcast) and the golden hour are bonuses.",
+  "ja": "Snoqualmie Falls の全景と水煙——高落差の滝が河谷へ落ち、長時間露光の水煙と峡谷を同じ画に。水量型契約：直前72時間の累積雨量から導く水量状態が主判断（渇水でも○撮影可）、撮影時の降水 <0.3 mm/h。拡散した柔光（曇天時の水煙の階調）とゴールデンアワーは加点項。"
  },
  "camera_contexts": [
   {
@@ -113,104 +113,64 @@
   }
  ],
  "condition_contract": {
-  "contract_id": "CC-us-079-P01-v1",
+  "contract_id": "CC-us-079-P01-v2",
   "status": "draft",
-  "genre_template": "overcast_soft",
-  "template_version": "overcast_soft-v0.1",
+  "genre_template": "waterfall",
+  "template_version": "waterfall-v0.1",
   "recommendation_policy_version": null,
   "conditions": [
    {
-    "id": "C-us-079-P01-01",
+    "metric": "river_flow_state",
     "role": "REQUIRED",
     "domain": "WEATHER",
     "evaluation_mode": "GUIDANCE",
     "capability": "CONDITIONS",
-    "metric": "cloud_cover_total",
-    "operator": "gte",
-    "threshold": 70,
-    "unit": "%",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "us-079-P01-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:cloud_cover_total_percent|role:MID",
-    "validation_status": "provisional",
     "condition_tier": "MAIN",
+    "operator": "none",
+    "unit": "level",
+    "unknown_policy": "propagate_unknown",
     "threshold_source": "formula_derived",
     "calibration_status": "provisional",
     "rationale_i18n": {
-     "zh-TW": "總雲量 ≥70%：連續雲幕是柔光的前提；70% 以下直射光間歇出現，硬影破壞柔光語意。以總雲（低中高合計）為判據，因為柔光只需要『無直射』，不挑雲高。",
-     "en": "Total cloud >= 70%: a continuous deck is the precondition of soft light; below 70% direct sun appears intermittently and hard shadows break the soft-light reading. Judged on total cloud (low+mid+high) because softness only needs 'no direct sun', regardless of deck height.",
-     "ja": "全雲量≥70%。連続雲層がソフト光の前提。70%未満は直射が断続し硬い影が生じる。低中高合計の全雲量で判定。"
+     "zh-TW": "水量狀態＝過去 72h 累積雨量映射（provisional：<5mm low、5–40mm mid、>40mm high）。mid/high 為 ✓ 推薦；low（乾季薄水）為 ○ 可拍——泉水型溪流全年有水，少雨只讓水勢變細、瀑布照樣流（CL-PHYS-06 owner 裁決）。只有明確的乾涸/封閉狀態（若日後存在）才排除。",
+     "en": "Flow state = trailing 72h accumulated precipitation mapped (provisional: <5mm low, 5-40mm mid, >40mm high). mid/high are ✓ recommended; low (thin dry-season water) is ○ shootable — a spring-fed stream runs all year, and a dry spell only thins the fall, it never stops it (CL-PHYS-06 owner ruling). Only an explicit dry/closed level, if one ever exists, may exclude.",
+     "ja": "水量状態＝直前72h累積雨量の暫定マッピング（<5mm低、5–40mm中、>40mm高）。中/高は✓推奨、低（乾季の薄水）は○撮影可——湧水型の渓流は通年流れ、少雨は水量を細らせるだけで滝は流れ続ける（CL-PHYS-06 オーナー裁定）。明示的な枯渇/閉鎖状態（将来存在する場合）のみ除外する。"
     },
-    "notes_i18n": {
-     "zh-TW": "2026-11-01 manager 依既有已審模板訂立，未校準。",
-     "en": "Established 2026-11-01 by the manager from already-reviewed template values; not calibrated.",
-     "ja": "2026-11-01、マネージャーが承認済みテンプレート値に基づき設定。未校正。"
-    }
+    "threshold": null,
+    "id": "C-us-079-P01-01",
+    "claim_refs": [
+     "us-079-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:precipitation_mm_72h|role:MID",
+    "validation_status": "provisional"
    },
    {
-    "id": "C-us-079-P01-02",
+    "metric": "precipitation",
     "role": "REQUIRED",
     "domain": "WEATHER",
     "evaluation_mode": "GUIDANCE",
     "capability": "CONDITIONS",
-    "metric": "precipitation",
-    "operator": "lt",
-    "threshold": 0.5,
+    "condition_tier": "SHOOT",
+    "operator": "lte",
     "unit": "mm/h",
     "unknown_policy": "propagate_unknown",
+    "threshold_source": "evidence_review",
+    "calibration_status": "approved",
+    "rationale_i18n": {
+     "zh-TW": "拍攝時降雨 <0.3 mm/h：沿用已審門檻——拍攝本身不受雨影響；瀑布有雨易滑，僅作安全提示。",
+     "en": "Precipitation < 0.3 mm/h at shoot time: reviewed generic threshold carried over; heavy rain makes trails slippery, shown as a safety note.",
+     "ja": "撮影時の降水<0.3mm/h。既承認閾値。大雨時は滑りやすい旨の安全表示。"
+    },
+    "threshold": 0.3,
+    "id": "C-us-079-P01-02",
     "claim_refs": [
      "us-079-P01-claim-01"
     ],
-    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "formula_derived",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "降水 <0.5 mm/h：微雨甚至有利（濕面發色、無塵），大雨破壞拍攝。0.5 比一般題材寬一倍，是刻意為柔光情境放寬的 provisional 值。",
-     "en": "Precipitation < 0.5 mm/h: light rain can even help (wet surfaces saturate colour, no dust), heavy rain ruins shooting. 0.5 is deliberately double the general threshold for the soft-light context, provisional.",
-     "ja": "降水<0.5mm/h。小雨はむしろ好条件（濡れ面の発色）、大雨は撮影不能。0.5は意図的に緩めた暫定値。"
-    },
-    "notes_i18n": {
-     "zh-TW": "2026-11-01 manager 依既有已審模板訂立，未校準。",
-     "en": "Established 2026-11-01 by the manager from already-reviewed template values; not calibrated.",
-     "ja": "2026-11-01、マネージャーが承認済みテンプレート値に基づき設定。未校正。"
-    }
+    "model_binding": "dataset:gfs_0p25|field:precipitation_mm_h|role:MID",
+    "validation_status": "provisional"
    },
    {
     "id": "C-us-079-P01-03",
-    "role": "QUALITY",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "wind_speed_10m",
-    "operator": "lt",
-    "threshold": 5,
-    "unit": "m/s",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "us-079-P01-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "BONUS",
-    "threshold_source": "formula_derived",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "風 <5 m/s 為加分：柔光下花草靜止、水面平滑可倒影；強風不否決柔光本身（柔光與風獨立）。",
-     "en": "Wind < 5 m/s as a bonus: still foliage and smooth water under soft light; strong wind does not veto the soft light itself (independent dimensions).",
-     "ja": "風<5m/sは加点。柔光下の静止した草木・平滑な水面。強風でも柔光自体は否決しない。"
-    },
-    "notes_i18n": {
-     "zh-TW": "2026-11-01 manager 依既有已審模板訂立，未校準。",
-     "en": "Established 2026-11-01 by the manager from already-reviewed template values; not calibrated.",
-     "ja": "2026-11-01、マネージャーが承認済みテンプレート値に基づき設定。未校正。"
-    }
-   },
-   {
-    "id": "C-us-079-P01-LW1",
     "role": "REQUIRED",
     "domain": "ASTRONOMY",
     "evaluation_mode": "GUIDANCE",
@@ -238,6 +198,56 @@
      "en": "2026-11-06 CL-DATA-19 full audit: mid-latitude all-day subject gains a civil light_window (sun elevation > -6 deg, CL-DATA-11 same-source definition; night hours never qualify). Spotted via tw-062-P01: night hours passed the weather gates although there is no light to shoot in. Semantic correction; layering parity gate exempt, documented here.",
      "ja": "2026-11-06 CL-DATA-19 全面監査：中緯度の全日題材に light_window を追加（市民光、太陽高度 > -6°、CL-DATA-11 同源定義；夜間は一律成立しない）。tw-062-P01（得月樓）の抽查で実証：夜間に光がないのに気象ゲートを通過——全日題材には必要な光の窓が要る。意味修正のため layering parity ゲートは免除。"
     }
+   },
+   {
+    "metric": "golden_hour_window",
+    "role": "QUALITY",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "condition_tier": "BONUS",
+    "operator": "none",
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "金色時刻窗為加分項（CL-PHYS-06：QUALITY/BONUS，永不為門檻）：瀑布偏好柔和漫射光，硬性金色時刻門檻會讓內洞只剩 16:35–17:00；低角度直射光在水霧上形成的彩虹/光斑是加分，不是必要條件。日照由 daylight_subject_window（太陽≥−6°）與場地開放時間把關。",
+     "en": "Golden-hour window is a bonus (CL-PHYS-06: QUALITY/BONUS, never a gate): waterfalls prefer soft diffuse light, and a hard golden gate left 內洞 only 16:35–17:00. Low-angle direct light making rainbows and glints on the spray scores, but is not required. Daylight is guarded by daylight_subject_window (sun >= -6 deg) and the venue hours.",
+     "ja": "ゴールデンアワー帯は加点項目（CL-PHYS-06：QUALITY/BONUS、ゲートにはしない）：滝は柔らかな拡散光を好み、硬いゴールデンアワーゲートでは内洞が16:35–17:00しか残らない。低角度の直射光が水煙に虹や光斑を作るのは加点であり必須ではない。日照は daylight_subject_window（太陽≥−6°）と開館時間で担保する。"
+    },
+    "threshold": null,
+    "id": "C-us-079-P01-LW1",
+    "claim_refs": [
+     "us-079-P01-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional"
+   },
+   {
+    "id": "C-us-079-P01-LW2",
+    "role": "QUALITY",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "soft_light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "us-079-P01-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "BONUS",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "漫射柔光（加分項，非門檻）：陰天柔光讓瀑布水絲與水霧層次更細膩，也避開林蔭硬光；成立時提高推薦度，不成立不否決——可拍底線是水量、無雨與日光時段。",
+     "en": "Diffuse soft light (bonus, never a gate): an overcast sky renders the falling water and spray more finely and avoids hard forest shadows; it lifts the recommendation when present and never vetoes — the floor is flow, no rain and daylight.",
+     "ja": "拡散した柔光（加点項、ゲートではない）：曇天の柔光は滝の水筋と水煙の階調を繊細にし、林の硬い影も避ける。成立時に推奨度を上げ、不成立でも否決しない——下限は水量・無雨・日中の時間帯。"
+    }
    }
   ],
   "windows": {
@@ -250,33 +260,20 @@
    "required": [
     {
      "id": "C-us-079-P01-01",
-     "metric": "cloud_cover_total",
-     "op": "gte",
-     "value": 70
+     "metric": "river_flow_state"
     },
     {
      "id": "C-us-079-P01-02",
      "metric": "precipitation",
      "op": "lt",
-     "value": 0.5
-    }
-   ],
-   "quality": [
+     "value": 0.3
+    },
     {
      "id": "C-us-079-P01-03",
-     "metric": "wind_speed_10m",
-     "weight": 2.0,
-     "ideal": [
-      0,
-      1.5
-     ],
-     "acceptable": [
-      0,
-      4.5
-     ],
-     "provisional": false
+     "metric": "light_window"
     }
-   ]
+   ],
+   "quality": []
   }
  },
  "evidence_claims": [
