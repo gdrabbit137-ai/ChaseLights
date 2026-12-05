@@ -33,11 +33,13 @@ function loadContract(oid) {
   return JSON.parse(readFileSync(path.join(oppDir, `${oid}.json`), 'utf8'));
 }
 
-test('CL-DATA-19: an overcast_soft valley stream (tw-053-P02) carries a REQUIRED civil light_window', () => {
-  const doc = loadContract('tw-053-P02');
+test('CL-DATA-19: a retired overcast_soft record (tw-053-P01) keeps its REQUIRED civil light_window', () => {
+  // tw-053-P02 moved to waterfall (CL-WATERFALL-RESIDUAL-4); the retired
+  // tw-053-P01 still pins the original overcast_soft window bytes.
+  const doc = loadContract('tw-053-P01');
   assert.equal(doc.condition_contract.genre_template, 'overcast_soft');
   const w = doc.condition_contract.conditions.find(c => c.metric === 'light_window');
-  assert.ok(w, 'tw-053-P02 gains light_window');
+  assert.ok(w, 'tw-053-P01 gains light_window');
   assert.equal(w.role, 'REQUIRED');
   assert.equal(w.condition_tier, 'MAIN');
   assert.equal(w.domain, 'ASTRONOMY');
@@ -45,7 +47,7 @@ test('CL-DATA-19: an overcast_soft valley stream (tw-053-P02) carries a REQUIRED
   assert.equal(w.threshold_source, 'computed');
   assert.ok((w.notes_i18n?.['zh-TW'] || '').includes('CL-DATA-19'));
   assert.ok((w.rationale_i18n?.['en'] || '').includes('-6'));
-  assert.deepEqual(w.claim_refs, ['tw-053-P02-claim-01']);
+  assert.deepEqual(w.claim_refs, ['tw-053-P01-claim-01']);
   assert.ok(doc.revision >= 3, 'revision bumped');
 });
 
