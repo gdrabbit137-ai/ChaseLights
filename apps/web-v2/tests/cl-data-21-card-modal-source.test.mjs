@@ -50,7 +50,7 @@ test('CL-DATA-21 (c): pinned places carry a gating light/sunset window',()=>{
     const d=load(oid);
     return (d.condition_contract?.conditions||[]).filter(c=>c.metric==='light_window'||c.metric==='sunset_window'||c.metric==='sunrise_time_window');
   };
-  for(const oid of ['tw-074-P01','tw-074-P02','tw-062-P01','tw-010-P02']){
+  for(const oid of ['tw-074-P01','tw-074-P02','tw-053-P02','tw-010-P02']){  // tw-062-P01 deleted with overcast_soft
     const w=windowConds(oid).find(c=>c.metric==='light_window');
     assert.ok(w,`${oid} carries a civil light_window`);
     assert.equal(w.role,'REQUIRED',`${oid} light_window is REQUIRED`);

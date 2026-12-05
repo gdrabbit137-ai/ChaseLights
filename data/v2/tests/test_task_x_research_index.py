@@ -53,7 +53,7 @@ class ResearchIndexTests(unittest.TestCase):
         ids=[b['opportunity_id'] for b in self.index['opportunities']]
         self.assertEqual(expected_places,set(actual));self.assertEqual(len(actual),len(set(actual)))
         self.assertEqual(set(self.docs),set(ids));self.assertEqual(len(ids),len(set(ids)))
-        self.assertEqual((459, 881), (len(actual), len(ids)))  # CL-PLAYABLE-160 re-anchor: 724 -> 884; owner 2026-12 waterfall dedupe retires 3 duplicated ids -> 881 (places unchanged at 459)
+        self.assertEqual((456, 870), (len(actual), len(ids)))  # CL-OVERCAST 2026-12  # CL-PLAYABLE-160 re-anchor: 724 -> 884; owner 2026-12 waterfall dedupe retires 3 duplicated ids -> 881 (places unchanged at 459)
         self.assertEqual(4,sum(b['place_id']=='tw-026' for b in self.index['opportunities']))  # CL-PLAYABLE-160 added tw-026-P04 (tile-pan salt-field grid, daytime); 3 -> 4
 
     def test_real_canonical_blob_sha256_identity_and_revision(self):
@@ -70,6 +70,12 @@ class ResearchIndexTests(unittest.TestCase):
             # Same wave, second pass: the six golden-only waterfall windows were
             # aligned to the daylight floor and re-pinned to that commit.
             '08c922aa0002d40080ae12eda0d491d0e53cb601',
+            # CL-OVERCAST 2026-12: tw-082-P05 was re-authored as a general
+            # PLAYABLE contract and re-pinned to this commit.
+            '5481adcf0105e038c285988deb42605083f3d479',
+            # CL-WATERFALL-RESIDUAL-4: the four converted waterfalls (re-pinned a
+            # second time by this merge) live in this commit.
+            'e96d6005e013cdc63c8e2bc732fddc3db97a3f75',
             # CL-MISTY 2026-12: the 12 misty_forest contracts were re-authored to
             # the two-tier spec and re-pinned to this commit.
             'a1761bc1f0ee395c31e2d79338d0606896ca4c5b',
