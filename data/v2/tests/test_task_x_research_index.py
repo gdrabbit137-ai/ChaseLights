@@ -70,6 +70,9 @@ class ResearchIndexTests(unittest.TestCase):
             # Same wave, second pass: the six golden-only waterfall windows were
             # aligned to the daylight floor and re-pinned to that commit.
             '08c922aa0002d40080ae12eda0d491d0e53cb601',
+            # CL-WATERFALL-RESIDUAL-4: the four converted waterfalls were re-pinned
+            # to this commit.
+            'e96d6005e013cdc63c8e2bc732fddc3db97a3f75',
             # Owner 2026-12 ceiling lift: the seven flow-based waterfall records
             # changed copy (the PLAYABLE cap sentence is gone) and were re-pinned
             # to the commit that carries those bytes.
