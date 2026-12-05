@@ -47,7 +47,11 @@ jobs:
     # CL-I18N-01: the merged-tree suite outgrew the 20-minute job budget —
     # the 2026-11-21 runs were cancelled mid-w4-node at 20:19-20:21, so the
     # gate could never report a real verdict. Raised to 45 minutes.
-    timeout-minutes: 45
+    # 2026-12 baseline run (47521270450): w4-node alone hit its own 1800 s
+    # group timeout after ~30 min, so the 45-min job budget was consumed before
+    # the gate could report. Raised to 75 until the shard work lands (ticket 3
+    # plan A) — this line and the w4 group timeout move together.
+    timeout-minutes: 75
     env:
       W5_BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
       W5_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
