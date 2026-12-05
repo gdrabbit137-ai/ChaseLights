@@ -435,6 +435,18 @@ def main():
                    W4_TOPICS_SCREENSHOT_DIR=str(logs / "topics-screenshots"),
                    W5_SCREENSHOT_DIR=str(logs / "built-screenshots"),
                    V2_BUILD_DIR=str(logs / "candidate-build"))
+        def w4_command(base):
+            """Plan B: the CI matrix runs the node suite in four jobs; when their
+            artifacts are present, w4-node becomes a MERGE of the shard counts
+            instead of a local run. Without the env var (local runs, older CI)
+            the historical single-process command stays byte-identical."""
+            shards = os.environ.get("W4_SHARDS_DIR")
+            if shards:
+                return [sys.executable, "ops/v2/collect_w4_shards.py", shards]
+            return [sys.executable, "ops/v2/run_node_split.py",
+                    *[str(p.relative_to(base)) for p in sorted(
+                        (base / "apps/web-v2/tests").glob("*.test.mjs"))]]
+
         groups = [
             ("w1-schema", ["specs/v2/tests", "test_schema_smoke.py"], 17, True, False),
             ("w1-solar-window-contract", ["specs/v2/tests", "test_solar_window_contract.py"], 4, True, False),
@@ -490,9 +502,7 @@ def main():
             # CL-CI-39: unit files stay parallel; the CDP/Chromium files are
             # classified at run time and executed one at a time (a 2-core runner
             # cannot host four headless Chromes without blowing the 120s budget).
-            ("w4-node", [sys.executable, "ops/v2/run_node_split.py",
-                *[str(p.relative_to(root)) for p in sorted(
-                    (root / "apps/web-v2/tests").glob("*.test.mjs"))]], None, False, True,
+            ("w4-node", w4_command(root), None, False, True,
                 {"min_tests": 771,
                  # CL-INT-215: the full node suite measures ~25+ min on Windows-local
                  # (task-required single-call >=1500s); the 180s default only fits CI

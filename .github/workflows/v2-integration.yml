@@ -37,8 +37,46 @@ concurrency:
   group: v2-integration-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  # 2026-12 ticket-3 plan B: the node suite is 37 CDP files that cannot share a
+  # 2-core runner (one Chrome each). Run them as a matrix of three stable
+  # shards plus one unit job, in parallel, and let the integration job MERGE
+  # the shard counts instead of running node itself. Stable sharding =
+  # position % 3 over the sorted file list, so a file never changes shard.
+  w4-shards:
+    name: w4 node (${{ matrix.shard }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [unit, cdp-0, cdp-1, cdp-2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run ${{ matrix.shard }}
+        run: |
+          set -e
+          case "${{ matrix.shard }}" in
+            unit) ARGS="--kind unit" ;;
+            cdp-0) ARGS="--kind browser --shard 0/3" ;;
+            cdp-1) ARGS="--kind browser --shard 1/3" ;;
+            cdp-2) ARGS="--kind browser --shard 2/3" ;;
+          esac
+          python3 ops/v2/run_node_split.py $ARGS \
+            --json-out "w4-${{ matrix.shard }}.json" \
+            $(git ls-files 'apps/web-v2/tests/*.test.mjs')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w4-${{ matrix.shard }}
+          path: w4-${{ matrix.shard }}.json
+          if-no-files-found: error
   integration:
     name: V2 real merged-tree 444-case Research-only Beta acceptance
+    needs: w4-shards
     # CL-CI-37: ubuntu-latest resolved to the ubuntu-26.04 image (2026-11 rollout,
     # ubuntu26/20261111.196) which playwright@1.57.0 cannot provision chromium on
     # ("Playwright does not support chromium on ubuntu26.04-x64"); pin the
@@ -55,6 +93,9 @@ jobs:
     env:
       W5_BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
       W5_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      # Read by postmerge_verify: when set, w4-node is the MERGE of the matrix
+      # shard counts instead of a local run.
+      W4_SHARDS_DIR: .ci/w4-shards
     steps:
       - name: Checkout actual proposed merge or merged main (full Git history)
         uses: actions/checkout@v4
@@ -166,6 +207,11 @@ jobs:
             # here fails w4-node 1 test (532/1/533 vs pin 540).
             /templates/
             /ops/v2/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: w4-*
+          path: .ci/w4-shards
+          merge-multiple: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

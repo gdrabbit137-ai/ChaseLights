@@ -87,7 +87,8 @@ def run_group(name, command, root, logs, env, expected=None, python=False, node=
                                   stderr=subprocess.STDOUT, timeout=timeout)
             exit_code = proc.returncode
         except subprocess.TimeoutExpired:
-            handle.write('\nENVIRONMENT ERROR: required suite timed out after 180 seconds\n')
+            handle.write(
+                f'\nENVIRONMENT ERROR: required suite timed out after {timeout} seconds\n')
             exit_code = 124
             timed_out = True
     output = log_path.read_text()

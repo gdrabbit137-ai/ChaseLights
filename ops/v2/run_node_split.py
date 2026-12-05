@@ -17,6 +17,8 @@ joins the serial pass automatically.
 """
 from __future__ import annotations
 
+import argparse
+import json
 import os
 import re
 import shutil
@@ -67,12 +69,40 @@ def strip_and_count(stdout):
     return counts, kept
 
 
+def parse_args(argv):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("files", nargs="+", help="test files (repo-relative)")
+    parser.add_argument("--shard", default=None,
+                        help="i/n — keep only files whose stable index %% n == i "
+                             "(used by the CI matrix; ignored by default)")
+    parser.add_argument("--kind", choices=("all", "unit", "browser"), default="all",
+                        help="run only the unit pass, only one browser shard, or both")
+    parser.add_argument("--json-out", default=None,
+                        help="write the merged counts here (one file per shard)")
+    return parser.parse_args(argv[1:])
+
+
+def shard_of(files, spec):
+    if not spec:
+        return files
+    index, total = (int(part) for part in spec.split("/"))
+    if total < 1 or not 0 <= index < total:
+        raise SystemExit(f"bad --shard {spec}")
+    # Input is already sorted by the caller; index%n is stable across runs.
+    return [path for position, path in enumerate(files) if position % total == index]
+
+
 def main(argv):
-    files = argv[1:]
+    args = parse_args(argv)
+    files = args.files
     unit, browser = classify(files)
     # NODE_BIN lets a local Windows checkout point at the pinned node 26
     # build; CI uses the setup-node one on PATH.
     node = os.environ.get("NODE_BIN") or shutil.which("node") or "node"
+    run_unit = args.kind in ("all", "unit")
+    run_browser = args.kind in ("all", "browser")
+    unit = unit if run_unit else []
+    browser = shard_of(browser, args.shard) if run_browser else []
     rc_unit, out_unit = run(node, unit, [])
     # One process per browser file: these files own a Chrome child and a CDP
     # socket, and a single shared process lets one file's leftover handle abort
@@ -99,9 +129,14 @@ def main(argv):
     # One merged summary, emitted exactly once for the gate.
     for key in ("tests", "suites", "pass", "fail", "cancelled", "skipped", "todo"):
         print(f"# {key} {total[key]}")
+    if args.json_out:
+        with open(args.json_out, "w", encoding="utf-8") as handle:
+            json.dump(total, handle, indent=2)
+            handle.write("\n")
     # A cancelled case is an aborted test, never a pass: fail the group so the
     # gate cannot mistake an aborted browser file for success.
-    ok = rc_unit == 0 and rc_browser == 0 and total["cancelled"] == 0 and total["fail"] == 0
+    ok = (rc_unit == 0 and rc_browser == 0 and total["cancelled"] == 0
+          and total["fail"] == 0 and total["pass"] == total["tests"])
     if total["cancelled"]:
         print(f"# cancelled-cases {total['cancelled']} (aborted, counted as failure)")
     return 0 if ok else 1
