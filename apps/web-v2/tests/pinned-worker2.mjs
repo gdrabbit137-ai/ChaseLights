@@ -13,7 +13,10 @@ import {fileURLToPath} from 'node:url';
 // fixture+manifest re-anchored to the live canonical bytes per the
 // CL-DATA-57/4becb13b2 pattern; the pre-wave bytes (2af08fb9/87d380a1)
 // remain reachable through git history.
-export const W2_SHA = "d69686982be4ff2f65f033a5df0b106b3f8e6d68";
+// 2026-12: manifest+pin follow the canonical commit that already carries the
+// LF-normalized bytes (2b20ca9d77); the pre-normalization bytes remain
+// reachable through git history.
+export const W2_SHA = "2b20ca9d77006a2dfdde966a2af3fd2704a078a3";
 export const fixtureDirectory = fileURLToPath(new URL('./fixtures/worker2/', import.meta.url));
 export const manifest = JSON.parse(readFileSync(resolve(fixtureDirectory, 'manifest.json'), 'utf8'));
 export function gitBlob(buffer) {

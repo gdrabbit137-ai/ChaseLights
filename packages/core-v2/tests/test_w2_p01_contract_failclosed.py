@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 # The fixture filename is historical. Its bytes are the canonical record at
 # the CL-DATA-02 owner-ruling W2 rebuild (2026-11-02), not the earlier W2
 # revision named in that filename.
-W2_SOURCE_COMMIT = "d69686982be4ff2f65f033a5df0b106b3f8e6d68"
+W2_SOURCE_COMMIT = "2b20ca9d77006a2dfdde966a2af3fd2704a078a3"
 FIXTURE = ROOT / "fixtures" / "tw-026-P01.w2-fe52720.json"
 # CL-DATA-14 merge re-anchor: fixture re-synced to the merged-tree canonical
 # bytes (CL-DATA-13 view_azimuth backfill semantics), blob re-measured.
@@ -21,7 +21,9 @@ FIXTURE = ROOT / "fixtures" / "tw-026-P01.w2-fe52720.json"
 # fail-closed evaluation semantics unchanged.
 # CL-INT-215 re-anchor: fixture re-synced to CL-DATA-80 contract v2.2.0
 # (schema migration windows/conditions_v2); fail-closed semantics unchanged.
-BLOB_SHA = "aed94df43d5f523ad4c0570f466d66707a3683e1"
+# 2026-12 W2 re-pin: manifest/pin follow canonical commit 2b20ca9d77 (LF
+# bytes); the fixture therefore measures blob 81fff9af.
+BLOB_SHA = "81fff9af4b386538acac6d81d97e06076d5b25ae"
 AT = "2026-10-09T12:00:00+00:00"
 spec = importlib.util.spec_from_file_location("core_v2_evaluator", ROOT.parent / "evaluator.py")
 evaluator = importlib.util.module_from_spec(spec)

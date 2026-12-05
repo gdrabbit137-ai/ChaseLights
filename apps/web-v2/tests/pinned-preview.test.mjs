@@ -15,7 +15,7 @@ const crossCheck = (label, actual, expected, aFile, bFile) => assert.equal(actua
 test('default catalog retains the original pinned P01 source and research-only publication', () => {
   const original = catalog.opportunities.find(o => o.opportunity_id === 'tw-026-P01');
   assert.deepEqual(original, readPinned('tw-026-P01.json'));
-  assert.equal(catalog.source_pins['tw-026-P01'].source_commit_sha, 'd69686982be4ff2f65f033a5df0b106b3f8e6d68'); // CL-DATA-80: quality_engine_v2 regen — fixture+manifest re-anchored to live bytes per the CL-DATA-57/4becb13b2 pattern // CL-DATA-72: canonical evolved past the 2026-11-02 owner ruling (sunset T3 QUALITY c9e65a2c1 wave, source-lock re-pin 19e936548) — fixture+manifest re-anchored to live bytes per the CL-DATA-57/4becb13b2 pattern
+  assert.equal(catalog.source_pins['tw-026-P01'].source_commit_sha, '2b20ca9d77006a2dfdde966a2af3fd2704a078a3'); // CL-DATA-80: quality_engine_v2 regen — fixture+manifest re-anchored to live bytes per the CL-DATA-57/4becb13b2 pattern // CL-DATA-72: canonical evolved past the 2026-11-02 owner ruling (sunset T3 QUALITY c9e65a2c1 wave, source-lock re-pin 19e936548) — fixture+manifest re-anchored to live bytes per the CL-DATA-57/4becb13b2 pattern
   assert.equal(catalog.source_pins['tw-026-P01'].source_blob_sha,
     manifest.files.find(file => file.source_path === 'data/v2/opportunities/tw-026-P01.json').blob_sha);
   crossCheck('opportunity count', catalog.opportunities.length,
