@@ -234,12 +234,12 @@ class TestRuntime(unittest.TestCase):
 
     def test_web_catalog_regenerated(self):
         cat = load("apps/web-v2/catalog.v2.json")
-        self.assertEqual(len(cat["places"]), 459)  # CL-DATA-76 re-anchor: 460 − us-111 retired = 459 places
+        self.assertEqual(len(cat["places"]), 456)  # CL-OVERCAST 2026-12: 459 − tw-062/us-088/us-035 (all subjects deleted)
         # CL-PLAYABLE-160 re-anchor: 724 -> 884 (+160 owner-approved daylight
         # PLAYABLE subjects over the existing 459 places).
         # Owner 2026-12 waterfall dedupe: 884 − 3 duplicated waterfall ids
         # (tw-053-P01, tw-055-P01, jp-036-P01 retired into the kept newer ids).
-        self.assertEqual(len(cat["opportunities"]), 881)
+        self.assertEqual(len(cat["opportunities"]), 870)  # CL-OVERCAST 2026-12: 881 − 11 deleted
         oids = {o["opportunity_id"] for o in cat["opportunities"]}
         self.assertTrue(set(NEW_CONTRACTS) <= oids)
 

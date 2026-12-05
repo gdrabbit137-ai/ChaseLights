@@ -9,7 +9,8 @@
       "Only PLAYABLE is defined today; removing a key lifts the cap.",
       "A capped subject is still a real, named subject: it appears in the day's suitable list and its own name labels the ○ 可拍 verdict.",
       "Visibility gates follow max(1, ceil(1.25 x subject distance)) but that margin is capped by data reach: a gate never exceeds the distance the source can actually report (the shipped visibility series tops out at 96.9 km). At 80 km the 1.25x gate would be 100 km, past anything the forecast returns, so tw-089-P03 is pinned at its true 80 km distance with zero headroom.",
-      "Owner 2026-12 waterfall spec: the seven flow-based waterfall contracts were removed from this table — their governing metric (river_flow_state, categorical) can reach ✓ 推薦 on moderate/abundant flow with shoot-time rain <0.3 mm/h. Removing a key lifts the ceiling."
+      "Owner 2026-12 waterfall spec: the seven flow-based waterfall contracts were removed from this table — their governing metric (river_flow_state, categorical) can reach ✓ 推薦 on moderate/abundant flow with shoot-time rain <0.3 mm/h. Removing a key lifts the ceiling.",
+      "CL-OVERCAST 2026-12: overcast_soft retired; the deleted tw-062-P02 cap is removed with its contract, and the surviving 鯉魚潭 general subject (tw-082-P05) is capped at PLAYABLE (never ✓ 推薦)."
     ]
   },
   "caps": {
@@ -103,7 +104,6 @@
     "tw-057-P03": "PLAYABLE",
     "tw-058-P03": "PLAYABLE",
     "tw-061-P03": "PLAYABLE",
-    "tw-062-P02": "PLAYABLE",
     "tw-064-P03": "PLAYABLE",
     "tw-065-P02": "PLAYABLE",
     "tw-066-P02": "PLAYABLE",
@@ -165,6 +165,7 @@
     "tw-186-P02": "PLAYABLE",
     "tw-194-P02": "PLAYABLE",
     "tw-195-P03": "PLAYABLE",
-    "tw-216-P02": "PLAYABLE"
+    "tw-216-P02": "PLAYABLE",
+    "tw-082-P05": "PLAYABLE"
   }
 }

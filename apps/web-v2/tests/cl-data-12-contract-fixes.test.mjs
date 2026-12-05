@@ -190,9 +190,10 @@ test('CL-DATA-12 revision/provenance sweep: every touched record cites the ticke
     'us-063-P01', 'us-064-P01', 'us-071-P02', 'us-075-P01', 'us-080-P01',
     'us-083-P01', 'us-083-P02', 'us-091-P01', 'us-094-P01', 'us-001-P01',
     'us-006-P01', 'us-007-P02', 'us-012-P01', 'us-012-P02', 'us-014-P01',
-    'us-014-P02', 'us-024-P01', 'us-026-P01', 'us-010-P01', 'tw-047-P01',
+    // CL-OVERCAST 2026-12: us-024-P01, us-026-P01 and tw-062-P01 were deleted
+    // with the overcast_soft genre, so the frozen sweep cannot load them.
+    'us-014-P02', 'us-010-P01', 'tw-047-P01',
     'tw-049-P01', 'tw-049-P03', 'tw-052-P01', 'tw-074-P01', 'tw-076-P01',
-    'tw-062-P01',
   ];
   for (const oid of IDS) {
     const doc = loadContract(oid);

@@ -22,9 +22,10 @@ const oppDir = path.join(repo, 'data', 'v2', 'opportunities');
 
 const IDS = {
   overlook: 29, mountain_view: 39, reflection: 25, // CL-INT-103 union
-  // CL-WATERFALL-RESIDUAL-4: four overcast_soft waterfall subjects moved to
-  // the waterfall genre; the CL-DATA-19 civil window is unchanged by that.
-  overcast_soft: 13, waterfall: 4,
+  // CL-OVERCAST 2026-12: 11 overcast_soft contracts deleted and tw-082-P05
+  // converted to general; CL-WATERFALL-RESIDUAL-4 then moved four waterfall
+  // subjects off the genre -> 3 overcast_soft + 4 waterfall roster records.
+  overcast_soft: 3, waterfall: 4,
   geological_landform: 13, seasonal_plant: 13, // CL-FIX-02 / INT-204 re-anchors
 };
 
@@ -32,11 +33,11 @@ function loadContract(oid) {
   return JSON.parse(readFileSync(path.join(oppDir, `${oid}.json`), 'utf8'));
 }
 
-test('CL-DATA-19: 得月樓 (tw-062-P01) carries a REQUIRED civil light_window', () => {
-  const doc = loadContract('tw-062-P01');
+test('CL-DATA-19: an overcast_soft valley stream (tw-053-P02) carries a REQUIRED civil light_window', () => {
+  const doc = loadContract('tw-053-P02');
   assert.equal(doc.condition_contract.genre_template, 'overcast_soft');
   const w = doc.condition_contract.conditions.find(c => c.metric === 'light_window');
-  assert.ok(w, 'tw-062-P01 gains light_window');
+  assert.ok(w, 'tw-053-P02 gains light_window');
   assert.equal(w.role, 'REQUIRED');
   assert.equal(w.condition_tier, 'MAIN');
   assert.equal(w.domain, 'ASTRONOMY');
@@ -44,14 +45,14 @@ test('CL-DATA-19: 得月樓 (tw-062-P01) carries a REQUIRED civil light_window',
   assert.equal(w.threshold_source, 'computed');
   assert.ok((w.notes_i18n?.['zh-TW'] || '').includes('CL-DATA-19'));
   assert.ok((w.rationale_i18n?.['en'] || '').includes('-6'));
-  assert.deepEqual(w.claim_refs, ['tw-062-P01-claim-01']);
-  assert.ok(doc.revision >= 4, 'revision bumped');
+  assert.deepEqual(w.claim_refs, ['tw-053-P02-claim-01']);
+  assert.ok(doc.revision >= 3, 'revision bumped');
 });
 
-test('CL-DATA-19: 136 contracts keep a REQUIRED civil light_window, by genre (structural wave roster)', () => {
+test('CL-DATA-19: 126 contracts keep a REQUIRED civil light_window, by genre (structural wave roster)', () => {
   const counts = {};
   let total = 0;
-  for (const f of ['tw-062-P01', 'us-026-P02', 'jp-007-P01']) {
+  for (const f of ['tw-053-P02', 'us-026-P02', 'jp-007-P01']) {
     // representative records exist and carry the marker (spot checks)
     const doc = loadContract(f);
     const w = doc.condition_contract.conditions.find(c => c.metric === 'light_window');
@@ -74,13 +75,13 @@ test('CL-DATA-19: 136 contracts keep a REQUIRED civil light_window, by genre (st
     // light_window was replaced by the dusk golden-hour window, which is what
     // the official 天空之鏡 timing actually describes. tw-026-P03 keeps the
     // CL-DATA-19 window unchanged (only the rationale was rewritten).
-    'tw-018-P02','tw-018-P03','tw-022-P03','tw-026-P03','tw-032-P01','tw-032-P03',
+    'tw-018-P02','tw-018-P03','tw-022-P03','tw-026-P03','tw-032-P01',
     'tw-035-P08','tw-035-P10','tw-045-P02','tw-053-P01','tw-053-P02','tw-054-P01',
-    'tw-055-P01','tw-056-P01','tw-056-P02','tw-057-P01','tw-057-P02','tw-082-P05','tw-082-P07',
-    'tw-082-P08','tw-085-P03','tw-086-P02',
-    'us-002-P01','us-007-P01','us-009-P01','us-010-P01','us-011-P02','us-013-P01','us-020-P01',
-    'us-026-P02','us-035-P02','us-038-P01','us-051-P01','us-051-P02','us-069-P01','us-075-P01',
-    'us-079-P01','us-080-P01','us-083-P02','us-088-P01','us-091-P01','us-093-P01','us-096-P01',
+    'tw-055-P01','tw-056-P01','tw-056-P02','tw-057-P01','tw-057-P02',
+    'tw-085-P03','tw-086-P02',
+    'us-002-P01','us-007-P01','us-009-P01','us-010-P01','us-011-P02','us-013-P01',
+    'us-026-P02','us-038-P01','us-051-P01','us-051-P02','us-069-P01','us-075-P01',
+    'us-079-P01','us-080-P01','us-083-P02','us-091-P01','us-093-P01','us-096-P01',
   ];
   for (const oid of touched) {
     const doc = loadContract(oid);
@@ -101,7 +102,7 @@ test('CL-DATA-19: 136 contracts keep a REQUIRED civil light_window, by genre (st
   assert.ok((lock.repin_note_cl_data_19_20261106 || '').includes('124'), 'source-lock repin note records the CL-DATA-19 wave');
   const roster = JSON.parse(readFileSync(
     path.join(repo, 'data', 'v2', 'tests', 'fixtures', 'cl-data-19-wave.json'), 'utf8'));
-  assert.equal(roster.opportunity_ids.length, 136,
+  assert.equal(roster.opportunity_ids.length, 126,
     'CL-DATA-19 roster is pinned at 136 contracts (139 before the 2026-11-22 reclassification, 137 before the 2026-12-02 CL-P1-NOSOURCE tw-015-P02 window swap)');
   const byPath = new Map(lock.canonical_records.map(r => [r.opportunity_id, r.path]));
   const byGenre = {};
