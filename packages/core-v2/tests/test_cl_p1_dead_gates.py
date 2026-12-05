@@ -130,10 +130,16 @@ class MoonAltitudeGateTests(unittest.TestCase):
                  "moon_azimuth_deg": 180.0}
 
     def test_full_moon_high_fails_moon_altitude_gate(self):
+        # CL-COND moon alternation: when the moon is UP the alt anchor is only
+        # the selector — it is neutralized to PASS and the real constraints
+        # (separation / illuminance) gate. A high full moon must still be
+        # UNFAVORABLE through the brightness condition.
         doc = load("us-112-P01")
         anchor = next(c for c in moon_conditions(doc) if c["metric"] == "moon_altitude")
+        illum = next(c for c in moon_conditions(doc) if c["metric"] == "moon_illumination_fraction")
         states, status = evaluate_moon_hour(doc, self.FULL_MOON_HIGH)
-        self.assertEqual(states[anchor["id"]], "FAIL")
+        self.assertEqual(states[anchor["id"]], "PASS", "the selector stands down when the moon is up")
+        self.assertEqual(states[illum["id"]], "FAIL")
         self.assertEqual(status, "UNFAVORABLE")
 
     def test_moonless_hour_passes_moon_altitude_gate(self):
@@ -150,9 +156,11 @@ class MoonAltitudeGateTests(unittest.TestCase):
                      moon_illuminance_proxy=0.02,
                      moon_target_separation_deg=12.0)
         doc = load("us-112-P01")
+        sep = next(c for c in moon_conditions(doc) if c["metric"] == "moon_target_separation_deg")
         anchor = next(c for c in moon_conditions(doc) if c["metric"] == "moon_altitude")
         states, status = evaluate_moon_hour(doc, astro)
-        self.assertEqual(states[anchor["id"]], "FAIL")
+        self.assertEqual(states[sep["id"]], "FAIL", "too near the target")
+        self.assertEqual(states[anchor["id"]], "PASS", "the selector stands down when the moon is up")
         self.assertEqual(status, "UNFAVORABLE")
 
     def test_dim_far_moon_keeps_the_intended_or_track(self):
@@ -184,9 +192,11 @@ class MoonAltitudeGateTests(unittest.TestCase):
         # than fabricating PASS or FAIL.
         astro = dict(self.FULL_MOON_HIGH, moon_illumination_fraction=None)
         doc = load("us-112-P01")
+        illum = next(c for c in moon_conditions(doc) if c["metric"] == "moon_illumination_fraction")
         anchor = next(c for c in moon_conditions(doc) if c["metric"] == "moon_altitude")
         states, status = evaluate_moon_hour(doc, astro)
-        self.assertEqual(states[anchor["id"]], "UNKNOWN")
+        self.assertEqual(states[illum["id"]], "UNKNOWN")
+        self.assertEqual(states[anchor["id"]], "PASS", "the selector stands down when the moon is up")
         self.assertEqual(status, "NOT_EVALUABLE")
 
 

@@ -174,12 +174,17 @@ class DerivedArtifactTests(unittest.TestCase):
                                   ("recommend", "shootable", "not_recommended",
                                    None))
                     if row["tier"] == "shootable":
-                        self.assertTrue(row["remaining_baseline"]["ok"])
+                        # CL-PHYS-05 §2 marginal ceiling can lower a recommend
+                        # day to shootable without the remaining baseline.
                         self.assertTrue(row["tier_reason"])
                     elif row["tier"] == "not_recommended":
                         self.assertFalse(row["remaining_baseline"]["ok"])
                 elif row["suitable"]:
-                    self.assertEqual(row["tier"], "recommend")
+                    # Marginal-only suitable days are capped to ○可拍 (CL-PHYS-05
+                    # §2); everything else keeps ✓推薦.
+                    if row["tier"] != "recommend":
+                        self.assertEqual(row["tier"], "shootable")
+                        self.assertTrue(row["tier_reason"])
                 elif gb["ok"]:
                     self.assertEqual(row["tier"], "shootable")
                 else:

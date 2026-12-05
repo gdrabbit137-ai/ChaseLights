@@ -1,12 +1,12 @@
 # CL-DATA-24 全庫景點機械評分（catalog scoring）
 
-評分範圍：466 places × 898 opportunities（全數來自庫內契約；唯讀分析）。
+評分範圍：463 places × 887 opportunities（全數來自庫內契約；唯讀分析）。
 Rubric 權重（v2）：subject 25 / weather_light 20 / verifiability 20 / differentiation 15 / scenic_beauty 20（CL-DATA-26 owner ruling 2026-11-07：safe_access 移除、scenic_beauty 20）。
-輸入指紋：`b0c28f4264ed4910…`（重跑可驗證確定性）。
+輸入指紋：`4efba75ab7b39b8e…`（重跑可驗證確定性）。
 
-- 全庫加權均分：**3.95 / 5**；中位數：**4.0 / 5**（僅計 scenic_beauty 有庫內證據的景點；scenic_beauty 無證據者誠實標 unknown＝**284** 個，不虛構分數）。
-- 區域分布：jp=94, tw=222, us=150
-- 弱點清單筆數：低 weather_light **7**、低 verifiability **8**、5km 群聚 **50**。
+- 全庫加權均分：**3.93 / 5**；中位數：**3.95 / 5**（僅計 scenic_beauty 有庫內證據的景點；scenic_beauty 無證據者誠實標 unknown＝**282** 個，不虛構分數）。
+- 區域分布：jp=94, tw=221, us=148
+- 弱點清單筆數：低 weather_light **16**、低 verifiability **17**、5km 群聚 **50**。
 
 ## 五維判定規則（機械、可重跑）
 
@@ -28,66 +28,84 @@ Rubric 權重（v2）：subject 25 / weather_light 20 / verifiability 20 / diffe
 | 2 | `jp-044` | 十二湖・青池 | jp | 1 | **4.5** | 5/5/2.5/5/5 |
 | 3 | `jp-042` | 森吉山樹氷平（阿仁スキー場） | jp | 3 | **4.47** | 4.33/5/4.17/5/4 |
 | 4 | `jp-084` | 隱岐蠟燭島 | jp | 1 | **4.4** | 5/5/4.0/5/3 |
-| 5 | `tw-146` | 藤枝國家森林遊樂區 | tw | 1 | **4.4** | 5/5/4.0/5/3 |
-| 6 | `us-055` | 威朗格利-聖埃利亞斯國家公園 | us | 2 | **4.4** | 5/5/4.0/5/3 |
-| 7 | `us-086` | 里亞爾托海灘／牆中洞 | us | 1 | **4.4** | 5/5/4.0/5/3 |
-| 8 | `us-097` | 大惡地國家公園・大惡地觀景點 | us | 2 | **4.4** | 5/5/4.0/5/3 |
-| 9 | `us-100` | 莫諾湖・南方石灰華區 | us | 2 | **4.4** | 5/5/4.0/5/3 |
-| 10 | `us-101` | 雷神之井 | us | 1 | **4.4** | 5/5/4.0/5/3 |
-| 11 | `us-102` | 摩特諾瑪瀑布 | us | 1 | **4.4** | 5/5/4.0/5/3 |
-| 12 | `us-103` | 干草堆岩・坎農海灘 | us | 1 | **4.4** | 5/5/4.0/5/3 |
-| 13 | `us-106` | 大彎國家公園・聖埃倫娜峽谷 | us | 2 | **4.4** | 5/5/4.0/5/3 |
-| 14 | `us-140` | 冰湖盆地 | us | 1 | **4.4** | 5/5/4.0/5/3 |
-| 15 | `jp-048` | 北山崎（三陸断崖） | jp | 2 | **4.38** | 4.5/5/2.5/5/5 |
-| 16 | `tw-108` | 龍頭山／多納環流丘 | tw | 2 | **4.38** | 4.5/5/4.5/5/3 |
-| 17 | `tw-109` | 七股鹽山／潟湖 | tw | 2 | **4.38** | 4.5/5/4.25/4/4 |
-| 18 | `us-014` | 死亡谷國家公園 | us | 3 | **4.37** | 5/5/3.83/5/3 |
-| 19 | `jp-037` | 雲海テラス（トマム） | jp | 3 | **4.35** | 4.67/5/4.17/5/3 |
-| 20 | `us-041` | 迪納利國家公園 | us | 1 | **4.35** | 4/5/5.0/5/3 |
+| 5 | `us-055` | 威朗格利-聖埃利亞斯國家公園 | us | 2 | **4.4** | 5/5/4.0/5/3 |
+| 6 | `us-086` | 里亞爾托海灘／牆中洞 | us | 1 | **4.4** | 5/5/4.0/5/3 |
+| 7 | `us-097` | 大惡地國家公園・大惡地觀景點 | us | 2 | **4.4** | 5/5/4.0/5/3 |
+| 8 | `us-100` | 莫諾湖・南方石灰華區 | us | 2 | **4.4** | 5/5/4.0/5/3 |
+| 9 | `us-101` | 雷神之井 | us | 1 | **4.4** | 5/5/4.0/5/3 |
+| 10 | `us-102` | 摩特諾瑪瀑布 | us | 1 | **4.4** | 5/5/4.0/5/3 |
+| 11 | `us-103` | 干草堆岩・坎農海灘 | us | 1 | **4.4** | 5/5/4.0/5/3 |
+| 12 | `us-106` | 大彎國家公園・聖埃倫娜峽谷 | us | 2 | **4.4** | 5/5/4.0/5/3 |
+| 13 | `us-140` | 冰湖盆地 | us | 1 | **4.4** | 5/5/4.0/5/3 |
+| 14 | `tw-108` | 龍頭山／多納環流丘 | tw | 2 | **4.38** | 4.5/5/4.5/5/3 |
+| 15 | `tw-109` | 七股鹽山／潟湖 | tw | 2 | **4.38** | 4.5/5/4.25/4/4 |
+| 16 | `us-014` | 死亡谷國家公園 | us | 3 | **4.37** | 5/5/3.83/5/3 |
+| 17 | `jp-037` | 雲海テラス（トマム） | jp | 3 | **4.35** | 4.67/5/4.17/5/3 |
+| 18 | `us-041` | 迪納利國家公園 | us | 1 | **4.35** | 4/5/5.0/5/3 |
+| 19 | `us-119` | 波浪谷（The Wave） | us | 1 | **4.35** | 5/5/4.5/4/3 |
+| 20 | `us-127` | 白口袋（朱紅斷崖國家紀念地） | us | 1 | **4.35** | 5/5/4.5/4/3 |
 
 ### Bottom 20
 
 | 排名 | place | 名稱 | 區域 | 題材數 | 加權總分 | 五維 | 最近景點 (km) |
 |---|---|---|---|---|---|---|---|
-| 447 | `us-116` | 威皮歐山谷晨光 | us | 1 | **None** | 4/5/5.0/5/unknown | us-115 (42.04) |
-| 448 | `us-117` | 馬卡普燈塔日出 | us | 1 | **None** | 5/5/4.0/5/unknown | us-118 (57.44) |
-| 449 | `us-118` | 邦載管道夕照 | us | 1 | **None** | 5/5/5.0/5/unknown | us-117 (57.44) |
-| 450 | `us-121` | 比克斯比溪橋（大瑟爾） | us | 2 | **None** | 4.5/5/4.0/5/unknown | us-122 (31.33) |
-| 451 | `us-124` | 瓦爾迪茲基石峽谷瀑布 | us | 1 | **None** | 5/5/3.0/5/unknown | us-110 (29.04) |
-| 452 | `us-132` | 太浩湖盆景岩 | us | 1 | **None** | 5/5/2.5/5/unknown | us-008 (153.1) |
-| 453 | `us-134` | 使徒群島海蝕洞（冰洞） | us | 1 | **None** | 4/5/2.5/5/unknown | us-105 (340.6) |
-| 454 | `us-135` | 卡多湖（西班牙苔蘚） | us | 1 | **None** | 5/5/2.5/5/unknown | us-035 (298.72) |
-| 455 | `us-138` | 斯帕克斯小巷（凱德斯谷） | us | 1 | **None** | 5/5/2.5/5/unknown | us-038 (35.64) |
-| 456 | `us-141` | 特柳賴德（Last Dollar Road） | us | 1 | **None** | 4/5/2.5/5/unknown | us-140 (19.03) |
-| 457 | `us-144` | 阿比奎瀑布 | us | 1 | **None** | 5/5/3.0/5/unknown | us-143 (50.48) |
-| 458 | `us-145` | 普羅克斯瀑布 | us | 1 | **None** | 5/5/3.0/5/unknown | us-144 (90.3) |
-| 459 | `us-146` | 彩繪山（約翰戴化石床） | us | 1 | **None** | 5/5/3.0/5/unknown | us-143 (144.71) |
-| 460 | `us-147` | 斑馬狹縫峽谷 | us | 1 | **None** | 5/5/3.0/5/unknown | us-006 (65.43) |
-| 461 | `us-151` | 拉森火山（彩繪沙丘） | us | 1 | **None** | 4/5/2.5/5/unknown | us-132 (192.76) |
-| 462 | `us-152` | 愛達荷暗夜保護區（愛麗絲湖） | us | 1 | **None** | 5/5/2.5/5/unknown | us-027 (22.27) |
-| 463 | `us-153` | 月球火山紀念地 | us | 1 | **None** | 5/5/2.5/5/unknown | us-154 (105.11) |
-| 464 | `us-156` | 哈特拉斯角燈塔 | us | 1 | **None** | 5/5/4.0/5/unknown | us-157 (307.69) |
-| 465 | `us-157` | 阿薩蒂格島野馬 | us | 1 | **None** | 5/5/2.5/5/unknown | us-099 (278.4) |
-| 466 | `us-158` | 哈丁冰原（奇奈峽灣） | us | 1 | **None** | 4/5/4.0/1/unknown | us-107 (3.14) |
+| 444 | `us-116` | 威皮歐山谷晨光 | us | 1 | **None** | 4/5/5.0/5/unknown | us-115 (42.04) |
+| 445 | `us-117` | 馬卡普燈塔日出 | us | 1 | **None** | 5/5/4.0/5/unknown | us-118 (57.44) |
+| 446 | `us-118` | 邦載管道夕照 | us | 1 | **None** | 5/5/5.0/5/unknown | us-117 (57.44) |
+| 447 | `us-121` | 比克斯比溪橋（大瑟爾） | us | 2 | **None** | 4.5/5/4.0/5/unknown | us-122 (31.33) |
+| 448 | `us-124` | 瓦爾迪茲基石峽谷瀑布 | us | 1 | **None** | 5/5/3.0/5/unknown | us-110 (29.04) |
+| 449 | `us-132` | 太浩湖盆景岩 | us | 1 | **None** | 5/5/2.5/5/unknown | us-008 (153.1) |
+| 450 | `us-134` | 使徒群島海蝕洞（冰洞） | us | 1 | **None** | 4/5/2.5/5/unknown | us-105 (340.6) |
+| 451 | `us-135` | 卡多湖（西班牙苔蘚） | us | 1 | **None** | 5/5/2.5/5/unknown | us-136 (738.39) |
+| 452 | `us-138` | 斯帕克斯小巷（凱德斯谷） | us | 1 | **None** | 5/5/2.5/5/unknown | us-038 (35.64) |
+| 453 | `us-141` | 特柳賴德（Last Dollar Road） | us | 1 | **None** | 4/5/2.5/5/unknown | us-140 (19.03) |
+| 454 | `us-144` | 阿比奎瀑布 | us | 1 | **None** | 5/5/3.0/5/unknown | us-143 (50.48) |
+| 455 | `us-145` | 普羅克斯瀑布 | us | 1 | **None** | 5/5/3.0/5/unknown | us-144 (90.3) |
+| 456 | `us-146` | 彩繪山（約翰戴化石床） | us | 1 | **None** | 5/5/3.0/5/unknown | us-143 (144.71) |
+| 457 | `us-147` | 斑馬狹縫峽谷 | us | 1 | **None** | 5/5/3.0/5/unknown | us-006 (65.43) |
+| 458 | `us-151` | 拉森火山（彩繪沙丘） | us | 1 | **None** | 4/5/2.5/5/unknown | us-132 (192.76) |
+| 459 | `us-152` | 愛達荷暗夜保護區（愛麗絲湖） | us | 1 | **None** | 5/5/2.5/5/unknown | us-027 (22.27) |
+| 460 | `us-153` | 月球火山紀念地 | us | 1 | **None** | 5/5/2.5/5/unknown | us-154 (105.11) |
+| 461 | `us-156` | 哈特拉斯角燈塔 | us | 1 | **None** | 5/5/4.0/5/unknown | us-157 (307.69) |
+| 462 | `us-157` | 阿薩蒂格島野馬 | us | 1 | **None** | 5/5/2.5/5/unknown | us-099 (278.4) |
+| 463 | `us-158` | 哈丁冰原（奇奈峽灣） | us | 1 | **None** | 4/5/4.0/1/unknown | us-107 (3.14) |
 
 ## 弱點清單 A：低 weather_light（模型幫不上忙的景點 → 建議改題材）
 
 | opportunity | place | 分數 |
 |---|---|---|
+| `jp-036-P04` | jp-036 | 2 |
 | `jp-070-P01` | jp-070 | 2 |
+| `jp-070-P02` | jp-070 | 2 |
 | `jp-081-P01` | jp-081 | 2 |
+| `jp-081-P02` | jp-081 | 2 |
 | `jp-083-P01` | jp-083 | 2 |
+| `jp-083-P02` | jp-083 | 2 |
 | `jp-091-P01` | jp-091 | 2 |
+| `jp-091-P02` | jp-091 | 2 |
+| `tw-053-P04` | tw-053 | 2 |
+| `tw-055-P02` | tw-055 | 2 |
+| `tw-146-P01` | tw-146 | 2 |
 | `tw-151-P01` | tw-151 | 2 |
 | `tw-224-P01` | tw-224 | 2 |
+| `us-020-P02` | us-020 | 2 |
 | `us-111-P01` | us-111 | 2 |
 
 ## 弱點清單 B：低 verifiability（資料缺口 → 建議補資料）
 
 | opportunity | place | 分數 | 缺口 |
 |---|---|---|---|
+| `tw-024-P07` | tw-024 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source |
+| `tw-032-P04` | tw-032 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source |
+| `tw-053-P03` | tw-053 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source |
 | `tw-059-P01` | tw-059 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, access_note_placeholder |
 | `tw-078-P01` | tw-078 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, access_note_placeholder |
+| `tw-088-P03` | tw-088 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source |
+| `tw-104-P02` | tw-104 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source |
+| `tw-120-P03` | tw-120 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source |
+| `tw-151-P03` | tw-151 | 1.75 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source |
+| `tw-173-P03` | tw-173 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source |
+| `tw-177-P02` | tw-177 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source |
 | `us-075-P01` | us-075 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, access_note_placeholder |
 | `us-075-P02` | us-075 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, access_note_placeholder |
 | `us-076-P01` | us-076 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, access_note_placeholder |
@@ -118,7 +136,7 @@ Rubric 權重（v2）：subject 25 / weather_light 20 / verifiability 20 / diffe
 - 雪山主峰（tw-041，最近 3.61 km）、雪山北峰（tw-042，最近 3.08 km）、大霸尖山（tw-046，最近 3.45 km）、池有山（tw-048，最近 1.71 km）、桃山（tw-049，最近 1.71 km）、品田山（tw-050，最近 2.19 km）
 - 大古山（tw-051，最近 3.29 km）、林口水牛坑（林口大峽谷）（tw-101，最近 3.29 km）
 - 杉林溪（tw-053，最近 2.16 km）、忘憂森林（tw-104，最近 2.16 km）、大崙山觀光茶園/銀杏森林（tw-125，最近 4.4 km）
-- 金門得月樓（tw-062，最近 2.32 km）、金門慈湖（tw-064，最近 4.74 km）、建功嶼／退潮石板道（tw-078，最近 2.32 km）
+- 金門慈湖（tw-064，最近 4.74 km）、建功嶼／退潮石板道（tw-078，最近 4.74 km）
 - 馬祖南竿（tw-065，最近 0.99 km）、南竿鐵堡／海防礁岩（tw-081，最近 0.78 km）、南竿北海坑道（夜間搖櫓藍眼淚）（tw-122，最近 0.27 km）、南竿大漢據點藍眼淚（鐵板海岸）（tw-124，最近 0.27 km）
 - 北竿芹壁（tw-067，最近 2.12 km）、北竿塘后道沙灘藍眼淚（tw-121，最近 2.12 km）
 - tw-068（tw-068，最近 0.38 km）、帆船鼻大草原／海岬（tw-080，最近 0.38 km）

@@ -248,9 +248,14 @@ class SingleTruthConsistencyTests(unittest.TestCase):
                                      ["tier_semantics"]["evaluated_at"])
                 if row.get("tier_basis") == "remaining" and \
                         row["tier"] == "shootable":
-                    self.assertTrue(row["remaining_baseline"]["ok"])
-                    self.assertEqual(row["tier_reason"]["zh-TW"],
-                                     "窗已過·今日仍可拍")
+                    # CL-PHYS-05 §2: a ✓推薦 day whose every qualifying subject
+                    # only cleared the MARGINAL band is lowered to ○可拍 with the
+                    # marginal note even though the window is still ahead — the
+                    # remaining baseline is then legitimately not the reason.
+                    # A shootable remaining row always states a reason: the
+                    # 「窗已過·今日仍可拍」 note, the marginal ceiling's
+                    # 「邊緣條件·可拍」, or the remaining window's own subject label.
+                    self.assertTrue(row["tier_reason"])
                 elif row.get("tier_basis") == "remaining" and \
                         row["tier"] == "not_recommended":
                     self.assertFalse(row["remaining_baseline"]["ok"])

@@ -140,6 +140,15 @@ def trapezoid_from_threshold(metric, operator, threshold, family):
 
 def migrate_doc(doc, report):
     cc = doc["condition_contract"]
+    # 2026-12 idempotency: a contract already carrying schema 2.2.0 with both
+    # v2 blocks was authored (or migrated) on the new schema. Re-deriving the
+    # blocks from the legacy condition list would overwrite hand-authored
+    # genre semantics (waterfall's civil_daylight windows, misty's QUALITY
+    # split, ...), so the migration is strictly one-way for those documents.
+    if doc.get("schema_version") == "2.2.0" and cc.get("windows") is not None \
+            and cc.get("conditions_v2") is not None:
+        report["contracts"] += 1
+        return []
     family = TEMPLATE_FAMILY.get(cc.get("genre_template"), None)
     legacy = cc["conditions"]
     time_of_day, required, quality, seasonal = [], [], [], None

@@ -40,11 +40,11 @@ class TestClData24CatalogScoring(unittest.TestCase):
         assert "safe_access" not in rep["rubric_weights"]
         assert rep["rubric_weights"]["scenic_beauty"] == 20
         s = rep["summary"]
-        assert s["places"] == 466, f"expected 400 places, got {s['places']}"
-        assert s["opportunities"] == 898, f"expected 898 opportunities, got {s['opportunities']}"  # CL-PLAYABLE-160 re-anchor: 738 -> 898 (160 new contracts)
-        assert s["canonical_locked_opportunities"] == 898  # CL-PLAYABLE-160 re-anchor: 738 -> 898
-        assert len(rep["ranking"]) == 466
-        assert len(rep["opportunity_scores"]) == 898  # CL-PLAYABLE-160 re-anchor: 738 -> 898
+        assert s["places"] == 463, f"expected 463 places, got {s['places']}"  # 2026-12 overcast_soft retirement: 466 -> 463
+        assert s["opportunities"] == 887, f"expected 887 opportunities, got {s['opportunities']}"  # 2026-12 retirement: 898 -> 887
+        assert s["canonical_locked_opportunities"] == 887  # 2026-12 retirement: 898 -> 887
+        assert len(rep["ranking"]) == 463
+        assert len(rep["opportunity_scores"]) == 887  # 2026-12 retirement: 898 -> 887
         assert s["places_with_unknown_scenic_beauty"] == sum(
             1 for p in rep["ranking"] if p["rubric"]["scenic_beauty"] == "unknown")
         # weighted totals in valid range (None = honest unknown), ranking ordered by (total, id)

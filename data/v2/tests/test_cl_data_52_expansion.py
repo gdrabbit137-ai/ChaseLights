@@ -57,7 +57,12 @@ class TestRegions(unittest.TestCase):
     def test_coordinate_overrides_web_verified(self):
         for spot in regions.get_spots("jp"):
             if spot["spot_id"] in NEW_IDS:
-                self.assertIn("CL-DATA-52", spot.get("coordinate_source", ""), spot["spot_id"])
+                src = spot.get("coordinate_source", "")
+                # A later camera-correction wave may supersede the CL-DATA-52
+                # point (jp-066 -> CL-DATA-131); the audit trail must still name
+                # a correction ticket rather than disappear.
+                self.assertTrue(any(tag in src for tag in ("CL-DATA-52", "CL-DATA-131")),
+                                f"{spot['spot_id']}: no correction provenance")
 
     def test_elevation_overrides_or_honest_unknown(self):
         self.assertEqual(regions.ELEVATION_OVERRIDES.get("富士山頂"), 3776)

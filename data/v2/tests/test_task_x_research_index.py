@@ -140,7 +140,7 @@ class ResearchIndexTests(unittest.TestCase):
                     self.assertEqual(p['name_i18n'][lang],original[source['start']:source['end']])
                     self.assertEqual(source['value'],p['name_i18n'][lang])
             self.assertEqual('PENDING',p['semantic_review'])
-        self.assertEqual(1377,count)  # 459 places x 3 (CL-DATA-76 re-anchor: 459 places x 3 = 1377 name spans after us-111 retirement)
+        self.assertEqual(1368,count)  # 456 places x 3 (2026-12 overcast_soft retirement: 3 places deleted from 459)
 
     def test_missing_name_locale_and_foreign_place_source_fail(self):
         bad=copy.deepcopy(self.index);bad['places'][0]['name_i18n'].pop('ja')

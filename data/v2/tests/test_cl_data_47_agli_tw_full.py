@@ -25,14 +25,14 @@ class TestCLData47AgliTwFull(unittest.TestCase):
 
     def test_coverage_tw_full(self):
         tw_ids = {p['place_id'] for p in self.cat['places'] if p['place_id'].startswith('tw-')}
-        self.assertEqual(len(tw_ids), 219, 'catalog tw count drifted — re-anchor this pin (CL-INT-135 merged tree: 116 AGLI-active tw + 103 CL-DATA-66 wave1-7 scoreless tw-125..227)')
+        self.assertEqual(len(tw_ids), 218, 'catalog tw count drifted (2026-12 overcast_soft retirement removed tw-062) — re-anchor this pin (CL-INT-135 merged tree: 116 AGLI-active tw + 103 CL-DATA-66 wave1-7 scoreless tw-125..227)')
         rec_ids = {r['place_id'] for r in self.full['records']}
         # CL-DATA-66 wave1 is SCORELESS (owner ruling 2026-11-11): no AGLI dual-board,
         # agli-final.json untouched — the 103 wave7-pipeline places (tw-125..227) stay out of this
         # full reconciliation until they are scored; every other tw place must be covered.
         scoreless = {f'tw-{n}' for n in range(125, 228)}
         self.assertEqual(rec_ids, tw_ids - scoreless)
-        self.assertEqual(len(self.full['records']), 116)
+        self.assertEqual(len(self.full['records']), 115)  # 2026-12: tw-062 (得月樓) retired with overcast_soft
         self.assertEqual(len(self.full['ranking']), 116)
 
     def test_unique_ids_and_monotonic_order(self):

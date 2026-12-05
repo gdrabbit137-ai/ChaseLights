@@ -156,7 +156,7 @@ class CurationTests(unittest.TestCase):
         on_disk = {p.stem for p in OPPS.glob("*.json")}
         # CL-PLAYABLE-160 re-anchor: 738 -> 898 (the 160 new contracts join the
         # canonical mounted set; 898 = every contract file, retired included).
-        self.assertEqual(len(on_disk), 898)
+        self.assertEqual(len(on_disk), 887)  # 2026-12 overcast_soft retirement: 898 -> 887
 
 
 class CopyLayerTests(unittest.TestCase):

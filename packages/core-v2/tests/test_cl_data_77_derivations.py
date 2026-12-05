@@ -162,15 +162,18 @@ class ContractAndCopySyncTest(unittest.TestCase):
         self.assertEqual(entry["typical_window"]["end"], "03-15")
 
     def test_azimuth_backfills_are_static_verified(self):
-        for oid, az in (("us-075-P01", 280), ("us-075-P02", 283),
-                        ("us-076-P01", 70), ("us-076-P02", 70),
-                        ("us-077-P01", 325), ("us-077-P02", 325),
-                        ("jp-030-P99", 236), ("tw-059-P01", 96),
-                        ("tw-060-P01", 27), ("tw-078-P01", 284)):
+        # jp-030-P99 stays honestly static_derived: CL-DATA-130 recomputed the
+        # bearing to the whirlpool anchor (245.8 deg) and the deck looks down on
+        # a wide band, so the relation is PARTIAL rather than verified.
+        for oid, az, mode in (("us-075-P01", 280, "static_verified"), ("us-075-P02", 283, "static_verified"),
+                        ("us-076-P01", 70, "static_verified"), ("us-076-P02", 70, "static_verified"),
+                        ("us-077-P01", 325, "static_verified"), ("us-077-P02", 325, "static_verified"),
+                        ("jp-030-P99", 245.8, "static_derived"), ("tw-059-P01", 96.4, "static_verified"),
+                        ("tw-060-P01", 27, "static_verified"), ("tw-078-P01", 283.7, "static_verified")):
             doc = json.loads((ROOT / f"data/v2/opportunities/{oid}.json")
                              .read_text(encoding="utf-8"))
             rel = doc["observation_relations"][0]
-            self.assertEqual(rel["geometry_mode"], "static_verified", oid)
+            self.assertEqual(rel["geometry_mode"], mode, oid)
             self.assertEqual(rel["azimuth_deg"], az, oid)
             self.assertTrue(rel.get("derivation_method"), oid)
             claim = next(c for c in doc["evidence_claims"]

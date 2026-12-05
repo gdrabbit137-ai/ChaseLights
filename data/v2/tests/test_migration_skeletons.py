@@ -39,8 +39,9 @@ class MigrationSkeletonTests(unittest.TestCase):
         # snapshot and stays pinned at 217 covered places / 28 evolved docs.
         self.assertEqual((472, 725), (len(spots), opps))  # CL-DATA-76 re-anchor: wave7 473/726 − us-111 retired = 472/725
         canonical = sorted((ROOT / "data/v2/opportunities").glob("*.json"))
-        # CL-PLAYABLE-160 re-anchor: 738 -> 898 (the 160 new contracts).
-        self.assertEqual(898, len(canonical))
+        # CL-PLAYABLE-160 re-anchor: 738 -> 898; 2026-12 overcast_soft
+        # retirement deleted 11 contracts (3 places), so 898 -> 887.
+        self.assertEqual(887, len(canonical))
         self.assertEqual(len(admitted), 28)
         # R0 inventory is a frozen snapshot (live catalog grew with CL-DATA-25/25R admissions)
         self.assertEqual(self.inventory["first_pass"]["places_first_pass_covered"], 217)
@@ -136,9 +137,22 @@ class MigrationSkeletonTests(unittest.TestCase):
         (precedent: tw-001-P02, tw-002-P01, tw-016-P01, tw-036-P01).
         """
         canonical_dir = ROOT / "data/v2/opportunities"
+        # 2026-12 owner ruling: the whole overcast_soft genre was retired. Its
+        # skeletons stay in the migration archive (immutable V1 record) but the
+        # live contracts were deleted on purpose — absence is the expected state,
+        # listed explicitly so a NEW missing record still fails this guard.
+        retired = {
+            "tw-032-P03.json", "tw-062-P01.json", "tw-082-P07.json",
+            "tw-082-P08.json", "us-020-P01.json", "us-024-P01.json",
+            "us-026-P01.json", "us-035-P02.json", "us-088-P01.json",
+        }
         for path in SKELETONS.glob("*.json"):
             admitted = canonical_dir / path.name
             with self.subTest(file=path.name):
+                if path.name in retired:
+                    self.assertFalse(admitted.exists(),
+                                     "retired skeleton reappeared: " + path.name)
+                    continue
                 self.assertTrue(admitted.exists(), "not admitted: " + path.name)
                 canon = json.loads(admitted.read_text(encoding="utf-8"))
                 if canon.get("condition_contract", {}).get("genre_template"):

@@ -162,8 +162,12 @@ class TestCLData23TWDiscoveryShortlist(unittest.TestCase):
         # rubric v3 rerun: the three kept-tw candidates now score below the
         # 3.8 line on scenic v3; the mechanical dedupe cull is unchanged.
         self.assertEqual(summary["kept"], 0)
-        self.assertEqual(summary["below_line"], 1)
-        self.assertEqual(summary["culled"], 12)
+        # 2026-12 re-anchor (overcast/misty/waterfall waves): one candidate is
+        # now unscored (no scenic input) and one moved above the old cut, so the
+        # mechanical split is unscored 1 / below_line 2 / culled 11 (= 14).
+        self.assertEqual(summary["unscored"], 1)
+        self.assertEqual(summary["below_line"], 2)
+        self.assertEqual(summary["culled"], 11)
 
 
 if __name__ == "__main__":

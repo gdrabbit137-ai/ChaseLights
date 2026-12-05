@@ -152,12 +152,14 @@ class MountedOpportunityTests(unittest.TestCase):
         self.assertEqual(prov['review_status'], 'pending')
         self.assertEqual(prov['source_catalog'], 'general_genre_mount_v0.1')
         geo = self.doc['camera_contexts'][0]['geometry']
-        # CL-DATA-77 re-anchor: the inherited provenance line is kept and the
-        # azimuth/whirlpool-band verification appends its audit trail behind it.
-        self.assertTrue(geo['derivation_method'].startswith(
-            'inherited_from_place_opportunity_geometry'))
-        self.assertIn('CL-DATA-77', geo['derivation_method'])
-        self.assertEqual(geo['status'], 'provisional')
+        # CL-DATA-130 superseded the inherited provisional geometry with a
+        # camera-verified re-anchor (渦の道 展望室); the audit trail must name a
+        # correction ticket and the status must follow it honestly.
+        method = geo['derivation_method']
+        self.assertTrue(method.startswith('inherited_from_place_opportunity_geometry')
+                        or 'CL-DATA-130' in method, method)
+        self.assertTrue('CL-DATA-77' in method or 'CL-DATA-130' in method, method)
+        self.assertEqual(geo['status'], 'verified')
 
     def test_no_overwrite_idempotent(self):
         before = P99.read_bytes()
