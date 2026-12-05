@@ -3068,7 +3068,17 @@ body:not([data-cp-has-private="1"]) .cl-cp-view-bar{display:none}
   background:var(--cl-amber-bg);
   color:var(--cl-amber-text);
 }
+/* CL-UI-115-FIX: visibility < 1 km without a fog WMO code is a FORECAST of
+   reduced visibility, not observed fog. Keep the amber warning frame (the
+   condition is still worth noticing) but state it as a forecast and mute the
+   reason weight so the chip never claims fog is happening. */
+.now-wx.cl-now-fog-marginal{
+  border:1px solid var(--cl-amber-border);
+  background:var(--cl-amber-bg);
+  color:var(--cl-text-2);
+}
 .now-fog-reason{color:var(--cl-amber-text);font-weight:600}
+.now-fog-reason--marginal{color:var(--cl-text-2);font-weight:500;font-style:normal}
 /* Subject-window panel: one row per subject, one cell per day. A cell always
    carries a window or an explicit 「no qualifying window」 string. */
 .sw-windows{display:flex;flex-direction:column;gap:var(--cl-sp-2);margin-bottom:var(--cl-sp-4)}

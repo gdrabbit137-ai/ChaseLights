@@ -204,8 +204,8 @@ test('CL-UI-124 A7: wiring + no hard-coded Chinese in the render paths', () => {
   assert.match(cssSource, /\.clui124-aq\.clui124-aq-badge \.clui124-aq-lbl\{display:none\}/, 'the measured degrade drops the word 能見度 first');
   assert.match(cssSource, /@media \(max-width:430px\) \{\s*\/\* phone widths[\s\S]{0,400}\.clui124-badge\{padding:0 2px\}/, 'the phone rule tightens the badge pill to fit 393 px');
   // cache-bust bump on the page this ticket edits
-  assert.match(htmlSource, /assets\/app\.js\?v=clui155/);
-  assert.match(htmlSource, /assets\/app\.css\?v=clui155/);
+  assert.match(htmlSource, /assets\/app\.js\?v=clui156/);
+  assert.match(htmlSource, /assets\/app\.css\?v=clui156/);
 });
 
 // ------------------------------------------------------------- C. Chromium

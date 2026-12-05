@@ -43,7 +43,7 @@ const fogFn = new Function(
 // does it, with only its immediate dependencies supplied.
 const chipFn = (() => {
   const prelude = `
-    const DICT={clui115_fog_now:'目前起霧，能見度低',vis_cap:'≥ 24 km（資料上限）'};
+    const DICT={clui115_fog_now:'目前起霧，能見度低',clui115_fog_marginal:'預報易霧，能見度偏低',vis_cap:'≥ 24 km（資料上限）'};
     const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const d=()=>DICT;
     const currentTempUnit='C';
@@ -67,11 +67,18 @@ test('CL-UI-115 §2 (fog): the source has no conditions[] verdict branch', () =>
 });
 
 test('CL-UI-115 §2 (fog): visibility and WMO are the only two documented signals', () => {
-  assert.equal(fogFn({visibility: 0.3, weather_code: 55}), true, '0.3 km fog');
+  // CL-UI-115-FIX three-state contract (the owner cases):
+  assert.equal(fogFn({visibility: 0.3, weather_code: 0}), 'marginal', 'vis < 1 + code 0 → marginal (forecast haze)');
+  assert.equal(fogFn({visibility: 0.3, weather_code: 45}), 'fog', 'vis < 1 + code 45 → fog');
+  assert.equal(fogFn({visibility: 1.4, weather_code: 48}), 'fog', 'vis >= 1 + code 48 → fog');
   assert.equal(fogFn({visibility: 1.4, weather_code: 3}), false, 'clear hour is not fog');
   assert.equal(fogFn({visibility: 1, weather_code: 3}), false, 'exactly 1.0 km is the boundary');
-  assert.equal(fogFn({visibility: 12, weather_code: 45}), true, 'WMO 45');
-  assert.equal(fogFn({visibility: 12, weather_code: 48}), true, 'WMO 48');
+  assert.equal(fogFn({visibility: 0.4, weather_code: 3, relative_humidity_2m: 97}), 'fog',
+    'a saturated marginal hour (RH >= 95 %) upgrades to fog');
+  assert.equal(fogFn({visibility: 0.4, weather_code: 3, relative_humidity_2m: 60}), 'marginal',
+    'dry marginal air stays a forecast');
+  assert.equal(fogFn({visibility: 12, weather_code: 45}), 'fog', 'WMO 45');
+  assert.equal(fogFn({visibility: 12, weather_code: 48}), 'fog', 'WMO 48');
   assert.equal(fogFn(null), false, 'no row → no fog');
   // A conditions[] list that no shard can carry must not change the verdict.
   assert.equal(fogFn({visibility: 20, weather_code: 0, conditions: [{metric: 'fog_visibility', verdict: 'FAIL'}]}), false,
@@ -97,9 +104,10 @@ test('CL-UI-115 §2 (fog): the committed fixture is a valid shard and its foggy 
   assert.equal(Number(row.weather_code), 45, 'WMO 45 (fog)');
   assert.ok(row.time && row.local_date, 'row carries the timestamps the loader/hour-picker read');
   // The branch fires on each documented signal of this one row.
-  assert.equal(fogFn(row), true, 'the fixture row fires the fog branch');
-  assert.equal(fogFn({visibility: row.visibility, weather_code: 3}), true, 'visibility alone is enough');
-  assert.equal(fogFn({visibility: 20, weather_code: row.weather_code}), true, 'WMO 45 alone is enough');
+  assert.equal(fogFn(row), 'fog', 'the fixture row fires the fog branch');
+  assert.equal(fogFn({visibility: row.visibility, weather_code: 3, relative_humidity_2m: row.relative_humidity_2m}), 'fog',
+    'visibility alone with the fixture\'s saturated air is fog');
+  assert.equal(fogFn({visibility: 20, weather_code: row.weather_code}), 'fog', 'WMO 45 alone is enough');
   // …and the shipped chip renders the fog state from that row (class + reason),
   // at the instant that makes the row the place-local "now" (2026-11-15 02:20).
   const html = chipFn(rows, FIXTURE.spot.timezone, Date.UTC(2026, 10, 14, 18, 20));

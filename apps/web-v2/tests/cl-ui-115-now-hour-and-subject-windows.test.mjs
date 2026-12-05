@@ -30,7 +30,7 @@ const BUNDLE=JSON.parse(readFileSync(new URL('../../web-v2/evaluations-latest.js
 const CATALOG=JSON.parse(readFileSync(new URL('../../web-v2/catalog.v2.json',import.meta.url),'utf8'));
 
 const DICT={
-  clui115_fog_now:'目前起霧，能見度低',clui115_no_window_today:'今日無符合時段',clui115_no_window_day:'無符合時段',
+  clui115_fog_now:'目前起霧，能見度低',clui115_fog_marginal:'預報易霧，能見度偏低',clui115_no_window_today:'今日無符合時段',clui115_no_window_day:'無符合時段',
   clui115_sw_title:'題材時段（今天起 7 天）',eval2_unk:'資料不足',nw_rel_0:'今天',nw_rel_1:'明天',nw_rel_2:'後天',
   wmo_clear:'晴',wmo_mostly_clear:'晴時多雲',wmo_partly:'多雲',wmo_overcast:'陰',wmo_fog:'霧',wmo_drizzle:'毛毛雨',
   wmo_rain:'雨',wmo_showers:'陣雨',wmo_snow:'雪',wmo_snow_showers:'陣雪',wmo_thunder:'雷雨',vis_cap:'≥ 24 km（資料上限）'
@@ -197,8 +197,17 @@ test('CL-UI-115 §5: the hour is picked from the PASSED instant, never a fresh D
 });
 
 
-test('CL-UI-115 §2 (fog): a foggy now tints the chip and states the reason',()=>{
-  const foggy=rowsFor('2026-11-27',['10']);foggy[0].visibility=0.4;
+test('CL-UI-115 §2 (fog): fog and forecast-haze are distinct chip states',()=>{
+  // CL-UI-115-FIX: a sub-1 km hour WITHOUT a fog code is a forecast of haze,
+  // not observed fog — it gets the forecast wording and its own class.
+  const marginal=rowsFor('2026-11-27',['10']);marginal[0].visibility=0.4;marginal[0].weather_code=3;
+  const mhtml=api.clui115NowChipHtml(marginal,TPE,AT_1020);
+  assert.match(mhtml,/cl-now-fog-marginal/,'the marginal state is a CLASS');
+  assert.match(mhtml,/data-now-fog="marginal"/);
+  assert.match(mhtml,/now-fog-reason--marginal/,'the forecast wording carries its modifier');
+  assert.doesNotMatch(mhtml,/cl-now-fog"/,'marginal must not claim observed fog');
+  assert.match(mhtml,/預報易霧/,'the marginal reason rides the chip');
+  const foggy=rowsFor('2026-11-27',['10']);foggy[0].visibility=0.4;foggy[0].weather_code=45;
   const html=api.clui115NowChipHtml(foggy,TPE,AT_1020);
   assert.match(html,/cl-now-fog/,'the fog state is a CLASS (CSS owns the amber tint)');
   assert.match(html,/data-now-fog="1"/);
@@ -206,7 +215,7 @@ test('CL-UI-115 §2 (fog): a foggy now tints the chip and states the reason',()=
   assert.match(html,/目前起霧/);
   // a fog WMO code counts too
   const code=rowsFor('2026-11-27',['10']);code[0].weather_code=45;
-  assert.equal(api.clui115NowFog(code[0]),true,'WMO 45 (fog) is fog right now');
+  assert.equal(api.clui115NowFog(code[0]),'fog','WMO 45 (fog) is fog right now');
   // an explicit metric verdict list is NOT a signal: the shards carry raw values
   // only (measured: 0 of 42,048 rows have `conditions[]`), so the dead branch was
   // deleted rather than left claiming a verdict path that never runs.
@@ -217,11 +226,11 @@ test('CL-UI-115 §2 (fog): a foggy now tints the chip and states the reason',()=
   assert.equal(api.clui115NowFog(verdict[0]),false,'an in_cloud_fog FAIL row is not a source either');
   // the documented signals are visibility < 1 km and WMO 45/48 — nothing else.
   const justUnder=rowsFor('2026-11-27',['10']);justUnder[0].visibility=0.9;
-  assert.equal(api.clui115NowFog(justUnder[0]),true,'visibility under 1 km is fog');
+  assert.equal(api.clui115NowFog(justUnder[0]),'marginal','a dry sub-1 km hour is forecast haze, not fog');
   const atOne=rowsFor('2026-11-27',['10']);atOne[0].visibility=1;
   assert.equal(api.clui115NowFog(atOne[0]),false,'1.0 km is the boundary, not fog');
   const code48=rowsFor('2026-11-27',['10']);code48[0].weather_code=48;
-  assert.equal(api.clui115NowFog(code48[0]),true,'WMO 48 (depositing rime fog) is fog');
+  assert.equal(api.clui115NowFog(code48[0]),'fog','WMO 48 (depositing rime fog) is fog');
   // clean weather keeps the plain chip
   const clean=rowsFor('2026-11-27',['10']);
   const cleanHtml=api.clui115NowChipHtml(clean,TPE,AT_1020);
@@ -296,7 +305,7 @@ test('CL-UI-115 §2 (subject windows): ZERO empty cells across every catalog pla
   }
   assert.equal(emptyCells,0,`every subject×day cell states a window or an explicit no-window string (checked ${cells} cells over ${places.length} places)`);
   assert.equal(emptyNames,0,`every subject row is named (checked ${rows} rows)`);
-  assert.ok(rows>=459,`every place contributes at least one subject row (got ${rows} rows)`);
+  assert.ok(rows>=456,`every place contributes at least one subject row (got ${rows} rows; CL-OVERCAST 2026-12 deleted 3 places)`);
 });
 
 test('CL-UI-115 §2 (subject windows): a day the layer cannot cover says 資料不足, never空白',()=>{
