@@ -102,9 +102,14 @@ class ObjectiveClassTests(unittest.TestCase):
                          ["air_quality_class"], eb.AIR_QUALITY_EXTREME_CLEAR)
         self.assertEqual(assess("overlook", pm=12.1, aod=0.10, dust=5)
                          ["air_quality_class"], eb.AIR_QUALITY_GOOD)
-        self.assertEqual(assess("overlook", pm=35.0, aod=0.10, dust=5)
+        # 2026-12 Taiwan-AQI split: 良好 <=15.4, 普通 <=35.4, then HAZY.
+        self.assertEqual(assess("overlook", pm=15.4, aod=0.10, dust=5)
                          ["air_quality_class"], eb.AIR_QUALITY_GOOD)
-        self.assertEqual(assess("overlook", pm=35.1, aod=0.10, dust=5)
+        self.assertEqual(assess("overlook", pm=15.5, aod=0.10, dust=5)
+                         ["air_quality_class"], eb.AIR_QUALITY_FAIR)
+        self.assertEqual(assess("overlook", pm=35.0, aod=0.10, dust=5)
+                         ["air_quality_class"], eb.AIR_QUALITY_FAIR)
+        self.assertEqual(assess("overlook", pm=35.5, aod=0.10, dust=5)
                          ["air_quality_class"], eb.AIR_QUALITY_HAZY)
         self.assertEqual(assess("overlook", pm=75.0, aod=0.10, dust=5)
                          ["air_quality_class"], eb.AIR_QUALITY_HAZY)
@@ -136,7 +141,7 @@ class ObjectiveClassTests(unittest.TestCase):
     def test_labels_are_the_four_level_vocabulary(self):
         self.assertEqual(
             [eb.AIR_QUALITY_LABELS[k]["zh-TW"] for k in eb.AIR_QUALITY_CLASSES],
-            ["極澄澈", "空氣良", "空氣略霾", "霧霾濃重"])
+            ["極澄澈", "空氣良", "空氣普通", "空氣略霾", "霧霾濃重"])
 
 
 class ClassAApplicationTests(unittest.TestCase):
@@ -379,14 +384,14 @@ class GatePlumbingTests(unittest.TestCase):
             air(pm=21.5, aod=0.15, dust=3.0, vis=24.1,
                 vis_source=eb_adapter_source()), genre="city_night")
         fields = eb.air_quality_hour_fields(assessment)
-        self.assertEqual(fields, {"air_quality_class": eb.AIR_QUALITY_GOOD,
+        self.assertEqual(fields, {"air_quality_class": eb.AIR_QUALITY_FAIR,  # pm 21.5 = AQI 普通
                                   "pm_2_5": 21.5, "dust": 3.0,
                                   "aod_550nm": 0.15, "visibility": 24.1,
                                   # CL-VIS-SRC: the leg the number came from
                                   # rides the same published row.
                                   "visibility_source": eb_adapter_source()})
         detail = eb.air_quality_detail(assessment)
-        self.assertEqual(detail["labels"]["zh-TW"], "空氣良")
+        self.assertEqual(detail["labels"]["zh-TW"], "空氣普通")  # pm 21.5 = AQI 普通
         self.assertEqual(detail["subject_class"], eb.SUBJECT_CLASS_A)
         self.assertEqual(detail["visibility_source"], eb_adapter_source())
 

@@ -21,7 +21,13 @@
       },
       {
         "class": "GOOD",
-        "max": {"pm_2_5": 35.0, "aod_550nm": 0.45, "dust": 50.0}
+        "max": {"pm_2_5": 15.4, "aod_550nm": 0.2, "dust": 50.0},
+        "note": "Taiwan AQI 良好: PM2.5 <= 15.4 (2026-12 owner alignment)"
+      },
+      {
+        "class": "FAIR",
+        "max": {"pm_2_5": 35.4, "aod_550nm": 0.45, "dust": 50.0},
+        "note": "Taiwan AQI 普通: PM2.5 15.5-35.4 — visible haze, never 空氣良"
       },
       {
         "class": "HAZY",

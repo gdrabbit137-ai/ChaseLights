@@ -74,6 +74,7 @@ test('CL-UI-124 A1: the card reading is ONE group — 「能見度 28 km · 空�
 test('CL-UI-124 A2: four-level wording — exactly the evaluator\'s classes, in three languages', () => {
   const cases = [['EXTREME_CLEAR', '極澄澈', 'Exceptionally clear', '極めて澄明'],
                  ['GOOD', '空氣良', 'Good air', '空気良好'],
+                 ['FAIR', '空氣普通', 'Fair air', '空気やや濁り'],
                  ['HAZY', '空氣略霾', 'Slightly hazy', 'やや霞む'],
                  ['HEAVY_HAZE', '霧霾濃重', 'Heavy haze', '濃い霧霾']];
   for (const [cls, z, e, j] of cases) {
@@ -204,8 +205,8 @@ test('CL-UI-124 A7: wiring + no hard-coded Chinese in the render paths', () => {
   assert.match(cssSource, /\.clui124-aq\.clui124-aq-badge \.clui124-aq-lbl\{display:none\}/, 'the measured degrade drops the word 能見度 first');
   assert.match(cssSource, /@media \(max-width:430px\) \{\s*\/\* phone widths[\s\S]{0,400}\.clui124-badge\{padding:0 2px\}/, 'the phone rule tightens the badge pill to fit 393 px');
   // cache-bust bump on the page this ticket edits
-  assert.match(htmlSource, /assets\/app\.js\?v=clui157/);
-  assert.match(htmlSource, /assets\/app\.css\?v=clui157/);
+  assert.match(htmlSource, /assets\/app\.js\?v=clui158/);
+  assert.match(htmlSource, /assets\/app\.css\?v=clui158/);
 });
 
 // ------------------------------------------------------------- C. Chromium

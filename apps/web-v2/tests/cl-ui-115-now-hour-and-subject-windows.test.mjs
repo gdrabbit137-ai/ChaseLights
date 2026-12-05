@@ -34,7 +34,7 @@ const DICT={
   clui115_sw_title:'題材時段（今天起 7 天）',eval2_unk:'資料不足',nw_rel_0:'今天',nw_rel_1:'明天',nw_rel_2:'後天',
   wmo_clear:'晴',wmo_mostly_clear:'晴時多雲',wmo_partly:'多雲',wmo_overcast:'陰',wmo_fog:'霧',wmo_drizzle:'毛毛雨',
   wmo_rain:'雨',wmo_showers:'陣雨',wmo_snow:'雪',wmo_snow_showers:'陣雪',wmo_thunder:'雷雨',vis_cap:'≥ 24 km（資料上限）',
-  clui117_forecast:'預報',clui117_data_at:'資料 {t}',clui117_forecast_note:'依 {t} 預報資料，非即時'
+  clui117_forecast:'預報',clui117_data_at:'資料 {t}',clui117_forecast_note:'依 {t} 預報資料，非即時',wmo_haze:'略霾'
 };
 
 function slice(start,end){
@@ -56,6 +56,8 @@ const PRELUDE=`
   const wmoWord=()=>'天氣';
   const wmoIcon=()=>'<svg data-cl-icon="wmo" aria-hidden="true"></svg>';
   const clUrl=p=>p;
+  let __aqCls=null;
+  function clui124AqClass(){return __aqCls;}
 `;
 
 function build(cards){
@@ -63,7 +65,7 @@ function build(cards){
   const rowFn=slice('function v2SubjectCardRow','// CL-UI-63: dedup short subject names');
   const factory=new Function('v2SubjectCards','currentLang','DICT',[
     PRELUDE,rowFn,body,
-    'return {clui115LocalParts,clui115HourRows,clui115NowHourRow,clui115NowFog,clui115NowChipHtml,clui115NowSkewTier,clui115SubjectWindowDates,clui115SubjectWindowRows,clui115SubjectWindowsHtml,clui115NowHourLabel,setClk:(iso)=>{clui117Sidecar=iso?{generated_at:iso}:null;}};'
+    'return {clui115LocalParts,clui115HourRows,clui115NowHourRow,clui115NowFog,clui115NowChipHtml,clui115NowSkewTier,clui115SubjectWindowDates,clui115SubjectWindowRows,clui115SubjectWindowsHtml,clui115NowHourLabel,setClk:(iso)=>{clui117Sidecar=iso?{generated_at:iso}:null;},setAq:c=>{__aqCls=c;}};'
   ].join('\n'));
   return factory({places:cards.places,dictionaries:cards.dictionaries},'zh-TW',DICT);
 }
@@ -211,6 +213,17 @@ test('CL-UI-TIME: a >1 h old now row is labelled as a forecast with its data sta
   const fresh=api.clui115NowChipHtml(rows,TPE,AT_1020);
   assert.doesNotMatch(fresh,/now-forecast/,'a fresh row is not a forecast');
   assert.doesNotMatch(fresh,/預報/);
+});
+
+test('CL-UI-AERO: a clear WMO hour at FAIR air is not printed as a bare 晴',()=>{
+  const rows=rowsFor('2026-11-27',['10', '11']);rows[0].weather_code=0;
+  api.setAq('FAIR');
+  const hazy=api.clui115NowChipHtml(rows,TPE,AT_1020);
+  assert.match(hazy,/（略霾）/,'FAIR air qualifies the clear-hour word');
+  api.setAq('GOOD');
+  const good=api.clui115NowChipHtml(rows,TPE,AT_1020);
+  assert.doesNotMatch(good,/略霾/,'GOOD air keeps the bare clear word');
+  api.setAq(null);
 });
 
 test('CL-UI-115 §2 (fog): fog and forecast-haze are distinct chip states',()=>{

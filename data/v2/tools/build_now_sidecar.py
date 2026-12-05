@@ -240,6 +240,52 @@ def pick_now_row(rows, local_date, minutes):
     return before[-1] if before else (after[0] if after else todays[0])
 
 
+# 2026-12 owner ruling (CL-AERO): a single hour's visibility is a MODEL sample,
+# not a measurement. A row that jumps >=40 % above the dimmer of its two
+# neighbours while the air is not clean (AOD >= 0.25) is an isolated spike —
+# publishing it prints 「能見度 24.6 km」 over air the aerosol column calls hazy.
+# The guard NEVER raises a value and never fires without both neighbours and a
+# known AOD; the raw number and the neighbours ride along for audit.
+VIS_SPIKE_RATIO = 1.4
+VIS_SPIKE_AOD = 0.25
+
+
+def visibility_temporal_guard(rows, pick, aod):
+    """(published_km, raw_km, consistency_dict_or_None) for the picked hour."""
+    parts = [p for p in (row_parts(r) for r in rows or []) if p]
+    if not pick or pick.get("date") is None or pick.get("minutes") is None:
+        return None, None, None
+    todays = sorted((p for p in parts if p["date"] == pick["date"]),
+                    key=lambda p: p["minutes"])
+    index = next((i for i, p in enumerate(todays) if p is pick), None)
+    if index is None:
+        index = next((i for i, p in enumerate(todays)
+                      if p["minutes"] == pick["minutes"]), None)
+    raw = _number(pick["row"].get("visibility"))
+    if index is None or raw is None or index == 0 or index + 1 >= len(todays):
+        return raw, raw, None
+    if not isinstance(aod, (int, float)) or isinstance(aod, bool):
+        return raw, raw, None
+    prev = _number(todays[index - 1]["row"].get("visibility"))
+    nxt = _number(todays[index + 1]["row"].get("visibility"))
+    if prev is None or nxt is None:
+        return raw, raw, None
+    dimmer = min(prev, nxt)
+    brightest = max(prev, nxt)
+    if aod < VIS_SPIKE_AOD or raw <= brightest or raw < dimmer * VIS_SPIKE_RATIO:
+        return raw, raw, None
+    consistent = round((prev + nxt) / 2.0, 1)
+    if consistent >= raw:
+        return raw, raw, None
+    return consistent, raw, {
+        "flag": "isolated_peak",
+        "raw_km": raw,
+        "neighbours_km": [prev, nxt],
+        "aod_550nm": aod,
+        "rule": "neighbour_mean",
+    }
+
+
 def _number(value):
     """Finite int/float passthrough (no re-rounding: rounding could flip a
     `vis < 1 km` fog read), anything else → None."""
@@ -574,12 +620,21 @@ def derive(bundle, weather_dir, now=None, stats: dict | None = None,
         engine_hours = engine_air_quality_hours(
             details_dir, pid, _row_instant(row, spot.get("utc_offset_seconds")),
             generated_at=generated_at)
+        aq_fields = air_quality_fields(place_docs.get(pid) or {}, row,
+                                       _number(spot.get("elevation")),
+                                       engine_hours=engine_hours)
+        vis_km, vis_raw, vis_note = visibility_temporal_guard(
+            rows, pick, _number(aq_fields.get("aod_550nm")))
         places[pid] = {
             "local_date": pick["date"],
             "hour": pick["hhmm"],
             "wmo": _wmo(row.get("weather_code")),
             "temp_c": _number(row.get("temp")),
-            "vis_km": _number(row.get("visibility")),
+            "vis_km": vis_km,
+            # Audit trail for the guard: absent on every ordinary hour, present
+            # only when the published number was replaced by the neighbour mean.
+            **({"visibility_raw_km": vis_raw,
+                "visibility_consistency": vis_note} if vis_note else {}),
             # CL-VIS-SRC: the shard marks every hour with the leg its
             # visibility came from (`best_match` = unclamped provider value,
             # `gfs_seamless` = clamped fallback, absent = legacy shard). The
@@ -591,9 +646,7 @@ def derive(bundle, weather_dir, now=None, stats: dict | None = None,
             # CL-PHYS-08 / CL-UI-124: the grouped reading + badge inputs. A row
             # whose cells are unavailable carries class null, which the client
             # renders as 資料不足 — never as clean air.
-            **air_quality_fields(place_docs.get(pid) or {}, row,
-                                 _number(spot.get("elevation")),
-                                 engine_hours=engine_hours),
+            **aq_fields,
         }
 
     if shards_read == 0:

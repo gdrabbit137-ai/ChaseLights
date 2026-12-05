@@ -170,17 +170,23 @@ class Fix4ObjectiveTableBoundaryTests(unittest.TestCase):
         return klass
 
     def test_pm_boundaries(self):
+        # 2026-12 Taiwan-AQI alignment: GOOD=良好 (<=15.4), FAIR=普通 (<=35.4),
+        # HAZY=敏感族群不健康 (<=54.4), above that HEAVY_HAZE.
         self.assertEqual(self.class_of(11.9), eb.AIR_QUALITY_EXTREME_CLEAR)
         self.assertEqual(self.class_of(12.1), eb.AIR_QUALITY_GOOD)
-        self.assertEqual(self.class_of(34.9), eb.AIR_QUALITY_GOOD)
-        self.assertEqual(self.class_of(35.1), eb.AIR_QUALITY_HAZY)
+        self.assertEqual(self.class_of(15.3), eb.AIR_QUALITY_GOOD)
+        self.assertEqual(self.class_of(15.5), eb.AIR_QUALITY_FAIR)
+        self.assertEqual(self.class_of(34.9), eb.AIR_QUALITY_FAIR)
+        self.assertEqual(self.class_of(35.5), eb.AIR_QUALITY_HAZY)  # >35.4 普通上限
         self.assertEqual(self.class_of(74.9), eb.AIR_QUALITY_HAZY)
         self.assertEqual(self.class_of(75.1), eb.AIR_QUALITY_HEAVY_HAZE)
 
     def test_aod_and_dust_boundaries(self):
         cases = ((0.15, 20.0, eb.AIR_QUALITY_EXTREME_CLEAR),
                  (0.16, 5.0, eb.AIR_QUALITY_GOOD),
-                 (0.45, 5.0, eb.AIR_QUALITY_GOOD),
+                 (0.20, 5.0, eb.AIR_QUALITY_GOOD),
+                 (0.21, 5.0, eb.AIR_QUALITY_FAIR),
+                 (0.45, 5.0, eb.AIR_QUALITY_FAIR),
                  (0.46, 5.0, eb.AIR_QUALITY_HAZY),
                  (0.75, 5.0, eb.AIR_QUALITY_HAZY),
                  (0.76, 5.0, eb.AIR_QUALITY_HEAVY_HAZE),
@@ -191,6 +197,17 @@ class Fix4ObjectiveTableBoundaryTests(unittest.TestCase):
                 klass, _missing = eb.air_quality_objective_class(
                     air(pm=5.0, aod=aod, dust=dust))
                 self.assertEqual(klass, expected)
+
+
+class OwnerFairAirTests(unittest.TestCase):
+    """2026-12 owner report (tw-005): PM2.5 23.6 / AOD 0.34 is Taiwan-AQI 普通,
+    not 空氣良 — the class must be FAIR and the label 空氣普通."""
+
+    def test_tw005_peak_hour_is_fair_not_good(self):
+        result = assess("mountain_view", pm=23.6, aod=0.34, dust=30.0)
+        self.assertEqual(result["air_quality_class"], eb.AIR_QUALITY_FAIR)
+        self.assertEqual(eb.AIR_QUALITY_LABELS[result["air_quality_class"]]["zh-TW"],
+                         "空氣普通")
 
 
 class Fix5TwilightTighteningTests(unittest.TestCase):
@@ -282,17 +299,20 @@ class ThePolicySheetTests(unittest.TestCase):
         self.assertEqual(eb.air_quality_policy()["schema"],
                          self.sheet["schema"])
 
-    def test_sheet_carries_the_four_class_rows(self):
+    def test_sheet_carries_the_class_rows(self):
         levels = self.sheet["objective_class"]["levels"]
         self.assertEqual([level["class"] for level in levels],
                          list(eb.AIR_QUALITY_CLASSES))
         self.assertEqual(levels[0]["max"],
                          {"pm_2_5": 12.0, "aod_550nm": 0.15, "dust": 20.0})
+        # 2026-12 Taiwan-AQI alignment: GOOD=良好, FAIR=普通.
         self.assertEqual(levels[1]["max"],
-                         {"pm_2_5": 35.0, "aod_550nm": 0.45, "dust": 50.0})
+                         {"pm_2_5": 15.4, "aod_550nm": 0.20, "dust": 50.0})
         self.assertEqual(levels[2]["max"],
+                         {"pm_2_5": 35.4, "aod_550nm": 0.45, "dust": 50.0})
+        self.assertEqual(levels[3]["max"],
                          {"pm_2_5": 75.0, "aod_550nm": 0.75, "dust": 150.0})
-        self.assertNotIn("max", levels[3], "HEAVY_HAZE is the catch-all row")
+        self.assertNotIn("max", levels[4], "HEAVY_HAZE is the catch-all row")
 
     def test_sheet_carries_each_subject_classes_application(self):
         subjects = self.sheet["subject_classes"]

@@ -1847,6 +1847,9 @@ def visibility_cap_applies(values):
 #        EXTREME_CLEAR  pm_2_5 <= 12 AND aod_550nm <= 0.15 AND dust <= 20
 #        GOOD           pm_2_5 <= 35 AND aod_550nm <= 0.45 AND dust <= 50
 #        HAZY           pm_2_5 <= 75 AND aod_550nm <= 0.75 AND dust <= 150
+#        FAIR           pm_2_5 <= 35.4 AND aod <= 0.45 AND dust <= 50
+#                       (Taiwan AQI 普通; 2026-12 owner alignment — the class the
+#                        card prints as 空氣普通, never 空氣良)
 #        HEAVY_HAZE     anything above the HAZY row
 #    Every input must hold (all-of); same place + same hour => same class,
 #    whatever the genre asks for. A missing input (UNAVAILABLE) makes the
@@ -1901,15 +1904,21 @@ AIR_QUALITY_CONDITION_ID = "EVALGATE-air-quality"
 
 AIR_QUALITY_EXTREME_CLEAR = "EXTREME_CLEAR"
 AIR_QUALITY_GOOD = "GOOD"
+# 2026-12 owner ruling: the class vocabulary follows Taiwan AQI's 良好/普通
+# split. GOOD now means 良好 (PM2.5 <= 15.4); FAIR is 普通 (15.5-35.4) — the air
+# earlier shipped as 「空氣良」 at 23.6 µg/m³, which the official index calls 普通.
+AIR_QUALITY_FAIR = "FAIR"
 AIR_QUALITY_HAZY = "HAZY"
 AIR_QUALITY_HEAVY_HAZE = "HEAVY_HAZE"
 AIR_QUALITY_CLASSES = (AIR_QUALITY_EXTREME_CLEAR, AIR_QUALITY_GOOD,
-                       AIR_QUALITY_HAZY, AIR_QUALITY_HEAVY_HAZE)
+                       AIR_QUALITY_FAIR, AIR_QUALITY_HAZY,
+                       AIR_QUALITY_HEAVY_HAZE)
 # Four-level vocabulary shared with CL-UI-124 (exact strings, owner-fixed).
 AIR_QUALITY_LABELS = {
     AIR_QUALITY_EXTREME_CLEAR: {"zh-TW": "極澄澈", "en": "extremely clear",
                                 "ja": "極めて澄明"},
     AIR_QUALITY_GOOD: {"zh-TW": "空氣良", "en": "clean air", "ja": "空気良好"},
+    AIR_QUALITY_FAIR: {"zh-TW": "空氣普通", "en": "fair air", "ja": "空気やや濁り"},
     AIR_QUALITY_HAZY: {"zh-TW": "空氣略霾", "en": "slightly hazy", "ja": "やや靄る"},
     AIR_QUALITY_HEAVY_HAZE: {"zh-TW": "霧霾濃重", "en": "heavy haze",
                              "ja": "濃い霧靄"},
