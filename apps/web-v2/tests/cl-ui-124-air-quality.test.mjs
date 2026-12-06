@@ -320,7 +320,7 @@ async function boot() {
     await new Promise(r => server.listen(0, '127.0.0.1', r));
     baseURL = `http://127.0.0.1:${server.address().port}/`;
     chrome = spawn(BROWSER, ['--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
-      '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--lang=zh-TW','--no-first-run',
+      '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--lang=zh-TW','--accept-lang=zh-TW','--no-first-run',
       '--remote-debugging-port=0', '--window-size=1440,900',
       '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clui124-')), 'about:blank'], {stdio: ['ignore', 'ignore', 'pipe']});
     const wsUrl = await new Promise((resolve, reject) => {

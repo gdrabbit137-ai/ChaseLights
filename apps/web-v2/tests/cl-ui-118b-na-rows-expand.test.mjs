@@ -156,7 +156,7 @@ async function bootBrowser() {
     chrome = spawn(BROWSER, [
       '--headless=new','--disable-gpu','--no-sandbox','--disable-dev-shm-usage',
       '--enable-unsafe-swiftshader','--use-angle=swiftshader',
-      '--lang=zh-TW','--no-first-run','--remote-debugging-port=0',
+      '--lang=zh-TW','--accept-lang=zh-TW','--no-first-run','--remote-debugging-port=0',
       '--window-size=1280,900',
       '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clui118b-')), 'about:blank'],
       {stdio: ['ignore','ignore','pipe']});

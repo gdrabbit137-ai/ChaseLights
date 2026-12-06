@@ -21,7 +21,7 @@ before(async()=>{
   }catch{res.writeHead(404).end();}});
   await new Promise(done=>server.listen(0,'127.0.0.1',done));
   url=`http://127.0.0.1:${server.address().port}`;
-  browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||chromium.executablePath(),headless:true,args:['--lang=zh-TW', '--no-sandbox']});
+  browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||chromium.executablePath(),headless:true,args:['--lang=zh-TW','--accept-lang=zh-TW', '--no-sandbox']});
 });
 after(async()=>{await browser?.close();if(server)await new Promise(done=>server.close(done));});
 

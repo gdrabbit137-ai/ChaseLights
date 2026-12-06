@@ -54,7 +54,7 @@ function bootBrowser() {
   if (!browserPromise) {
     browserPromise = chromium.launch({
       executablePath: process.env.CHROMIUM_EXECUTABLE || '/usr/bin/chromium',
-      headless: true, args:['--lang=zh-TW', '--no-sandbox'],
+      headless: true, args:['--lang=zh-TW','--accept-lang=zh-TW', '--no-sandbox'],
     });
   }
   return browserPromise;

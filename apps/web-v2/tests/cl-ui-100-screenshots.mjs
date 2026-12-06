@@ -37,7 +37,7 @@ const base = `http://127.0.0.1:${server.address().port}/`;
 
 const chrome = spawn(BROWSER, [
   '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
-  '--lang=zh-TW','--no-first-run', '--remote-debugging-port=0',
+  '--lang=zh-TW','--accept-lang=zh-TW','--no-first-run', '--remote-debugging-port=0',
   '--window-size=1280,900', '--hide-scrollbars',
   '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clui100-')), 'about:blank',
 ], { stdio: ['ignore', 'ignore', 'pipe'] });

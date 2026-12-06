@@ -26,7 +26,7 @@ await new Promise(r=>server.on('listening',r));
 const base = `http://127.0.0.1:${server.address().port}/`;
 let chrome = spawn(BROWSER,[
   '--headless=new','--disable-gpu','--no-sandbox','--disable-dev-shm-usage',
-  '--lang=zh-TW','--no-first-run','--remote-debugging-port=0',
+  '--lang=zh-TW','--accept-lang=zh-TW','--no-first-run','--remote-debugging-port=0',
   '--user-data-dir='+mkdtempSync(join(tmpdir(),'clui23-')),'about:blank'],
   {stdio:['ignore','ignore','pipe']});
 const wsUrl = await new Promise((resolve,reject)=>{

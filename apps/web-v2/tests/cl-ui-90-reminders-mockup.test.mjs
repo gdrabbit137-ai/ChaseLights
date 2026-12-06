@@ -231,7 +231,7 @@ test('CL-UI-90 (8) headless 1280/390 — cards render the mockup anatomy live', 
   const baseURL = `http://127.0.0.1:${server.address().port}/`;
   const chrome = spawn(BROWSER, [
     '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
-    '--lang=zh-TW','--no-first-run', '--remote-debugging-port=0', '--window-size=1280,900',
+    '--lang=zh-TW','--accept-lang=zh-TW','--no-first-run', '--remote-debugging-port=0', '--window-size=1280,900',
     '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clui90-')), 'about:blank'],
     { stdio: ['ignore', 'ignore', 'pipe'] });
   let ws = null, send = null, evaljs = null;

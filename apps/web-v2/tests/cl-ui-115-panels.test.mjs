@@ -44,7 +44,7 @@ test.before(async()=>{
   base=`http://127.0.0.1:${server.address().port}`;
   const pw=await import(pathToFileURL(PW_MODULE).href);
   const chromium=pw.chromium||(pw.default&&pw.default.chromium);
-  browser=await chromium.launch({executablePath:BROWSER,args:['--lang=zh-TW', '--no-sandbox','--disable-dev-shm-usage']});
+  browser=await chromium.launch({executablePath:BROWSER,args:['--lang=zh-TW','--accept-lang=zh-TW', '--no-sandbox','--disable-dev-shm-usage']});
 });
 
 test.after(async()=>{

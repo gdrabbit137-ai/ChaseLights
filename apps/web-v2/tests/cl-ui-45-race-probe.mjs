@@ -29,7 +29,7 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const baseURL = `http://127.0.0.1:${server.address().port}/`;
 
 const chrome = spawn(BROWSER, ['--headless=new','--disable-gpu','--no-sandbox','--disable-dev-shm-usage',
-  '--lang=zh-TW','--no-first-run','--remote-debugging-port=0','--window-size=1280,1000',
+  '--lang=zh-TW','--accept-lang=zh-TW','--no-first-run','--remote-debugging-port=0','--window-size=1280,1000',
   ...FLAGS, '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clui45-')), 'about:blank'],
   {stdio:['ignore','ignore','pipe']});
 const wsUrl = await new Promise((resolve, reject) => {

@@ -64,7 +64,7 @@ before(async () => {
   baseURL = `http://127.0.0.1:${server.address().port}`;
   browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_EXECUTABLE || '/usr/bin/chromium',
-    headless: true, args:['--lang=zh-TW', '--no-sandbox'],
+    headless: true, args:['--lang=zh-TW','--accept-lang=zh-TW', '--no-sandbox'],
   });
 });
 after(async () => {

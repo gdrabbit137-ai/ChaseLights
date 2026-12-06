@@ -42,7 +42,7 @@ before(async()=>{
     res.writeHead(200,{'Content-Type':{'.html':'text/html','.mjs':'text/javascript','.json':'application/json','.css':'text/css'}[extname(file)]||'application/octet-stream'}).end(bytes);
   }catch{res.writeHead(404).end();}});
   await new Promise(done=>server.listen(0,'127.0.0.1',done));url=`http://127.0.0.1:${server.address().port}`;
-  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE||'/usr/bin/chromium',args:['--lang=zh-TW', '--no-sandbox']});
+  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE||'/usr/bin/chromium',args:['--lang=zh-TW','--accept-lang=zh-TW', '--no-sandbox']});
 });
 after(async()=>{await browser?.close();if(server?.listening)await new Promise(done=>server.close(done));});
 
