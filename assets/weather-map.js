@@ -1516,6 +1516,11 @@
           catch (_) { rememberRegionHomeCamera(); }
           return true;
         }
+        // CL-CDP-CI-1: the tw default is a PHOTOGRAPHY view; a container that
+        // reports a transient size lets fitBounds settle at East-Asia scale
+        // (measured 6.575). Floor the default camera at 7 for the non-animated
+        // path; explicit URL cameras never reach here.
+        try { if (state.map.getZoom() < 7) state.map.jumpTo({center: state.map.getCenter(), zoom: 7}); } catch (_) {}
       }
       rememberRegionHomeCamera();
       return true;

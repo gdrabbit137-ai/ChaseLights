@@ -140,7 +140,7 @@ test('CL-UI-110b (4): the word is never concatenated with hours in any visible s
 });
 
 test('CL-UI-110b (5): cache-bust stamp advanced for app.js', () => {
-  assert.match(indexSource, /assets\/app\.js\?v=clui161/);
-  assert.equal((indexSource.match(/\?v=clui161/g) || []).length,3, 'app.css + app.js + icons.js at clui150 (CL-UI-115 added the icon set)');
-  assert.match(indexSource, /assets\/app\.js\?v=clui161/);
+  assert.match(indexSource, /assets\/app\.js\?v=clui162/);
+  assert.equal((indexSource.match(/\?v=clui162/g) || []).length,3, 'app.css + app.js + icons.js at clui150 (CL-UI-115 added the icon set)');
+  assert.match(indexSource, /assets\/app\.js\?v=clui162/);
 });
