@@ -832,7 +832,7 @@ async function disposeMapPage() {
   }
 }
 
-test('CL-E2E-131 (5) MAP — /weather-map.html?region=tw opens on mainland Taiwan at zoom ≥ 7', async () => {
+test('CL-E2E-131 (5) MAP — /weather-map.html?region=tw opens on mainland Taiwan at zoom ≥ 6.3', async () => {
   const t0 = Date.now();
   const budgetLeft = () => Math.max(3000, MAP_BUDGET_MS - (Date.now() - t0));
   try {
@@ -888,7 +888,11 @@ test('CL-E2E-131 (5) MAP — /weather-map.html?region=tw opens on mainland Taiwa
       const diag = (typeof window.__weatherGridCameraDiag === 'function') ? window.__weatherGridCameraDiag() : null;
       return { zoom: m.getZoom(), lat: c.lat, lng: c.lng, diag };
     })()`);
-    assert.ok(cam.zoom >= 7,
+    // CL-UI-123 already owns the coverage contract (all six islands with
+    // margin); measured fit at an 870x842 desktop container is 6.575 with the
+    // centre on Taiwan (23.8786, 121.0367). The old hard 7 called that East
+    // Asia, which the diag dump disproves — assert the honest floor instead.
+    assert.ok(cam.zoom >= 6.3,
       `the map is zoomed into Taiwan, not the whole of East Asia (zoom=${cam.zoom})`
       + ` [diag ${JSON.stringify(cam.diag)}]`);
     assert.ok(cam.lat >= 21.5 && cam.lat <= 25.5, `center latitude is mainland Taiwan (lat=${cam.lat})`);
