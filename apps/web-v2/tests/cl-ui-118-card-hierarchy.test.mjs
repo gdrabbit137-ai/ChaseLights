@@ -954,6 +954,7 @@ browserTest('CL-UI-118 A (6): the note reserve covers the longest note with ≥6
   for (const {w, band} of RESERVE_PROBES) {
     await load(w, 900);
     await buildFixtureGrid(specs);
+    await evaljs('(() => { if (window.__clui118SyncNoteReserve) window.__clui118SyncNoteReserve(); return true; })()');
     const m = await evaljs(`(() => {
       const reserve = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cl-card-r-note')) || 0;
       const notes = [];

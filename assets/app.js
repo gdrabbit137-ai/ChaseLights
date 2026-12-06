@@ -4159,7 +4159,7 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       const root=document.documentElement;
       if(!root)return;
       if(root.clientWidth<=768){root.style.removeProperty('--cl-card-r-note');return;}
-      const notes=Array.prototype.slice.call(document.querySelectorAll('#spots-container .card .access-note'));
+      const notes=Array.prototype.slice.call(document.querySelectorAll('.card .access-note'));
       if(!notes.length){root.style.removeProperty('--cl-card-r-note');return;}
       let max=0;
       notes.forEach(n=>{const h=n.getBoundingClientRect().height;if(h>max)max=h;});
@@ -4167,6 +4167,8 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       root.style.setProperty('--cl-card-r-note',Math.ceil(max+8)+'px');
     }
     window.addEventListener('resize',()=>clui118SyncNoteReserve());
+    // CL-CDP-UI-1 test seam: fixture grids built after first paint measure too.
+    if(typeof window!=='undefined')window.__clui118SyncNoteReserve=clui118SyncNoteReserve;
 
     function opportunityScoreClass(score){return score>=80?'high':score>=65?'mid':'low';}
     // CL-UI-16: featured (sparse) list orders the few remaining cards by
