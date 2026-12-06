@@ -173,7 +173,11 @@ async function cardCenterProbe() {
       cx, cy,
       display: ov ? getComputedStyle(ov).display : 'absent',
       overlayHidden: ov ? ov.hidden : null,
-      hit: el ? {tag: el.tagName, cls: el.className, inside: card.contains(el)} : null,
+      hit: el ? {tag: el.tagName, cls: el.className, inside: card.contains(el),
+        rect: (() => { const h = el.getBoundingClientRect(); return {x: Math.round(h.left), y: Math.round(h.top), w: Math.round(h.width), h: Math.round(h.height)}; })(),
+        owner: (() => { const c = el.closest && el.closest('.card'); return c ? c.getAttribute('data-place-id') : null; })()} : null,
+      cardRect: {x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height)},
+      cardId: card.getAttribute('data-place-id'),
       adminMenuDisplay: (() => {
         const d = document.querySelector('.admin-filter');
         const menu = document.querySelector('.admin-filter-menu');
@@ -203,7 +207,9 @@ for (const vp of [{name: 'mobile 390px', w: 390, h: 844, mobile: true}, {name: '
     assert.equal(probe.overlayHidden, true, 'overlay element carries [hidden]');
     assert.ok(['none', 'absent'].includes(probe.adminMenuDisplay), 'closed admin-filter-menu must not render'); // CL-INT-103: CL-UI-49 merged admin picker renders conditionally (absent) or display:none — both honest
     assert.ok(probe.hit, 'elementFromPoint must hit something');
-    assert.ok(probe.hit.inside, `card center must hit the card or a descendant, hit ${probe.hit.tag}.${probe.hit.cls}`);
+    assert.ok(probe.hit.inside,
+      `card center must hit the card or a descendant, hit ${probe.hit.tag}.${probe.hit.cls}`
+      + ` (card ${probe.cardId} @${JSON.stringify(probe.cardRect)}, hit @${JSON.stringify(probe.hit.rect)}, owner ${probe.hit.owner})`);
     assert.equal(probe.modalOpen, false);
     // CL-CI-37: a real click landing while the app is still wiring handlers
     // (cumulative-suite load) is a timing miss, not a hit-target regression —
@@ -212,7 +218,8 @@ for (const vp of [{name: 'mobile 390px', w: 390, h: 844, mobile: true}, {name: '
     for (let attempt = 0; attempt < 3 && !modalOpen; attempt++) {
       const center = await cardCenterProbe();
       assert.ok(center.hit && center.hit.inside,
-                `card center must hit the card or a descendant (attempt ${attempt + 1}), hit ${center.hit ? center.hit.tag + '.' + center.hit.cls : null}`);
+                `card center must hit the card or a descendant (attempt ${attempt + 1}), hit ${center.hit ? center.hit.tag + '.' + center.hit.cls : null}`
+                + ` (card ${center.cardId} @${JSON.stringify(center.cardRect)}, hit @${center.hit && center.hit.rect}, owner ${center.hit && center.hit.owner})`);
       await realClick(center.cx, center.cy);
       const after = await evaljs(`({modalOpen: document.getElementById('modal-overlay').style.display === 'flex'})`);
       modalOpen = after.modalOpen;
