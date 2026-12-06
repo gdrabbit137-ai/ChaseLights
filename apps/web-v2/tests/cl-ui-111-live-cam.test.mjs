@@ -509,7 +509,7 @@ test('CL-UI-120 (H2c): tw-002 象山 — 臺北市政府觀光傳播局 per-entr
   }
 });
 
-test('CL-UI-111 (H3): subject panel 「拍攝位置」 entry opens the same live panel; mobile 390 row keeps 44px targets', async () => {
+test('CL-UI-111 (H3): subject panel 「拍攝位置」 entry opens the same live panel; mobile 390 row keeps 44px targets', async (t) => {
   await bootBrowser();
   {
     await loadPage();
@@ -525,6 +525,10 @@ test('CL-UI-111 (H3): subject panel 「拍攝位置」 entry opens the same live
       return {open:ov&&ov.style.display==='flex'};
     })()`);
     assert.equal(panel.open, true);
+    // The live entry only exists where the served live_cam.json has a camera;
+    // skip honestly when this refresh carries none (CI bundles rotate).
+    const camCards = await evaljs(`document.querySelectorAll('.card [data-live-btn]').length`);
+    if (!camCards) { t.skip('no live-cam card in the current bundle'); return; }
     const entry = await evaljs(`new Promise((resolve,reject)=>{
       const t0=Date.now();
       const iv=setInterval(()=>{
