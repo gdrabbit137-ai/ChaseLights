@@ -402,7 +402,7 @@ browserTest('CL-UI-116: rendered zh-TW and en pages carry no emoji in the card f
   const {fileURLToPath,pathToFileURL}=await import('node:url');
   const HERE=dirname(fileURLToPath(import.meta.url));
   const ROOT=normalize(join(HERE,'..','..','..'));
-  const PW=process.env.PLAYWRIGHT_MODULE||join(ROOT,'.ci','tooling','node_modules','playwright','index.js');
+  const PW=resolvePwPath(process.env.PLAYWRIGHT_MODULE)||join(ROOT,'.ci','tooling','node_modules','playwright','index.js');
   const CHROME=BROWSER;
   const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'};
   const server=createServer((req,res)=>{

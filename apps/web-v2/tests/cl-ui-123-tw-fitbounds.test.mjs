@@ -27,7 +27,10 @@ import { dirname } from 'node:path';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WEB = resolve(HERE, '..', '..', '..');
 
-const PLAYWRIGHT = process.env.PLAYWRIGHT_MODULE
+// A directory path is valid for require() but NOT for ESM import; accept either
+// spelling from PLAYWRIGHT_MODULE (CI exports the package root).
+const resolvePwPath=(v)=>!v?v:(/\.(c)?js$/.test(v)?v:join(v,'index.js'));
+const PLAYWRIGHT = resolvePwPath(process.env.PLAYWRIGHT_MODULE)
   || join(WEB, '.ci', 'tooling', 'node_modules', 'playwright', 'index.js');
 const CHROMIUM = process.env.CHROMIUM_EXECUTABLE
   || process.env.CHROME_PATH
