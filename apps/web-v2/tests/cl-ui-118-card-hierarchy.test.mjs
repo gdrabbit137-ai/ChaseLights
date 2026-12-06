@@ -1042,9 +1042,12 @@ browserTest('CL-UI-118 A (5c): a synthesised 資料不足 card keeps its band an
     host.id = 'clui118-synthetic-row';
     host.style.cssText = 'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:1200px;margin:40px 0';
     document.body.appendChild(host);
+    // 夜景/倒影/雲海 — deliberately NOT 日出/日落: the astro normalizer drops a
+    // sunrise row whose window is impossible for the day, so an astro name made
+    // the "three rows" fixture depend on the current clock (2 rows after dawn).
     const cards = [
       make('cluifixture-one', ['夜景'], 'GUIDANCE_SATISFIED'),
-      make('cluifixture-three', ['夜景', '日出', '雲海'], 'GUIDANCE_SATISFIED'),
+      make('cluifixture-three', ['夜景', '倒影', '雲海'], 'GUIDANCE_SATISFIED'),
       make('cluifixture-none', [], 'NOT_EVALUABLE'),
     ];
     // The card element itself is what createCard returns — append it.
