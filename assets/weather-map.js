@@ -1516,11 +1516,9 @@
           catch (_) { rememberRegionHomeCamera(); }
           return true;
         }
-        // CL-CDP-CI-1: the tw default is a PHOTOGRAPHY view; a container that
-        // reports a transient size lets fitBounds settle at East-Asia scale
-        // (measured 6.575). Floor the default camera at 7 for the non-animated
-        // path; explicit URL cameras never reach here.
-        try { if (state.map.getZoom() < 7) state.map.jumpTo({center: state.map.getCenter(), zoom: 7}); } catch (_) {}
+        // CL-CDP-CI-1: do NOT hard-floor the zoom here — forcing 7 cropped the
+        // six-island fit (CL-UI-123). The re-fit runs from the load handler
+        // instead, after the container has a real size.
       }
       rememberRegionHomeCamera();
       return true;
@@ -2455,9 +2453,16 @@
         // explicit camera — user cameras are never overridden.
         try{
           const hasSpot=!!(state.deepLink&&state.deepLink.spot);
-          if(!hasSpot && !urlHasExplicitCamera() && map.getZoom() < 7){
-            applyRegionDefaultCamera({force:true});
-          }
+          const settle=()=>{
+            if(hasSpot || urlHasExplicitCamera()) return;
+            if(!state.map || !state.map.getContainer()) return;
+            const box=state.map.getContainer().getBoundingClientRect();
+            if(box.width<50 || box.height<50) return;
+            if(map.getZoom() < 7) applyRegionDefaultCamera({force:true});
+          };
+          settle();
+          // the container can still be settling one frame later
+          window.setTimeout(settle, 350);
         }catch(_){ /* camera settle is best-effort */ }
         // CL-WG-24: preserve the camera that setViewBbox just fitted. A
         // deep-link spot camera can land on state.view BEFORE the basemap
