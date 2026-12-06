@@ -167,7 +167,9 @@ test('CL-UI-115 §1: card row, hourly chip, filter row and summary all render th
   assert.match(appSource,/<span class="subj-chip">\$\{clIconSvg\(c\.genre\)\} \$\{esc\(c\.label\)\}<\/span>/,'the hourly subject chip carries its glyph plus the text label');
   // filter row
   assert.match(appSource,/const icon=clIconSvg\(iconKey\|\|key\);b\.innerHTML=`\$\{icon\?icon\+' ':''\}\$\{esc\(label\)\}`/,'the filter chip renders glyph + text');
-  assert.match(appSource,/clui66SubjectCatalogKeys\.forEach\(k=>mk\(k,clui66SubjectCatalogNames\[k\]\?clui66SubjectDisplayName\(k\):null,clui66SubjectCatalogGenres\[k\]\|\|k\)\)/,'the filter row passes the artifact genre as the icon key');
+  // CL-UI-129 rewrote the strip loop (union catalog + today counts); the genre
+  // contract is unchanged — every chip still passes the artifact genre as icon.
+  assert.match(appSource,/clui66SubjectCatalogKeys\.forEach\(k=>\{[\s\S]*?mk\(k,clui66SubjectCatalogNames\[k\]\?clui66SubjectDisplayName\(k\):null,clui66SubjectCatalogGenres\[k\]\|\|k,\{empty:/,'the filter row passes the artifact genre as the icon key');
   // A catalog key without a localized name still renders glyph + text (the
   // shipped theme label table is the fallback), so no chip is ever bare text.
   assert.match(appSource,/if\(label==null\)\{b\.innerHTML=themeLabelHtml\(iconKey\|\|key\);\}/,'the no-name fallback still goes through themeLabelHtml');

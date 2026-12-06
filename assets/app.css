@@ -2779,6 +2779,11 @@
   border: 1px solid var(--cl-border); font-size: var(--cl-fs-12); transition: all 0.2s ease;
 }
 .subject-chip:hover { border-color: var(--cl-border-strong); }
+/* CL-UI-129: a genre the artifact carries only on LATER days stays in the strip
+   (greyed, dashed) so it is discoverable, but it cannot be selected into a dead
+   filter — the tooltip says 「今日無符合時段」. */
+.subject-chip--empty { opacity: 0.45; border-style: dashed; cursor: not-allowed; }
+.subject-chip--empty:hover { border-color: var(--cl-border); }
 .subject-chip.active { background: var(--cl-bg-3); border: 1.5px solid var(--cl-border-strong); color: var(--cl-text-1); font-weight: 600; }
 
 /* CL-UI-69: per-subject card rows — one line per suitable subject
