@@ -972,17 +972,22 @@ browserTest('CL-UI-118 A (6): the note reserve covers the longest note with ≥6
           stripH: Math.round(s.getBoundingClientRect().height*100)/100,
           cardW: Math.round(c.getBoundingClientRect().width)});
       }
-      return {reserve, cw: document.documentElement.clientWidth, notes};
+      const inlineVar = document.documentElement.style.getPropertyValue('--cl-card-r-note').trim();
+      const seamWired = typeof window.__clui118SyncNoteReserve === 'function';
+      const maxNote = notes.length ? Math.max(...notes.map(n => n.h)) : null;
+      return {reserve, inlineVar, seamWired, maxNote, cw: document.documentElement.clientWidth, notes};
     })()`);
     assert.equal(m.notes.length, 3, `${band} @${w}: the fixture paints its three access notes (${m.notes.length})`);
     const longest = m.notes.slice().sort((a, b) => b.h - a.h)[0];
     measured.push({w, band, reserve: m.reserve, longest: longest.h, chars: longest.chars, cardW: longest.cardW});
     if (m.reserve > 0) {
       assert.ok(m.reserve - longest.h >= 6,
-        `${band} @${w}: reserve ${m.reserve}px must clear the longest ${longest.chars}-char note (${longest.h}px on a ${longest.cardW}px card) by ≥6px — got ${Math.round((m.reserve - longest.h) * 100) / 100}px`);
+        `${band} @${w}: reserve ${m.reserve}px must clear the longest ${longest.chars}-char note (${longest.h}px on a ${longest.cardW}px card) by ≥6px — got ${Math.round((m.reserve - longest.h) * 100) / 100}px`
+        + ` [diag seam=${m.seamWired} inline=${m.inlineVar || '(none)'} computed=${m.reserve} maxNote=${m.maxNote} cw=${m.cw}]`);
       for (const n of m.notes) {
         assert.ok(n.stripH <= m.reserve + 1,
-          `${band} @${w} ${n.id}: the strip stays at its ${m.reserve}px reserve (got ${n.stripH}px for a ${n.h}px note)`);
+          `${band} @${w} ${n.id}: the strip stays at its ${m.reserve}px reserve (got ${n.stripH}px for a ${n.h}px note)`
+          + ` [diag seam=${m.seamWired} inline=${m.inlineVar || '(none)'} maxNote=${m.maxNote} cw=${m.cw}]`);
       }
     } else {
       // ≤768 px: one column, no reserve — the strip is the note's own box.
