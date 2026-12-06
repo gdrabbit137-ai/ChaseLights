@@ -294,6 +294,23 @@ def load_copy():
     return genres, fails
 
 
+def load_genre_full_names():
+    """CL-UI-129: full trilingual genre titles for chip title/aria-label.
+
+    The chip's VISIBLE label stays the 2–3 char short name; the full name
+    (迷霧森林 / Misty Forest / 霧の森) rides as tooltip + a11y name. Both ship
+    in the same artifact dictionary block, minted from the template
+    `title_i18n` — no new copy file, no UI-side table to drift.
+    """
+    out = {}
+    for path in sorted((ROOT / "data/v2/templates").glob("*.json")):
+        doc = json.loads(path.read_bytes().decode("utf-8"))
+        title = doc.get("title_i18n")
+        if isinstance(title, dict) and title:
+            out[doc.get("template_id") or path.stem] = title
+    return out
+
+
 def _condition_sort_key(cond, priority_map):
     """Most-core-first sort key: priority, then role, then tier, then order."""
     role_rank = 0 if cond.get("role") == "REQUIRED" else 1
@@ -1058,7 +1075,9 @@ def derive_place_days(bundle, genres, fails):
             },
             "tier_semantics": tier_semantics,
         },
-        "dictionaries": {"genre_short_names": genres, "fail_reason_short": fails["words"]},
+        "dictionaries": {"genre_short_names": genres,
+                         "genre_full_names": load_genre_full_names(),
+                         "fail_reason_short": fails["words"]},
         "places": places_out,
     }, unknown_metrics
 
