@@ -12,7 +12,10 @@ import { readFileSync } from 'node:fs';
 const appSource = readFileSync(new URL('../../../assets/app.js', import.meta.url), 'utf8');
 const cssSource = readFileSync(new URL('../../../assets/app.css', import.meta.url), 'utf8');
 const builderSource = readFileSync(new URL('../../../data/v2/tools/build_subject_cards.py', import.meta.url), 'utf8');
-const artifact = JSON.parse(readFileSync(new URL('../../../data/v2/evaluations/subject-cards-20261112T202312Z.json', import.meta.url), 'utf8'));
+// CL-CI-36: never copy the refreshable artifact filename — resolve it from the
+// one pointer that ships with the page.
+const artifactName = /const V2_SUBJECT_CARDS_FILE='([^']+)'/.exec(appSource)[1];
+const artifact = JSON.parse(readFileSync(new URL(`../../../data/v2/evaluations/${artifactName}`, import.meta.url), 'utf8'));
 
 const grab = (start, end) => {
   const i = appSource.indexOf(start);
