@@ -2443,6 +2443,17 @@
         setBasemapStatus('ready','MapLibre · OpenFreeMap');
         setViewBbox(state.view || state.data.bbox);
         clampSpotCameraZoom();
+        // CL-CDP-CI-1: a fitBounds that ran while the container still had a
+        // placeholder size settles near East Asia (measured zoom 6.575 in CI,
+        // ≥7 expected). Once the map has actually loaded, re-fit the region
+        // default if the camera is still zoomed out and the URL carries no
+        // explicit camera — user cameras are never overridden.
+        try{
+          const hasSpot=!!(state.deepLink&&state.deepLink.spot);
+          if(!hasSpot && !urlHasExplicitCamera() && map.getZoom() < 7){
+            applyRegionDefaultCamera({force:true});
+          }
+        }catch(_){ /* camera settle is best-effort */ }
         // CL-WG-24: preserve the camera that setViewBbox just fitted. A
         // deep-link spot camera can land on state.view BEFORE the basemap
         // 'load' event fires (deferred full-bundle spot application while
