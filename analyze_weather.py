@@ -257,9 +257,13 @@ def _day_weather_block(items, winner=None):
         if not sources:
             return None
         if sources == {VISIBILITY_PROVIDER}:
+            # A mixed-provider series can be flagged even when every source
+            # reads best_match; the flags are the honest signal then.
+            if any(h.get("visibility_unstable") for h in subset):
+                return "mixed_unstable"
             return VISIBILITY_PROVIDER
         if VISIBILITY_PROVIDER in sources:
-            return "mixed"
+            return "mixed_unstable" if any(h.get("visibility_unstable") for h in subset) else "mixed"
         return OPEN_METEO_WEATHER_MODEL
 
     def _hour(h):
@@ -496,6 +500,7 @@ def analyze_spot(spot, kp_rows=None):
         # (some) hours fell back to the capped gfs series. Published so a
         # consumer can tell a real 24.1 from a ceiling.
         "visibility_model": raw.get("visibility_model"),
+        "visibility_series_flags": raw.get("visibility_series_flags"),
         "visibility_status": raw.get("visibility_status"),
         "visibility_reason": raw.get("visibility_reason"),
     }

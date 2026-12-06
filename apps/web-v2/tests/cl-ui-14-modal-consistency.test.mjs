@@ -156,7 +156,7 @@ test('CL-UI-14 F6: visibility is only labelled for a KNOWN capped leg',()=>{
   const rowBlock=grab('(spot.hourly_forecast||[])','decorateWeatherTimeline(spot');
   // CL-UI-82: the mobile details render the cap via visCellHtml, which now
   // needs the row's visibility_source to know whether the hour is capped.
-  assert.match(rowBlock,/\$\{visCellHtml\(item\.visibility,item\.visibility_source\)\}/);
+  assert.match(rowBlock,/\$\{visCellHtml\(item\.visibility,item\.visibility_source,item\.visibility_unstable\)\}/);
 });
 
 test('CL-UI-14 F7: a single timezone convention (GMT+8) across card and modal',()=>{

@@ -148,7 +148,7 @@ test('CL-UI-82 (8): height/scan tokens + raw cap kept OUT of the card face', () 
   const cardBlock = grab("const card=document.createElement('div');card.className=`timeline-mobile-card", 'mobile.appendChild(card);');
   assert.ok(cardBlock.includes('hourWxText(item)'), 'card face uses the plain-language layer (CL-CI-44: WMO + temp + plain sentence)');
   assert.ok(!/class="timeline-mobile-quick/.test(cardBlock), 'old quick raw row retired');
-  assert.ok(cardBlock.includes('${visCellHtml(item.visibility,item.visibility_source)}'), 'details vis uses the short cap cell (tooltip, never the full cap text)');
+  assert.ok(cardBlock.includes('${visCellHtml(item.visibility,item.visibility_source,item.visibility_unstable)}'), 'details vis uses the short cap cell (tooltip, never the full cap text)');
   assert.ok(!cardBlock.includes('visibilityText(item.visibility)'), 'full cap string never rendered on the card');
   // cache-bust advanced
   assert.equal((indexSource.match(/\?v=clui102/g) || []).length,2, 'feedback-ui at clui102 (app.js + app.css advanced to clui120) (app.js advanced to clui118, CL-UI-110)');

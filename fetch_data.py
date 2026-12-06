@@ -14,6 +14,7 @@ from opportunity_runtime import (
     evaluate_opportunity_recommendation,
 )
 from photography_environment import classify_fog_haze
+from visibility_series_guard import annotate_hours as annotate_visibility_series
 from photography_transparency import evaluate_transparency
 from spatial_weather import (
     build_spatial_request_plan,
@@ -2970,6 +2971,11 @@ def fetch_weather_for_spot(spot, lang="zh-TW", kp_rows=None, snapshot_sink=None)
                 "is_past": utc_dt < now_utc,
             })
 
+        # CL-VIS-SERIES: mark (never rewrite) hours whose visibility jumps
+        # against both neighbours while the weather row did not move — the
+        # mixed-provider sawtooth (tw-191 12/07 27.3 -> 7.0 -> 4.1 -> 27.4).
+        visibility_series_flags = annotate_visibility_series(hourly_forecast)
+
         future_items = [h for h in hourly_forecast if not h["is_past"]]
         search_pool = future_items if future_items else hourly_forecast
         best_item = max(search_pool, key=lambda x: x["score"]) if search_pool else {}
@@ -3015,6 +3021,7 @@ def fetch_weather_for_spot(spot, lang="zh-TW", kp_rows=None, snapshot_sink=None)
             # fallback happened. A consumer must never present a gfs hour's
             # 24.1 as a measurement.
             "visibility_model": visibility_model,
+            "visibility_series_flags": visibility_series_flags,
             "visibility_status": (
                 "ok" if visibility_model == VISIBILITY_PROVIDER
                 else ("partial" if visibility_model == "mixed" else "unavailable")

@@ -642,6 +642,9 @@ def derive(bundle, weather_dir, now=None, stats: dict | None = None,
             # marker must survive into this artifact — dropping it here is how
             # a real 62.9 km reading gets labelled 「≥ 24 km」.
             "visibility_source": _source(row.get("visibility_source")),
+            # CL-VIS-SERIES: propagate the neighbour-consistency mark so the
+            # card can show 「~」 and withhold strong clear/fog claims.
+            **({"visibility_unstable": True} if row.get("visibility_unstable") else {}),
             "is_today": True,
             # CL-PHYS-08 / CL-UI-124: the grouped reading + badge inputs. A row
             # whose cells are unavailable carries class null, which the client

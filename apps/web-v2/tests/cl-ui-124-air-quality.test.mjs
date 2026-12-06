@@ -115,7 +115,7 @@ test('CL-UI-124 A4: no air_quality_class → today\'s UI exactly (no group, no b
   assert.equal(zh.clui124BadgeHtml(spotOf('mountain_view'), old, null), '', 'no badge');
   const cells = zh.clui124KvAir(old);
   assert.equal(cells, '', 'no air cells when the hour carries no class');
-  assert.ok(appSource.includes(`<span><span class="cap">\${esc(d().th_vis)}</span> <b class="key-metric td-vis">\${visCellHtml(item.visibility,item.visibility_source)}</b></span>\${clui124KvAir(item)}`),
+  assert.ok(appSource.includes(`<span><span class="cap">\${esc(d().th_vis)}</span> <b class="key-metric td-vis">\${visCellHtml(item.visibility,item.visibility_source,item.visibility_unstable)}</b></span>\${clui124KvAir(item)}`),
     'the shipped visibility cell stays in the kv row, with the air cells appended after it');
   assert.equal(zh.clui124MobileVis(old), '20 km');
 });

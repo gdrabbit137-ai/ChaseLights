@@ -45,8 +45,8 @@ test('CL-UI-79 (1): source contract — 560px subject-panel modal, max-content g
   assert.match(cssSource, /\.timeline-table-wrap\{overflow-x:auto\}/);
   assert.doesNotMatch(cssSource, /min-width:1080px/);
   assert.match(cssSource, /\.terminal-table td\.td-vis\{width:88px;min-width:88px;max-width:88px\}/);
-  assert.match(appSource, /function visCellHtml\(km,src\)/);
-  assert.match(appSource, /class="key-metric td-vis">\$\{visCellHtml\(item\.visibility,item\.visibility_source\)\}/);
+  assert.match(appSource, /function visCellHtml\(km,src(,unstable)?\)/);
+  assert.match(appSource, /class="key-metric td-vis">\$\{visCellHtml\(item\.visibility,item\.visibility_source,item\.visibility_unstable\)\}/);
   assert.match(appSource, /class="vis-cap" title="\$\{esc\(d\(\)\.tip_vis\)\}">≥ 24 km<\/span>/);
   const mediaEnd = cssSource.indexOf('\n}', cssSource.indexOf('@media (min-width:768px){'));
   const desk = cssSource.slice(cssSource.indexOf('@media (min-width:768px){'), mediaEnd + 1);

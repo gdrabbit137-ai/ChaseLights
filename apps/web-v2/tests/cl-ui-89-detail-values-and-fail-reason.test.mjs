@@ -156,7 +156,7 @@ test('CL-UI-89 (7): 詳細氣象 strip never truncates — content-sized flex ce
   // gains the shared glyph prefix.
   assert.ok(cardBlock.includes('<b>${clIconSvg(\'cloud_base\')} ${d().th_cloud_base}</b>'),
     'raw metric inside details: th_cloud_base (cloud_base glyph + i18n label)');
-  assert.ok(cardBlock.includes('${visCellHtml(item.visibility,item.visibility_source)}'), 'vis value in the details block');
+  assert.ok(cardBlock.includes('${visCellHtml(item.visibility,item.visibility_source,item.visibility_unstable)}'), 'vis value in the details block');
 });
 
 test('CL-UI-89 (8): cache-bust stamp advanced to clui102', () => {
