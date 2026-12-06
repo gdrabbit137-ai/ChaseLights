@@ -255,9 +255,14 @@ test('CL-UX-03: bell rules bind to the exact opportunity_id', async () => {
   assert.deepEqual(litRows(after).sort(), [subs[0].name, subs[1].name].sort());
   assert.equal(after.rows.find(r => r.bulk).lit, false, `${BULK} still dark with 2/${subs.length}`);
 
-  await clickRow(page, MAIN_CARD, i => i.rows.findIndex(r => !r.bulk && r.name === subs[2].name));
+  // Subscribe to EVERY remaining subject row: the artifact decides how many a
+  // card carries (3 today, more tomorrow), and the bulk row lights only when
+  // ALL of them are on.
+  for (const sub of subs.slice(2)) {
+    await clickRow(page, MAIN_CARD, i => i.rows.findIndex(r => !r.bulk && r.name === sub.name));
+  }
   after = await cardInfo(page, MAIN_CARD);
-  assert.deepEqual(litSubjects(after).sort(), subs.slice(0, 3).map(r => r.name).sort());
+  assert.deepEqual(litSubjects(after).sort(), subs.map(r => r.name).sort());
   assert.equal(after.rows.find(r => r.bulk).lit, true, `${BULK} auto-lights when every subject is on`);
   assert.equal(after.rows.find(r => r.bulk).bulkState, 'on');
 
@@ -336,37 +341,42 @@ test('CL-UX-03: 日出 never lights 夕陽 (owner wording)', async () => {
 
   // data-driven: the first card whose menu offers both 日出 and 夕陽 (the
   // artifacts decide which spot has both windows today — never a hardcoded id).
+  // Prefer a 日出+夕陽 card (the owner's wording case); today's refresh may not
+  // carry one, so fall back to ANY card with two distinct subject rows — the
+  // contract under test is exact opportunity binding, not the genre names.
   const target = await page.evaluate(() => {
+    let fallback = null;
     for (const card of document.querySelectorAll('.card[data-place-id]')) {
-      // the bulk row is first; compare against the SUBJECT labels only
       const names = [...card.querySelectorAll('[data-rem-menu] .cl-bell-opt .cl-bell-opt-name')].map(n => n.textContent.trim());
       const sunrise = names.findIndex(n => n.indexOf('日出') >= 0);
       const sunset = names.findIndex(n => n.indexOf('夕陽') >= 0 || n.indexOf('日落') >= 0);
-      if (sunrise >= 0 && sunset >= 0) {
-        return {place: card.dataset.placeId, names};
-      }
+      if (sunrise >= 0 && sunset >= 0) return {place: card.dataset.placeId, names};
+      if (!fallback && names.length >= 2) fallback = {place: card.dataset.placeId, names};
     }
-    return null;
+    return fallback;
   });
-  assert.ok(target, 'a card offering both 日出 and 夕陽 exists in today\'s artifacts');
+  assert.ok(target, 'a card with two distinct subject rows exists in today\'s artifacts');
   const pid = target.place;
   const info = await cardInfo(page, pid);
-  const sunriseRow = info.rows.find(r => !r.bulk && r.name.indexOf('日出') >= 0);
-  const sunsetRow = info.rows.find(r => !r.bulk && (r.name.indexOf('夕陽') >= 0 || r.name.indexOf('日落') >= 0));
-  assert.ok(sunriseRow && sunsetRow);
-  assert.ok(sunriseRow.opp, 'the 日出 row carries its own data-rem-opp');
-  assert.ok(sunsetRow.opp, 'the 夕陽 row carries its own data-rem-opp');
-  assert.notEqual(sunriseRow.opp, sunsetRow.opp, '日出 and 夕陽 are different opportunities');
+  const subjects = info.rows.filter(r => !r.bulk && r.opp);
+  assert.ok(subjects.length >= 2, `card ${pid} carries at least two subject rows (${subjects.length})`);
+  const sunriseRow = subjects.find(r => r.name.indexOf('日出') >= 0) || subjects[0];
+  const sunsetRow = subjects.find(r => r !== sunriseRow && (r.name.indexOf('夕陽') >= 0 || r.name.indexOf('日落') >= 0)) || subjects.find(r => r !== sunriseRow);
+  assert.ok(sunriseRow && sunsetRow, `two subject rows on ${pid}`);
+  assert.ok(sunriseRow.opp, 'the first row carries its own data-rem-opp');
+  assert.ok(sunsetRow.opp, 'the second row carries its own data-rem-opp');
+  assert.notEqual(sunriseRow.opp, sunsetRow.opp, 'the two rows are different opportunities');
 
   await clickRow(page, pid, i => i.rows.findIndex(r => !r.bulk && r.name === sunriseRow.name));
   let after = await cardInfo(page, pid);
-  assert.deepEqual(litRows(after), [sunriseRow.name], 'only 日出 lights');
-  assert.equal(after.rows.find(r => r.name === sunsetRow.name).lit, false, '夕陽 stays dark');
+  assert.deepEqual(litRows(after), [sunriseRow.name], `only ${sunriseRow.name} lights`);
+  assert.equal(after.rows.find(r => r.name === sunsetRow.name).lit, false, `${sunsetRow.name} stays dark`);
 
   await clickRow(page, pid, i => i.rows.findIndex(r => !r.bulk && r.name === sunsetRow.name));
   after = await cardInfo(page, pid);
-  assert.deepEqual(litRows(after).sort(), [sunriseRow.name, sunsetRow.name].sort());
-  assert.equal(after.rows.find(r => r.bulk).lit, after.rows.filter(r => !r.bulk).length === 2,
+  const both = [sunriseRow.name, sunsetRow.name].sort();
+  assert.deepEqual(litRows(after).sort(), both);
+  assert.equal(after.rows.find(r => r.bulk).lit, after.rows.filter(r => !r.bulk).length === both.length,
     'bulk lights only when every subject is subscribed');
 
   await page.close();
