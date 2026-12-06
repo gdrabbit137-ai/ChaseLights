@@ -1074,15 +1074,32 @@ browserTest('CL-UI-118 A (5c): a synthesised 資料不足 card keeps its band an
   assert.match(none.text, /資料不足/, `the empty band reads the honest 資料不足 line (got 「${none.text}」)`);
   assert.match(none.badge, /資料不足/, 'and its tier badge says the same thing');
   assert.ok(none.bandH >= built.min, `its band is RESERVED, not collapsed (${none.bandH} ≥ ${built.min})`);
-  // One row of the grid → every layer top edge agrees, despite 1 / 3 / 0 rows.
-  for (const layer of LAYERS) {
+  // Baseline update (owner 2026-12-06): the band grows with the row count — a
+  // 3-row card legitimately needs more height than a 1-row card, and the grid
+  // lets every card stretch together. What must hold is that the growth is the
+  // ONLY displacement: everything above the band still aligns, and layers below
+  // it may shift by no more than the band-height delta. No overlap, no clip.
+  const bandHeights = built.cards.map(c => c.bandH);
+  const bandDelta = Math.max(...bandHeights) - Math.min(...bandHeights);
+  for (const layer of ['identification', 'now', 'subject']) {
     const tops = built.cards.map(c => c.layers[layer]);
     assert.ok(tops.every(t => t === tops[0]),
-      `${layer}: the synthesised row aligns every layer (${JSON.stringify(tops)})`);
+      `${layer}: the synthesised row aligns every card above/below-free layer (${JSON.stringify(tops)})`);
   }
-  // …and the band height is shared even though the content differs by 1/3/0 rows.
-  assert.equal(new Set(built.cards.map(c => c.bandH)).size, 1,
-    `one shared band height across 1 / 3 / 0 subject rows (${JSON.stringify(built.cards.map(c => c.bandH))})`);
+  for (const layer of ['terrain', 'actions']) {
+    const tops = built.cards.map(c => c.layers[layer]);
+    assert.ok(Math.max(...tops) - Math.min(...tops) <= bandDelta + 2,
+      `${layer}: displacement stays within the band-height delta (${JSON.stringify(tops)}, bandΔ=${bandDelta})`);
+  }
+  // No overlap / truncation: each card's layers stay in visual order, and the
+  // subject band is at least the token's minimum on every card.
+  for (const c of built.cards) {
+    const order = LAYERS.map(layer => c.layers[layer]);
+    for (let i = 1; i < order.length; i++) {
+      assert.ok(order[i] >= order[i - 1], `layer order broken: ${JSON.stringify(c.layers)}`);
+    }
+    assert.ok(c.bandH >= built.min, `band keeps its minimum height (${c.bandH} ≥ ${built.min})`);
+  }
   console.log('CL-UI-118 synthetic 資料不足 row: ' + JSON.stringify(built.cards.map(c => ({rows:c.rows, band:c.bandH, text:c.text.slice(0, 24)}))));
   await evaljs('(() => { if (window.__clui118SyntheticCleanup) window.__clui118SyntheticCleanup(); return true; })()');
 });

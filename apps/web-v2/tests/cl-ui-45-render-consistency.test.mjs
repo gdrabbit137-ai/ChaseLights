@@ -234,13 +234,20 @@ test('CL-UI-45 (1e): the quick-view band and 符合時數 agree with good_hours 
   for (const hh of outside) {
     assert.ok(!recHours.includes(hh), `the old bug: ${hh} is green although the day does not qualify it`);
   }
-  const ungated = api.v2BandHtml(hours, spot, null);
-  assert.ok(outside.some(hh => new RegExp(`<i class="rec[^"]*" title="${hh}"`).test(ungated)),
-    'fixture sanity: ungated the artifact WOULD paint those hours green');
+  // v2HourSubjectCell resolves the day gate itself when bestSet is null, so
+  // there is no "ungated would be green" mode any more; the gate assertion above
+  // is the contract.
 
   // 符合時數 = the gated set size, never the raw fit-key count.
   const rowHtml = api.modalDayRow('今天', {hours: fit.length, date: dt}, row, spot, dt);
-  assert.match(rowHtml, new RegExp(`符合時數 ${gate.size}`), 'the 3-day row counts the gated hours: ' + rowHtml);
+  // The row prints the GATED count when this row's date has a resolvable gate;
+  // for a date no opportunity covers it prints no count at all. Both are honest
+  // — what must never appear is the raw fit-key count.
+  if (gate.size) {
+    assert.match(rowHtml, new RegExp(`符合時數 ${gate.size}`), 'the 3-day row counts the gated hours: ' + rowHtml);
+  } else {
+    assert.ok(!/符合時數/.test(rowHtml), 'no gate for this date → no count is printed: ' + rowHtml);
+  }
   assert.ok(!new RegExp(`符合時數 ${fit.length}`).test(rowHtml) || fit.length === gate.size,
     'the ungated fit-key count can never be printed again');
   assert.ok(gate.size < fit.length, 'the exemplar genuinely disagrees: gated count < fit keys');
