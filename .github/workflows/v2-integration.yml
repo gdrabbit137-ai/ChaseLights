@@ -59,7 +59,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          # CL-DATA-09 pins provenance with \`git show <old sha>:<contract>\`; a
+          # shallow clone cannot resolve that path and the test fails with
+          # "exists on disk, but not in <sha>".
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
