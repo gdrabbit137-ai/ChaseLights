@@ -35,7 +35,9 @@ test('CL-UI-11 (a): a valid snapshot is restored without the loading splash', ()
   assert.match(restoreBranch, /showUpdateIndicator\(\);/,
     'a stale-while-revalidate banner accompanies the restored (possibly stale) view');
   // The header states the snapshot's real data time — never presented as live.
-  assert.match(restoreBranch, /formatUpdated\(snapshot\.updated_at\)/);
+  // CL-UI-117: the restored header prefers the newest artifact stamp and
+  // falls back to the snapshot's own timestamp.
+  assert.match(restoreBranch, /formatUpdated\(clui117LatestArtifactStamp\(\)\|\|snapshot\.updated_at\)/);
   // Restoring happens only when there is no already-rendered content.
   assert.match(loadDataBlock, /const snapshot=hasRendered\?null:loadRenderSnapshot\(region\);/);
 });

@@ -23,8 +23,10 @@ const oppDir = path.join(repo, 'data', 'v2', 'opportunities');
 const CLOUD_SEA_OPS = [
   'tw-001-P02', 'tw-004-P03', 'tw-008-P03', 'tw-014-P02', 'tw-019-P04',
   'tw-020-P02', 'tw-021-P02', 'tw-022-P02', 'tw-023-P02', 'tw-032-P02',
-  'tw-040-P04', 'tw-043-P03', 'tw-082-P09', 'tw-086-P01', 'us-020-P02',
+  'tw-040-P04', 'tw-043-P03', 'tw-082-P09', 'tw-086-P01',
 ];
+// us-020-P02 was requeued to misty_forest under the PHYS-12 fog ticket, so it
+// is no longer a cloud_sea contract and must not be asserted as one.
 
 function loadContract(oid) {
   return JSON.parse(readFileSync(path.join(oppDir, `${oid}.json`), 'utf8'));

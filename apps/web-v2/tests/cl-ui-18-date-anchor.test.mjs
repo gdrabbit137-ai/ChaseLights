@@ -138,6 +138,7 @@ test('CL-UI-18 B2: 03:21 homepage "today" tab — card evaluates 11/05, not the 
     get textContent(){return this._text;}
     set textContent(v){this._text=String(v);}
     setAttribute(k,v){this._attrs[k]=v;}
+    removeAttribute(k){delete this._attrs[k];}
     getAttribute(k){return this._attrs[k];}
     appendChild(c){c.parentNode=this;this.children.push(c);return c;}
     append(...cs){cs.forEach(c=>{c.parentNode=this;this.children.push(c);});}
@@ -175,7 +176,7 @@ test('CL-UI-18 B2: 03:21 homepage "today" tab — card evaluates 11/05, not the 
     body:new FakeEl('body'),documentElement:new FakeEl('html'),head:new FakeEl('head'),
     activeElement:null,title:'',visibilityState:'visible',
   };
-  const winFake={addEventListener:()=>{},matchMedia:()=>({matches:false,addListener:()=>{},addEventListener:()=>{}}),location:{href:'https://chaselights.app/',pathname:'/',search:''},scrollTo:()=>{},innerWidth:1280,navigator,open:()=>null};
+  const winFake={addEventListener:()=>{},fetch:()=>Promise.resolve({ok:false,status:0,json:()=>Promise.resolve({})}),matchMedia:()=>({matches:false,addListener:()=>{},addEventListener:()=>{}}),location:{href:'https://chaselights.app/',pathname:'/',search:''},scrollTo:()=>{},innerWidth:1280,navigator,open:()=>null};
   const storageFake=()=>({getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v);},removeItem:()=>{},clear:()=>{},key:()=>null,get length(){return 0;}});
   const spot={
     spot_id:'tw-1',lat:24,lon:121,n:0,category:'mountain',timezone:tz,admin_areas:['花蓮縣'],
@@ -188,8 +189,8 @@ test('CL-UI-18 B2: 03:21 homepage "today" tab — card evaluates 11/05, not the 
   };
   const bundle={places:[{place_id:'tw-1',opportunities:[{opportunity_id:'sunset_cloud',name_i18n:{'zh-TW':'雲海'},days:[dayRow(BUNDLE_DAY_PAST,['17:00']),dayRow(SPOT_TODAY,['05:00'])]}]}]};
   const hook=';return {filterAndRender,setDay:(k)=>{currentDayFilter=k;},setSpots:(v)=>{currentSpots=v;},setData:(v)=>{currentData=v;},setBundle:(v)=>{v2EvalBundle=v;},container:()=>document.getElementById(\'spots-container\'),spotName};';
-  const fn=new Function('document','window','localStorage','sessionStorage','navigator','location','fetch','alert','confirm','requestAnimationFrame','IntersectionObserver','MutationObserver','ResizeObserver','getComputedStyle','matchMedia','Date',`${appSource}\n${hook}`);
-  const api=fn(documentFake,winFake,storageFake(),{getItem:()=>null,setItem:()=>{},removeItem:()=>{},clear:()=>{}},{getItem:()=>null,setItem:()=>{},removeItem:()=>{},clear:()=>{}},navigator,{href:'https://chaselights.app/',pathname:'/',search:''},()=>Promise.reject(new Error('sim')),()=>{},()=>()=>{},class{},class{},class{},()=>({getPropertyValue:()=>''}),()=>({matches:false}),FakeDate);
+  const fn=new Function('document','window','localStorage','sessionStorage','navigator','location','fetch','alert','confirm','requestAnimationFrame','IntersectionObserver','MutationObserver','ResizeObserver','getComputedStyle','matchMedia','Date',`globalThis.fetch=()=>Promise.resolve({ok:false,status:0,json:()=>Promise.resolve({})});globalThis.AbortSignal=globalThis.AbortSignal||{timeout:()=>undefined};\n${appSource}\n${hook}`);
+  const api=fn(documentFake,winFake,storageFake(),{getItem:()=>null,setItem:()=>{},removeItem:()=>{},clear:()=>{}},navigator,{href:'https://chaselights.app/',pathname:'/',search:''},()=>Promise.resolve({ok:false,status:0,json:()=>Promise.resolve({})}),()=>{},()=>()=>{},()=>0,class{},class{},class{},()=>({getPropertyValue:()=>''}),()=>({matches:false}),FakeDate);
   api.setData({spots:[spot],updated_at:'sim',region:'tw'});
   api.setSpots([spot]);
   api.setBundle(bundle);

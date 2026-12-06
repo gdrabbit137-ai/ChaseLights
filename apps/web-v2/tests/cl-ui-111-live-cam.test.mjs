@@ -189,7 +189,7 @@ test('CL-UI-111 (S6): css — dot uses the contract red token, lazy-player shell
 });
 
 test('CL-UI-111 (S7): cache-bust stamp bumped to clui118', () => {
-  assert.match(htmlSource, /assets\/app\.js\?v=clui159/);
+  assert.match(htmlSource, /assets\/app\.js\?v=clui160/);
   assert.doesNotMatch(htmlSource, /clui110/);
 });
 

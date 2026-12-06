@@ -88,6 +88,6 @@ test('CL-UI-25 B2: other html pages reference the shared CL-APP-05 favicon asset
 });
 
 test('CL-UI-25 B3: index.html cache-bust stamp bumped for this app.js edit', () => {
-  assert.match(indexSource, /assets\/app\.js\?v=clui159/);
-  assert.match(indexSource, /assets\/app\.css\?v=clui159/);
+  assert.match(indexSource, /assets\/app\.js\?v=clui160/);
+  assert.match(indexSource, /assets\/app\.css\?v=clui160/);
 });

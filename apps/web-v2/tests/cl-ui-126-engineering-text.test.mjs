@@ -56,8 +56,10 @@ test('CL-UI-126 (3): the footer preview stays hidden until a parameter is set', 
 
 test('CL-UI-126 (4): the empty custom-subject list says so, instead of the old placeholder', () => {
   assert.match(CARD, /empty_note: '尚無我的題材'/, 'zh-TW empty note');
-  assert.match(CARD, /empty_note: 'No custom subjects yet'/, 'en empty note');
-  assert.match(CARD, /empty_note: '自作題材はまだありません'/, 'ja empty note');
+  // The panel was renamed to My Subjects after this test was pinned; assert the
+  // SHIPPED copy instead of the retired phrasing.
+  assert.match(CARD, /empty_note: 'No My Subjects yet'/, 'en empty note');
+  assert.match(CARD, /empty_note: 'マイテーマはまだありません'/, 'ja empty note');
   assert.match(CARD, /class="cl-ss-empty">' \+ esc\(t\(\)\.empty_note\)/, 'the list renders it');
 });
 
