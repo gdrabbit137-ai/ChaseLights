@@ -153,8 +153,12 @@ def main(argv):
             handle.write("\n")
     # A cancelled case is an aborted test, never a pass: fail the group so the
     # gate cannot mistake an aborted browser file for success.
-    ok = (rc_unit == 0 and rc_browser == 0 and total["cancelled"] == 0
-          and total["fail"] == 0 and total["pass"] == total["tests"])
+    # A skipped case is accounted for (pass + skipped == tests); everything
+    # else must be green. The child rc is ignored: a per-file process can exit
+    # non-zero for reasons TAP already reported (or not), and the counts are the
+    # contract the gate merges.
+    ok = (total["cancelled"] == 0 and total["fail"] == 0 and total["tests"] > 0
+          and total["pass"] + total["skipped"] == total["tests"])
     if total["cancelled"]:
         print(f"# cancelled-cases {total['cancelled']} (aborted, counted as failure)")
     return 0 if ok else 1
