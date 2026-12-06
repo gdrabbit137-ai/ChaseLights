@@ -1520,6 +1520,12 @@
         // six-island fit (CL-UI-123). The re-fit runs from the load handler
         // instead, after the container has a real size.
       }
+      try {
+        const box = state.map && state.map.getContainer ? state.map.getContainer().getBoundingClientRect() : null;
+        state.__camSettle = {at: Date.now(), source: 'region-default',
+          zoom: state.map && state.map.getZoom ? state.map.getZoom() : null,
+          w: box ? Math.round(box.width) : null, h: box ? Math.round(box.height) : null};
+      } catch (_) { /* diag is best-effort */ }
       rememberRegionHomeCamera();
       return true;
     }
@@ -2417,6 +2423,19 @@
         attributionControl:false
       });
       state.map=map;
+      // CL-CDP-CI-1: one place to read the opening-camera truth from CI.
+      window.__weatherGridCameraDiag=()=>{
+        try{
+          const box=map.getContainer?map.getContainer().getBoundingClientRect():null;
+          const c=(state.mapReady&&map.getCenter)?map.getCenter():null;
+          return {mapReady:!!state.mapReady, fallback:!(state.mapReady&&state.map),
+            region:state.region, deepLinkSpot:(state.deepLink&&state.deepLink.spot)||null,
+            zoom:(state.mapReady&&map.getZoom)?map.getZoom():null,
+            center:c?{lat:c.lat,lng:c.lng}:null,
+            container:box?{w:Math.round(box.width),h:Math.round(box.height)}:null,
+            lastSettle:state.__camSettle||null};
+        }catch(e){return {error:String(e)};}
+      };
       // CL-WG-09: 頁面初次載入的相機狀態＝fitBounds(地區 bbox, 適當 padding)
       // ——縮到最小、完整資料範圍入鏡。建構子原本的固定 zoom 5.4 只是
       // MapLibre 初始化的暫態；在建好 map 後立刻以 fitBounds 覆蓋

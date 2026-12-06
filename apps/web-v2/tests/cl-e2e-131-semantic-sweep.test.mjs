@@ -885,9 +885,12 @@ test('CL-E2E-131 (5) MAP — /weather-map.html?region=tw opens on mainland Taiwa
     const cam = await evaljs(`(() => {
       const m = window.__weatherGridMap;
       const c = m.getCenter();
-      return { zoom: m.getZoom(), lat: c.lat, lng: c.lng };
+      const diag = (typeof window.__weatherGridCameraDiag === 'function') ? window.__weatherGridCameraDiag() : null;
+      return { zoom: m.getZoom(), lat: c.lat, lng: c.lng, diag };
     })()`);
-    assert.ok(cam.zoom >= 7, `the map is zoomed into Taiwan, not the whole of East Asia (zoom=${cam.zoom})`);
+    assert.ok(cam.zoom >= 7,
+      `the map is zoomed into Taiwan, not the whole of East Asia (zoom=${cam.zoom})`
+      + ` [diag ${JSON.stringify(cam.diag)}]`);
     assert.ok(cam.lat >= 21.5 && cam.lat <= 25.5, `center latitude is mainland Taiwan (lat=${cam.lat})`);
     assert.ok(cam.lng >= 119.0 && cam.lng <= 122.5, `center longitude is mainland Taiwan (lng=${cam.lng})`);
 
