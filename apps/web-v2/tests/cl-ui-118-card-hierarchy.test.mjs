@@ -954,7 +954,13 @@ browserTest('CL-UI-118 A (6): the note reserve covers the longest note with ≥6
   for (const {w, band} of RESERVE_PROBES) {
     await load(w, 900);
     await buildFixtureGrid(specs);
-    await evaljs('(() => { if (window.__clui118SyncNoteReserve) window.__clui118SyncNoteReserve(); return true; })()');
+    // Fonts/metrics settle after the fixture paint: measure twice, once on the
+    // next frame and once after the layout has had 300 ms, and fail loudly if
+    // the seam is missing (CI measured the stylesheet fallback 72px).
+    await evaljs('new Promise(r => requestAnimationFrame(() => { if (window.__clui118SyncNoteReserve) window.__clui118SyncNoteReserve(); r(true); }))');
+    await evaljs('new Promise(r => setTimeout(r, 300))');
+    const seam = await evaljs('(() => { const f = window.__clui118SyncNoteReserve; if (f) f(); return {seam: !!f, reserve: getComputedStyle(document.documentElement).getPropertyValue("--cl-card-r-note").trim()}; })()');
+    assert.ok(seam.seam, 'the reserve sync seam is exposed');
     const m = await evaljs(`(() => {
       const reserve = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cl-card-r-note')) || 0;
       const notes = [];
