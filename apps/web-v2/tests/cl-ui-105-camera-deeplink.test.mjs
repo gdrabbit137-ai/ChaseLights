@@ -103,7 +103,7 @@ async function bootBrowser() {
     '--headless=new','--disable-gpu','--no-sandbox','--disable-dev-shm-usage',
       // CL-UI-109: newer Chrome headless needs software WebGL for the MapLibre LIVE probes
       '--enable-unsafe-swiftshader','--use-angle=swiftshader',
-    '--no-first-run','--remote-debugging-port=0',
+    '--lang=zh-TW','--no-first-run','--remote-debugging-port=0',
     '--window-size=390,844',
     '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clui105cam-')), 'about:blank'],
     {stdio: ['ignore', 'ignore', 'pipe']});

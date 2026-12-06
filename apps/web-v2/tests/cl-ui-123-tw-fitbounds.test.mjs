@@ -93,7 +93,7 @@ async function boot() {
     assert.ok(chromium, `chromium not found in ${PLAYWRIGHT}`);
     browser = await chromium.launch({
       executablePath: CHROMIUM,
-      args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-sandbox', '--no-sandbox']
+      args:['--lang=zh-TW', '--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-sandbox', '--no-sandbox']
     });
   })();
   return ready;

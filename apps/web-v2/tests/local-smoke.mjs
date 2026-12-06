@@ -42,7 +42,7 @@ try{
   // them the browser aborts during startup.
   chrome = spawn(BROWSER,[
     '--headless=new','--disable-gpu','--no-sandbox','--disable-dev-shm-usage',
-    '--no-first-run','--remote-debugging-port=0',
+    '--lang=zh-TW','--no-first-run','--remote-debugging-port=0',
     '--user-data-dir='+mkdtempSync(join(tmpdir(),'local-smoke-')),'about:blank'],
     {stdio:['ignore','ignore','pipe']});
   const wsUrl = await new Promise((resolve,reject)=>{

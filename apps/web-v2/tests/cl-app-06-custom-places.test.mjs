@@ -35,7 +35,7 @@ test('CL-APP-06 (1a): index.html carries the asset tags with their own cache-bus
   assert.match(htmlSource, /assets\/vendor\/maplibre-gl\.css\?v=clapp06f/);
   // untouched neighbors keep their stamps (per-file cache-bust rule)
   // CL-INT-190: clui101 -> clui102 re-anchored (CL-INT-187 favicon stamp bump on main during merge)
-  assert.match(htmlSource, /assets\/app\.js\?v=clui160/);
+  assert.match(htmlSource, /assets\/app\.js\?v=clui161/);
 });
 
 test('CL-APP-06 (1b): the asset is self-contained and owner-ruled-honest', () => {
@@ -364,7 +364,7 @@ async function bootBrowser() {
     baseURL = `http://127.0.0.1:${server.address().port}/`;
     chrome = spawn(BROWSER, [
       '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
-      '--no-first-run', '--remote-debugging-port=0',
+      '--lang=zh-TW','--no-first-run', '--remote-debugging-port=0',
       '--window-size=1280,900',
       '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clapp06-')), 'about:blank'],
       { stdio: ['ignore', 'ignore', 'pipe'] });

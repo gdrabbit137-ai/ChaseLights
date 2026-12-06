@@ -190,7 +190,7 @@ test('CL-UI-90 (7) token discipline — zero hardcoded colors in the page styles
   assert.match(remHtml, /assets\/reminders-page\.js\?v=clui152/);
   assert.doesNotMatch(remHtml, /reminders-page\.js\?v=clui75/);
   assert.match(remHtml, /assets\/site-nav\.css\?v=clui117/);
-  assert.match(remHtml, /assets\/app\.css\?v=clui160/);
+  assert.match(remHtml, /assets\/app\.css\?v=clui161/);
 });
 
 // ---- (8) headless 1280/390 screenshots vs mockup (raw CDP, no playwright) --
@@ -231,7 +231,7 @@ test('CL-UI-90 (8) headless 1280/390 — cards render the mockup anatomy live', 
   const baseURL = `http://127.0.0.1:${server.address().port}/`;
   const chrome = spawn(BROWSER, [
     '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
-    '--no-first-run', '--remote-debugging-port=0', '--window-size=1280,900',
+    '--lang=zh-TW','--no-first-run', '--remote-debugging-port=0', '--window-size=1280,900',
     '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clui90-')), 'about:blank'],
     { stdio: ['ignore', 'ignore', 'pipe'] });
   let ws = null, send = null, evaljs = null;

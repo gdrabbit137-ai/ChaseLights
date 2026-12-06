@@ -121,11 +121,11 @@ test('CL-UI-118b (4): trilingual copy + honest wording + CSS wiring + stamps', (
   assert.match(cssSource, /#timeline-groups tr\.na-row > td \{ height: 32px; color: var\(--cl-text-3\); font-size: var\(--cl-fs-12\); \}/,
     'the 32px honest grey line survives');
   // cache-bust: this ticket bumped BOTH stamps it edited
-  assert.match(htmlSource, /assets\/app\.js\?v=clui160/);
-  assert.match(htmlSource, /assets\/app\.css\?v=clui160/);
+  assert.match(htmlSource, /assets\/app\.js\?v=clui161/);
+  assert.match(htmlSource, /assets\/app\.css\?v=clui161/);
   for (const page of ['genre-eval.html', 'reminders.html', 'sources.html']) {
     const src = readFileSync(join(WEB, page), 'utf8');
-    assert.match(src, /assets\/app\.css\?v=clui160/, `${page} carries the bumped app.css stamp`);
+    assert.match(src, /assets\/app\.css\?v=clui161/, `${page} carries the bumped app.css stamp`);
   }
 });
 
@@ -156,7 +156,7 @@ async function bootBrowser() {
     chrome = spawn(BROWSER, [
       '--headless=new','--disable-gpu','--no-sandbox','--disable-dev-shm-usage',
       '--enable-unsafe-swiftshader','--use-angle=swiftshader',
-      '--no-first-run','--remote-debugging-port=0',
+      '--lang=zh-TW','--no-first-run','--remote-debugging-port=0',
       '--window-size=1280,900',
       '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clui118b-')), 'about:blank'],
       {stdio: ['ignore','ignore','pipe']});

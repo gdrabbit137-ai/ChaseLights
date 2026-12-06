@@ -69,7 +69,7 @@ async function bootBrowser() {
     baseURL = `http://127.0.0.1:${server.address().port}/`;
     chrome = spawn(BROWSER, [
       '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
-      '--no-first-run', '--remote-debugging-port=0', '--window-size=1440,900',
+      '--lang=zh-TW','--no-first-run', '--remote-debugging-port=0', '--window-size=1440,900',
       '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clui46cp-')), 'about:blank'],
       {stdio: ['ignore', 'ignore', 'pipe']});
     const wsUrl = await new Promise((resolve, reject) => {

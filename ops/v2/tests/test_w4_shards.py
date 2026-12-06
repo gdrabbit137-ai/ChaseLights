@@ -40,6 +40,10 @@ class ShardSelectionTests(unittest.TestCase):
         self.assertEqual([len(s) for s in shards], [13, 12, 12])
         self.assertEqual(sorted(sum(shards, [])), files)
         self.assertEqual(sorted(files), sorted(set(sum(shards, []))))
+        # CI runs six browser shards; a 40-minute shard proved three is too few.
+        six = [self.split.shard_of(files, f"{i}/6") for i in range(6)]
+        self.assertEqual([len(s) for s in six], [7, 6, 6, 6, 6, 6])
+        self.assertEqual(sorted(sum(six, [])), files)
 
     def test_no_shard_spec_returns_everything(self):
         files = ["a", "b", "c"]
@@ -99,7 +103,8 @@ class WiringTests(unittest.TestCase):
     def test_workflow_declares_the_matrix(self):
         source = (ROOT / ".github/workflows/v2-integration.yml").read_text(encoding="utf-8")
         self.assertIn("w4-shards:", source)
-        self.assertIn("shard: [unit, cdp-0, cdp-1, cdp-2]", source)
+        self.assertIn("shard: [unit, cdp-0, cdp-1, cdp-2, cdp-3, cdp-4, cdp-5]", source)
+        self.assertIn('--shard 5/6', source)
         self.assertIn("W4_SHARDS_DIR: .ci/w4-shards", source)
         self.assertIn("needs: w4-shards", source)
 

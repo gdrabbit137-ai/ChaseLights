@@ -175,8 +175,8 @@ test('CL-UI-75 (3): strip layout CSS — one horizontal row, no wrap tier', () =
   const mobile = cssSource.slice(cssSource.indexOf('@media (max-width:390px)'), cssSource.indexOf('@media (max-width:390px)') + 600);
   assert.match(mobile, /\.v2-strip-cell\{font-size:\.62rem;padding:3px 5px;gap:2px\}/);
   assert.doesNotMatch(mobile, /flex:1 1/);
-  assert.match(indexSource, /assets\/app\.js\?v=clui160/);
-  assert.match(indexSource, /assets\/app\.css\?v=clui160/);
+  assert.match(indexSource, /assets\/app\.js\?v=clui161/);
+  assert.match(indexSource, /assets\/app\.css\?v=clui161/);
 });
 
 // ---- (4) real-browser probe: 390px and desktop -------------------------------
@@ -254,7 +254,7 @@ test.before(async () => {
   baseURL = `http://127.0.0.1:${server.address().port}/`;
   chrome = spawn(BROWSER, [
     '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
-    '--no-first-run', '--remote-debugging-port=0',
+    '--lang=zh-TW','--no-first-run', '--remote-debugging-port=0',
     '--window-size=1280,900',
     '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clui75-')), 'about:blank'],
     {stdio: ['ignore', 'ignore', 'pipe']});

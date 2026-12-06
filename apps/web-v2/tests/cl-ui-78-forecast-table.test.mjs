@@ -222,7 +222,7 @@ test('CL-UI-78 (7): 1280px zero horizontal scroll (real-CDP layout probe, browse
   const base = `http://127.0.0.1:${server.address().port}`;
   const port = server.address().port + 1;
   const cdpproc = spawn(chrome, [
-    `--remote-debugging-port=${port}`, '--headless=new', '--no-first-run', '--no-default-browser-check',
+    `--remote-debugging-port=${port}`, '--headless=new', '--lang=zh-TW','--no-first-run', '--no-default-browser-check',
     // CI (ubuntu 24.04 runners) restricts unprivileged user namespaces, so the
     // raw-spawned chromium can fail to start unless the sandbox is disabled;
     // harmless on dev machines. Same for a small /dev/shm on runners.

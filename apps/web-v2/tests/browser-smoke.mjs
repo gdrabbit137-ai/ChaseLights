@@ -10,7 +10,16 @@ import {resolve, extname, sep} from 'node:path';
 import {readOriginals, fixtureDirectory, readPinned, W2_SHA} from './pinned-worker2.mjs';
 
 const require = createRequire(import.meta.url);
-const {chromium} = require(process.env.PLAYWRIGHT_MODULE || '/opt/codex/cua_node/lib/node_modules/playwright');
+// Resolve playwright from the caller's env, then the repo's .ci/tooling
+// install, then whatever node can find — the old /opt/codex absolute path only
+// existed on one machine and silently failed in CI and on Windows.
+const {chromium} = (() => {
+  const candidates = [process.env.PLAYWRIGHT_MODULE,
+    require('node:url').fileURLToPath(new URL('../../../.ci/tooling/node_modules/playwright', import.meta.url)),
+    'playwright'];
+  for (const c of candidates) { if (!c) continue; try { return require(c); } catch (e) { /* next */ } }
+  throw new Error('playwright module not found (set PLAYWRIGHT_MODULE)');
+})();
 const root = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const preview = readPinned('tw-026-P01.research-only.v21.json');
 const originals = readOriginals();
@@ -48,7 +57,7 @@ before(async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   baseURL = `http://127.0.0.1:${server.address().port}`;
   browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE || '/usr/bin/chromium',
-    headless:true,args:['--no-sandbox']});
+    headless:true,args:['--lang=zh-TW', '--no-sandbox']});
 });
 after(async () => {
   await browser?.close();

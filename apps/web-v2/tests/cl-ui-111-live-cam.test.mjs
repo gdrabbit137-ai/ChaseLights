@@ -189,7 +189,7 @@ test('CL-UI-111 (S6): css — dot uses the contract red token, lazy-player shell
 });
 
 test('CL-UI-111 (S7): cache-bust stamp bumped to clui118', () => {
-  assert.match(htmlSource, /assets\/app\.js\?v=clui160/);
+  assert.match(htmlSource, /assets\/app\.js\?v=clui161/);
   assert.doesNotMatch(htmlSource, /clui110/);
 });
 
@@ -266,7 +266,7 @@ async function bootBrowser() {
     baseURL = `http://127.0.0.1:${server.address().port}/`;
     chrome = spawn(BROWSER, [
       '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
-      '--no-first-run', '--remote-debugging-port=0',
+      '--lang=zh-TW','--no-first-run', '--remote-debugging-port=0',
       '--window-size=1280,900',
       '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clui111-')), 'about:blank'],
       { stdio: ['ignore', 'ignore', 'pipe'] });

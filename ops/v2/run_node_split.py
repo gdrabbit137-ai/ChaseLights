@@ -48,12 +48,29 @@ def classify(paths):
     return unit, browser
 
 
-def run(node, files, extra, test_timeout="120000"):
+def run(node, files, extra, test_timeout="120000", isolation=True, file_timeout=None):
     if not files:
         return 0, ""
-    cmd = [node, "--test", "--test-isolation=none", f"--test-timeout={test_timeout}",
-           "--test-reporter=tap", *extra, *files]
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    cmd = [node, "--test"]
+    # The unit pass runs one process per file (node's default isolation): a
+    # shared process lets one file's global (fetch stubs, timers) leak into the
+    # next — CL-UI-61's signed-in route tests pass standalone and failed only in
+    # the shared run. The browser pass keeps `none` because it is already one
+    # file per invocation and a shared process lets one Chrome handle abort the
+    # next.
+    if isolation:
+        cmd.append("--test-isolation=none")
+    cmd += [f"--test-timeout={test_timeout}", "--test-reporter=tap", *extra, *files]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=file_timeout)
+    except subprocess.TimeoutExpired as exc:
+        # CL-CDP-RED-DEBT: one hung file must not burn the whole shard's budget
+        # (cdp-2 burned 32 minutes with no TAP output). Report it as a normal
+        # failure so the shard still finishes and publishes counts.
+        raw = exc.stdout or ""
+        out = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else str(raw)
+        out += ("\nnot ok 0 - file exceeded {0}s ({1})\n").format(file_timeout, ",".join(files))
+        return 124, out
     return proc.returncode, proc.stdout
 
 
@@ -103,7 +120,7 @@ def main(argv):
     run_browser = args.kind in ("all", "browser")
     unit = unit if run_unit else []
     browser = shard_of(browser, args.shard) if run_browser else []
-    rc_unit, out_unit = run(node, unit, [])
+    rc_unit, out_unit = run(node, unit, [], isolation=False)
     # One process per browser file: these files own a Chrome child and a CDP
     # socket, and a single shared process lets one file's leftover handle abort
     # the next one (node reports the aborted cases as `cancelled`, which the gate
@@ -114,7 +131,8 @@ def main(argv):
         # CDP files render MapLibre through SwiftShader on the CI runner; the
         # browser tests there legitimately take longer than the unit budget, and
         # a killed test surfaces as `cancelled` (indistinguishable from an abort).
-        rc, out = run(node, [path], ["--test-concurrency=1"], test_timeout="300000")
+        rc, out = run(node, [path], ["--test-concurrency=1"], test_timeout="300000",
+                      file_timeout=420)
         browser_rc = browser_rc or rc
         browser_chunks.append(out)
     rc_browser = browser_rc

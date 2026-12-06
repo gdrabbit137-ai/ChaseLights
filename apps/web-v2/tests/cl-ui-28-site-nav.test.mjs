@@ -161,8 +161,8 @@ test('CL-UI-28 (9): index.html stamps tracked (CL-UI-73: app.js/app.css at clui1
   assert.match(indexHtml, /assets\/site-nav\.css\?v=clui117/);
   assert.doesNotMatch(indexHtml, /site-nav\.css\?v=clui62/);
   assert.match(indexHtml, /assets\/site-nav\.js\?v=clui41/);
-  assert.match(indexHtml, /assets\/app\.js\?v=clui160/);
-  assert.match(indexHtml, /assets\/app\.css\?v=clui160/);
+  assert.match(indexHtml, /assets\/app\.js\?v=clui161/);
+  assert.match(indexHtml, /assets\/app\.css\?v=clui161/);
   assert.doesNotMatch(indexHtml, /clui29/);
 });
 

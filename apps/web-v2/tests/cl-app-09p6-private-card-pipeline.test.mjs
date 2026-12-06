@@ -62,7 +62,7 @@ test('CL-APP-09p6 (1a): app.js — the official renderer + pipeline accept priva
     'the currentData guard runs before the container wipe');
   assert.match(appSource, /if\(clui121Loading&&clui121Loading\.style\.display!=='none'\)clui121Loading\.style\.display='none';/);
   // cache-bust: this ticket's stamps
-  assert.match(htmlSource, /assets\/app\.js\?v=clui160/); // CL-UI-110/111 stamp advance (CL-INT-212 re-anchor)
+  assert.match(htmlSource, /assets\/app\.js\?v=clui161/); // CL-UI-110/111 stamp advance (CL-INT-212 re-anchor)
 });
 
 test('CL-APP-09p6 (1b): custom-places.js — cards render via the bridge; patch-9 coord line rides the card, homegrown ✗ row stays retired', () => {
@@ -112,7 +112,7 @@ async function bootBrowser() {
     baseURL = `http://127.0.0.1:${server.address().port}/`;
     chrome = spawn(BROWSER, [
       '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
-      '--no-first-run', '--remote-debugging-port=0',
+      '--lang=zh-TW','--no-first-run', '--remote-debugging-port=0',
       '--window-size=1280,900',
       '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clapp09p6-')), 'about:blank'],
       { stdio: ['ignore', 'ignore', 'pipe'] });

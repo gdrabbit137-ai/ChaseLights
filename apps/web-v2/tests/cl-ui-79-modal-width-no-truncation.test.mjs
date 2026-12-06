@@ -59,8 +59,8 @@ test('CL-UI-79 (1): source contract — 560px subject-panel modal, max-content g
   assert.doesNotMatch(appSource, /<a class="place-hourly-link"/);
   assert.match(appSource, /id="place-hourly-btn"/);
   // Cache-bust: served HTML carries the new stamp.
-  assert.match(indexSource, /assets\/app\.js\?v=clui160/);
-  assert.match(indexSource, /assets\/app\.css\?v=clui160/);
+  assert.match(indexSource, /assets\/app\.js\?v=clui161/);
+  assert.match(indexSource, /assets\/app\.css\?v=clui161/);
 });
 
 // ---- (2) real-browser probe: 1280 / 1024 / 768 / 390 ------------------------
@@ -139,7 +139,7 @@ test.before(async () => {
   baseURL = `http://127.0.0.1:${server.address().port}/`;
   chrome = spawn(BROWSER, [
     '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
-    '--no-first-run', '--remote-debugging-port=0',
+    '--lang=zh-TW','--no-first-run', '--remote-debugging-port=0',
     '--window-size=1280,900',
     '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clui79-')), 'about:blank'],
     {stdio: ['ignore', 'ignore', 'pipe']});

@@ -153,7 +153,7 @@ async function bootBrowser() {
     });
     await new Promise(r => server.listen(0, '127.0.0.1', r));
     baseURL = `http://127.0.0.1:${server.address().port}/`;
-    chrome = spawn(BROWSER, [
+    chrome = spawn(BROWSER, ['--lang=zh-TW',
       '--headless=new','--disable-gpu','--no-sandbox','--disable-dev-shm-usage',
       // CL-UI-109: Chrome 157 requires an explicit debugging port for the CDP endpoint
       '--remote-debugging-port=0',

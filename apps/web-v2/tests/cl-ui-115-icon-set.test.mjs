@@ -419,7 +419,7 @@ browserTest('CL-UI-116: rendered zh-TW and en pages carry no emoji in the card f
   const base=`http://127.0.0.1:${server.address().port}`;
   const pw=await import(pathToFileURL(PW).href);
   const chromium=pw.chromium||(pw.default&&pw.default.chromium);
-  const browser=await chromium.launch({executablePath:CHROME,args:['--no-sandbox','--disable-dev-shm-usage']});
+  const browser=await chromium.launch({executablePath:CHROME,args:['--lang=zh-TW', '--no-sandbox','--disable-dev-shm-usage']});
   try{
     for(const [lang,expect] of [
       ['zh-TW',{subject:'題材',map:['地圖','地圖（概略座標）','導航待確認'],radar:'天氣圖',title:'天氣預報'}],

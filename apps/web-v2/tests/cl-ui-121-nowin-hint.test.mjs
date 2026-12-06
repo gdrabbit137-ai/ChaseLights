@@ -71,7 +71,7 @@ async function boot() {
     chrome = spawn(BROWSER, [
       '--headless=new','--disable-gpu','--no-sandbox','--disable-dev-shm-usage',
       '--enable-unsafe-swiftshader','--use-angle=swiftshader',
-      '--no-first-run','--remote-debugging-port=0','--window-size=1440,900',
+      '--lang=zh-TW','--no-first-run','--remote-debugging-port=0','--window-size=1440,900',
       '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clui121-')), 'about:blank',
     ], {stdio:['ignore','ignore','pipe']});
     const wsUrl = await new Promise((resolve, reject) => {
@@ -788,7 +788,15 @@ test('CL-UI-121 (7): the hint reuses the panel row model — no third data path,
   assert.equal(/\.tier\b/.test(block), false, 'the hint re-derives no tier/verdict');
   assert.equal(/hours\b/.test(block), false, 'and never touches the hourly verdict buckets');
   // Styling contract: no hex outside :root, one line, no tint/bar.
-  const css = CSS.slice(CSS.indexOf('CL-UI-121: 「supported, but no window today」'), CSS.length);
+  // Scope the styling contract to the hint block itself: slicing to end-of-file
+  // swept in unrelated later rules (an 「amber」 comment from the fog chip) and
+  // failed the no-state-token assertion for the wrong reason.
+  const hintStart = CSS.indexOf('CL-UI-121: 「supported, but no window today」');
+  // The hint's styling contract ends with its last rule (.cl-subject-hint-more);
+  // slicing to EOF swept in unrelated later rules and failed the no-state-token
+  // assertion for the wrong reason.
+  const hintEnd = CSS.indexOf('}', CSS.indexOf('.cl-subject-hint-more')) + 1;
+  const css = CSS.slice(hintStart, hintEnd > hintStart ? hintEnd : CSS.length);
   assert.match(css, /\.card-layer-subject \.cl-subject-hint\{[\s\S]*?white-space:nowrap/);
   assert.match(css, /text-overflow:ellipsis/);
   assert.match(css, /color:var\(--cl-text-3\)/);

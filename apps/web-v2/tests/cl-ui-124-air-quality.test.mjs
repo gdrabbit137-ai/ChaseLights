@@ -205,8 +205,8 @@ test('CL-UI-124 A7: wiring + no hard-coded Chinese in the render paths', () => {
   assert.match(cssSource, /\.clui124-aq\.clui124-aq-badge \.clui124-aq-lbl\{display:none\}/, 'the measured degrade drops the word 能見度 first');
   assert.match(cssSource, /@media \(max-width:430px\) \{\s*\/\* phone widths[\s\S]{0,400}\.clui124-badge\{padding:0 2px\}/, 'the phone rule tightens the badge pill to fit 393 px');
   // cache-bust bump on the page this ticket edits
-  assert.match(htmlSource, /assets\/app\.js\?v=clui160/);
-  assert.match(htmlSource, /assets\/app\.css\?v=clui160/);
+  assert.match(htmlSource, /assets\/app\.js\?v=clui161/);
+  assert.match(htmlSource, /assets\/app\.css\?v=clui161/);
 });
 
 // ------------------------------------------------------------- C. Chromium
@@ -320,7 +320,7 @@ async function boot() {
     await new Promise(r => server.listen(0, '127.0.0.1', r));
     baseURL = `http://127.0.0.1:${server.address().port}/`;
     chrome = spawn(BROWSER, ['--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
-      '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--no-first-run',
+      '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--lang=zh-TW','--no-first-run',
       '--remote-debugging-port=0', '--window-size=1440,900',
       '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'clui124-')), 'about:blank'], {stdio: ['ignore', 'ignore', 'pipe']});
     const wsUrl = await new Promise((resolve, reject) => {

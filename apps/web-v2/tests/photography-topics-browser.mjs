@@ -8,7 +8,16 @@ import {fileURLToPath} from 'node:url';
 import {resolve,sep,extname} from 'node:path';
 
 const require=createRequire(import.meta.url);
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
+// Resolve playwright from the caller's env, then the repo's .ci/tooling
+// install, then whatever node can find — the old /opt/codex absolute path only
+// existed on one machine and silently failed in CI and on Windows.
+const {chromium} = (() => {
+  const candidates = [process.env.PLAYWRIGHT_MODULE,
+    require('node:url').fileURLToPath(new URL('../../../.ci/tooling/node_modules/playwright', import.meta.url)),
+    'playwright'];
+  for (const c of candidates) { if (!c) continue; try { return require(c); } catch (e) { /* next */ } }
+  throw new Error('playwright module not found (set PLAYWRIGHT_MODULE)');
+})();
 const root=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const source=JSON.parse(await readFile(resolve(root,'catalog.v2.json'),'utf8'));
 const places=[...new Set(source.opportunities.map(row=>row.place_id))];
@@ -33,7 +42,7 @@ before(async()=>{
     res.writeHead(200,{'Content-Type':{'.html':'text/html','.mjs':'text/javascript','.json':'application/json','.css':'text/css'}[extname(file)]||'application/octet-stream'}).end(bytes);
   }catch{res.writeHead(404).end();}});
   await new Promise(done=>server.listen(0,'127.0.0.1',done));url=`http://127.0.0.1:${server.address().port}`;
-  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE||'/usr/bin/chromium',args:['--no-sandbox']});
+  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE||'/usr/bin/chromium',args:['--lang=zh-TW', '--no-sandbox']});
 });
 after(async()=>{await browser?.close();if(server?.listening)await new Promise(done=>server.close(done));});
 
