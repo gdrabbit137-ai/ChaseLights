@@ -130,7 +130,13 @@ test('CL-UI-115 §2: a foggy now_hour tints the chip via a class, and the COMPUT
   const applied=await page.evaluate((placeId)=>{
     const now=new Date();
     const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
-    const hh=String(Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',hour12:false}).format(now))%24).padStart(2,'0');
+    // CL-UI-117: a stale artifact deliberately shows its OWN hour as 「HH:MM 預報」.
+    // Inject the fog on whatever hour the chip is displaying, so the test proves
+    // the fog state survives that anatomy instead of fighting it.
+    const shown=document.querySelector(`.card[data-place-id="${placeId}"] .now-wx`);
+    const shownHour=shown&&shown.getAttribute('data-now-hour');
+    const hh=(shownHour&&/^\d{2}:\d{2}$/.test(shownHour))?shownHour.slice(0,2)
+      :String(Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',hour12:false}).format(now))%24).padStart(2,'0');
     const rows=[{time:`${date} ${hh}:00`,local_date:date,weather_code:45,temp:12.3,visibility:0.4}];
     window.__clui115.setNowRows(placeId,rows);
     const chip=document.querySelector(`.card[data-place-id="${placeId}"] .now-wx`);

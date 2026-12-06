@@ -1522,8 +1522,18 @@
           clui115NowCache.set(spotId,rows);
           const spot=(currentSpots||[]).find(s=>s&&s.spot_id===spotId);
           const card=document.querySelector(`.card[data-place-id="${String(spotId).replace(/"/g,'')}"]`);
-          if(spot&&card)return clui115PaintNowChip(card,spot);
-          return false;
+          if(!spot||!card)return false;
+          // CL-CDP-UI-1: paint the INJECTED rows directly. clui115PaintNowChip
+          // re-reads the now rows, and once a (stale) sidecar artifact exists it
+          // returns that artifact's hour and ignores this seam — the injected
+          // fog hour never reached the chip.
+          const html=clui115NowChipHtml(rows,spot.timezone,Date.now(),spot,null);
+          if(!html)return false;
+          const host=card.querySelector('.card-metric-chips');
+          const chip=host&&(host.querySelector('.now-wx')||host.querySelector('.day-wx'));
+          if(!chip)return false;
+          chip.outerHTML=html;
+          return true;
         }
       };
       // CL-UI-117 probe: which path the page took and whether a place has a row.
@@ -4138,7 +4148,25 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
           return out;
         });
       }
+      clui118SyncNoteReserve();
     }
+    // CL-CDP-UI-1: one media token could not fit the note at BOTH edges of the
+    // 769-1279 band (44.41 px at 1279, 83.81 px at 769), so the reserve is
+    // measured from the rendered notes: longest + 8 px, applied as an inline
+    // custom property on :root (the stylesheet value stays the no-JS fallback).
+    // Phone (<=768) keeps 0 — one column has no cross-card row to align.
+    function clui118SyncNoteReserve(){
+      const root=document.documentElement;
+      if(!root)return;
+      if(root.clientWidth<=768){root.style.removeProperty('--cl-card-r-note');return;}
+      const notes=Array.prototype.slice.call(document.querySelectorAll('#spots-container .card .access-note'));
+      if(!notes.length){root.style.removeProperty('--cl-card-r-note');return;}
+      let max=0;
+      notes.forEach(n=>{const h=n.getBoundingClientRect().height;if(h>max)max=h;});
+      if(!(max>0)){root.style.removeProperty('--cl-card-r-note');return;}
+      root.style.setProperty('--cl-card-r-note',Math.ceil(max+8)+'px');
+    }
+    window.addEventListener('resize',()=>clui118SyncNoteReserve());
 
     function opportunityScoreClass(score){return score>=80?'high':score>=65?'mid':'low';}
     // CL-UI-16: featured (sparse) list orders the few remaining cards by

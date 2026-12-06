@@ -526,12 +526,11 @@
     }
     /* The reserve has to cover the whole note at the width it is reserved for:
        tw-074's 49-character note is two lines (44.41 px) at a ≥1280 shell (389 px
-       card) and three lines (64.11 px) once the column narrows to 222–307 px in
-       the 769–1279 band. A note that outgrows its reserve would push its own
-       card's layers up again, so the reserve is sized per column width at ~8 px
-       above the measured note (never 1.6 px) and the suite asserts the note fits
-       it (cl-ui-118 A (5)/(6)) — a longer note must bump the token, not the
-       layout. */
+       card) and three (83.81 px measured repaint) once the column narrows to
+       222–307 px in the 769–1279 band — a single media token cannot satisfy both
+       edges, so the token is only the FALLBACK: app.js measures the rendered
+       notes and sets the var to longest + 8 px (CL-CDP-UI-1). A longer note
+       bumps the measured reserve, never the layout. */
     @media (min-width: 769px) and (max-width: 1279px) {
       :root { --cl-card-r-note: 72px; }
     }
