@@ -94,9 +94,13 @@ test('CL-UI-86 (4): subject rows get the mockup scan-line anatomy (green dot, mo
   const row = cssBlock('.cl-subject-row{');
   assert.match(row, /height:\s*26px/);
   assert.match(row, /font-size:\s*var\(--cl-fs-13\)/);
-  // Leading green dot carries the semantics (mockup .subj-row .dot).
+  // CL-UI-HOUR-VERDICTS: the leading dot is the subject's OWN state, not a
+  // fixed decoration — a neutral base plus one colour per state.
   const dot = cssBlock('.cl-subject-row::before{');
-  assert.match(dot, /background:\s*var\(--cl-green\)/);
+  assert.match(dot, /background:\s*var\(--cl-text-3\)/);
+  for (const [cls, token] of [["is-rec", "--cl-green"], ["is-ok", "--cl-blue"], ["is-no", "--cl-red"]]) {
+    assert.ok(cssSource.includes(`.cl-subject-row.${cls}::before{background:var(${token})}`), cls);
+  }
   assert.match(cssSource, /\.cl-subject-name\{color:var\(--cl-text-1\);font-weight:600/);
   const win = cssBlock('.cl-subject-window{');
   assert.match(win, /font-family:\s*var\(--cl-mono\)/);

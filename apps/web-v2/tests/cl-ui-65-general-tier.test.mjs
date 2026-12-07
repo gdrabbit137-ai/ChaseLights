@@ -211,9 +211,10 @@ test('CL-UI-65 (3): the modal quick view shares the three-tier semantics', () =>
   assert.match(modalRow, /function modalDayRow\(label,info,scRow,spot,dateKey\)/);
   assert.ok(modalRow.includes('v2GeneralLineText(scRow,currentLang)'),
     'none-branch appends the general tier line');
-  // the overview rows feed the subject-card row for that place+date
-  assert.match(appSource,
-    /modalDayRow\(dayLabels\[i\],info,v2SubjectCardRow\(summarySpot\.spot_id,dateKey\),summarySpot,dateKey\)/);
+  // CL-UI-XX: the modal no longer renders the 7-day overview (owner removed the
+  // whole summary block); the row helper stays for any remaining surface.
+  assert.ok(!appSource.includes('overviewRows'), 'no overview rows are built');
+  assert.ok(appSource.includes('function modalDayRow('), 'the helper itself is retained');
 });
 
 test('CL-UI-65 (4): chips never include the general subject', () => {

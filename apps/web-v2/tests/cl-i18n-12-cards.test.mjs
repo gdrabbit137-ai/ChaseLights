@@ -94,7 +94,10 @@ test('CL-I18N-12C (2b): the "Best for selected date" name never renders CJK in e
   assert.match(fn, /currentLang==='zh-TW'\)return name/, 'zh-TW keeps the reviewed name');
   assert.match(fn, /CJK_NAME_RE\.test\(name\)/, 'en/ja reject a CJK-only name');
   assert.match(fn, /themeLabel\(/, 'the fallback is the localised subject genre');
-  assert.match(appSource, /const selSubject=localeSafeSubjectName\(/, 'the modal headline goes through it');
+  // CL-UI-XX removed the modal's 「所選日期較適合」 line, i.e. the only call
+  // site this assertion pinned. The resolver is kept for locale-safe subject
+  // names on other surfaces; a future caller must route through it.
+  assert.ok(appSource.includes('function localeSafeSubjectName('), 'resolver retained');
 });
 
 test('CL-I18N-12C (2c): the two Chinese provenance layer labels have en/ja copies', () => {

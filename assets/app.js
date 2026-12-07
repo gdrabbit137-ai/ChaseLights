@@ -4692,6 +4692,10 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       // block (quick view, 7-day overview + date switch, 所選日期較適合, subtitle).
       // Only the timezone is still needed by the hourly table below.
       const summaryData=modalSummaryData(summarySpot,activeOpportunityId);
+      // CL-UI-XX: the summary block left with it the only `tz` binding the
+      // hourly render used — without this line every modal table threw
+      // "tz is not defined" and rendered zero rows.
+      const tz=summaryData?summaryData.tz:(summarySpot?.timezone||'UTC');
       // CL-UI-XX: the modal's quick-view banner was removed with the summary
       // block; mountQuickView() itself stays for the place panel.
       // CL-UI-14/U2: plain-language status legend above the hourly table.
