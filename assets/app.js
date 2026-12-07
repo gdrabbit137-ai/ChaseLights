@@ -4161,7 +4161,11 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
     function clui118SyncNoteReserve(){
       const root=document.documentElement;
       if(!root)return;
-      if(root.clientWidth<=768){root.style.removeProperty('--cl-card-r-note');return;}
+      // CSS media queries use the VIEWPORT width; clientWidth excludes the
+      // scrollbar (CI: innerWidth 769, clientWidth 754) and made this branch
+      // strip the reserve on a desktop probe.
+      const vw=(typeof window!=='undefined'&&window.innerWidth)||root.clientWidth||0;
+      if(vw<=768){root.style.removeProperty('--cl-card-r-note');return;}
       const notes=Array.prototype.slice.call(document.querySelectorAll('.card .access-note'));
       if(!notes.length){root.style.removeProperty('--cl-card-r-note');return;}
       let max=0;

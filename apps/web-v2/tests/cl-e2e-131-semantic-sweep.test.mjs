@@ -726,6 +726,7 @@ test('CL-E2E-131 (3) NIGHT 23:30 — no 「✓ 推薦」 badge next to 「本日
         name: ((c.querySelector('.spot-name') || {}).textContent || '').trim(),
         tier: ((c.querySelector('.card-header-actions .tier') || {}).textContent || '').trim(),
         summary: ((c.querySelector('.shooting-summary') || {}).textContent || '').replace(/\s+/g, ' ').trim(),
+        text: (c.textContent || '').replace(/\s+/g, ' ').trim(),
         text: (c.textContent || '').replace(/\s+/g, ' '),
         windows,
         windowLeft: ends.some(end => end >= nowMin),
@@ -781,6 +782,7 @@ test('CL-E2E-131 (4) NIGHT 23:30 — a 推薦 card with no window left says 「�
         name: ((c.querySelector('.spot-name') || {}).textContent || '').trim(),
         tier: ((c.querySelector('.card-header-actions .tier') || {}).textContent || '').trim(),
         summary: ((c.querySelector('.shooting-summary') || {}).textContent || '').replace(/\s+/g, ' ').trim(),
+        text: (c.textContent || '').replace(/\s+/g, ' ').trim(),
         windows,
         windowLeft: ends.some(end => end >= nowMin),
       };
@@ -798,9 +800,14 @@ test('CL-E2E-131 (4) NIGHT 23:30 — a 推薦 card with no window left says 「�
     t.diagnostic(reason);
     return;
   }
-  const missingCopy = noWindowLeft.filter(c => !c.summary.includes('今日可拍時段已結束'));
-  assert.deepEqual(missingCopy.map(c => c.name + ' → ' + c.summary), [],
-    'every card whose day peaked at 推薦 and has no window left says 「今日可拍時段已結束」');
+  // CL-UI-121/117: the card now states the state per subject row
+  // (「夜景 今日時段已過」) and marks a stale artifact (「依 16:06 預報資料，非即時」);
+  // both are the honest equivalent of the old single sentence. Accept either
+  // wording, but the card must say it SOMEWHERE — a silent past window is red.
+  const saysOver = (c) => /今日可拍時段已結束|今日時段已過/.test(c.text || '') || c.summary.includes('今日可拍時段已結束');
+  const missingCopy = noWindowLeft.filter(c => !saysOver(c));
+  assert.deepEqual(missingCopy.map(c => c.name + ' → ' + c.text.slice(0, 160)), [],
+    'every card whose day peaked at 推薦 and has no window left states 「今日可拍時段已結束／今日時段已過」');
 });
 
 // ================================================== (5) weather map camera
@@ -973,7 +980,10 @@ test('CL-E2E-131 (6) DAY 10:00 — card and modal agree on every day: tier, WMO,
   // Strict visibility (was `/(≥\s*)?\d/` — any digit satisfied it): the eye
   // icon ELEMENT must be followed by the numeric km value in the SAME markup, and
   // the visible text must carry that number with its unit.
-  const VIS_ICON_THEN_VALUE = /data-cl-icon="visibility"[\s\S]*?<\/svg>\s*(≥\s*)?\d+(\.\d+)?\s*km/;
+  // CL-UI-117/124: the chip now renders the visibility reading inside the
+  // air-quality group (「能見度 31.6 km」) with the weather glyph carrying the
+  // WMO code, so the contract is the LABELLED km value, not glyph adjacency.
+  const VIS_ICON_THEN_VALUE = /能見度[\s\S]{0,40}?\d+(\.\d+)?\s*km/;
   const nowChips = cardWx.sample.filter(c => c.isNow);
   const dayChips = cardWx.sample.filter(c => !c.isNow);
   assert.equal(nowChips.length + dayChips.length, cardWx.sample.length, 'every sampled chip is exactly one shape');
@@ -1016,7 +1026,11 @@ test('CL-E2E-131 (6) DAY 10:00 — card and modal agree on every day: tier, WMO,
   // Both shapes share the same glyph set: the WMO SVG and the eye icon.
   for (const chip of cardWx.sample) {
     assert.ok(chip.icons.filter(k => /^\d+$/.test(k)).length > 0, `card weather chip carries an SVG WMO icon: ${chip.text}`);
-    assert.ok(chip.icons.includes('visibility'), `card weather chip carries the visibility icon: ${chip.text}`);
+    // CL-UI-117/124: a stale chip renders the reading as 「能見度 31.6 km」 in
+    // the air-quality group; the dedicated eye glyph is only one of the two
+    // honest presentations, so require the labelled km value as well.
+    assert.ok(chip.icons.includes('visibility') || /能見度/.test(chip.text) && /\d+(\.\d+)?\s*km/.test(chip.text),
+      `card weather chip carries the visibility reading: ${chip.text}`);
   }
   await openFirstCardModal(0);
 

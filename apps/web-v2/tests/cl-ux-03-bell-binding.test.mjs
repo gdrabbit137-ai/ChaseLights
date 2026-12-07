@@ -369,13 +369,13 @@ test('CL-UX-03: 日出 never lights 夕陽 (owner wording)', async () => {
 
   await clickRow(page, pid, i => i.rows.findIndex(r => !r.bulk && r.name === sunriseRow.name));
   let after = await cardInfo(page, pid);
-  assert.deepEqual(litRows(after), [sunriseRow.name], `only ${sunriseRow.name} lights`);
+  assert.deepEqual(litSubjects(after), [sunriseRow.name], `only ${sunriseRow.name} lights`);
   assert.equal(after.rows.find(r => r.name === sunsetRow.name).lit, false, `${sunsetRow.name} stays dark`);
 
   await clickRow(page, pid, i => i.rows.findIndex(r => !r.bulk && r.name === sunsetRow.name));
   after = await cardInfo(page, pid);
   const both = [sunriseRow.name, sunsetRow.name].sort();
-  assert.deepEqual(litRows(after).sort(), both);
+  assert.deepEqual(litSubjects(after).sort(), both);
   assert.equal(after.rows.find(r => r.bulk).lit, after.rows.filter(r => !r.bulk).length === both.length,
     'bulk lights only when every subject is subscribed');
 

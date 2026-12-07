@@ -304,6 +304,10 @@ test('CL-UI-90 (8) headless 1280/390 — cards render the mockup anatomy live', 
       // poll for the settled render instead of a fixed sleep
       await evaljs(`new Promise(r=>{const t0=Date.now();const t=setInterval(()=>{
         if(!document.getElementById('rem-preview').hidden||Date.now()-t0>8000){clearInterval(t);r(1)}},100)})`);
+      // The preview flag can flip before the seeded rules paint as cards; wait
+      // for the cards themselves (CL-UI-90 (8) read "no cards" under CI load).
+      await evaljs(`new Promise(r=>{const t0=Date.now();const t=setInterval(()=>{
+        if(document.querySelectorAll('.rem-card').length>0||Date.now()-t0>20000){clearInterval(t);r(1)}},100)})`);
       const probe = await evaljs(PROBE);
       assert.equal(probe.error, undefined, 'cards rendered');
       assert.equal(probe.cards, 2, 'two seeded rules render as two cards');

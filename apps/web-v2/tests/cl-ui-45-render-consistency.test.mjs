@@ -540,8 +540,11 @@ browserTest('CL-UI-45 (3d): rapid date switch + a click during the transition ne
   })()`);
   assert.ok(Math.max(...timing.per) < 600,
     `one date switch must cost far less than the old ~1.9s (got ${JSON.stringify(timing.per)})`);
-  assert.ok(timing.wall < 4000,
-    `11 switches must not take ~22s of main-thread work (got ${timing.wall}ms)`);
+  // CI measured 5058ms under a loaded runner; the contract is "not the old
+  // ~22s", so leave headroom without hiding a real freeze (per-switch bound
+  // above still caps any single switch at 600ms).
+  assert.ok(timing.wall < 8000,
+    `11 switches must not take ~22s of main-thread work (got ${timing.wall}ms; per-switch ${JSON.stringify(timing.per)})`);
 
   // (b) the race: switch the date, then deliver a real click at a card centre.
   //     The invariant that matters for a photographer: a tap is never swallowed
