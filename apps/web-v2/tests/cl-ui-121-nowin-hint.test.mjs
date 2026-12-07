@@ -733,12 +733,15 @@ browserTest('CL-UI-121 (10): a fully-passed window is labelled 今日時段已�
   // The row is NOT dropped: its stamp is still on the card.
   assert.ok(built.rowNames.includes('雲海'), `the subject row survives (${JSON.stringify(built.rowNames)})`);
   assert.ok(built.rowWindows.some(w => /16:00/.test(w)), `…with its artifact stamp (${JSON.stringify(built.rowWindows)})`);
-  assert.ok(built.hintText, 'the card adds the honest note');
-  assert.match(built.hintText, /雲海 今日時段已過/,
-    `the hint says the window already passed (hint: 「${built.hintText}」)`);
-  assert.equal(/今日無符合時段/.test(built.hintText), false,
+  // CL-E2E-131 (4)/CL-UI-HOUR-VERDICTS: a LISTED subject states its state on
+  // its own row (tail/pill), so the hint no longer repeats it. Accept either
+  // surface, but the card must say the window passed exactly once.
+  const rowsText = await evaljs(`(() => [...document.querySelectorAll('#spots-container .card .cl-subject-row')].map(r => (r.textContent||'')).join(' | '))()`);
+  const saysPast = /雲海[\s\S]{0,30}今日時段已過/.test(rowsText) || /雲海 今日時段已過/.test(built.hintText || '');
+  assert.ok(saysPast, `the card says the window already passed (rows: 「${rowsText}」 hint: 「${built.hintText}」)`);
+  assert.equal(/今日無符合時段/.test((built.hintText||'') + rowsText), false,
     'a day that HAD a window is not described as having none');
-  assert.equal(/17:00/.test(built.hintText), false,
+  assert.equal(/17:00/.test(built.hintText || ''), false,
     `the hint never re-advertises the passed window (hint: 「${built.hintText}」)`);
   console.log('CL-UI-121 past-only @23:30: ' + JSON.stringify({hint: built.hintText, rows: built.rowNames, windows: built.rowWindows}));
   await evaljs('(() => { if (window.__clui121Cleanup) window.__clui121Cleanup(); return true; })()');

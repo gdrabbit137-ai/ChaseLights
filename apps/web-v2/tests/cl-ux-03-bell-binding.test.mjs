@@ -363,10 +363,20 @@ test('CL-UX-03: 日出 never lights 夕陽 (owner wording)', async () => {
     return fallback;
   });
   assert.ok(target, 'a card with two distinct subject rows exists in today\'s artifacts');
-  const pid = target.place;
-  const info = await cardInfo(page, pid);
-  const subjects = info.rows.filter(r => !r.bulk && r.opp);
-  assert.ok(subjects.length >= 2, `card ${pid} carries at least two subject rows (${subjects.length})`);
+  // The menu can list a subject whose ROW carries no opportunity id on this
+  // day's artifact (the refresh moved the rows). Walk candidate cards and keep
+  // the first that really renders >=2 opportunity-bound subject rows — the
+  // contract is exact opportunity binding, not a specific place.
+  const candidates = await page.evaluate(() => [...document.querySelectorAll('.card[data-place-id]')]
+    .filter(c => c.querySelectorAll('[data-rem-menu] .cl-bell-opt-name').length >= 2)
+    .map(c => c.dataset.placeId));
+  let pid = null, info = null, subjects = null;
+  for (const id of candidates) {
+    const ci = await cardInfo(page, id);
+    const subs = ci ? ci.rows.filter(r => !r.bulk && r.opp) : [];
+    if (subs.length >= 2) { pid = id; info = ci; subjects = subs; break; }
+  }
+  assert.ok(pid, `a card renders two opportunity-bound subject rows (tried ${candidates.length} cards)`);
   const sunriseRow = subjects.find(r => r.name.indexOf('日出') >= 0) || subjects[0];
   const sunsetRow = subjects.find(r => r !== sunriseRow && (r.name.indexOf('夕陽') >= 0 || r.name.indexOf('日落') >= 0)) || subjects.find(r => r !== sunriseRow);
   assert.ok(sunriseRow && sunsetRow, `two subject rows on ${pid}`);
