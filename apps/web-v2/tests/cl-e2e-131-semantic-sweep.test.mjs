@@ -779,6 +779,9 @@ test('CL-E2E-131 (4) NIGHT 23:30 — a 推薦 card with no window left says 「�
       const ends = windows.map(winEndMinutes).filter(v => v !== null);
       return {
         i,
+        // A now chip only exists on a card whose day IS the place-local today —
+        // the same condition the card uses before it may say 「今日時段已過」.
+        hasNow: !!c.querySelector('.now-chips [data-now-hour]'),
         name: ((c.querySelector('.spot-name') || {}).textContent || '').trim(),
         tier: ((c.querySelector('.card-header-actions .tier') || {}).textContent || '').trim(),
         summary: ((c.querySelector('.shooting-summary') || {}).textContent || '').replace(/\s+/g, ' ').trim(),
@@ -792,7 +795,16 @@ test('CL-E2E-131 (4) NIGHT 23:30 — a 推薦 card with no window left says 「�
   // "No window left" is derived from the card's OWN rendered window labels: every
   // 日出/瀑布/… window on it ended before the fixed 23:30 local now.
   const peaked = cards.filter(c => /✓\s*推薦/.test(c.tier));
-  const noWindowLeft = peaked.filter(c => c.windows.length > 0 && !c.windowLeft);
+  // Only a TODAY card may carry the past tail; a tomorrow card legitimately has
+  // no tail even though every window string sorts earlier than the fixed clock.
+  const noWindowLeftAll = peaked.filter(c => c.windows.length > 0 && !c.windowLeft);
+  const noWindowLeft = noWindowLeftAll.filter(c => c.hasNow);
+  if (!noWindowLeft.length) {
+    const reason = `no TODAY card peaked at ✓推薦 with zero remaining window (${noWindowLeftAll.length} date-agnostic candidates, ${peaked.length} ✓推薦 cards) — copy check skipped, not forced`;
+    console.log('# CL-E2E-131 (4) skipped:', reason);
+    t.diagnostic(reason);
+    return;
+  }
   if (!noWindowLeft.length) {
     const reason = `no card in the current data peaked at ✓推薦 with zero remaining window ` +
       `(${peaked.length} ✓推薦 cards, all still advertising a window) — copy check skipped, not forced`;
