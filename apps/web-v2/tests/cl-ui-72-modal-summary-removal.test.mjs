@@ -19,15 +19,19 @@ const block=(start,end)=>appSource.slice(
 );
 const grab=(start,end)=>appSource.slice(appSource.indexOf(start),appSource.indexOf(end,appSource.indexOf(start)));
 
-test('CL-UI-72 (1): modal renders day switch first — no headline div, no next-window banner',()=>{
+test('CL-UI-XX (1): the forecast modal is the hourly table only',()=>{
   const renderBlock=block('function renderWeatherModal','function closeModal');
-  assert.ok(!renderBlock.includes('modal-headline'),'summary sentence removed');
-  assert.ok(!renderBlock.includes('modal-next-window'),'blue banner removed');
-  // The day switch is now the first element in #modal-summary.
-  assert.match(renderBlock,/modal-summary'\)\.innerHTML=`<div class="modal-day-switch"/);
-  // Per-day rows and the modal-subtitle hourly table survive.
-  assert.ok(renderBlock.includes('modal-overview'));
-  assert.ok(appSource.includes('modal_subtitle'));
+  assert.ok(!renderBlock.includes('modal-headline'),'summary sentence removed (CL-UI-72)');
+  assert.ok(!renderBlock.includes('modal-next-window'),'blue banner removed (CL-UI-72)');
+  // CL-UI-XX (owner): the whole red-box block is gone — quick view, day switch,
+  // 7-day overview, 所選日期較適合 and the subtitle strip.
+  assert.ok(!renderBlock.includes('modal-summary'),'no summary container rendered');
+  assert.ok(!renderBlock.includes('data-modal-day'),'no in-modal day switch');
+  assert.ok(!renderBlock.includes('modal-overview'),'no 7-day overview');
+  assert.ok(!appSource.includes('modal-quick-view-body'),'no modal quick-view mount');
+  // The hourly table + legend + provenance remain.
+  assert.ok(renderBlock.includes('timeline-groups'));
+  assert.ok(appSource.includes('mountQuickView('),'mountQuickView still serves the place panel');
 });
 
 test('CL-UI-72 (2): modalHeadline helper + modal_headline_* i18n keys retired',()=>{

@@ -417,11 +417,13 @@ async function openFirstCardModal(index = 0, { requireRows = 7 } = {}) {
       const t0 = performance.now();
       const iv = setInterval(() => {
         const ov = document.getElementById('modal-overlay');
-        const rows = document.querySelectorAll('#modal-summary .modal-day-row').length;
+        // CL-UI-XX: the modal now opens on the hourly table; the 7-day
+        // summary block was removed, so "loaded" means the day accordion.
+        const rows = document.querySelectorAll('#timeline-groups details.day-group').length;
         if (ov && getComputedStyle(ov).display !== 'none' && rows >= ${requireRows}) { clearInterval(iv); resolve(true); }
         else if (performance.now() - t0 > 45000) {
           clearInterval(iv);
-          reject(new Error('modal daily summary never rendered (' + rows + ' rows)'));
+          reject(new Error('modal hourly table never rendered (' + rows + ' day groups)'));
         }
       }, 200);
     })`);
@@ -446,11 +448,14 @@ async function closeModal() {
 async function readDayList() {
   return evaljs(`(() => {
     const ov = document.getElementById('modal-overlay');
-    const rows = [...document.querySelectorAll('#modal-summary .modal-overview .modal-day-row')].map(r => ({
-      label: ((r.querySelector('.modal-day-label') || {}).textContent || '').trim(),
-      text: (r.innerText || '').replace(/\\s+/g, ' ').trim(),
-    }));
-    const tabs = [...document.querySelectorAll('#modal-summary .modal-day-btn')].map(b => (b.textContent || '').trim());
+    // CL-UI-XX: modal no longer renders its own day switch/overview; the day
+    // chain is read from the hourly accordion (date-group summaries).
+    const rows = [...document.querySelectorAll('#timeline-groups details.day-group')].map(d => {
+      const s = d.querySelector('summary') || {};
+      const label = (((s.querySelector('.dg-day') || {}).textContent || '').trim()) || (((s.querySelector('.dg-date') || {}).textContent || '').trim());
+      return { label, text: ((s.innerText || '')).replace(/\\s+/g, ' ').trim() };
+    });
+    const tabs = [...document.querySelectorAll('#day-picker-panel .day-option .day-option-label')].map(b => (b.textContent || '').trim());
     // the page's own date tabs (the day picker list) — same 7-day chain
     const pageTabs = [...document.querySelectorAll('#day-picker-panel .day-option')].map(b => ({
       key: b.getAttribute('data-day'),
@@ -594,30 +599,26 @@ test('CL-E2E-131 (1) DAY 10:00 — the modal daily list is 7 aligned days, no �
   assert.ok(!day.modalText.includes('昨天'), 'the modal never says 昨天 (a past day must not be listed as today)');
   assert.ok(!day.modalInnerText.includes('昨天'), 'the modal never RENDERS 昨天');
 
-  // (c) exactly 7 day entries
-  assert.equal(day.rows.length, 7, `the daily summary lists exactly 7 days (got ${day.rows.length}: ${day.rows.map(r => r.label).join(',')})`);
+  // (c) the hourly accordion lists the shard's own day groups (1..7, today
+  // first). CL-UI-XX removed the 7-day summary, so the day list now comes from
+  // the table; a shard shorter than 7 days honestly renders fewer groups.
+  assert.ok(day.rows.length >= 1 && day.rows.length <= 7,
+    `the accordion lists 1..7 day groups (got ${day.rows.length}: ${day.rows.map(r => r.label).join(',')})`);
 
   // (b) every date label appears exactly once
   const labels = day.rows.map(r => r.label);
   assert.equal(new Set(labels).size, labels.length,
     `every date label appears exactly once (got ${labels.join(',')})`);
 
-  // (d) ascending by date — parse the label back to a calendar date
-  const parsed = day.rows.map((r, i) => {
-    const idx = day.chain.indexOf(r.label);
-    return idx >= 0 ? idx : NaN;
-  });
-  assert.deepEqual(parsed, [0, 1, 2, 3, 4, 5, 6],
-    `rows ascend by date, today first, in the page's own label chain (rows: ${labels.join(',')} / chain: ${day.chain.join(',')})`);
-  for (let i = 1; i < day.dates.length; i++) {
-    assert.ok(day.dates[i] > day.dates[i - 1], `date ${i} (${day.dates[i]}) is after ${i - 1} (${day.dates[i - 1]})`);
-  }
+  // (d) labels follow the page's 7-day chain, in order
+  const parsed = labels.map(l => day.chain.indexOf(l));
+  assert.ok(parsed.every(i => i >= 0), `every label comes from the page chain (labels: ${labels.join(',')} / chain: ${day.chain.join(',')})`);
+  assert.deepEqual(parsed.slice().sort((a, b) => a - b), parsed, 'labels ascend by date');
 
-  // (e) the first entry is today's local date — cross-checked two ways:
-  //     the chain derived from Intl(today, Asia/Taipei) and the page's own tabs.
-  assert.equal(day.rows[0].label, '今天', `the first row is today (today is ${day.todayKey} in ${SPOT_TZ})`);
+  // (e) the first group is today's local date — cross-checked two ways.
+  assert.equal(day.rows[0].label, '今天', `the first group is today (today is ${day.todayKey} in ${SPOT_TZ})`);
   assert.equal(day.chain[0], '今天');
-  assert.deepEqual(day.tabs, day.chain, `the modal date tabs carry the same chain (got ${day.tabs.join(',')})`);
+  assert.deepEqual(day.tabs, day.chain, `the page date tabs carry the same chain (got ${day.tabs.join(',')})`);
   assert.deepEqual(day.pageTabs.map(t => t.label).slice(0, 7), day.chain,
     `the page's own date tabs agree with the modal's chain (page: ${day.pageTabs.map(t => t.label).join(',')})`);
   assert.deepEqual(day.pageTabs.map(t => t.key), ['today', 'tomorrow', 'after_tomorrow', 'day3', 'day4', 'day5', 'day6'],
@@ -1063,59 +1064,41 @@ test('CL-E2E-131 (6) DAY 10:00 — card and modal agree on every day: tier, WMO,
   }
   await openFirstCardModal(0);
 
-  // (b) top 7-day summary vs the accordion below it — same tier word per date.
+  // (b) the accordion is the single day surface now (CL-UI-XX removed the top
+  // summary). Each rendered day group must state one tier + one WMO/temp chip,
+  // and the day labels must be unique.
   const surfaces = await evaljs(`(() => {
-    const top = [...document.querySelectorAll('#modal-summary .modal-overview .modal-day-row')].map(r => ({
-      label: ((r.querySelector('.modal-day-label') || {}).textContent || '').trim(),
-      tier: ((r.querySelector('.dg-chip') || {}).textContent || '').trim(),
-      wx: ((r.querySelector('.modal-day-wx') || {}).textContent || '').trim(),
-      wxIcon: !!(r.querySelector('.modal-day-wx svg[data-cl-icon]')),
-      text: (r.innerText || '').replace(/\s+/g, ' ').trim(),
-    }));
     const acc = [...document.querySelectorAll('#timeline-groups details.day-group')].map(d => ({
       date: d.dataset.date || '',
+      label: (((d.querySelector('summary .dg-day') || {}).textContent || '').trim()),
       tier: ((d.querySelector('summary .dg-chip') || {}).textContent || '').trim(),
       wx: ((d.querySelector('summary .dg-wx') || {}).textContent || '').trim(),
       wxIcon: !!(d.querySelector('summary .dg-wx svg[data-cl-icon]')),
-      text: ((d.querySelector('summary') || {}).innerText || '').replace(/\s+/g, ' ').trim(),
+      text: ((d.querySelector('summary') || {}).innerText || '').replace(/\\s+/g, ' ').trim(),
     }));
-    const base = new Date(new Intl.DateTimeFormat('en-CA', { timeZone: '${SPOT_TZ}', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()) + 'T12:00:00Z');
-    const dates = Array.from({ length: 7 }, (_, i) => new Date(base.getTime() + i * 86400000).toISOString().slice(0, 10));
-    return { top, acc, dates };
+    return { acc };
   })()`);
-
-  assert.equal(surfaces.top.length, 7, `the top summary still lists 7 days (got ${surfaces.top.length})`);
   if (surfaces.acc.length < 1) {
     // The accordion is built from the HOURLY shard, grouped from the place-local
     // today. If the served shard has no row on/after the anchor day, zero groups
-    // is the honest render (the state reviewer condition 3 describes) and the
-    // parity it guards is unmeasurable here — skip with the reason. If the shard
-    // DOES reach the anchor, an empty accordion is a real defect and must fail.
+    // is the honest render and the parity this case guards is unmeasurable.
     assert.equal(SHARD_REACHES_ANCHOR, false,
       `the accordion renders at least one day group — the served hourly shard DOES carry rows on/after ${ANCHOR_DAY}, so an empty accordion is a defect, not missing data`);
-    t.skip(`no hourly shard row on/after the anchor day ${ANCHOR_DAY} (weather_details is a committed copy whose newest row predates it) — the day accordion is legitimately empty, so card↔accordion parity cannot be measured here`);
+    t.skip(`no hourly shard row on/after the anchor day ${ANCHOR_DAY} — the day accordion is legitimately empty`);
     return;
   }
 
-  let compared = 0;
-  surfaces.top.forEach((row, i) => {
-    const day = surfaces.acc.find(a => a.date === surfaces.dates[i]);
-    if (!day) return;
-    compared++;
-    assert.equal(row.tier, day.tier,
-      `day ${i} (${row.label}) carries ONE tier on both surfaces — top 「${row.tier}」 vs accordion 「${day.tier}」`);
-    assert.equal(row.wx, day.wx,
-      `day ${i} (${row.label}) carries ONE weather chip on both surfaces — top 「${row.wx}」 vs accordion 「${day.wx}」`);
-    assert.ok(row.wx, `day ${i} (${row.label}) renders a WMO + temperature chip in the top summary`);
-    // CL-UI-115 §1: the WMO glyph is now an inline SVG (emoji only as fallback).
-    assert.ok(row.wxIcon, `day ${i} (${row.label}) WMO SVG icon present: ${row.wx}`);
-    assert.ok(day.wxIcon, `day ${i} (${row.label}) accordion WMO SVG icon present: ${day.wx}`);
+  // Each day group states its own tier + WMO/temperature chip; labels unique.
+  const labels = surfaces.acc.map(a => a.label).filter(Boolean);
+  assert.equal(new Set(labels).size, labels.length, `day labels are unique (${labels.join(',')})`);
+  surfaces.acc.forEach((day, i) => {
+    assert.ok(day.tier, `day ${i} (${day.label}) states a tier chip`);
+    assert.ok(day.wx, `day ${i} (${day.label}) renders a WMO + temperature chip`);
+    assert.ok(day.wxIcon, `day ${i} (${day.label}) WMO SVG icon present: ${day.wx}`);
     // A day chip states the day's temperature span; a shard that carries one
-    // value for the day honestly renders a single 「24°C」 — accept both shapes
-    // (the range is not fabricated when only one number exists).
-    assert.match(row.wx, /-?\d+(–-?\d+)?°C/, `day ${i} (${row.label}) day temperature present: ${row.wx}`);
+    // value for the day honestly renders a single 「24°C」 — accept both shapes.
+    assert.match(day.wx, /-?\d+(–-?\d+)?°C/, `day ${i} (${day.label}) day temperature present: ${day.wx}`);
   });
-  assert.ok(compared >= 5, `at least 5 days were compared across both surfaces (got ${compared})`);
 
   // (c) the hourly rows carry the WMO icon + that hour's temperature next to
   //     the plain-language weather (owner: 「☁️ 18°C · 陰 · 低雲 · 能見度良好」).

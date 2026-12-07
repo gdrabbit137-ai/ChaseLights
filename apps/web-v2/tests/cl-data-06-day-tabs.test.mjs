@@ -101,10 +101,11 @@ test('CL-DATA-06 E2: modal summary and place-guide eval render all seven days',(
   assert.ok(!guide.includes('opp.days.slice(0,DAY_KEYS.length)'), 'no index slice');
 });
 
-test('CL-DATA-06 E3: the weather modal day switch offers all seven tabs',()=>{
-  const block=grab('const daySwitch=DAY_KEYS.map',").join('')");
-  assert.ok(block.includes('DAY_KEYS.map'));
-  assert.ok(block.includes('data-modal-day'));
+test('CL-DATA-06 E3: the weather modal no longer renders its own day switch',()=>{
+  // CL-UI-XX (owner): the in-modal 7-tab switch was removed with the summary
+  // block; the page-level date picker is the single day surface.
+  assert.ok(!appSource.includes('data-modal-day'),'no in-modal day buttons');
+  assert.ok(htmlSource.includes('id="day-picker-panel"'),'the page date picker still exists');
 });
 
 // --------------------------------------------------------------------------

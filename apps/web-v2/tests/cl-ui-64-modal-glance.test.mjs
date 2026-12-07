@@ -32,19 +32,14 @@ const grab = (start, end) => {
   return appSource.slice(i, appSource.indexOf(end, i));
 };
 
-test('CL-UI-64 (1): forecast modal opens with a quick-view section fed by the gated bundle fetch', () => {
-  // CL-UI-98 (DESIGN-6b efdd1febc): the quick view moved into the FORECAST
-  // modal shell (index.html #modal-overlay) — the card-click surface; the
-  // subject panel (#place-modal-overlay) no longer renders it.
-  assert.match(indexSource, /<section class="place-quick-view modal-quick-view"[^>]*>/);
-  assert.match(indexSource, /id="modal-quick-view-body"/);
-  assert.ok(!appSource.includes('place-quick-view-body'),
-    'CL-UI-98: the subject panel no longer hosts the quick view');
-  // Filled inside mountQuickView's single gated fetch (subject cards load
-  // alongside the evaluation bundle; a bundle failure degrades honestly).
+test('CL-UI-64 (1): the forecast modal no longer hosts the quick view (CL-UI-XX)', () => {
+  // The whole modal summary block was removed by owner ruling; mountQuickView
+  // and its gated fetch remain for the place panel.
+  assert.ok(!indexSource.includes('modal-quick-view-body'),'no quick-view host in the weather modal');
+  assert.ok(!appSource.includes("mountQuickView(document.getElementById('modal-quick-view-body')"),
+    'the weather modal no longer mounts it');
   assert.match(appSource, /host\.innerHTML=bundle\?v2QuickViewHtml\(spot,qPlace\):`<span class="quick-none">\$\{esc\(d\(\)\.eval2_load_fail\)\}<\/span>`/);
-  // The forecast modal mounts the SAME pipeline (one implementation).
-  assert.match(appSource, /mountQuickView\(document\.getElementById\('modal-quick-view-body'\),spot\)/);
+  assert.match(appSource, /mountQuickView\(/,'mountQuickView still exists for the place panel');
 });
 
 test('CL-UI-64 (2): quick view is 「現在去會怎樣」 — tier chip / band / next moment (CL-UI-95 DESIGN-5)', () => {

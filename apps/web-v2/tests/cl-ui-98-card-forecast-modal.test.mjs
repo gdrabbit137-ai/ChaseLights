@@ -27,9 +27,10 @@ test('CL-UI-98 (1): card body untouched — click opens the FORECAST modal', () 
   assert.match(appSource, /card\.onclick=e=>\{if\(e\.target\.closest&&e\.target\.closest\('a,button,input,select,summary'\)\)return;cpOpenCard\(spot,metric\);\};/);
   assert.match(appSource, /if\(e\.key==='Enter'\|\|e\.key===' '\)\{e\.preventDefault\(\);cpOpenCard\(spot,metric\);\}/);
   // The forecast modal is the card-click surface: band + hourly table keep
-  // their existing hosts; the 速覽 section rides the same shell.
-  assert.match(indexSource, /id="modal-quick-view-body"/);
-  assert.match(appSource, /mountQuickView\(document\.getElementById\('modal-quick-view-body'\),spot\)/);
+  // their existing hosts. CL-UI-XX (owner): the 速覽 summary block was removed
+  // from this modal; mountQuickView stays for the place panel.
+  assert.ok(!indexSource.includes('modal-quick-view-body'),'no quick view in the weather modal');
+  assert.match(appSource, /mountQuickView\(/);
 });
 
 test('CL-UI-98 (2): bottom-left button 「題材」 opens the subject panel', () => {

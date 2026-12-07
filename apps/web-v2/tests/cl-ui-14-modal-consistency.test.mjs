@@ -194,11 +194,12 @@ test('CL-UI-14 U2: status legend + plain-language tooltips above the table',()=>
   }
 });
 
-test('CL-UI-14 U4: modal date switch re-evaluates the same source the cards use',()=>{
+test('CL-UI-14 U4: the in-modal date switch is gone (CL-UI-XX); the page switch stays',()=>{
   const modalBlock=block('function renderWeatherModal','function closeModal');
-  assert.match(modalBlock,/data-modal-day/);
-  assert.match(modalBlock,/switchDay\(btn\.dataset\.modalDay\)/);
-  assert.match(modalBlock,/renderWeatherModal\(spot,latest\?getMetric\(latest\):summaryMetric\)/);
+  // CL-UI-XX (owner): the whole summary block, including the seven-tab modal
+  // switch, was removed. The page-level date picker keeps switchDay().
+  assert.ok(!modalBlock.includes('data-modal-day'),'no in-modal day buttons');
+  assert.match(appSource,/function switchDay\(/);
   // Mobile close button exists and is pinned/styled.
   const initBlock=appSource.slice(appSource.lastIndexOf('function initializeApp'));
   assert.match(initBlock,/modal-close-mobile/);
@@ -213,13 +214,13 @@ test('CL-UI-14 U3: mobile usability — sticky time column, larger targets, summ
   // CL-UI-82: the mobile time/status keep the 14px semibold audit token —
   // the ≤640px font-size override now pins the token size, not .92rem.
   assert.match(cssSource,/max-width:640px[\s\S]*?\.timeline-mobile-time\{font-size:14px\}/);
-  // The summary (date switch + per-day overview) renders before the hourly
-  // table. CL-UI-72: the headline block is gone — day tabs lead.
+  // CL-UI-XX: the modal opens straight onto the hourly table — no summary
+  // block, no day switch, no headline.
   const modalBlock=block('function renderWeatherModal','function closeModal');
-  assert.ok(modalBlock.indexOf('modal-day-switch')>-1);
-  assert.ok(modalBlock.indexOf('modal-overview')>-1);
+  assert.ok(!modalBlock.includes('modal-day-switch'));
+  assert.ok(!modalBlock.includes('modal-overview'));
   assert.ok(!modalBlock.includes('modal-headline'),'CL-UI-72: headline block removed');
-  assert.ok(modalBlock.indexOf('modal-day-switch')<modalBlock.indexOf('timeline-groups'));
+  assert.ok(modalBlock.includes('timeline-groups'),'the hourly table still renders');
 });
 
 test('CL-UI-14 U5: all new copy exists in all three languages and carries no internal labels',()=>{

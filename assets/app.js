@@ -4512,11 +4512,11 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
     function showModalLoadError(spot,summaryMetric,seq){
       // CL-CI-13: the failure state carries a retry button, not a dead-end message.
       if(seq!==modalLoadSeq||document.getElementById('modal-overlay').style.display!=='flex')return;
-      const box=document.getElementById('modal-summary');
+      const box=document.getElementById('modal-load-state');
       box.innerHTML=`<div class="modal-load-error">⚠️ ${esc(d().detail_error)}</div><button type="button" id="modal-retry-btn" style="margin-top:8px;padding:6px 14px;border-radius:8px;border:1px solid #38bdf8;background:#0ea5e9;color:#fff;font-weight:700;cursor:pointer;font-size:.85rem;">${esc(d().detail_retry)}</button>`;
       document.getElementById('modal-retry-btn').addEventListener('click',()=>{
         if(seq!==modalLoadSeq)return;
-        document.getElementById('modal-summary').innerText=d().detail_loading;
+        document.getElementById('modal-load-state').innerText=d().detail_loading;
         loadWeatherModal(spot,summaryMetric,seq,0);
       });
     }
@@ -4545,7 +4545,7 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       // CL-UI-100: the forecast modal carries the place id for the evaluation
       // section (assets/feedback-ui.js reads it when the overlay opens).
       document.getElementById('modal-overlay').dataset.placeId=spot.spot_id||'';
-      document.getElementById('modal-overlay').style.display='flex';syncModalScrollLock();document.getElementById('modal-spot-name').innerHTML=`${clIconSvg('weather_overview')} ${esc(spotName(spot))} — ${esc(d().weather_link)}`;document.getElementById('modal-summary').innerText=d().detail_loading;document.getElementById('timeline-band').innerHTML='';document.getElementById('timeline-groups').innerHTML='';document.getElementById('timeline-mobile').innerHTML='';
+      document.getElementById('modal-overlay').style.display='flex';syncModalScrollLock();document.getElementById('modal-spot-name').innerHTML=`${clIconSvg('weather_overview')} ${esc(spotName(spot))} — ${esc(d().weather_link)}`;document.getElementById('modal-load-state').innerText=d().detail_loading;document.getElementById('timeline-band').innerHTML='';document.getElementById('timeline-groups').innerHTML='';document.getElementById('timeline-mobile').innerHTML='';
       await loadWeatherModal(spot,summaryMetric,seq,0);
     }
     function scrollWeatherModalToCurrent(){
@@ -4676,56 +4676,12 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       // day row instead of the raw subject-cards buckets.
       v2SetActiveModalOpp(activeOpportunityId);
       const activeOpportunityName=opportunityDisplayName(summarySpot,activeOpportunityId,activeTheme,summaryMetric?.opportunity_name);const selectedDate=selectedDateForSpot(summarySpot);
-      const darkSky=darkSkyText(spot,activeTheme);
-      // CL-UI-14/F1+F2+U1: the summary is rebuilt on the same V2 source as the
-      // card (remaining qualifying hours per day). Day-0 hours here equal the
-      // card's "qualifying hours", so card and modal can never contradict each
-      // other; the window is only called "best" on a GUIDANCE_SATISFIED day.
+      // CL-UI-14/F1+F2+U1 (reduced): the modal no longer renders the summary
+      // block (quick view, 7-day overview + date switch, 所選日期較適合, subtitle).
+      // Only the timezone is still needed by the hourly table below.
       const summaryData=modalSummaryData(summarySpot,activeOpportunityId);
-      const dayLabels=summaryData?summaryData.labels:[d().eval2_d0,d().eval2_d1,d().eval2_d2];
-      // CL-CI-44: the row resolves the SAME subject-cards row the accordion
-      // uses (spot.spot_id + the day's own local_date), so the two surfaces
-      // render one judgement. The day-weather chip rides the same call.
-      const overviewRows=summaryData?summaryData.dayInfos.map((info,i)=>{
-        const dateKey=(info&&info.date)||DAY_KEYS[i];
-        return modalDayRow(dayLabels[i],info,v2SubjectCardRow(summarySpot.spot_id,dateKey),summarySpot,dateKey);
-      }).join(''):`<div class="modal-day-none">${esc(d().modal_window_none)}</div>`;
-      // CL-UI-72 (owner ruling): the long summary sentence and the blue
-      // 「下一個符合時段」 banner are gone — the date tabs + per-day rows
-      // below are the primary surface for this information.
-      // CL-UI-33: the render path needs the spot timezone, but `tz` was only a
-      // local of modalSummaryData — referencing it here threw
-      // "tz is not defined", aborting the whole hourly render (regression made
-      // visible by the CL-CI-13 retry path catching the throw as a load error).
-      const tz=summaryData?summaryData.tz:(summarySpot?.timezone||'UTC');
-      // CL-UI-45: the hourly cloud base is compared against the spot's own
-      // elevation to recognise the legacy 60 m AGL floor (see clui45CloudBaseText).
-      const clui45HourElev=(summarySpot&&summarySpot.elevation!=null)?summarySpot.elevation:((summarySpot&&summarySpot.api_elevation!=null)?summarySpot.api_elevation:null);
-      // CL-DATA-06: seven day tabs, same day keys as the homepage strip; the
-      // labels follow the spot's own wall clock via the eval-day label chain.
-      const dayLabelChain=evalDayLabels(tz,DAY_KEYS.length);
-      const daySwitch=DAY_KEYS.map((k,i)=>`<button type="button" class="modal-day-btn ${currentDayFilter===k?'active':''}" data-modal-day="${k}" aria-pressed="${currentDayFilter===k?'true':'false'}">${esc(dayLabelChain[i])}</button>`).join('');
-      // CL-CI-44: 「所選日期較適合：」 now names the SUBJECT only — the full
-      // opportunity name repeated the place name the modal header already
-      // shows. The subject short name comes from the same committed row the
-      // tier chip reads; with no row we keep the full name (honest fallback).
-      const selRow=v2SubjectCardRow(summarySpot.spot_id,selectedDateForSpot(summarySpot));
-      const selSubject=localeSafeSubjectName((selRow&&v2SubjectCardShorts(selRow,currentLang)[0])||activeOpportunityName,activeTheme);
-      document.getElementById('modal-summary').innerHTML=`<div class="modal-day-switch" role="group">${daySwitch}</div><div class="modal-overview">${overviewRows}</div><div class="modal-summary-main">${esc(d().best_theme)}${esc(selSubject)}</div>${darkSky?`<div class="modal-summary-extra">${esc(darkSky)}</div>`:''}`;
-      // CL-UI-14/U4: the modal's own prominent date switch. It reuses the page's
-      // switchDay so the homepage cards and the modal always evaluate the same
-      // selected date, then re-renders the modal against that day's metric.
-      document.querySelectorAll('#modal-summary [data-modal-day]').forEach(btn=>{
-        btn.onclick=()=>{
-          switchDay(btn.dataset.modalDay);
-          const latest=currentSpots.find(x=>x.spot_id===spot.spot_id);
-          renderWeatherModal(spot,latest?getMetric(latest):summaryMetric);
-        };
-      });
-      // CL-UI-98 (DESIGN-6b): the card-click forecast modal carries the 速覽
-      // quick view — the SAME mountQuickView pipeline (v2QuickViewHtml →
-      // shared v2BandHtml + plain-weather + shard merge).
-      mountQuickView(document.getElementById('modal-quick-view-body'),spot);
+      // CL-UI-XX: the modal's quick-view banner was removed with the summary
+      // block; mountQuickView() itself stays for the place panel.
       // CL-UI-14/U2: plain-language status legend above the hourly table.
       const tableWrap=document.querySelector('#modal-overlay .timeline-table-wrap');
       if(tableWrap){

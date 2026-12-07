@@ -103,7 +103,7 @@ test('CL-CI-13 B1: first load failure auto-retries once after backoff, then succ
   h.timeouts[0].f();
   await new Promise(r=>setImmediate(r));
   assert.deepEqual(renders,['tw-001']);
-  assert.ok(!h.elements['modal-summary'].innerHTML.includes('modal-retry-btn'));
+  assert.ok(!h.elements['modal-load-state'].innerHTML.includes('modal-retry-btn'));
 });
 
 test('CL-CI-13 B2: second failure renders the error + manual retry button',async()=>{
@@ -115,7 +115,7 @@ test('CL-CI-13 B2: second failure renders the error + manual retry button',async
   h.timeouts[0].f();
   await new Promise(r=>setImmediate(r));
   assert.equal(calls,2,'auto-retry fired exactly once');
-  const box=h.elements['modal-summary'];
+  const box=h.elements['modal-load-state'];
   assert.ok(box.innerHTML.includes('modal-retry-btn'),'retry button present');
   assert.ok(box.innerHTML.includes('重試'));
   assert.ok(box.innerHTML.includes(D.detail_error));
@@ -133,7 +133,7 @@ test('CL-CI-13 B3: clicking retry re-runs the load and can recover',async()=>{
   const btn=h.elements['modal-retry-btn'];
   assert.ok(btn,'button exists');
   btn.trigger();
-  assert.equal(h.elements['modal-summary'].innerText,D.detail_loading,'click resets to loading copy');
+  assert.equal(h.elements['modal-load-state'].innerText,D.detail_loading,'click resets to loading copy');
   await new Promise(r=>setImmediate(r));
   h.timeouts[1]&&h.timeouts[1].f(); // manual attempt also gets one auto-retry
   await new Promise(r=>setImmediate(r));
