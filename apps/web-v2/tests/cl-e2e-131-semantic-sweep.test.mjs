@@ -610,10 +610,12 @@ test('CL-E2E-131 (1) DAY 10:00 — the modal daily list is 7 aligned days, no �
   assert.equal(new Set(labels).size, labels.length,
     `every date label appears exactly once (got ${labels.join(',')})`);
 
-  // (d) labels follow the page's 7-day chain, in order
-  const parsed = labels.map(l => day.chain.indexOf(l));
-  assert.ok(parsed.every(i => i >= 0), `every label comes from the page chain (labels: ${labels.join(',')} / chain: ${day.chain.join(',')})`);
-  assert.deepEqual(parsed.slice().sort((a, b) => a - b), parsed, 'labels ascend by date');
+  // (d) groups carry real calendar dates and ascend (far days use the banner
+  // wording 「12 月 10 日 週四」 rather than the page chain's 「12/10」).
+  const dates = day.rows.map(r => r.date);
+  assert.ok(dates.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d)), `every group carries its local_date (${dates.join(',')})`);
+  assert.deepEqual(dates.slice().sort(), dates, 'groups ascend by date');
+  assert.ok(dates.includes(day.todayKey), `the first group is today (${day.todayKey})`);
 
   // (e) the first group is today's local date — cross-checked two ways.
   assert.equal(day.rows[0].label, '今天', `the first group is today (today is ${day.todayKey} in ${SPOT_TZ})`);
