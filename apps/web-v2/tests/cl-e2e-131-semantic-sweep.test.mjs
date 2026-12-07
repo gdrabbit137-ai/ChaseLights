@@ -1110,7 +1110,10 @@ test('CL-E2E-131 (6) DAY 10:00 — card and modal agree on every day: tier, WMO,
     // CL-UI-115 §1: the WMO glyph is now an inline SVG (emoji only as fallback).
     assert.ok(row.wxIcon, `day ${i} (${row.label}) WMO SVG icon present: ${row.wx}`);
     assert.ok(day.wxIcon, `day ${i} (${row.label}) accordion WMO SVG icon present: ${day.wx}`);
-    assert.match(row.wx, /-?\d+–-?\d+°C/, `day ${i} (${row.label}) temperature range present: ${row.wx}`);
+    // A day chip states the day's temperature span; a shard that carries one
+    // value for the day honestly renders a single 「24°C」 — accept both shapes
+    // (the range is not fabricated when only one number exists).
+    assert.match(row.wx, /-?\d+(–-?\d+)?°C/, `day ${i} (${row.label}) day temperature present: ${row.wx}`);
   });
   assert.ok(compared >= 5, `at least 5 days were compared across both surfaces (got ${compared})`);
 

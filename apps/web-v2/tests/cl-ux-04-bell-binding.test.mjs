@@ -215,36 +215,44 @@ test('CL-UX-04 E2E-1: one subject tap lights only its own row', async () => {
   const subs = subjectRows(before);
   assert.ok(subs.length >= 2, `八里左岸 has multiple subject rows (got ${subs.length})`);
   assert.deepEqual(litSubjects(before), [], 'nothing is subscribed yet');
+  // Whichever two subjects the served artifact gives this day: the contract is
+  // per-ROW isolation, not the specific subject vocabulary (tw-086's day moved
+  // from 眺望+夕陽 to 山景+夕陽 with the refreshed snapshot).
+  const [first, second] = before.rows.filter(r => !r.bulk).slice(0, 2).map(r => r.name);
+  assert.ok(first && second, `two distinct subject rows available (${first}, ${second})`);
 
-  await clickRow(page, BALI, '眺望');
+  await clickRow(page, BALI, first);
   const after = await cardInfo(page, BALI);
-  assert.deepEqual(litSubjects(after), ['眺望'], 'only 眺望 lights');
-  const sunset = after.rows.find(r => r.name === '夕陽');
-  assert.ok(sunset, '夕陽 row exists');
-  assert.equal(sunset.lit, false, '夕陽 stays dark');
+  assert.deepEqual(litSubjects(after), [first], `only ${first} lights`);
+  const other = after.rows.find(r => r.name === second);
+  assert.ok(other, `${second} row exists`);
+  assert.equal(other.lit, false, `${second} stays dark`);
   assert.equal(after.rows.find(r => r.bulk).lit, false, `${BULK} stays dark`);
   assert.equal(after.rows.find(r => r.bulk).bulkState, 'partial');
   // the write is a SUBJECT rule for THAT row only
   assert.equal(api.rules.length, 1);
-  assert.equal(api.rules[0].opportunity_id, after.rows.find(r => r.name === '眺望').opp);
+  assert.equal(api.rules[0].opportunity_id, after.rows.find(r => r.name === first).opp);
   assert.equal(api.posts.at(-1).placeId, BALI);
   assert.ok(api.posts.at(-1).opportunityId, 'the POST carries opportunityId');
   await page.close();
 });
 
 // ---- 2. multi-select stays open ------------------------------------------
-test('CL-UX-04 E2E-5: tapping 眺望 then 夕陽 keeps the menu open, both lit', async () => {
+test('CL-UX-04 E2E-5: tapping two subjects keeps the menu open, both lit', async () => {
   const {page} = await openPage();
-  await clickRow(page, BALI, '眺望');
+  const info0 = await cardInfo(page, BALI);
+  const [first, second] = info0.rows.filter(r => !r.bulk).slice(0, 2).map(r => r.name);
+  assert.ok(first && second, `two distinct subject rows available (${first}, ${second})`);
+  await clickRow(page, BALI, first);
   let info = await cardInfo(page, BALI);
   assert.equal(info.menuHidden, false, 'the menu is still open after the first toggle');
   assert.equal(info.expanded, 'true', 'aria-expanded still true');
 
-  await clickRow(page, BALI, '夕陽');
+  await clickRow(page, BALI, second);
   info = await cardInfo(page, BALI);
   assert.equal(info.menuHidden, false, 'the menu survives the second toggle too');
   assert.equal(info.expanded, 'true');
-  assert.deepEqual(litSubjects(info).sort(), ['夕陽', '眺望'].sort(), 'both rows lit');
+  assert.deepEqual(litSubjects(info).sort(), [first, second].sort(), 'both rows lit');
   assert.equal(await openMenus(page), 1, 'still exactly one open menu');
   await page.close();
 });
