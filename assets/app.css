@@ -3196,3 +3196,7 @@ body:not([data-cp-has-private="1"]) .cl-cp-view-bar{display:none}
   .now-wx{gap:4px}
   .card-quick-meta .card-metric-chips{gap:4px}
 }
+
+/* CL-E2E-131 (4): a subject row whose daily window has ended carries the
+   honest 「今日時段已過」 tail (dim, inline, same row — never a new line). */
+.cl-subject-row .cl-subject-past{margin-left:6px;color:var(--muted,#9aa4b2);font-size:12px;white-space:nowrap}
