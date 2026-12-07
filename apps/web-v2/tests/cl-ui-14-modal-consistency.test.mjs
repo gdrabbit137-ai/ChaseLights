@@ -131,9 +131,12 @@ test('CL-UI-14 F4: no bare-dash output — temp chip gets a tooltip, summary get
   assert.match(okChip,/21\.4°C/);
   // The old bare summary dash is gone: modal summary no longer renders
   // best_window with a legacy '—' value; it uses the sentence fallback.
+  // CL-UI-XX: the summary (and its 「無建議時段」 sentence) is gone from the
+  // modal entirely; the key stays in the dictionary for other surfaces.
   const modalBlock=block('function renderWeatherModal','function closeModal');
   assert.doesNotMatch(modalBlock,/modal-summary-window/);
-  assert.match(modalBlock,/modal_window_none/);
+  assert.ok(!modalBlock.includes('modal-summary'));
+  assert.ok(appSource.includes("modal_window_none:'"));
 });
 
 test('CL-UI-14 F6: visibility is only labelled for a KNOWN capped leg',()=>{
