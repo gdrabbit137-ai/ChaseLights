@@ -1093,6 +1093,11 @@
           if(nowMin==null)continue;
           const ends=col.windows.map(clui121WindowEndMinutes).filter(v=>v!=null);
           if(!ends.length||Math.max(...ends)>nowMin)continue;
+          // CL-E2E-131 (4): a subject LISTED on the card now states 「今日時段已過」
+          // on its own row — repeating it in the hint line printed the same words
+          // twice (owner screenshot: 藍調/山景 row tails + 「藍調 今日時段已過 · 山景
+          // 今日時段已過」). The hint keeps only subjects the rows do NOT show.
+          if(listedGenres.has(r.genre)||listedNames.has(r.name))continue;
           out.push({genre:r.genre,name:r.name,kind:'past',dayLabel,window});
           continue;
         }

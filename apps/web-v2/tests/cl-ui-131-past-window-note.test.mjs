@@ -41,3 +41,12 @@ test('CL-E2E-131 (4): the helper falls back to the stamp the row actually prints
 test('CL-E2E-131 (4): a future day never gets the tail', () => {
   assert.match(app, /pastNote:clRowsAreToday\?clui121PastNoteFor\(entry,spot\.timezone,Date\.now\(\)\):''/);
 });
+
+test('CL-E2E-131 (4): the hint line never repeats a subject the rows already show', () => {
+  // The row tail says 「今日時段已過」; the CL-UI-121 hint used to list the same
+  // subject again (藍調 今日時段已過 · 山景 今日時段已過) → duplicate copy.
+  const hint = app.slice(app.indexOf('function clui121NoWindowRows'), app.indexOf('function clui121NoWindowHintHtml'));
+  const pastBlock = hint.slice(hint.indexOf("kind:'past'") - 400, hint.indexOf("kind:'past'"));
+  assert.match(pastBlock, /if\(listedGenres\.has\(r\.genre\)\|\|listedNames\.has\(r\.name\)\)continue;/,
+    'a listed subject is skipped: its own row carries the state');
+});
