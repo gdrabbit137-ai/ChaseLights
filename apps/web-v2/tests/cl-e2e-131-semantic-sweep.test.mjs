@@ -453,7 +453,7 @@ async function readDayList() {
     const rows = [...document.querySelectorAll('#timeline-groups details.day-group')].map(d => {
       const s = d.querySelector('summary') || {};
       const label = (((s.querySelector('.dg-day') || {}).textContent || '').trim()) || (((s.querySelector('.dg-date') || {}).textContent || '').trim());
-      return { label, text: ((s.innerText || '')).replace(/\\s+/g, ' ').trim() };
+      return { label, date: d.dataset.date || '', text: ((s.innerText || '')).replace(/\s+/g, ' ').trim() };
     });
     const tabs = [...document.querySelectorAll('#day-picker-panel .day-option .day-option-label')].map(b => (b.textContent || '').trim());
     // the page's own date tabs (the day picker list) — same 7-day chain
