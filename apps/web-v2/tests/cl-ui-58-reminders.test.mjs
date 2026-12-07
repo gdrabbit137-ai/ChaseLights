@@ -57,8 +57,7 @@ test('CL-UI-58 (1): card renders the reminder mount point in its one spot-level 
   assert.match(appJs, /data-rem-opp="\$\{esc\(v2Best\.oppId\)\}"/);
   assert.match(appJs, /data-rem-cc="\$\{esc\(encodeURIComponent\(JSON\.stringify\(e\.cc\)\)\)\}"/);
   // Exactly one bell per card: no subject row and no tier row carries one.
-  // CL-E2E-131 (4): the row arrow also computes the today-only past tail.
-  assert.match(appJs, /const clSubjectRowHtml=\(entry,hidden\)=>clSubjectRowLine\(entry,spot\.spot_id,hidden,\{bell:false,pastNote:clui121SelectedDate\?''\:clui121PastNoteFor\(/);
+  assert.match(appJs, /const clSubjectRowHtml=\(entry,hidden\)=>clSubjectRowLine\(entry,spot\.spot_id,hidden,\{bell:false\}\);/);
   assert.match(appJs, /const clTierRowHtml=\(name,stamp,opp\)=>clTierRowLine\(name,stamp,spot\.spot_id,opp,\{bell:false\}\);/);
   // It lives in the card head and app.js never calls the notify rules API
   // itself — the client owns the contract.
