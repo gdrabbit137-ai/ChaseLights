@@ -4696,6 +4696,9 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       // hourly render used — without this line every modal table threw
       // "tz is not defined" and rendered zero rows.
       const tz=summaryData?summaryData.tz:(summarySpot?.timezone||'UTC');
+      // The kv row still needs the spot's elevation to recognise the legacy
+      // 60 m AGL cloud-base floor; this binding also lived in the removed block.
+      const clui45HourElev=(summarySpot&&summarySpot.elevation!=null)?summarySpot.elevation:((summarySpot&&summarySpot.api_elevation!=null)?summarySpot.api_elevation:null);
       // CL-UI-XX: the modal's quick-view banner was removed with the summary
       // block; mountQuickView() itself stays for the place panel.
       // CL-UI-14/U2: plain-language status legend above the hourly table.
@@ -4783,7 +4786,11 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       const bandEl=document.getElementById('timeline-band');
       groupsEl.innerHTML='';
       const dayMap=new Map();
-      (spot.hourly_forecast||[]).forEach(item=>{const metrics=(activeOpportunityId&&item.opportunity_scores?.[activeOpportunityId])||item.theme_scores?.[activeTheme];if(!metrics)return;if(!dayMap.has(item.local_date))dayMap.set(item.local_date,[]);dayMap.get(item.local_date).push(item);});
+      (spot.hourly_forecast||[]).forEach(item=>{
+        // CL-UI-XX: the table lists every served hour — the per-opportunity
+        // score maps are optional annotations, not a reason to drop a whole
+        // day (a shard without opportunity_scores emptied the accordion).
+        if(!dayMap.has(item.local_date))dayMap.set(item.local_date,[]);dayMap.get(item.local_date).push(item);});
       // mockup n3b (DR1 P3-2): 24h mini color band over the selected day;
       // best hours keep the white inset frame (same v2WmHours set as the
       // green CL-UI-81 rows). CL-UI-95: built by the SHARED v2BandHtml (the
