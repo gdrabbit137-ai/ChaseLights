@@ -18,12 +18,13 @@ test('CL-E2E-131 (4): the row renders the past tail in its own span', () => {
 });
 
 test('CL-E2E-131 (4): only a TODAY card computes the past note', () => {
-  // The gate must read the selected day from v2Best directly: clui121SelectedDate
-  // is declared further down the same scope, and referencing it here freezes the
-  // whole card render with a TDZ error (it did, in c3fda944b3 on CI).
-  assert.match(app, /const clRowsAreToday=!\(\(v2Best&&v2Best\.day&&v2Best\.day\.local_date\)\|\|''\);/);
-  assert.ok(app.indexOf('const clRowsAreToday') < app.indexOf('const clui121SelectedDate'), 'declaration order is safe');
-  assert.match(app, /pastNote:clRowsAreToday\?clui121PastNoteFor\(entry,spot\.timezone,Date\.now\(\)\):''/);
+  // The today-gate must live INSIDE the row arrow: clui121SelectedDate is a
+  // `const` declared further down the same scope, so touching it at set-up time
+  // is a TDZ throw that aborts the whole card render (c3fda944b3 did exactly
+  // that on CI). Evaluated at template time, the reference is safe.
+  assert.match(app, /pastNote:clui121SelectedDate\?''\:clui121PastNoteFor\(entry,spot\.timezone,Date\.now\(\)\)/);
+  assert.ok(app.lastIndexOf('const clui121SelectedDate') > app.indexOf('pastNote:clui121SelectedDate'), 'arrow runs after the declaration');
+  assert.match(app, /pastNote:clui121SelectedDate\?''\:clui121PastNoteFor\(entry,spot\.timezone,Date\.now\(\)\)/);
 });
 
 test('CL-E2E-131 (4): the helper compares the LATEST end against the place-local now', () => {

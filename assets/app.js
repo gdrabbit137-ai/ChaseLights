@@ -3394,11 +3394,10 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       // tier is not_recommended. The retired 「本日最佳題材」 line is gone:
       // every card in a list shows one format.
       const scEntries=(()=>{const canon=o=>JSON.stringify([o&&o['en'],o&&o['ja'],o&&o['zh-TW']]);const seen=new Map();for(const s of (scRow&&scRow.suitable)||[]){const tris=s&&s.subject_short;if(!tris)continue;/* CL-E2E-131: a MODIFIER-window sunrise/sunset subject carries its own name so the row never claims a midday sunrise */const nm=s&&s.name;const key=canon(nm||tris);if(!seen.has(key))seen.set(key,{genre:s.genre||null,name:(nm&&(nm[currentLang]||nm['zh-TW']))||tris[currentLang]||tris['zh-TW']||'',window:[],cc:s.cc||null,cpTierCls:s.cpTierCls||null,cpMark:s.cpMark||null,cpTail:s.cpTail||null,cpRowName:!!s.cpRowName,stamp:s.stamp||null});const entry=seen.get(key);for(const w of (s&&s.window)||[])if(!entry.window.includes(w))entry.window.push(w);}return [...seen.values()];})();
-      // NOTE: read the selected day from v2Best directly — clui121SelectedDate is
-      // declared further down this scope, so referencing it here is a TDZ throw
-      // that would abort every card render.
-      const clRowsAreToday=!((v2Best&&v2Best.day&&v2Best.day.local_date)||'');
-      const clSubjectRowHtml=(entry,hidden)=>clSubjectRowLine(entry,spot.spot_id,hidden,{bell:false,pastNote:clRowsAreToday?clui121PastNoteFor(entry,spot.timezone,Date.now()):''});
+      // Today-only gate: evaluated INSIDE the arrow, i.e. when the card template
+      // renders (after clui121SelectedDate is initialised below). Evaluating it
+      // here would be a TDZ ReferenceError that aborts every card on the page.
+      const clSubjectRowHtml=(entry,hidden)=>clSubjectRowLine(entry,spot.spot_id,hidden,{bell:false,pastNote:clui121SelectedDate?'':clui121PastNoteFor(entry,spot.timezone,Date.now())});
       // CL-E2E-131 (2): normalize/drop 日出·日落 rows BEFORE the render slices
       // below pick the first three — the pinned slice lines stay untouched.
       clui45NormalizeAstroEntries(scEntries,scRow);
