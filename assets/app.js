@@ -3117,7 +3117,12 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       // window" anatomy stays byte-identical and the glyph is never lost again.
       const icon=(entry&&entry.genre)?clIconSvg(entry.genre):'';
       const iconHtml=icon?`<span class="cl-subject-icon">${icon}</span>`:'';
-      return `<div class="cl-subject-row${hidden?' cl-subject-extra':''}"${hidden?' hidden':''}>${cpTier}${iconHtml}<span class="cl-subject-name${cpName}">${esc(entry&&entry.name)}</span><span class="cl-subject-colon">${colonSep()}</span><span class="cl-subject-window${cpName?' cl-cp-window':''}">${win}</span>${cpTail}${bell}</div>`;
+      // CL-E2E-131 (4): a row whose windows have ALL ENDED today must not read
+      // as still available — at 23:30 a 「夜景：…、18:00–23:00」 stamp gets the
+      // honest 「今日時段已過」 tail. Text is computed by the caller; the row
+      // only paints it (never decides the day).
+      const pastHtml=(opts&&opts.pastNote)?`<span class="cl-subject-past">${esc(opts.pastNote)}</span>`:'';
+      return `<div class="cl-subject-row${hidden?' cl-subject-extra':''}"${hidden?' hidden':''}>${cpTier}${iconHtml}<span class="cl-subject-name${cpName}">${esc(entry&&entry.name)}</span><span class="cl-subject-colon">${colonSep()}</span><span class="cl-subject-window${cpName?' cl-cp-window':''}">${win}</span>${pastHtml}${cpTail}${bell}</div>`;
     }
     // CL-UI-91: the tier identity row — tier (+ short note) in the name slot,
     // the next qualifying window stamp in the window slot, ONE row anatomy.
@@ -3136,6 +3141,19 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
     //       「17:00–17:36」 (the preformatted stamp keeps it ONE segment);
     //   (b) if that day has no usable astronomy, DROP the row — a 日出/日落
     //       label without a window must never reach a photographer.
+    // CL-E2E-131 (4): the row prints entry.stamp when the model pre-formats it,
+    // so judge THAT text too (the window array can legitimately be empty).
+    function clui121PastNoteFor(entry,tz,nowMs){
+      if(!entry)return '';
+      const raw=(Array.isArray(entry.window)&&entry.window.length)?entry.window:[entry.stamp];
+      const segs=raw.filter(v=>v!=null&&v!=='');
+      if(!segs.length)return '';
+      const now=clui115LocalParts(tz,nowMs);
+      if(now.minutes==null)return '';
+      const ends=segs.map(clui121WindowEndMinutes).filter(v=>v!=null);
+      if(!ends.length||Math.max(...ends)>now.minutes)return '';
+      return d().clui121_past_today;
+    }
     const CLUI45_ASTRO_NAME_RE=/(日出|日落|sunrise|sunset|日の出|日の入り)/i;
     function clui45NormalizeAstroEntries(list,scRow){
       if(!Array.isArray(list)||!list.length)return list;
@@ -3378,8 +3396,12 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       // shootable or the layer is unavailable), the ✗不宜·短因 row when the
       // tier is not_recommended. The retired 「本日最佳題材」 line is gone:
       // every card in a list shows one format.
+      // CL-E2E-131 (4): "the rows describe TODAY" is decided HERE — v2Best is
+      // already bound, and no later `const` is touched (a forward reference in
+      // this scope is a TDZ throw that aborts every card render).
+      const clRowsAreToday=(()=>{try{const sel=(v2Best&&v2Best.day&&v2Best.day.local_date)||'';if(!sel)return true;return sel===clui115LocalParts(spot.timezone,Date.now()).date;}catch(e){return true;}})();
       const scEntries=(()=>{const canon=o=>JSON.stringify([o&&o['en'],o&&o['ja'],o&&o['zh-TW']]);const seen=new Map();for(const s of (scRow&&scRow.suitable)||[]){const tris=s&&s.subject_short;if(!tris)continue;/* CL-E2E-131: a MODIFIER-window sunrise/sunset subject carries its own name so the row never claims a midday sunrise */const nm=s&&s.name;const key=canon(nm||tris);if(!seen.has(key))seen.set(key,{genre:s.genre||null,name:(nm&&(nm[currentLang]||nm['zh-TW']))||tris[currentLang]||tris['zh-TW']||'',window:[],cc:s.cc||null,cpTierCls:s.cpTierCls||null,cpMark:s.cpMark||null,cpTail:s.cpTail||null,cpRowName:!!s.cpRowName,stamp:s.stamp||null});const entry=seen.get(key);for(const w of (s&&s.window)||[])if(!entry.window.includes(w))entry.window.push(w);}return [...seen.values()];})();
-      const clSubjectRowHtml=(entry,hidden)=>clSubjectRowLine(entry,spot.spot_id,hidden,{bell:false});
+      const clSubjectRowHtml=(entry,hidden)=>clSubjectRowLine(entry,spot.spot_id,hidden,{bell:false,pastNote:clRowsAreToday?clui121PastNoteFor(entry,spot.timezone,Date.now()):''});
       // CL-E2E-131 (2): normalize/drop 日出·日落 rows BEFORE the render slices
       // below pick the first three — the pinned slice lines stay untouched.
       clui45NormalizeAstroEntries(scEntries,scRow);
