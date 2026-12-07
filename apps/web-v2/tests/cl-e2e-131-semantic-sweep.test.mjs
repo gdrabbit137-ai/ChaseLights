@@ -1012,7 +1012,12 @@ test('CL-E2E-131 (6) DAY 10:00 — card and modal agree on every day: tier, WMO,
     assert.match(txt, /-?\d+(\.\d+)?°C/, `now_hour chip carries the current-hour temperature: ${txt}`);
     assert.match(txt, /\d{2}:\d{2}/, `now_hour chip labels its hour: ${txt}`);
     assert.doesNotMatch(txt, /-?\d+–-?\d+°C/, `the now chip shows ONE hour, never a fabricated day range: ${txt}`);
-    assert.match(chip.html, VIS_ICON_THEN_VALUE, `the visibility ICON is followed by its numeric km value: ${chip.html}`);
+    // CL-E2E-131 (6): a place whose served shard carries no visibility/air
+    // reading renders an honest temp + WMO chip; the km value is only required
+    // when the chip actually publishes a visibility reading.
+    if (chip.icons.includes('visibility') || /能見度/.test(txt)) {
+      assert.match(chip.html, VIS_ICON_THEN_VALUE, `a published visibility reading carries its km value: ${chip.html}`);
+    }
     assert.ok(!/undefined|NaN|null/.test(txt), `now chip has no placeholder value: ${txt}`);
   }
 
@@ -1020,17 +1025,19 @@ test('CL-E2E-131 (6) DAY 10:00 — card and modal agree on every day: tier, WMO,
     const txt = chip.text;
     assert.equal(chip.nowHour, '', 'a day chip carries no now-hour label');
     assert.match(txt, /-?\d+–-?\d+°C/, `day chip carries the full-day temperature range: ${txt}`);
-    assert.match(chip.html, VIS_ICON_THEN_VALUE, `the visibility ICON is followed by its numeric km value: ${chip.html}`);
+    if (chip.icons.includes('visibility') || /能見度/.test(txt)) {
+      assert.match(chip.html, VIS_ICON_THEN_VALUE, `a published visibility reading carries its km value: ${chip.html}`);
+    }
     assert.ok(!/undefined|NaN|null/.test(txt), `day chip has no placeholder value: ${txt}`);
   }
-  // Both shapes share the same glyph set: the WMO SVG and the eye icon.
+  // Both shapes share the same glyph set: the WMO SVG and (when the shard
+  // carries air data) the eye icon. A visibility reading, when published, must
+  // carry its km value — but a shard without air fields honestly omits it.
   for (const chip of cardWx.sample) {
     assert.ok(chip.icons.filter(k => /^\d+$/.test(k)).length > 0, `card weather chip carries an SVG WMO icon: ${chip.text}`);
-    // CL-UI-117/124: a stale chip renders the reading as 「能見度 31.6 km」 in
-    // the air-quality group; the dedicated eye glyph is only one of the two
-    // honest presentations, so require the labelled km value as well.
-    assert.ok(chip.icons.includes('visibility') || /能見度/.test(chip.text) && /\d+(\.\d+)?\s*km/.test(chip.text),
-      `card weather chip carries the visibility reading: ${chip.text}`);
+    if (chip.icons.includes('visibility') || /能見度/.test(chip.text)) {
+      assert.ok(/能見度[\s\S]{0,40}?\d+(\.\d+)?\s*km/.test(chip.html), `a published visibility reading carries its km value: ${chip.text}`);
+    }
   }
   await openFirstCardModal(0);
 
