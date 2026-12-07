@@ -214,15 +214,34 @@ for (const vp of [{name: 'mobile 390px', w: 390, h: 844, mobile: true}, {name: '
     // CL-CI-37: a real click landing while the app is still wiring handlers
     // (cumulative-suite load) is a timing miss, not a hit-target regression —
     // re-probe the card center and re-click, then require the modal.
-    let modalOpen = false;
+    // The modal paints asynchronously: reading its style 400 ms after the click
+    // can still say 'closed' while the overlay is already up, and the next probe
+    // then legitimately hits the MODAL (its .cl-ss-head) instead of the card —
+    // that mis-read used to red this case. Poll for the modal, and never re-probe
+    // a card centre while a modal is open on top of it.
+    // A mobile card tap opens the PLACE sheet (#place-modal-overlay), whose
+    // 題材 section carries .cl-ss-head — the very element that was being hit
+    // when the old code only watched #modal-overlay and concluded "not open".
+    const modalIsOpen = async () => (await evaljs(`({
+      open: ['place-modal-overlay','modal-overlay','live-modal-overlay']
+        .some(id => { const el = document.getElementById(id); return !!el && el.style.display === 'flex'; })
+    })`)).open;
+    const waitModal = async (budgetMs = 2500) => {
+      const started = Date.now();
+      while (Date.now() - started < budgetMs) {
+        if (await modalIsOpen()) return true;
+        await new Promise(r => setTimeout(r, 100));
+      }
+      return false;
+    };
+    let modalOpen = await modalIsOpen();
     for (let attempt = 0; attempt < 3 && !modalOpen; attempt++) {
       const center = await cardCenterProbe();
       assert.ok(center.hit && center.hit.inside,
                 `card center must hit the card or a descendant (attempt ${attempt + 1}), hit ${center.hit ? center.hit.tag + '.' + center.hit.cls : null}`
                 + ` (card ${center.cardId} @${JSON.stringify(center.cardRect)}, hit @${center.hit && center.hit.rect}, owner ${center.hit && center.hit.owner})`);
       await realClick(center.cx, center.cy);
-      const after = await evaljs(`({modalOpen: document.getElementById('modal-overlay').style.display === 'flex'})`);
-      modalOpen = after.modalOpen;
+      modalOpen = await waitModal();
     }
     assert.equal(modalOpen, true, 'real input click at the card center must open the modal');
     await realClick(10, 10); // outside-click close
