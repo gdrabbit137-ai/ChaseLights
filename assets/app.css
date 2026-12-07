@@ -2791,7 +2791,22 @@
    語義、短名 600、時段 mono text-2（藍僅連結）、行尾鈴鐺；外框 retirement。 */
 .cl-subject-rows{display:flex;flex-direction:column;gap:var(--cl-sp-1);margin:4px 0 2px}
 .cl-subject-row{display:flex;align-items:center;gap:var(--cl-sp-2);height:26px;font-size:var(--cl-fs-13);line-height:1.35;min-width:0}
-.cl-subject-row::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cl-green);flex:none}
+.cl-subject-row::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cl-text-3);flex:none}
+.cl-subject-row.is-rec::before{background:var(--cl-green)}
+.cl-subject-row.is-ok::before{background:var(--cl-blue)}
+.cl-subject-row.is-no::before{background:var(--cl-red)}
+.cl-subject-row.is-past::before{background:var(--cl-text-3);opacity:.6}
+/* CL-UI-HOUR-VERDICTS: desktop-only verdict pill; the phone keeps the dot so a
+   long subject name + window never wraps into a second line. */
+.cl-subject-verdict{margin-left:6px;padding:0 6px;border-radius:999px;font-size:11px;line-height:18px;white-space:nowrap;border:1px solid var(--cl-border)}
+.clv-rec{color:var(--cl-green);border-color:var(--cl-green)}
+.clv-ok{color:var(--cl-blue)}
+.clv-no{color:var(--cl-red);border-color:var(--cl-red)}
+.clv-past{color:var(--cl-text-3)}
+@media (max-width:768px){.cl-subject-verdict{display:none}}
+/* The pill already says 「✗ 今日時段已過」 on desktop; the plain tail is the
+   phone's copy of the same state, so exactly one of them shows at a time. */
+@media (min-width:769px){.cl-subject-past{display:none}}
 .cl-subject-name{color:var(--cl-text-1);font-weight:600;flex:none}
 .cl-subject-colon{color:var(--cl-text-3)}
 .cl-subject-window{color:var(--cl-text-2);font-family:var(--cl-mono);font-size:var(--cl-fs-12);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

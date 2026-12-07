@@ -3127,7 +3127,17 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       // honest 「今日時段已過」 tail. Text is computed by the caller; the row
       // only paints it (never decides the day).
       const pastHtml=(opts&&opts.pastNote)?`<span class="cl-subject-past">${esc(opts.pastNote)}</span>`:'';
-      return `<div class="cl-subject-row${hidden?' cl-subject-extra':''}"${hidden?' hidden':''}>${cpTier}${iconHtml}<span class="cl-subject-name${cpName}">${esc(entry&&entry.name)}</span><span class="cl-subject-colon">${colonSep()}</span><span class="cl-subject-window${cpName?' cl-cp-window':''}">${win}</span>${pastHtml}${cpTail}${bell}</div>`;
+      // CL-UI-HOUR-VERDICTS: the leading dot is the subject's OWN state now
+      // (recommend / shootable / not_recommended / past), not a fixed green
+      // decoration. Desktop also gets a text pill; the phone keeps the dot.
+      const state=(opts&&opts.state)||'unknown';
+      const stateCls=' is-'+({recommend:'rec',shootable:'ok',not_recommended:'no',past:'past'}[state]||'unk');
+      const pillText=state==='recommend'?d().v2_tier_recommend
+        :state==='shootable'?d().v2_tier_shootable
+        :state==='not_recommended'?d().v2_tier_not_recommended
+        :state==='past'?`✗ ${d().clui121_past_today}`:'';
+      const pillHtml=pillText?`<span class="cl-subject-verdict clv-${stateCls.trim().slice(3)}">${esc(pillText)}</span>`:'';
+      return `<div class="cl-subject-row${stateCls}${hidden?' cl-subject-extra':''}"${hidden?' hidden':''}>${cpTier}${iconHtml}<span class="cl-subject-name${cpName}">${esc(entry&&entry.name)}</span><span class="cl-subject-colon">${colonSep()}</span><span class="cl-subject-window${cpName?' cl-cp-window':''}">${win}</span>${pastHtml}${pillHtml}${cpTail}${bell}</div>`;
     }
     // CL-UI-91: the tier identity row — tier (+ short note) in the name slot,
     // the next qualifying window stamp in the window slot, ONE row anatomy.
@@ -3406,7 +3416,9 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       // this scope is a TDZ throw that aborts every card render).
       const clRowsAreToday=(()=>{try{const sel=(v2Best&&v2Best.day&&v2Best.day.local_date)||'';if(!sel)return true;return sel===clui115LocalParts(spot.timezone,Date.now()).date;}catch(e){return true;}})();
       const scEntries=(()=>{const canon=o=>JSON.stringify([o&&o['en'],o&&o['ja'],o&&o['zh-TW']]);const seen=new Map();for(const s of (scRow&&scRow.suitable)||[]){const tris=s&&s.subject_short;if(!tris)continue;/* CL-E2E-131: a MODIFIER-window sunrise/sunset subject carries its own name so the row never claims a midday sunrise */const nm=s&&s.name;const key=canon(nm||tris);if(!seen.has(key))seen.set(key,{genre:s.genre||null,name:(nm&&(nm[currentLang]||nm['zh-TW']))||tris[currentLang]||tris['zh-TW']||'',window:[],cc:s.cc||null,cpTierCls:s.cpTierCls||null,cpMark:s.cpMark||null,cpTail:s.cpTail||null,cpRowName:!!s.cpRowName,stamp:s.stamp||null});const entry=seen.get(key);for(const w of (s&&s.window)||[])if(!entry.window.includes(w))entry.window.push(w);}return [...seen.values()];})();
-      const clSubjectRowHtml=(entry,hidden)=>clSubjectRowLine(entry,spot.spot_id,hidden,{bell:false,pastNote:clRowsAreToday?clui121PastNoteFor(entry,spot.timezone,Date.now()):''});
+      const clSubjectRowHtml=(entry,hidden)=>clSubjectRowLine(entry,spot.spot_id,hidden,{bell:false,
+        state:clRowVerdict(scRow,entry,spot.timezone,Date.now()),
+        pastNote:clRowsAreToday?clui121PastNoteFor(entry,spot.timezone,Date.now()):''});
       // CL-E2E-131 (2): normalize/drop 日出·日落 rows BEFORE the render slices
       // below pick the first three — the pinned slice lines stay untouched.
       clui45NormalizeAstroEntries(scEntries,scRow);
@@ -5191,6 +5203,85 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
     // missing hour / incomplete fields → an honest dash (fail-closed, never
     // an invented verdict). Reason words come from the artifact's embedded
     // fail_reason_short dictionary (referenced by metric id, never duplicated).
+    // ── CL-UI-HOUR-VERDICTS: ONE verdict source for the card rows and the
+    // hourly table. A subject's state at an hour comes from the subject-cards
+    // buckets (fit/ok/na/no) and, when the detail shard is available, its
+    // opportunity recommendation (recommended / not_recommended / outside_time /
+    // unavailable) so the two surfaces can never disagree.
+    function clWindowHours(w){
+      const out=[];
+      for(const seg of (Array.isArray(w)?w:[w])){
+        const t=String(seg||'');
+        const ms=t.match(/(\d{1,2}):(\d{2})/g)||[];
+        if(!ms.length)continue;
+        const toMin=x=>{const m=/(\d{1,2}):(\d{2})/.exec(x);return Number(m[1])*60+Number(m[2]);};
+        if(ms.length===1){out.push(ms[0].slice(0,5));continue;}
+        const a=toMin(ms[0]),b=toMin(ms[ms.length-1]);
+        for(let m=a;m<=b;m+=60){out.push(String(Math.floor(m/60)%24).padStart(2,'0')+':00');}
+      }
+      return out;
+    }
+    function clGenreVerdictAt(row,genre,hh){
+      const hours=row&&row.hours;
+      if(!hours)return 'unknown';
+      const fit=(hours.fit&&hours.fit[hh])||[];
+      if(fit.indexOf(genre)>=0)return 'recommend';
+      if((hours.ok||[]).indexOf(hh)>=0)return 'shootable';
+      if(hours.no&&hours.no[hh])return 'not_recommended';
+      if((hours.na||[]).indexOf(hh)>=0)return 'outside';
+      return 'unknown';
+    }
+    // Row-level state: the BEST state any hour of this subject's own window
+    // reaches (recommend > shootable > not_recommended > outside). A row whose
+    // window has entirely ended is 'past' regardless of the weather.
+    function clRowVerdict(row,entry,tz,nowMs){
+      if(!row||!entry)return 'unknown';
+      const hrs=clWindowHours(entry.window||entry.stamp||[]);
+      const mins=(typeof clui115LocalParts==='function'&&tz)?clui115LocalParts(tz,nowMs):{minutes:null};
+      const ends=hrs.map(h=>Number(h.slice(0,2))*60+Number(h.slice(3,5)));
+      if(hrs.length&&mins.minutes!=null&&ends.length&&Math.max(...ends)<=mins.minutes)return 'past';
+      const order=['recommend','shootable','not_recommended','outside','unknown'];
+      let best='unknown';
+      for(const hh of hrs.length?hrs:[entry.stamp].filter(Boolean).map(String)){
+        // window stamps can carry minutes (17:20); the buckets are hourly.
+        const v=clGenreVerdictAt(row,entry.genre,String(hh).slice(0,2)+':00');
+        if(order.indexOf(v)<order.indexOf(best))best=v;
+      }
+      return best;
+    }
+    const CL_REASON_PRIORITY=['precipitation','visibility','cloud_cover_low','wind_speed_10m','aod_550nm','lcl_height_m_agl','relative_humidity_925hpa','city_night_window','sunset_window','sunrise_window','blue_hour_window','light_window','seasonal_state'];
+    // Pick ONE plain word for a set of failing metric ids. Intersection first
+    // (every subject names the same metric), then the highest-priority metric
+    // covering the majority, then '' — never an invented shared cause.
+    function clCommonReason(codes){
+      const list=(codes||[]).filter(Boolean);
+      if(!list.length)return '';
+      const sets=list.map(c=>new Set([c]));
+      const inter=[...sets[0]].filter(x=>sets.every(s=>s.has(x)));
+      const pool=inter.length?inter:list;
+      pool.sort((a,b)=>{
+        const ia=CL_REASON_PRIORITY.indexOf(a),ib=CL_REASON_PRIORITY.indexOf(b);
+        return (ia<0?99:ia)-(ib<0?99:ib);
+      });
+      return pool[0]||'';
+    }
+    // CL-UI-HOUR-VERDICTS: map a recommendation blocker/reason code to the
+    // existing fail_reason_short metric key, so the hourly cell can name a
+    // shared cause without exposing internal code strings.
+    function clMetricFromCode(code){
+      const t=String(code||'');
+      const rules=[['precipitation_risk','precipitation'],['visibility_too_low','visibility'],
+        ['low_cloud','cloud_cover_low'],['cloud','cloud_cover_low'],['wind','wind_speed_10m'],
+        ['aod','aod_550nm'],['humidity','relative_humidity_925hpa'],['visibility','visibility']];
+      for(const [needle,metric] of rules) if(t.indexOf(needle)>=0) return metric;
+      return '';
+    }
+    function clReasonWordForCodes(codes){
+      const dict=(v2SubjectCards&&v2SubjectCards.dictionaries&&v2SubjectCards.dictionaries.fail_reason_short)||{};
+      const metric=clCommonReason((codes||[]).map(clMetricFromCode).filter(Boolean));
+      const t=metric&&dict[metric];
+      return t?(t[currentLang]||t['zh-TW']||''):'';
+    }
     function v2HourSubjectCell(spot,item,qualified){
       const row=v2SubjectCardRow(spot.spot_id,item.local_date);
       const hh=item.time.slice(-5);
@@ -5235,6 +5326,20 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
         const t=words[metric];
         const word=t?(t[currentLang]||t['zh-TW']||''):'';
         return {cls:'subj-no-row',html:`<span class="subj-no">✗${word?` ${esc(word)}`:''}</span>`,kind:'fail',word};
+      }
+      // CL-UI-HOUR-VERDICTS: no curated subject fits this hour, but the detail
+      // shard may still explain WHY the subjects that were evaluated are not
+      // recommended. Intersect their blocker codes and name ONE shared cause;
+      // no intersection/sentence is invented.
+      const oppScores=(item&&item.opportunity_scores)||null;
+      if(oppScores){
+        const codes=[];
+        for(const oid of Object.keys(oppScores)){
+          const rec=(oppScores[oid]&&oppScores[oid].recommendation)||{};
+          if(rec.state==='not_recommended') for(const c of (rec.blocker_codes||[])) codes.push(c);
+        }
+        const shared=clReasonWordForCodes(codes);
+        if(shared)return {cls:'subj-no-row',html:`<span class="subj-no">✗ ${esc(shared)}</span>`,kind:'fail',word:shared};
       }
       return {cls:'subj-unknown',html:dash(),kind:'unknown'};
     }
@@ -5436,11 +5541,21 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       if(!spot||!localDate)return null;
       const place=typeof v2PlaceForSpot==='function'?v2PlaceForSpot(spot):null;
       const opps=(place&&place.opportunities)||[];
+      const zone=tz||(spot&&spot.timezone);
       const hasDay=o=>!!(o.days||[]).some(x=>x&&x.local_date===localDate);
+      // Prefer an opportunity that actually has qualifying hours on this date:
+      // taking the first day row (e.g. a UNFAVORABLE sunset) produced an EMPTY
+      // gate set, which read as "every hour is outside" on the whole table.
+      const hasHours=o=>{
+        const day=(o.days||[]).find(x=>x&&x.local_date===localDate);
+        return !!(day&&(v2EffectiveHours(day,zone)||[]).length);
+      };
       const wanted=v2GateForSpot._opp;
-      const opp=(wanted&&opps.find(o=>o.opportunity_id===wanted&&hasDay(o)))
-        ||opps.find(hasDay)||null;
-      return v2DayQualifiedSet(opp,localDate,tz||(spot&&spot.timezone));
+      const opp=(wanted&&opps.find(o=>o.opportunity_id===wanted&&hasHours(o)))
+        ||opps.find(hasHours)||opps.find(hasDay)||null;
+      const set=opp?v2DayQualifiedSet(opp,localDate,zone):null;
+      // An empty set is "the bundle has no opinion", never "nothing qualifies".
+      return set&&set.size?set:null;
     }
     // CL-UI-13: "next qualifying window" helpers. The bundle's live.next_good
     // is relative to the bundle generation time — after the spot-local day's
