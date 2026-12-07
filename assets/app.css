@@ -3086,7 +3086,15 @@ body:not([data-cp-has-private="1"]) .cl-cp-view-bar{display:none}
 /* CL-UI-TIME: a >1 h old row is a forecast. Keep the chip readable but make the
    tense explicit — the hour span carries 「預報」 and the artifact stamp
    (generated_at) rides in a muted suffix so the reader can see the data age. */
-.now-wx.now-forecast{border-style:dashed}
+/* CL-FIX-CARD-FORECAST: `border-style:dashed` alone is a 3 px medium border in
+   currentColor — on the 22 px pill it read as a broken/heavy box, and the pill's
+   `height:22px; white-space:nowrap` crushed hour + weather + temp + visibility +
+   預報 + data stamp into one clipped line. A forecast row is allowed to wrap and
+   keeps a hairline dashed frame. `.now-wx.now-stale` (observation, not forecast)
+   is untouched. */
+.now-wx.now-forecast{border:1px dashed var(--cl-border-strong);height:auto;min-height:22px;
+  padding:2px 8px;white-space:normal;flex-wrap:wrap;row-gap:2px;line-height:1.35;max-width:100%}
+.now-wx.now-forecast .now-gen{white-space:normal}
 .now-wx.now-forecast .now-hour{font-weight:600}
 .now-gen{margin-left:6px;font-size:11px;color:var(--cl-text-3);white-space:nowrap}
 /* Subject-window panel: one row per subject, one cell per day. A cell always
