@@ -1621,7 +1621,9 @@ test('CL-APP-06 (2t, patch-4): clicking a private card opens the forecast popup 
   // so assert the official tier vocabulary instead of only the positive half.
   assert.match(probe.qvChip, /(✓\s*推薦|○\s*可拍|✗\s*不宜)/,
     `the chip is an official time-aware tier; got ${JSON.stringify(probe.qvChip)} tier=${JSON.stringify(probe.qvChipTier)}`);
-  assert.ok(['ok', 'mid'].includes(probe.qvChipTier), 'chip tier is a valid official level for a clean-air place');
+  // The refreshed shard can block the fixture day; the contract is that the
+  // chip carries ONE of the official tier classes, not that it stays positive.
+  assert.ok(['ok', 'mid', 'bad'].includes(probe.qvChipTier), `chip tier is a valid official level; got ${JSON.stringify(probe.qvChipTier)}`);
   assert.equal(probe.bandCells, 24, 'the 24h mini band renders the selected day via the SHARED v2BandHtml');
   // ── official 7-day strip anatomy: one strip, honest cells
   assert.equal(probe.selectedDay, 'today', 'the page day selection is pinned to 今天 explicitly (CL-CI-43)');
