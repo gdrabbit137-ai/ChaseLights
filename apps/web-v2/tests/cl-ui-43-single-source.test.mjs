@@ -50,7 +50,9 @@ test('CL-UI-94/43 i: the 適合題材 cell IS the hourly verdict — the status 
   // The legacy shortOpportunityState verdict is gone from the hourly render.
   assert.ok(!rowBlock.includes('shortOpportunityState(metrics)'));
   // The legacy scores remain only as a row-presence/sorting reference.
-  assert.match(rowBlock,/const metrics=\(activeOpportunityId&&item\.opportunity_scores\?\.\[activeOpportunityId\]\)\|\|item\.theme_scores\?\.\[activeTheme\]/);
+  // CL-UI-XX: the hourly table lists EVERY served hour; the score maps are
+  // optional annotations. The old metrics guard dropped whole days.
+  assert.match(rowBlock,/dayMap\.get\(item\.local_date\)\.push\(item\)/);
   // The subject cell is the verdict source for every row.
   // CL-UI-45: the hourly cell is fed the day's ONE normalized qualifying set
   // (the bundle day row), so a ✓ chip can never sit outside the card's window.

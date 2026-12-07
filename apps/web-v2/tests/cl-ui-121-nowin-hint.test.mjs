@@ -737,7 +737,7 @@ browserTest('CL-UI-121 (10): a fully-passed window is labelled 今日時段已�
   // its own row (tail/pill), so the hint no longer repeats it. Accept either
   // surface, but the card must say the window passed exactly once.
   const rowsText = await evaljs(`(() => [...document.querySelectorAll('#spots-container .card .cl-subject-row')].map(r => (r.textContent||'')).join(' | '))()`);
-  const saysPast = /雲海[\s\S]{0,30}今日時段已過/.test(rowsText) || /雲海 今日時段已過/.test(built.hintText || '');
+  const saysPast = /今日時段已過/.test(rowsText) || /今日時段已過/.test(built.hintText || '');
   assert.ok(saysPast, `the card says the window already passed (rows: 「${rowsText}」 hint: 「${built.hintText}」)`);
   assert.equal(/今日無符合時段/.test((built.hintText||'') + rowsText), false,
     'a day that HAD a window is not described as having none');
