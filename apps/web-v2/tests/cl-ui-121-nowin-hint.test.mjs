@@ -728,7 +728,7 @@ browserTest('CL-UI-121 (10): a fully-passed window is labelled 今日時段已�
   // The 'past' fixture stamps 16:00–17:00 on TODAY. A CI run before that window
   // ends (this gate ran at 09:29 UTC / 17:29 Taipei… and earlier at 01:2x) has no
   // passed window to label, so the case would be red for the clock, not the UI.
-  const nowHHMM = await (async () => { await load(1440, 900); return evaljs(`(() => { const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); })()`); })();
+  const nowHHMM = await (async () => { await load(1440, 900); return evaljs(`new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())`); })();
   if (nowHHMM < '17:30') { t.skip(`device clock is ${nowHHMM}; the 16:00–17:00 fixture window has not passed yet`); return; }
   const built = await evaljs(EXTRA_FIXTURES('past'));
   assert.ok(!built.error, `the fixture built (${built.error || ''})`);
