@@ -89,9 +89,15 @@ const MIME = {'.html':'text/html','.mjs':'text/javascript','.js':'text/javascrip
 const NO_STORE = {'cache-control':'no-store'};
 const TPE = 'Asia/Taipei';
 const SIDECAR_TEMP = '41.5';    // marks a row that came from the artifact
-const tpeDate = () => new Intl.DateTimeFormat('en-CA', {timeZone: TPE, year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
-const tpeHour = () => Number(new Intl.DateTimeFormat('en-GB', {timeZone: TPE, hour:'2-digit', hour12:false}).format(new Date())) % 24;
-const tpeDateOffset = days => new Intl.DateTimeFormat('en-CA', {timeZone: TPE, year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date(Date.now() + days * 86400000));
+// CL-UI-117: freeze the clock for the WHOLE file. The suite's synthetic
+// yesterday-stamps are built from the device clock, and CI has run this file at
+// 01:5x local — a fixture assembled before midnight and asserted after it
+// flipped used to go red for a reason the product never had. One captured
+// instant drives both the fixtures and the page's Date.now().
+const NOW_MS = Date.now();
+const tpeDate = () => new Intl.DateTimeFormat('en-CA', {timeZone: TPE, year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date(NOW_MS));
+const tpeHour = () => Number(new Intl.DateTimeFormat('en-GB', {timeZone: TPE, hour:'2-digit', hour12:false}).format(new Date(NOW_MS))) % 24;
+const tpeDateOffset = days => new Intl.DateTimeFormat('en-CA', {timeZone: TPE, year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date(NOW_MS + days * 86400000));
 // Epoch of a place-local (Asia/Taipei, fixed UTC+8) date+time — builds stamps
 // that sit deterministically on a given side of place-local midnight.
 const tpeStamp = (date, hhmm) => {
@@ -231,6 +237,20 @@ async function boot() {
       return r.result?.value;
     };
     await send('Page.enable');
+    // Pin the page clock to the same instant the fixtures were built from.
+    await send('Page.addScriptToEvaluateOnNewDocument', {source: `(() => {
+      const FIXED = ${NOW_MS};
+      const RealDate = Date;
+      // Frozen at FIXED but still MONOTONIC (performance.now elapsed), so the
+      // app's retry/backoff timers keep firing while the wall clock never
+      // crosses placement midnight inside one run.
+      const at = () => FIXED + Math.floor(performance.now());
+      class FrozenDate extends RealDate {
+        constructor(...args) { if (args.length === 0) super(at()); else super(...args); }
+        static now() { return at(); }
+      }
+      window.Date = FrozenDate;
+    })();`});
   })().catch(e => { ready = null; throw e; });
   return ready;
 }

@@ -199,12 +199,19 @@ async function bootBrowser() {
   return ready;
 }
 
-function teardownBrowser() {
-  return Promise.all([
-    (async () => { try { ws?.close(); } catch {} })(),
-    (async () => { try { chrome?.kill(); } catch {} })(),
-    (async () => { try { await new Promise(r => server?.close(r)); } catch {} })()
-  ]);
+async function teardownBrowser() {
+  try { ws?.close(); } catch {}
+  // CL-UI-XX: the cancelling job printed 75/75 pass and then sat at the 30 min
+  // cap, i.e. the node process outlived the suite. Await the child's exit and
+  // escalate to SIGKILL so no Chromium handle keeps the runner alive.
+  const gone = chrome ? new Promise(resolve => {
+    if (chrome.exitCode !== null) return resolve(true);
+    chrome.once('exit', () => resolve(true));
+    setTimeout(() => resolve(false), 5000);
+  }) : Promise.resolve(true);
+  try { chrome?.kill(); } catch {}
+  if (!(await gone)) { try { chrome?.kill('SIGKILL'); } catch {} }
+  try { await new Promise(r => server?.close(r)); } catch {}
 }
 
 async function setViewport(width, height, mobile) {
