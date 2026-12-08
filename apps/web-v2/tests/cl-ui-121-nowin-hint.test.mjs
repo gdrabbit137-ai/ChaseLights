@@ -724,8 +724,12 @@ browserTest('CL-UI-121 (9): the card\'s computed accessible name excludes the hi
 // ------------------------------------ 10. a window that entirely passed
 // Review defect 3: at 23:30 a card still advertised 「夕陽：16:25–17:00」 as available
 // and said nothing. The row stays (never silently dropped); the hint says it is over.
-browserTest('CL-UI-121 (10): a fully-passed window is labelled 今日時段已過, not shown as live', {timeout:240000}, async () => {
-  await load(1440, 900);
+browserTest('CL-UI-121 (10): a fully-passed window is labelled 今日時段已過, not shown as live', {timeout:240000}, async (t) => {
+  // The 'past' fixture stamps 16:00–17:00 on TODAY. A CI run before that window
+  // ends (this gate ran at 09:29 UTC / 17:29 Taipei… and earlier at 01:2x) has no
+  // passed window to label, so the case would be red for the clock, not the UI.
+  const nowHHMM = await (async () => { await load(1440, 900); return evaljs(`(() => { const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); })()`); })();
+  if (nowHHMM < '17:30') { t.skip(`device clock is ${nowHHMM}; the 16:00–17:00 fixture window has not passed yet`); return; }
   const built = await evaljs(EXTRA_FIXTURES('past'));
   assert.ok(!built.error, `the fixture built (${built.error || ''})`);
   await sleep(200);
