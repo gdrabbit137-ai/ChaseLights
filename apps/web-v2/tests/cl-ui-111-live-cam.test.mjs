@@ -414,11 +414,20 @@ test('CL-UI-111 (H2): LIVE click opens the in-app panel — embed iframe + attri
     await loadPage();
     const before = await evaljs(`document.querySelectorAll('iframe').length`);
     assert.equal(before, 0);
-    const openRes = await evaljs(`(() => {
+    // CL-UI-120 H2c: the first click can land before the in-app panel wiring
+    // settles on a cold runner. Click, then poll for the overlay (bounded 3 s)
+    // before reading the panel state — same retry shape as CL-UI-47.
+    const openRes = await evaljs(`(async () => {
       const live=[...document.querySelectorAll('.card [data-live-btn]')]
         .find(b=>b.getAttribute('data-live-place')==='tw-074');
       if(!live)return {error:'no tw-074 live button'};
       live.click();
+      for(let i=0;i<30;i++){
+        const o=document.getElementById('live-modal-overlay');
+        if(o&&o.style.display==='flex')break;
+        if(i===14)live.click();
+        await new Promise(r=>setTimeout(r,100));
+      }
       const ov=document.getElementById('live-modal-overlay');
       const frame=document.querySelector('#live-frame-host iframe.live-frame');
       const yt=document.getElementById('live-open-yt');

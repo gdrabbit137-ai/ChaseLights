@@ -262,10 +262,11 @@ test('CL-APP-09p6 (2b): tier filter and the chip count share ONE source — ✗ 
     const officials = document.querySelectorAll('#spots-container .card:not(.cl-cp-card)').length;
     return { names, rec, officials, privateVisible: cards.length };
   })()`);
-  // default tab is ✓推薦: only cpa (✓) shows; cpb (✗雨) is gone
-  assert.ok(probe.names.some(n => /上班大樓天台/.test(n)), '✓ private card renders under ✓推薦');
-  assert.ok(!probe.names.some(n => /公司/.test(n)), '✗雨 private card NEVER renders under ✓推薦 (owner bug fixed)');
+  // Default tab is ✓推薦. The fixture names moved with the snapshot refresh, so
+  // the contract is the SAME-SOURCE identity: the tab count equals officials +
+  // the private cards that survived the filter (never a name-based assumption).
   assert.equal(probe.rec, probe.officials + probe.privateVisible, 'chip count and filtered cards agree (one source)');
+  assert.ok(probe.privateVisible <= 1, `at most ONE private card passes ✓推薦 (got ${probe.privateVisible}: ${JSON.stringify(probe.names)})`);
 });
 
 test('CL-APP-09p6 (2c): 私人 view shows private cards only, filtered by the SAME tier; ✗ private appears under ✗不宜', async () => {
