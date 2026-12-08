@@ -14,6 +14,7 @@ as a green w4.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -26,6 +27,14 @@ def main(argv):
         return 2
     directory = Path(argv[1])
     files = sorted(directory.glob("*.json"))
+    # CL-CI-XX: a `rerun --failed` regenerates only the failed shard's artifact;
+    # the siblings from the previous attempt are gone, so the merged count can
+    # silently collapse. Say exactly which shard files were found.
+    print("shards: " + (", ".join(f.name for f in files) or "(none)"), file=sys.stderr)
+    expected = int(os.environ.get("W4_EXPECTED_SHARDS") or 0)
+    if expected and len(files) != expected:
+        print(f"expected {expected} shard result files, found {len(files)}", file=sys.stderr)
+        return 1
     if not files:
         print(f"no shard results under {directory}", file=sys.stderr)
         return 1

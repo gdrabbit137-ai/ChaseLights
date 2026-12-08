@@ -143,6 +143,9 @@ jobs:
       # Read by postmerge_verify: when set, w4-node is the MERGE of the matrix
       # shard counts instead of a local run.
       W4_SHARDS_DIR: .ci/w4-shards
+      # unit + cdp-0..cdp-5: a partial matrix (e.g. rerun --failed) leaves
+      # sibling artifacts behind and used to merge into a silent "# suites 0".
+      W4_EXPECTED_SHARDS: '7'
     steps:
       - name: Checkout actual proposed merge or merged main (full Git history)
         uses: actions/checkout@v4
@@ -186,6 +189,13 @@ jobs:
             /migrations/
             # Root modules imported by packages/core-v2 tests via sys.path[ROOT]
             /lunar_ephemeris.py
+            # CL-CI-XX: fetch_data.py imports visibility_series_guard (the
+            # mixed-source sawtooth guard) at module load, and data/v2's
+            # test_visibility_series_guard loads it directly. Missing from the
+            # sparse tree, every w3 file that goes through fetch_data died with
+            # "cannot import name ASTRO_SAMPLING_PROVENANCE" (a truncated
+            # astro_hourly chain) and w2 reported 9 loader errors.
+            /visibility_series_guard.py
             # 2026-12 red-debt: data/v2/tests/test_cl_phys_08_shard_air_quality
             # imports analyze_weather at module load (it reads the published
             # air-quality projection helpers). Without it the whole suite
