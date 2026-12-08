@@ -395,8 +395,16 @@ test('CL-UX-05 (3b): create a place in the tab — name, coords, auto elevation,
 
 test('CL-UX-05 (3c): the same place is a card on the index page and lists under 我的景點', async () => {
   await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
-  await goto('index.html',
-    `document.querySelectorAll('#spots-container .card').length > 50 && document.querySelector('#spots-container .cl-cp-card')`);
+  // CL-UX-XX: the default ✓推薦 tab renders only the recommended slice (21
+  // cards on the 2026-12-08 snapshot), so the old >50 condition never settled.
+  // Load the card list, widen to 全部, then wait for the private card.
+  await goto('index.html', `document.querySelectorAll('#spots-container .card').length > 0`);
+  await evaljs(`(() => { const b = document.querySelector('#tier-tabs button[data-tier="all"]'); if (b && b.getAttribute('aria-selected') !== 'true') b.click(); return true; })()`);
+  for (let i = 0; i < 40; i++) {
+    const ok = await evaljs(`document.querySelectorAll('#spots-container .card').length > 50 && !!document.querySelector('#spots-container .cl-cp-card')`);
+    if (ok) break;
+    await new Promise(r => setTimeout(r, 250));
+  }
   const probe = await evaljs(`(() => {
     const cards = [...document.querySelectorAll('#spots-container .cl-cp-card')];
     return {

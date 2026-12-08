@@ -128,6 +128,11 @@ function makeApi() {
 async function openList(page) {
   await page.goto(baseURL + '/index.html', {waitUntil: 'domcontentloaded'});
   await page.waitForSelector('.card[data-place-id] .cl-bell-btn', {timeout: 90000});
+  // CL-UX-XX: the default ✓推薦 tab hides every card that is not recommended
+  // today; the contracts below pick cards by shape, so widen to 全部 first.
+  await page.evaluate(() => { const b = document.querySelector('#tier-tabs button[data-tier="all"]'); if (b && b.getAttribute('aria-selected') !== 'true') b.click(); });
+  await page.waitForTimeout(500);
+
   // the rules fetch settles after /auth/me; wait for the client to have applied
   await page.waitForFunction(() => window.ChaseLightsReminders && window.ChaseLightsReminders.state.loaded === true, {timeout: 30000});
   await page.waitForTimeout(400);

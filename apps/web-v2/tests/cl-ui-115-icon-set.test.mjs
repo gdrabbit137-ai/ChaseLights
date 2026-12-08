@@ -431,6 +431,11 @@ browserTest('CL-UI-116: rendered zh-TW and en pages carry no emoji in the card f
       await page.goto(`${base}/index.html?region=tw&lang=${lang}`,{waitUntil:'domcontentloaded'});
       await page.waitForFunction(()=>document.querySelectorAll('#spots-container .card').length>0,null,{timeout:60000});
       await page.waitForFunction(()=>{const t=document.querySelector('#spots-container .card .tier');return t&&t.textContent.trim().length>0;},null,{timeout:60000});
+      // CL-UI-116: the default ✓推薦 tab hides places that are not recommended
+      // today — on the 2026-12-08 snapshot none of the five LIVE places was, so
+      // the row assertion below saw no .tool-live at all. Widen to 全部 first.
+      await page.evaluate(()=>{const b=document.querySelector('#tier-tabs button[data-tier="all"]');if(b&&b.getAttribute('aria-selected')!=='true')b.click();});
+      await page.waitForSelector('#spots-container .card .card-footer-tools .tool-link.tool-live',{timeout:30000});
       const footer=await page.evaluate(()=>{
         const out=[];
         // The 4th button (CL-UI-111 LIVE) is a thumbnail + red-dot badge by design,
