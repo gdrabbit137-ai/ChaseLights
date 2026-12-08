@@ -309,14 +309,23 @@ test('CL-UX-04 E2E-2: an existing place-level rule lights no subject row', async
 // ---- 4. single active menu ----------------------------------------------
 test('CL-UX-04 E2E-3: opening a second card bell closes the first', async () => {
   const {page} = await openPage();
+  // CL-UX-04: 不厭亭 is not necessarily rendered (or visible) on the current
+  // snapshot; take the first OTHER card that actually carries a bell.
+  const SECOND_ID = await page.evaluate((bali) => {
+    for (const c of document.querySelectorAll('.card[data-place-id]')) {
+      if (c.dataset.placeId !== bali && c.querySelector('.cl-bell-btn')) return c.dataset.placeId;
+    }
+    return null;
+  }, BALI);
+  assert.ok(SECOND_ID, 'a second card with a bell is rendered');
   await openMenu(page, BALI);
   assert.equal(await openMenus(page), 1);
-  await openMenu(page, SECOND);
+  await openMenu(page, SECOND_ID);
   assert.equal(await openMenus(page), 1, 'exactly one open menu site-wide');
   const bali = await cardInfo(page, BALI);
   assert.equal(bali.menuHidden, true, "八里左岸's menu closed");
   assert.equal(bali.expanded, 'false', 'its aria-expanded went back to false');
-  const second = await cardInfo(page, SECOND);
+  const second = await cardInfo(page, SECOND_ID);
   assert.equal(second.menuHidden, false, "不厭亭's menu is the open one");
   assert.equal(second.expanded, 'true');
   await page.close();

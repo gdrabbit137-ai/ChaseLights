@@ -472,6 +472,16 @@ test('CL-UI-119 (H2b): tw-001 大屯山 — 陽明山國家公園管理處 per-e
   await bootBrowser();
   {
     await loadPage();
+    // CL-UI-119: the live button appears once live_cam.json resolves and the
+    // 全部 tab has rendered; on a cold runner the click used to race that, so
+    // poll (bounded) for the tw-001 LIVE button before opening it.
+    await evaljs(`new Promise((resolve, reject) => {
+      const t0 = Date.now();
+      const iv = setInterval(() => {
+        if ([...document.querySelectorAll('.card [data-live-btn]')].some(b => b.getAttribute('data-live-place') === 'tw-001')) { clearInterval(iv); resolve(true); }
+        else if (Date.now() - t0 > 15000) { clearInterval(iv); reject(new Error('tw-001 live button never appeared')); }
+      }, 100);
+    })`);
     const openRes = await evaljs(`(() => {
       const live=[...document.querySelectorAll('.card [data-live-btn]')]
         .find(b=>b.getAttribute('data-live-place')==='tw-001');
