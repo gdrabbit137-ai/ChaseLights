@@ -209,19 +209,32 @@ test('CL-UX-03: bell rules bind to the exact opportunity_id', async () => {
   await api.attach(page);
   await openList(page);
 
-  const info = await cardInfo(page, MAIN_CARD);
-  assert.ok(info, '關渡大橋 card rendered');
+  // CL-UX-03: pick a card that actually renders subject rows today; 關渡大橋
+  // carried ONE on the 2026-12-08 snapshot, so a fixed id no longer proves the
+  // per-row binding.
+  let CARD = 'tw-006';
+  let info = await cardInfo(page, CARD);
+  if (!info || subjectRows(info).length < 2) {
+    CARD = await page.evaluate(() => {
+      for (const c of document.querySelectorAll('#spots-container .card[data-place-id]')) {
+        if (c.querySelectorAll('.cl-subject-row').length >= 2) return c.dataset.placeId;
+      }
+      return null;
+    });
+    info = CARD ? await cardInfo(page, CARD) : null;
+  }
+  assert.ok(info, 'a card with subject rows rendered');
   const subs = subjectRows(info);
   // The artifact's day can carry two qualifying subjects instead of three; the
   // contract is "the card renders per-subject ROWS (not chips)", not a count.
-  assert.ok(subs.length >= 2, `關渡大橋 shows its subject rows (got ${subs.length})`);
+  assert.ok(subs.length >= 2, `${CARD} shows its subject rows (got ${subs.length})`);
   assert.equal(subs.filter(r => r.bulk).length, 0);
   assert.ok(subs[0].name === BULK || subs.every(r => r.bulk === false));
 
   // (0) every subject row carries its OWN opportunity mount — the actual defect
   for (const row of subs) {
     assert.ok(row.opp && row.opp.length > 0, `subject row 「${row.name}」 has data-rem-opp (got ${row.opp})`);
-    assert.equal(row.place, MAIN_CARD);
+    assert.equal(row.place, CARD);
     assert.equal(new Set(subs.map(r => r.opp)).size, subs.length, 'one distinct opportunity per row');
   }
   const bulkRow = info.rows.find(r => r.bulk);
@@ -232,14 +245,14 @@ test('CL-UX-03: bell rules bind to the exact opportunity_id', async () => {
   assert.equal(bulkRow.lit, false, 'nothing is subscribed yet');
 
   // (1) tap the first subject → only that row lights
-  await clickRow(page, MAIN_CARD, i => i.rows.findIndex(r => !r.bulk && r.name === subs[0].name));
-  let after = await cardInfo(page, MAIN_CARD);
+  await clickRow(page, CARD, i => i.rows.findIndex(r => !r.bulk && r.name === subs[0].name));
+  let after = await cardInfo(page, CARD);
   assert.deepEqual(litRows(after), [subs[0].name], '只亮被點的那一列');
   assert.equal(after.rows.find(r => r.bulk).lit, false, `${BULK} stays dark`);
   assert.equal(after.rows.find(r => r.bulk).bulkState, 'partial');
   // the POST is a SUBJECT rule, not a place-level one
   const post = api.posts[0];
-  assert.equal(post.placeId, MAIN_CARD);
+  assert.equal(post.placeId, CARD);
   assert.equal(post.opportunityId, subs[0].opp, 'POST carries THAT row opportunityId');
   assert.equal(api.rules.length, 1);
   assert.equal(api.rules[0].opportunity_id, subs[0].opp);
@@ -257,8 +270,8 @@ test('CL-UX-03: bell rules bind to the exact opportunity_id', async () => {
   assert.equal(siteLit, 1, 'exactly one lit row on the whole page');
 
   // (3) second subject → two lit, bulk still dark; third → all lit, bulk lights
-  await clickRow(page, MAIN_CARD, i => i.rows.findIndex(r => !r.bulk && r.name === subs[1].name));
-  after = await cardInfo(page, MAIN_CARD);
+  await clickRow(page, CARD, i => i.rows.findIndex(r => !r.bulk && r.name === subs[1].name));
+  after = await cardInfo(page, CARD);
   // Two subjects is the whole card on this day's artifact: subscribing to both
   // makes the bulk row auto-light (CL-UX-03 rule), so the lit set then IS every
   // row + bulk. With >=3 subjects the bulk row must still stay dark at 2/N.
@@ -271,9 +284,9 @@ test('CL-UX-03: bell rules bind to the exact opportunity_id', async () => {
   // card carries (3 today, more tomorrow), and the bulk row lights only when
   // ALL of them are on.
   for (const sub of subs.slice(2)) {
-    await clickRow(page, MAIN_CARD, i => i.rows.findIndex(r => !r.bulk && r.name === sub.name));
+    await clickRow(page, CARD, i => i.rows.findIndex(r => !r.bulk && r.name === sub.name));
   }
-  after = await cardInfo(page, MAIN_CARD);
+  after = await cardInfo(page, CARD);
   assert.deepEqual(litSubjects(after).sort(), subs.map(r => r.name).sort());
   assert.equal(after.rows.find(r => r.bulk).lit, true, `${BULK} auto-lights when every subject is on`);
   assert.equal(after.rows.find(r => r.bulk).bulkState, 'on');
@@ -284,12 +297,12 @@ test('CL-UX-03: bell rules bind to the exact opportunity_id', async () => {
   await page.waitForSelector('.card[data-place-id] .cl-bell-btn', {timeout: 90000});
   await page.waitForFunction(() => window.ChaseLightsReminders && window.ChaseLightsReminders.state.loaded === true, {timeout: 30000});
   await page.waitForTimeout(400);
-  await page.waitForSelector(`.card[data-place-id="${MAIN_CARD}"] [data-rem-menu] .cl-rem-btn[data-rem-opp]`, {state: 'attached', timeout: 60000});
+  await page.waitForSelector(`.card[data-place-id="${CARD}"] [data-rem-menu] .cl-rem-btn[data-rem-opp]`, {state: 'attached', timeout: 60000});
   await page.waitForFunction(pid => {
     const card = document.querySelector(`.card[data-place-id="${pid}"]`);
     return !!card && !!card.querySelector('.cl-rem-btn.cl-rem-on');
-  }, MAIN_CARD, {timeout: 20000});
-  const reloaded = await cardInfo(page, MAIN_CARD);
+  }, CARD, {timeout: 20000});
+  const reloaded = await cardInfo(page, CARD);
   assert.deepEqual(litSubjects(reloaded).sort(), litBefore, '重新載入後亮燈集合完全相同');
   assert.equal(reloaded.rows.find(r => r.bulk).lit, true, 'bulk stays on after reload');
   assert.equal(reloaded.rows.find(r => r.bulk).lit, true);
@@ -301,19 +314,19 @@ test('CL-UX-03: bell rules bind to the exact opportunity_id', async () => {
 
   // (4) 全部題材 → every subject off
   const beforeDeletes = api.deletes.length;
-  await clickRow(page, MAIN_CARD, i => i.rows.findIndex(r => r.bulk));
-  after = await cardInfo(page, MAIN_CARD);
+  await clickRow(page, CARD, i => i.rows.findIndex(r => r.bulk));
+  after = await cardInfo(page, CARD);
   assert.deepEqual(litRows(after), [], `${BULK} 關閉後全部熄滅`);
   assert.equal(after.rows.find(r => r.bulk).lit, false);
   assert.equal(after.triggerOn, false, '沒有規則的景點鈴鐺是暗的');
   assert.equal(api.rules.length, 0, 'all three subject rules were deleted');
   assert.equal(api.deletes.length - beforeDeletes, subs.length, 'one DELETE per subject rule');
   // and it can turn them all back on
-  await clickRow(page, MAIN_CARD, i => i.rows.findIndex(r => r.bulk));
-  after = await cardInfo(page, MAIN_CARD);
+  await clickRow(page, CARD, i => i.rows.findIndex(r => r.bulk));
+  after = await cardInfo(page, CARD);
   assert.deepEqual(litSubjects(after).sort(), subs.map(r => r.name).sort(), '全部題材 打開全部題材');
   assert.equal(after.rows.find(r => r.bulk).lit, true);
-  const bulkPosts = api.posts.filter(p => p.placeId === MAIN_CARD).slice(-subs.length);
+  const bulkPosts = api.posts.filter(p => p.placeId === CARD).slice(-subs.length);
   for (const p of bulkPosts) assert.ok(p.opportunityId, 'bulk writes subject rules, never a place-level rule');
   assert.equal(api.rules.every(r => !!r.opportunity_id), true, 'no place-level rule was ever written');
 
@@ -321,7 +334,7 @@ test('CL-UX-03: bell rules bind to the exact opportunity_id', async () => {
   api.rules.push({id: 'r_orphan', place_id: null, opportunity_id: null, channel: 'push', enabled: 1});
   await page.evaluate(() => window.ChaseLightsReminders.refresh(true));
   await page.waitForTimeout(600);
-  const afterOrphan = await cardInfo(page, MAIN_CARD);
+  const afterOrphan = await cardInfo(page, CARD);
   assert.deepEqual(litSubjects(afterOrphan).sort(), subs.map(r => r.name).sort(), 'the orphan rule changes no card');
   const siteAfterOrphan = await page.evaluate(() => ({
     lit: document.querySelectorAll('.card[data-place-id] .cl-rem-on').length,
@@ -330,7 +343,7 @@ test('CL-UX-03: bell rules bind to the exact opportunity_id', async () => {
   // the three subject rows + the 全部題材 row (derived "all on" state) — and
   // nothing else on the whole page, even with the orphan rule in the payload.
   assert.equal(siteAfterOrphan.lit, subs.length + 1, 'only this spot stays lit');
-  assert.deepEqual(siteAfterOrphan.bells, [MAIN_CARD], 'no other spot bell lights');
+  assert.deepEqual(siteAfterOrphan.bells, [CARD], 'no other spot bell lights');
 
   // the ops repair removes exactly that rule from the payload
   const dir = await mkdtemp(resolve(tmpdir(), 'clux03-'));

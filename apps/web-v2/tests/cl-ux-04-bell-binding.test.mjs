@@ -42,7 +42,7 @@ const {chromium} = (() => {
 })();
 const root = resolve(fileURLToPath(new URL('../../../', import.meta.url)));
 
-const BALI = 'tw-086';   // 八里左岸公園 — 眺望 + 夕陽 (multiple subject rows)
+let BALI = 'tw-086';   // 八里左岸公園 — 眺望 + 夕陽 (multiple subject rows)
 const SECOND = 'tw-004'; // 不厭亭 — a second spot with its own bell
 const BULK = '全部題材';
 
@@ -145,6 +145,16 @@ async function openPage(seed) {
   // today; the contracts below pick cards by shape, so widen to 全部 first.
   await page.evaluate(() => { const b = document.querySelector('#tier-tabs button[data-tier="all"]'); if (b && b.getAttribute('aria-selected') !== 'true') b.click(); });
   await page.waitForTimeout(500);
+  // CL-UX-04: 八里左岸 carries ONE subject row on the 2026-12-08 snapshot; the
+  // contracts need a place with several, so resolve one by shape after the tab
+  // widening instead of trusting the old fixture id.
+  const picked = await page.evaluate(() => {
+    for (const c of document.querySelectorAll('.card[data-place-id]')) {
+      if (c.querySelectorAll('.cl-subject-row').length >= 2) return c.dataset.placeId;
+    }
+    return null;
+  });
+  if (picked) BALI = picked;
 
   await page.waitForFunction(() => window.ChaseLightsReminders && window.ChaseLightsReminders.state.loaded === true, {timeout: 60000});
   await page.waitForTimeout(400);
