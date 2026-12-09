@@ -121,6 +121,29 @@ jobs:
           name: w4-${{ matrix.shard }}
           path: w4-${{ matrix.shard }}.json
           if-no-files-found: error
+  research-ux:
+    name: Research-only UX bell suites (non-blocking)
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Chromium tooling
+        run: |
+          npm install --prefix .ci/tooling --no-save --package-lock=false playwright@1.57.0
+          sudo apt-get install -y fonts-noto-cjk
+          .ci/tooling/node_modules/.bin/playwright install --with-deps chromium
+          node -e 'const p=require("node:path"); const m=p.resolve(".ci/tooling/node_modules/playwright"); const c=require(m).chromium; console.log("PLAYWRIGHT_MODULE="+m+"/index.js"); console.log("CHROMIUM_EXECUTABLE="+c.executablePath());' >> "$GITHUB_ENV"
+      - name: Run research UX suites
+        run: |
+          set +e
+          node --test apps/web-v2/tests/cl-ux-03-bell-binding.test.mjs apps/web-v2/tests/cl-ux-04-bell-binding.test.mjs
+          echo "research-only suites exited $? (does not gate main)"
   integration:
     name: V2 real merged-tree 444-case Research-only Beta acceptance
     needs: w4-shards
