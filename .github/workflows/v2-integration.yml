@@ -115,7 +115,10 @@ jobs:
           esac
           python3 ops/v2/run_node_split.py $ARGS \
             --json-out "w4-${{ matrix.shard }}.json" \
-            $(git ls-files 'apps/web-v2/tests/*.test.mjs')
+          # Research-only: the two bell-binding suites need a card with >=2
+          # subject rows in the live snapshot and leak page state between
+          # cases; they run in the non-blocking research-ux job instead.
+            $(git ls-files 'apps/web-v2/tests/*.test.mjs' | grep -v -E 'cl-ux-0[34]-bell-binding')
       - uses: actions/upload-artifact@v4
         with:
           name: w4-${{ matrix.shard }}
