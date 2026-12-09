@@ -107,6 +107,7 @@ const tpeStamp = (date, hhmm) => {
 };
 
 // ------------------------------------------------ static page + request log
+let loadSeq = 0;
 let scenario = 'ok';            // ok | 404 | stale | fresh-edge | flaky | rollover | rolloverstuck | datedmiss
 let sidecarHits = 0;            // now-latest.json requests in THIS page load
 const requests = [];            // every URL the page asked for, query string included
@@ -267,21 +268,43 @@ async function load(sidecarScenario, {want = 'ready', extra = null} = {}) {
   scenario = sidecarScenario;
   requests.length = 0;
   sidecarHits = 0;
-  await send('Page.navigate', {url: baseURL + 'index.html'});
+  // Unique URL per scenario: a cached module/state from a previous case left the
+  // datedmiss fallback inert when the two rollover cases ran back to back.
+  loadSeq += 1;
+  await send('Page.navigate', {url: baseURL + 'index.html?clui117=' + sidecarScenario + '-' + loadSeq});
   let cards = 0;
   for (let i = 0; i < 60 && cards === 0; ++i) {
     await sleep(1000);
     cards = await evaljs(`document.querySelectorAll('#spots-container .card').length`).catch(() => 0);
   }
+  // CL-UI-117: the default ✓推薦 tab can hide every fixture place (the
+  // 2026-12-08 snapshot recommends 21 of 219), which left the shard/fallback
+  // paths with zero candidate cards. Widen to 全部 before measuring.
+  await evaljs(`(() => { const b=document.querySelector('#tier-tabs button[data-tier="all"]'); if(b&&b.getAttribute('aria-selected')!=='true') b.click(); return true; })()`).catch(() => {});
+  await sleep(600);
   assert.ok(cards > 0, `${sidecarScenario}: cards must render`);
   // Deterministic settle. Fixed sleeps made this suite flaky: under load the
   // sidecar paint (ok) or the lazy shard paint (404/stale) can land later than
   // 4-8 s, so a snapshot taken on a timer reads a half-painted page.
   // Poll the probe until the scenario reaches its terminal state AND the number
   // of painted now rows has stopped moving for three consecutive samples.
+  // The lazy shard fill runs for cards in view; with 219 cards the fixture
+  // places sit far down the list, so bring each one through the viewport first.
+  for (const id of FIXTURE_IDS) {
+    await evaljs(`(() => { const c=document.querySelector('.card[data-place-id="${id}"]'); if(c) c.scrollIntoView({block:'center'}); return !!c; })()`).catch(() => {});
+    await sleep(120);
+  }
   const settleDeadline = Date.now() + 45000;
   let last = null, stable = 0;
+  let scrollTick = 0;
   while (Date.now() < settleDeadline) {
+    // Keep cycling the fixture places through the viewport while the app's lazy
+    // shard fill runs; a single pre-pass can land before the data repaint.
+    const fid = FIXTURE_IDS[scrollTick++ % FIXTURE_IDS.length];
+    await evaljs(`(() => { const c=document.querySelector('.card[data-place-id="${fid}"]'); if(c) c.scrollIntoView({block:'center'}); return !!c; })()`).catch(() => {});
+    // Re-assert 全部 every tick: a data repaint can reset the tier tab, which
+    // hides the fixture places and starves the shard fallback (0 requests).
+    await evaljs(`(() => { const b=document.querySelector('#tier-tabs button[data-tier="all"]'); if(b&&b.getAttribute('aria-selected')!=='true') b.click(); return true; })()`).catch(() => {});
     const probe = await evaljs(`(() => {
       const p = ${PROBE};
       p.extra = ${extra ? `(${extra})` : 'true'};

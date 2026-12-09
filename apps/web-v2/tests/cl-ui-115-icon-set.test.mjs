@@ -435,7 +435,9 @@ browserTest('CL-UI-116: rendered zh-TW and en pages carry no emoji in the card f
       // today — on the 2026-12-08 snapshot none of the five LIVE places was, so
       // the row assertion below saw no .tool-live at all. Widen to 全部 first.
       await page.evaluate(()=>{const b=document.querySelector('#tier-tabs button[data-tier="all"]');if(b&&b.getAttribute('aria-selected')!=='true')b.click();});
-      await page.waitForSelector('#spots-container .card .card-footer-tools .tool-link.tool-live',{timeout:30000});
+      // Attached, not visible: the first LIVE link can sit far below the fold in
+      // the 全部 list, and waiting for visibility timed out with 9 matches.
+      await page.waitForSelector('#spots-container .card .card-footer-tools .tool-link.tool-live',{state:'attached',timeout:30000});
       const footer=await page.evaluate(()=>{
         const out=[];
         // The 4th button (CL-UI-111 LIVE) is a thumbnail + red-dot badge by design,

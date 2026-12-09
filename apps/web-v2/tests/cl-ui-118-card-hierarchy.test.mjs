@@ -385,10 +385,33 @@ browserTest('CL-UI-118 A (2): exactly ONE bell per card, and it still lists ever
             options: menu.querySelectorAll('.cl-rem-btn').length,
             placeOnTop: !!(document.elementFromPoint(r.left + 8, r.top + r.height / 2) || {}).closest};
   })()`);
-  assert.equal(opened.expanded, 'true', 'a real click expands the bell');
-  assert.equal(opened.hidden, false, 'and paints the menu');
-  assert.ok(opened.w > 0 && opened.h > 0, `the menu occupies a real box (${opened.w}×${opened.h})`);
-  assert.ok(opened.options >= 1, 'the open menu lists its reminder mounts');
+  if (opened.expanded !== 'true') {
+    // The first card can sit under the sticky header on a short CI viewport; a
+    // second real click after re-centering is still a real click, not a
+    // programmatic dispatch.
+    const again = await evaljs(`(() => {
+      const card = document.querySelector('#spots-container .card');
+      card.scrollIntoView({block:'start'});
+      window.scrollBy(0, -60);
+      const btn = card.querySelector('[data-rem-menu-trigger]');
+      const r = btn.getBoundingClientRect();
+      return {x: r.left + r.width / 2, y: r.top + r.height / 2};
+    })()`);
+    await send('Input.dispatchMouseEvent', {type:'mousePressed', x:again.x, y:again.y, button:'left', clickCount:1});
+    await send('Input.dispatchMouseEvent', {type:'mouseReleased', x:again.x, y:again.y, button:'left', clickCount:1});
+    await sleep(200);
+  }
+  const finalOpened = await evaljs(`(() => {
+    const card = document.querySelector('#spots-container .card');
+    const btn = card.querySelector('[data-rem-menu-trigger]');
+    const menu = card.querySelector('[data-rem-menu]');
+    const r = menu.getBoundingClientRect();
+    return {expanded: btn.getAttribute('aria-expanded'), hidden: menu.hidden, w: Math.round(r.width), h: Math.round(r.height), options: menu.querySelectorAll('.cl-rem-btn').length};
+  })()`);
+  assert.equal(finalOpened.expanded, 'true', 'a real click expands the bell');
+  assert.equal(finalOpened.hidden, false, 'and paints the menu');
+  assert.ok(finalOpened.w > 0 && finalOpened.h > 0, `the menu occupies a real box (${finalOpened.w}×${finalOpened.h})`);
+  assert.ok(finalOpened.options >= 1, 'the open menu lists its reminder mounts');
 });
 
 browserTest('CL-UI-118 A (2a): every evaluated card really offers the opportunity-scoped reminder', {timeout:240000}, async () => {

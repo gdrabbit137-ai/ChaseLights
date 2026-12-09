@@ -507,6 +507,15 @@ test('CL-UI-120 (H2c): tw-002 象山 — 臺北市政府觀光傳播局 per-entr
   await bootBrowser();
   {
     await loadPage();
+    // Same render race as H2b: the LIVE mount appears only after live_cam.json
+    // resolves and the 全部 tab paints.
+    await evaljs(`new Promise((resolve, reject) => {
+      const t0 = Date.now();
+      const iv = setInterval(() => {
+        if ([...document.querySelectorAll('.card [data-live-btn]')].some(b => b.getAttribute('data-live-place') === 'tw-002')) { clearInterval(iv); resolve(true); }
+        else if (Date.now() - t0 > 15000) { clearInterval(iv); reject(new Error('tw-002 live button never appeared')); }
+      }, 100);
+    })`);
     const openRes = await evaljs(`(() => {
       const live=[...document.querySelectorAll('.card [data-live-btn]')]
         .find(b=>b.getAttribute('data-live-place')==='tw-002');
