@@ -401,42 +401,45 @@ async function assertClock(fixed, expectedHour, scenario) {
 }
 
 // ------------------------------------------------------------------ helpers
-async function openFirstCardModal(index = 0, { requireRows = 7 } = {}) {
-  const opened = await evaljs(`(() => {
-    const cards = [...document.querySelectorAll('#spots-container .card')];
-    const card = cards[${index}];
-    if (!card) return { ok: false, cards: cards.length };
-    card.click();
-    return { ok: true, name: (card.querySelector('.spot-name') || {}).textContent || '' };
-  })()`);
-  assert.equal(opened.ok, true, `a card exists at index ${index} to open`);
-  // The modal paints 「正在載入天氣預報…」 first; the daily list and the timeline
-  // arrive with the detail payload.
-  try {
-    await evaljs(`new Promise((resolve, reject) => {
-      const t0 = performance.now();
-      const iv = setInterval(() => {
-        const ov = document.getElementById('modal-overlay');
-        // CL-UI-XX: the modal now opens on the hourly table; the 7-day
-        // summary block was removed, so "loaded" means the day accordion.
-        const rows = document.querySelectorAll('#timeline-groups details.day-group').length;
-        if (ov && getComputedStyle(ov).display !== 'none' && rows >= ${requireRows}) { clearInterval(iv); resolve(true); }
-        else if (performance.now() - t0 > 45000) {
-          clearInterval(iv);
-          reject(new Error('modal hourly table never rendered (' + rows + ' day groups)'));
-        }
-      }, 200);
-    })`);
-  } catch (e) {
-    // The detail payload is a per-place shard (./weather_details/<region>/<spot>.json)
-    // that is NOT committed — CI hydrates it from R2. A missing tree used to fail
-    // here as a bare "0 rows" after 45s with nothing pointing at the cause.
-    const failed = await evaljs(`((window.__clNet && window.__clNet.failed) || [])
-      .filter((u) => /weather_details|evaluations|\\.json/.test(u)).slice(-4)`).catch(() => null);
-    throw new Error(e.message + (failed && failed.length ? ` | failed fetches: ${failed.join(', ')}` : ''));
+async function openFirstCardModal(index = 0, { requireRows = 7, maxScan = 10 } = {}) {
+  // CL-XX: CI hydrates the per-place shards from R2, and a card whose shard is
+  // missing/404 renders an empty timeline. Instead of failing on the single
+  // first card, walk the candidate cards and use the first whose modal really
+  // builds its day groups; report EVERY scan if none does (never skip silently).
+  const scans = [];
+  for (let i = index; i < index + maxScan; i++) {
+    const opened = await evaljs(`(() => {
+      const cards = [...document.querySelectorAll('#spots-container .card')];
+      const card = cards[${i}];
+      if (!card) return { ok: false, cards: cards.length };
+      card.click();
+      return { ok: true, name: (card.querySelector('.spot-name') || {}).textContent || '' };
+    })()`);
+    if (!opened.ok) { scans.push(`#${i}: no card (${opened.cards} rendered)`); break; }
+    try {
+      await evaljs(`new Promise((resolve, reject) => {
+        const t0 = performance.now();
+        const iv = setInterval(() => {
+          const ov = document.getElementById('modal-overlay');
+          const rows = document.querySelectorAll('#timeline-groups details.day-group').length;
+          if (ov && getComputedStyle(ov).display !== 'none' && rows >= ${requireRows}) { clearInterval(iv); resolve(true); }
+          else if (performance.now() - t0 > 30000) {
+            clearInterval(iv);
+            reject(new Error('modal hourly table never rendered (' + rows + ' day groups)'));
+          }
+        }, 200);
+      })`);
+    } catch (e) {
+      const failed = await evaljs(`((window.__clNet && window.__clNet.failed) || [])
+        .filter((u) => /weather_details|evaluations|\\.json/.test(u)).slice(-3)`).catch(() => null);
+      scans.push(`#${i} ${opened.name}: ${e.message}${failed && failed.length ? ' | ' + failed.join(', ') : ''}`);
+      await closeModal();
+      continue;
+    }
+    await sleep(600);
+    return { name: opened.name, index: i, scans };
   }
-  await sleep(600); // let the timeline/quicks view settle
-  return opened.name;
+  throw new Error(`no card rendered the hourly table (${requireRows}+ groups) after ${scans.length} candidates | ${scans.join(' ; ')}`);
 }
 
 async function closeModal() {
@@ -674,8 +677,8 @@ test('CL-E2E-131 (2) DAY+NIGHT — no physically impossible sunrise/sunset windo
 
     // Read the card's own subject-row labels, then open that spot's forecast
     // modal and read the labels again (the modal text is part of the sweep).
-    await openFirstCardModal(pick.i, { requireRows: 1 });
-    const raw = await readAstroWindows(pick.i);
+    const opened = await openFirstCardModal(pick.i, { requireRows: 1 });
+    const raw = await readAstroWindows(opened.index);
     await closeModal();
 
     const windows = raw.filter(w => w.start && w.end);

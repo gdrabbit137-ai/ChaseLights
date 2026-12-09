@@ -230,7 +230,10 @@ async function loadPage() {
     },100);
   })`);
   await evaljs(`new Promise(r=>{const t=setInterval(()=>{if(document.readyState==='complete'){clearInterval(t);r(1)}},50)})`);
-  await new Promise(r => setTimeout(r, 500));
+  // CL-XX: the default ✓推薦 tab painted only 21 cards on the 2026-12-08
+  // snapshot, so the na-row probe below could never reach an hourly detail.
+  await evaljs(`(() => { const b=document.querySelector('#tier-tabs button[data-tier="all"]'); if(b&&b.getAttribute('aria-selected')!=='true') b.click(); return true; })()`);
+  await new Promise(r => setTimeout(r, 600));
 }
 
 async function realClick(cx, cy) {
@@ -360,7 +363,7 @@ function openWait() {
   })`);
 }
 
-async function findNaRow(maxCards = 8) {
+async function findNaRow(maxCards = 20) {
   // CL-UI-118B rationale (settled from the DIAG it used to explain away):
   // CL-CI-41 (A) claimed the modal stayed shut because "the click landed before
   // the card's handlers were wired". The DIAG contradicts that: `modalOpen:false`
