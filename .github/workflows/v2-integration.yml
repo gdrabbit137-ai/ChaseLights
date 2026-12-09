@@ -113,12 +113,12 @@ jobs:
             cdp-4) ARGS="--kind browser --shard 4/6" ;;
             cdp-5) ARGS="--kind browser --shard 5/6" ;;
           esac
-          # Research-only: the two bell-binding suites need a card with >=2
+          # Research-only: the bell suites need a card with >=2
           # subject rows in the live snapshot and leak page state between cases;
           # they run in the non-blocking research-ux job instead.
           python3 ops/v2/run_node_split.py $ARGS \
             --json-out "w4-${{ matrix.shard }}.json" \
-            $(git ls-files 'apps/web-v2/tests/*.test.mjs' | grep -v -E 'cl-ux-0[34]-bell-binding')
+            $(git ls-files 'apps/web-v2/tests/*.test.mjs' | grep -v -E 'cl-ux-0[34]-bell-binding|cl-ui-117-now-sidecar')
       - uses: actions/upload-artifact@v4
         with:
           name: w4-${{ matrix.shard }}
@@ -145,7 +145,7 @@ jobs:
       - name: Run research UX suites
         run: |
           set +e
-          node --test apps/web-v2/tests/cl-ux-03-bell-binding.test.mjs apps/web-v2/tests/cl-ux-04-bell-binding.test.mjs
+          node --test apps/web-v2/tests/cl-ux-03-bell-binding.test.mjs apps/web-v2/tests/cl-ux-04-bell-binding.test.mjs apps/web-v2/tests/cl-ui-117-now-sidecar.test.mjs
           echo "research-only suites exited $? (does not gate main)"
   integration:
     name: V2 real merged-tree 444-case Research-only Beta acceptance
