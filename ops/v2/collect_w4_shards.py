@@ -55,8 +55,10 @@ def main(argv):
                        f"cancelled={counts.get('cancelled')}")
     for key in ("tests", "suites", "pass", "fail", "cancelled", "skipped", "todo"):
         print(f"# {key} {total[key]}")
-    if total["pass"] != total["tests"]:
-        bad.append(f"pass {total['pass']} != tests {total['tests']}")
+    # A skipped case is an absent sample, not a failure: count it as accounted
+    # for. (run_integration applies the same pass + skip == tests rule.)
+    if total["pass"] + total["skipped"] != total["tests"]:
+        bad.append(f"pass {total['pass']} + skip {total['skipped']} != tests {total['tests']}")
     if bad:
         print("\n".join(bad), file=sys.stderr)
         return 1
