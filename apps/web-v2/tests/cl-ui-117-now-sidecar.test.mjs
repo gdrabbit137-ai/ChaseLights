@@ -268,8 +268,10 @@ async function load(sidecarScenario, {want = 'ready', extra = null} = {}) {
   scenario = sidecarScenario;
   requests.length = 0;
   sidecarHits = 0;
-  // Unique URL per scenario: a cached module/state from a previous case left the
-  // datedmiss fallback inert when the two rollover cases ran back to back.
+  // Every case starts from an EMPTY origin: localStorage/sessionStorage/Cache
+  // Storage from the previous case (the rollover case caches a fresh artifact)
+  // made the datedmiss fallback inert when the two ran back to back.
+  await send('Storage.clearDataForOrigin', {origin: new URL(baseURL).origin, storageTypes: 'all'}).catch(() => {});
   loadSeq += 1;
   await send('Page.navigate', {url: baseURL + 'index.html?clui117=' + sidecarScenario + '-' + loadSeq});
   let cards = 0;
