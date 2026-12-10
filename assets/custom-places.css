@@ -258,7 +258,10 @@ body.cl-cp-lock{overflow:hidden}
      (min=max=100vh) and scrolls INTERNALLY, so even a 390px/low-height window
      keeps the name field and the submit button reachable */
   .cl-cp-overlay{padding:0}
-  .cl-cp-overlay .cl-cp-modal{max-width:390px;min-height:100vh;max-height:100vh;border-radius:0}
+  /* CL-APP-06 patch-4: 100vh on mobile includes the browser's bottom chrome
+     (URL/toolbar bar), so the sheet's bottom — the submit button — slid under
+     it. 100dvh tracks the *visible* viewport; the 100vh pair stays as fallback. */
+  .cl-cp-overlay .cl-cp-modal{max-width:390px;min-height:100vh;min-height:100dvh;max-height:100vh;max-height:100dvh;border-radius:0}
   /* patch-9 (owner ruling): the forecast popup follows its content — a short
      quick-view must not stretch into a full blank screen. The editor sheet
      keeps the 100vh keyboard fit (CL-APP-09b). */
