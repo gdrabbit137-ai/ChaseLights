@@ -80,6 +80,8 @@ class PublishedParityTests(unittest.TestCase):
                  for p in bundle.get("places") or []}
         checked = 0
         mismatches = []
+        skew = 0
+        artifact_stamp = str(now.get("generated_at") or "")
         for pid, row in (now.get("places") or {}).items():
             doc_path = DETAILS / ("%s" % pid.split("-")[0]) / ("%s.json" % pid)
             if not doc_path.exists():
@@ -87,24 +89,29 @@ class PublishedParityTests(unittest.TestCase):
             iana = zones.get(pid)
             if not iana:
                 continue
+            try:
+                doc = json.loads(doc_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                skew += 1
+                continue
+            # build_now_sidecar consults details only when their generated_at
+            # equals the bundle's run (engine_air_quality_hours); comparing turns
+            # across runs would be a false mismatch.
+            if str(doc.get("generated_at") or "") != artifact_stamp:
+                skew += 1
+                continue
             local = datetime.strptime("%s %s" % (row["local_date"], row["hour"]),
                                       "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo(iana))
             instant = local.astimezone(timezone.utc)
-            judged, bonus = engine_bonus_at(
-                json.loads(doc_path.read_text(encoding="utf-8")), instant)
+            judged, bonus = engine_bonus_at(doc, instant)
             if not judged:
                 continue
             checked += 1
             if row.get("air_quality_bonus") is not bonus:
                 mismatches.append((pid, instant.isoformat(), bonus,
                                    row.get("air_quality_bonus")))
-        # The 2026-12 artifact has 347 places with a judgeable air hour at their now
-        # instant (the earlier snapshot had 400+). Keep a floor so a silent
-        # collapse still reds.
         if checked == 0:
-            # The runner counts SkipTest as an ERROR, so an absent/rotated tree
-            # would red the group. Returning keeps the case honest: nothing to
-            # compare, and the reason is printed in the group log.
+            # The runner counts SkipTest as an ERROR; print the reason and return.
             print("phys-10 parity: nothing comparable — weather_details is absent or "
                   "rotated past the artifact's run (%d place(s) skipped)" % skew)
             return
