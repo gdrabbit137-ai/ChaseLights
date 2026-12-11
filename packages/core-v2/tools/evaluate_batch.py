@@ -36,6 +36,7 @@ import argparse
 import contextlib
 import hashlib
 import json
+import re
 import os
 import sys
 import time
@@ -1410,6 +1411,31 @@ def phys_gate_state(condition, values, local_start_min=None, local_date=None):
         # CL-PHYS-08: the ONE transparency judgement, class-bound.
         return air_quality_state(condition, values)
     return {"state": "UNKNOWN", "value": None, "reason_code": "UNKNOWN_GATE"}
+
+
+_HOUR_KEY = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+
+
+def bucket_hours(stamps):
+    """CL-UI-45 (2S): fold HH:MM stamps to the :00 bucket that contains them.
+
+    The hourly table renders whole hours; good_hours keeps the engine's precise
+    stamp for the card, while good_hours_hours publishes this folded list so the
+    table's gate and the card's window never disagree about whether a sub-hour
+    stamp (05:55, 16:35) covers the :00 row it sits inside.
+    """
+    out, seen = [], set()
+    for stamp in stamps or []:
+        text = str(stamp or "")
+        key = text[:3] + "00" if len(text) >= 5 and text[2] == ":" else text
+        # A stamp the hourly grid cannot address is dropped rather than published
+        # as an unroutable key (25:00, empty, None).
+        if not _HOUR_KEY.fullmatch(key or ""):
+            continue
+        if key not in seen:
+            seen.add(key)
+            out.append(key)
+    return out
 
 
 def phys_gate_verdict(condition, values, local_start_min=None, local_date=None):
@@ -4527,6 +4553,11 @@ def _run_evaluation():
                 # truth: no window, not recommendable.
                 _good_hours = [h.get("local_precise") or h["local"]
                                for h in hours_out if _recommendable(h)]
+                # CL-UI-45 (方案 2S): the same window folded to the :00 hourly
+                # buckets the forecast table renders. good_hours keeps the
+                # precise stamp (cards print 05:55/16:35); the table gate reads
+                # this additive field so a sub-hour stamp never disappears.
+                _good_hours_hours = bucket_hours(_good_hours)
                 _capped_only = state == "GUIDANCE_SATISFIED" and not _good_hours
                 if _capped_only:
                     state = "UNFAVORABLE"
@@ -4541,6 +4572,11 @@ def _run_evaluation():
                     # sub-hour instant (local_precise) when one was computed —
                     # never a bucket-start stamp earlier than the light window.
                     "good_hours": _good_hours,
+                    # Additive: the :00 buckets that CONTAIN the good_hours
+                    # stamps (05:55 -> 05:00? no: floor keeps the containing
+                    # bucket only when the stamp is within it; 05:55 is inside
+                    # the 05:00 bucket).
+                    "good_hours_hours": _good_hours_hours,
                     # CL-PHYS-05 §2: the near-miss (○ 可拍) subset of the
                     # published window — a marginal hour is still a shootable
                     # hour, it just never carries 推薦. Empty unless a

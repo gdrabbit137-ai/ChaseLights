@@ -97,7 +97,8 @@ test('CL-UI-12 (c): day0 qualifying hours count only the remaining part of the d
   // filters remaining hours only when the day IS today, and the card +
   // grouping verdict consume it through v2BestForSpot.
   assert.match(v2VerdictBlock,/function v2IsToday\(day,tz\)\{\s*return !!\(day&&day\.local_date===localDateString\(tz\|\|'UTC',0\)\);\s*\}/);
-  assert.match(v2VerdictBlock,/if\(!v2IsToday\(day,tz\)\)return \(day\.good_hours\|\|\[\]\)\.filter\(t=>\/\^\(\[01\]\\d\|2\[0-3\]\):\[0-5\]\\d\$\/\.test\(String\(t\|\|''\)\)\);\s*return v2RemainingHoursList\(day\.good_hours\|\|\[\],localNowMinutes\(tz\)\);/);
+  assert.match(v2VerdictBlock,/const hours=day\.good_hours_hours\|\|day\.good_hours\|\|\[\];/ , 'CL-UI-45 (2S): the gate prefers the bucketed field');
+  assert.match(v2VerdictBlock,/return v2RemainingHoursList\(hours,localNowMinutes\(tz\)\);/);
   assert.match(v2VerdictBlock,/const hoursList=v2EffectiveHours\(day,tz\);\s*const hours=hoursList\.length;/);
   // The modal day row also counts remaining hours for today and annotates
   // excluded past hours; the full-day detail is preserved.

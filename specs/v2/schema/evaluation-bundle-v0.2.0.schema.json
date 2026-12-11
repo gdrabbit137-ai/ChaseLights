@@ -408,6 +408,14 @@
                           "pattern": "^\\d{2}:\\d{2}$"
                         }
                       },
+                      "good_hours_hours": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^\\d{2}:\\d{2}$"
+                        },
+                        "description": "CL-UI-45 (2S): the same window folded to the :00 hourly buckets; good_hours keeps the precise stamp for cards."
+                      },
                       "capped_only": {
                         "type": [
                           "boolean",

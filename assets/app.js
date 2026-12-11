@@ -5499,8 +5499,14 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
     function v2EffectiveHours(day,tz){
       if(!day)return [];
       if(v2DayRel(day.local_date,tz)==='past')return [];
-      if(!v2IsToday(day,tz))return (day.good_hours||[]).filter(t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(String(t||'')));
-      return v2RemainingHoursList(day.good_hours||[],localNowMinutes(tz));
+      // CL-UI-45 (方案 2S): the hourly TABLE judges :00 buckets, while the
+      // bundle's good_hours keeps the engine's precise stamp (05:55, 16:35) for
+      // the card. good_hours_hours is the same window folded to the containing
+      // bucket, so a sub-hour stamp no longer makes its own hour read 時段外;
+      // older bundles without the field fall back to the raw list.
+      const hours=day.good_hours_hours||day.good_hours||[];
+      if(!v2IsToday(day,tz))return hours.filter(t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(String(t||'')));
+      return v2RemainingHoursList(hours,localNowMinutes(tz));
     }
     // ── CL-UI-45 語意鐵律 (owner): 上下兩處不得出現不同等級判定 ────────────────
     // TWO data layers describe the same day and they genuinely disagree today:
