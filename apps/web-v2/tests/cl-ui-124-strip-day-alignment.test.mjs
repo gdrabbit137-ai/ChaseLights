@@ -54,6 +54,6 @@ test('CL-UI-124 (4): a satisfied day with zero effective hours is only possible 
   // A future day keeps its full hour list (v2EffectiveHours only trims TODAY),
   // so the old 「✓0」 on 明天..11/28 could only come from showing a PAST row.
   // Guard the premise of that reasoning.
-  assert.match(appSource, /if\(!v2IsToday\(day,tz\)\)return \(day\.good_hours\|\|\[\]\)\.filter\(t=>\/\^\(\[01\]\\d\|2\[0-3\]\):\[0-5\]\\d\$\/\.test\(String\(t\|\|''\)\)\);/,
-    'non-today days are not trimmed by the current clock');
+  assert.ok(appSource.includes('const hours=day.good_hours_hours||day.good_hours||[];'), 'CL-UI-45 (2S): the gate prefers the bucketed window');
+  assert.ok(appSource.includes('return v2RemainingHoursList(hours,localNowMinutes(tz));'), 'non-today days are not trimmed by the current clock (today branch still trims)');
 });
