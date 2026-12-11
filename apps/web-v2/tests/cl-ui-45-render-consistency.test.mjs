@@ -168,6 +168,10 @@ test('CL-UI-45 (1e): the quick-view band and 符合時數 agree with good_hours 
       if (!opp) continue;
       const day = opp.days.find(x => x.local_date === dt);
       const gate = new Set(day.good_hours || []);
+      // A day row with NO qualifying hours is a different contract (the
+      // resolver prefers another opportunity that still has hours); the case
+      // this test owns is "a narrow window vs a wide artifact layer".
+      if (!gate.size) continue;
       const outside = fit.filter(hh => !gate.has(hh)).length;
       if (!outside) continue;
       const ownerCase = pid === 'tw-188' && dt === '2026-11-29';
