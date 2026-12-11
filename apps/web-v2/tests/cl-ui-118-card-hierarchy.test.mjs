@@ -627,8 +627,17 @@ browserTest('CL-UI-118 A (4): elevation + astronomy never share an element with 
       const elev = [...terrain.querySelectorAll('.metric-chip')].find(x => / m$/.test((x.textContent || '').trim()));
       const astro = terrain.querySelector('.card-meta-astro');
       if (!elev) continue;
+      // CL-UI-118 wrap-fix: a forecast now chip may be taller than the 24px row
+      // (it wraps to two lines). The row must GROW with it — the chip's bottom
+      // may never reach into the subject layer, or its last line paints over the
+      // first subject row (owner screenshot, 393px).
+      const nowChip = now.querySelector('.now-wx');
+      const subjectLayer = c.querySelector('[data-layer="subject"]');
+      const nowChipBottom = nowChip ? nowChip.getBoundingClientRect().bottom : 0;
+      const subjectTop = subjectLayer ? subjectLayer.getBoundingClientRect().top : 0;
       out.push({
         id: c.getAttribute('data-place-id'),
+        nowChipOverlap: nowChip ? Math.max(0, Math.round(nowChipBottom - subjectTop)) : 0,
         elevInNow: now.contains(elev),
         astroInNow: astro ? now.contains(astro) : false,
         // A common ancestor that IS the now row would mean one line again.
@@ -662,6 +671,7 @@ browserTest('CL-UI-118 A (4): elevation + astronomy never share an element with 
     assert.equal(c.astroInNow, false, `${c.id}: astronomy is not inside the now layer`);
     assert.equal(c.sharedAncestorIsNow, false, `${c.id}: no shared ancestor is the now row`);
     assert.ok(c.terrainTop > c.nowTop, `${c.id}: the terrain line sits below the now row`);
+    assert.equal(c.nowChipOverlap, 0, `${c.id}: a wrapped now chip stays inside its own row (${c.nowChipOverlap}px into the subject layer)`);
     assert.equal(c.lineWhiteSpace, 'nowrap', `${c.id}: the terrain line never wraps`);
     assert.ok(c.lineBox, `${c.id}: the terrain line exists`);
     assert.equal(c.lineBox.outside, 0, `${c.id}: every item stays inside the one 22px line (no second row)`);
@@ -670,8 +680,8 @@ browserTest('CL-UI-118 A (4): elevation + astronomy never share an element with 
   }
   // The layer geometry is pinned in CSS as a single internal grid (not margins).
   assert.match(CSS, /\.card-layers\s*\{[^}]*display:grid/);
-  assert.match(CSS, /grid-template-rows:\s*\n?\s*var\(--cl-card-r-id\)\s*\n?\s*var\(--cl-card-r-now\)\s*\n?\s*minmax\(var\(--cl-card-r-subject\),1fr\)\s*\n?\s*minmax\(var\(--cl-card-r-terrain\),auto\)/,
-    'the four rows are one grid: two fixed heights + the flexible subject band + the terrain row that can only grow for its own terrain line');
+  assert.match(CSS, /grid-template-rows:\s*\n?\s*var\(--cl-card-r-id\)\s*\n?\s*minmax\(var\(--cl-card-r-now\),auto\)\s*\n?\s*minmax\(var\(--cl-card-r-subject\),1fr\)\s*\n?\s*minmax\(var\(--cl-card-r-terrain\),auto\)/,
+    'the four rows are one grid: the now row growing to its wrapped forecast chip + the flexible subject band + the terrain row that can only grow for its own terrain line');
 });
 
 // ------------------------------------- 4b. the access note is fully readable

@@ -454,7 +454,7 @@
       display:grid;
       grid-template-rows:
         var(--cl-card-r-id)
-        var(--cl-card-r-now)
+        minmax(var(--cl-card-r-now),auto)
         minmax(var(--cl-card-r-subject),1fr)
         minmax(var(--cl-card-r-terrain),auto);
       flex:1 1 auto;
