@@ -4440,10 +4440,31 @@ const ad2=ad?.slice(5).replace('-', '/'),bd2=bd?.slice(5).replace('-', '/');cons
       syncModalScrollLock();
     }
 
+    // CL-UI-SKEW: the summary (`*_weather.json`, shipped by the Pages build)
+    // and the detail shards (`weather_details/**`, served from R2) are published
+    // by two pipelines. A Pages build that lands late — or produces an empty
+    // deployment, as 2026-12-14 did twice — leaves the summary one generation
+    // behind while R2 keeps refreshing, and the old strict `updated_at`
+    // equality then refused EVERY modal on the site with
+    // 「天氣資料正在同步更新」. The shard is the richer source and the modal is
+    // built from it alone, so a NEWER shard is never a reason to hide the
+    // forecast; only a shard clearly OLDER than the summary (the summary moved
+    // ahead and the shard has not caught up) is worth re-syncing and, at worst,
+    // an honest error.
+    const DETAIL_SKEW_TOLERANCE_MS=6*60*60*1000;
+    function detailIsFresh(detail,summaryVersion,toleranceMs=DETAIL_SKEW_TOLERANCE_MS){
+      if(!summaryVersion)return true;
+      const detailStamp=detail?.updated_at;
+      if(!detailStamp)return false;
+      if(detailStamp===summaryVersion)return true;
+      const detailMs=Date.parse(detailStamp),summaryMs=Date.parse(summaryVersion);
+      if(!Number.isFinite(detailMs)||!Number.isFinite(summaryMs))return false;
+      return detailMs>=summaryMs-toleranceMs;
+    }
     async function loadDetails(region,spotId){
       const key=`${region}:${spotId}`,baseUrl=clUrl(`./weather_details/${region}/${encodeURIComponent(spotId)}.json`);
       let expectedVersion=currentData?.updated_at||null;
-      const versionMatches=(x,version=expectedVersion)=>!version||x?.updated_at===version;
+      const versionMatches=(x,version=expectedVersion)=>detailIsFresh(x,version);
       const detailUrl=(version,retry=0)=>{
         if(!version)return baseUrl;
         const suffix=`v=${encodeURIComponent(version)}${retry?`&retry=${retry}`:''}`;
