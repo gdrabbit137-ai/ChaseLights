@@ -3223,3 +3223,7 @@ body:not([data-cp-has-private="1"]) .cl-cp-view-bar{display:none}
 /* CL-E2E-131 (4): a subject row whose daily window has ended carries the
    honest 「今日時段已過」 tail (dim, inline, same row — never a new line). */
 .cl-subject-row .cl-subject-past{margin-left:6px;color:var(--muted);font-size:12px;white-space:nowrap}
+
+/* WEB-FREE-2D: inline note when a visitor picks day3..day6 (site shows today+tomorrow). */
+.web-pro-day-note{margin:8px 0 0;padding:8px 12px;border:1px solid var(--cl-border,#262E3A);border-radius:10px;background:var(--cl-surface-card,#161B22);color:var(--cl-on-surface-muted,#9AA4B2);font-size:13px;line-height:1.45;}
+.web-pro-day-note[hidden]{display:none;}
