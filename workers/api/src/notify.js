@@ -6,6 +6,7 @@
 // int). This v1 matches them on the site-wide GMT+8 convention; JP (UTC+9)
 // spots may drift up to 1h inside the match window — follow-up: per-spot tz.
 import { sendPush } from "./push.js";
+import { sendApns, isIosPlatform } from "./apns.js";
 import { sunTimesForDate } from "./solar.js";
 
 export const MATCH_WINDOW_H = 24;
@@ -780,6 +781,19 @@ export async function pollTelegramBindings(env) {
 
 // Cron body: bindings -> enabled rules -> match next-24h windows -> dedupe (notify_log PK)
 // -> deliver via the rule's channel. Returns a plain summary for logs/tests.
+// CL-APNS: iOS tokens (APNs) and Android/web tokens (FCM) live in the same
+// table, told apart by `platform`. One transport failing never blocks the other.
+async function deliverPush(env, tok, payload) {
+  if (isIosPlatform(tok.platform)) {
+    const r = await sendApns(env, tok.token, payload);
+    if (!r.ok && r.unregistered) {
+      try { await env.DB.prepare("DELETE FROM push_tokens WHERE token = ?1").bind(tok.token).run(); } catch { /* best effort */ }
+    }
+    return r;
+  }
+  return sendPush(env, tok.token, payload);
+}
+
 export async function runNotifyCron(env, nowMs = Date.now()) {
   const summary = {
     checkedAt: new Date(nowMs).toISOString(), bindings: null, rules_scanned: 0, matches: 0,
@@ -932,7 +946,7 @@ export async function runNotifyCron(env, nowMs = Date.now()) {
       const msg = cc ? buildCustomMessage(rec, win) : buildMessage(rec, win);
       const title = msg.split("\n")[0];
       const bodyText = msg.split("\n").slice(1).join("\n");
-      const sa = env.FCM_SERVICE_ACCOUNT_JSON;
+      const sa = env.FCM_SERVICE_ACCOUNT_JSON || env.APNS_KEY_P8;
       if (!sa) {
         console.warn("[notify-cron] push skipped: FCM_SERVICE_ACCOUNT_JSON not set (fail-closed) — rule", rule.id);
         await env.DB.prepare(
@@ -944,7 +958,7 @@ export async function runNotifyCron(env, nowMs = Date.now()) {
       let tokens = [];
       try {
         ({ results: tokens } = await env.DB.prepare(
-          "SELECT token FROM push_tokens WHERE user_device_id = ?1"
+          "SELECT token, platform FROM push_tokens WHERE user_device_id = ?1"
         ).bind(rule.user_id).all());
       } catch (e) {
         summary.errors.push(`push tokens: ${e && e.message}`);
@@ -961,7 +975,7 @@ export async function runNotifyCron(env, nowMs = Date.now()) {
       let lastError = null;
       for (const t of tokens) {
         try {
-          const r = await sendPush(env, t.token, { title, body: bodyText });
+          const r = await deliverPush(env, t, { title, body: bodyText });
           if (r.ok) anyOk = true; else lastError = r.error || "unknown";
         } catch (e) {
           lastError = e && e.message;
@@ -1038,7 +1052,7 @@ export async function runNotifyCron(env, nowMs = Date.now()) {
     }
 
     if (group.channel === "push") {
-      const sa = env.FCM_SERVICE_ACCOUNT_JSON;
+      const sa = env.FCM_SERVICE_ACCOUNT_JSON || env.APNS_KEY_P8;
       if (!sa) {
         console.warn("[notify-cron] push skipped: FCM_SERVICE_ACCOUNT_JSON not set (fail-closed) — user", group.userId);
         await mark(0, "push skipped: FCM service account not configured (fail-closed)");
@@ -1048,7 +1062,7 @@ export async function runNotifyCron(env, nowMs = Date.now()) {
       let tokens = [];
       try {
         ({ results: tokens } = await env.DB.prepare(
-          "SELECT token FROM push_tokens WHERE user_device_id = ?1"
+          "SELECT token, platform FROM push_tokens WHERE user_device_id = ?1"
         ).bind(group.userId).all());
       } catch (e) {
         summary.errors.push(`push tokens: ${e && e.message}`);
