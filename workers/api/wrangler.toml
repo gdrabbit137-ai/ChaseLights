@@ -20,6 +20,12 @@ database_id = "05ef33f5-b833-4418-9b0d-ceca81db4f86"
 # works from this config.
 migrations_dir = "../../migrations"
 
+# PLAN-API-1: the seven-day weather_details shards live here; the worker streams
+# them to Pro callers (GET /data/weather-details) so the bucket can stay private.
+[[r2_buckets]]
+binding = "DATA"
+bucket_name = "chaselights-data"
+
 [observability]
 enabled = true
 

@@ -14,7 +14,7 @@ const RATE_LIMITS = {
 function rateClass(path, method) {
   if (
     method === "GET" &&
-    /^\/(auth\/me$|auth\/config$|auth\/link\/status$|favorites$|notify\/rules$|notify\/defaults$|evaluations$|catalog\/digests$|health$|feedback$|feedback\/config$|admin\/feedback$|custom_places$|conditions\/parse$|subject_sets$|subject_sets\/eval$|subject_sets\/eval_batch$)/.test(path)
+    /^\/(auth\/me$|auth\/config$|auth\/link\/status$|favorites$|notify\/rules$|notify\/defaults$|evaluations$|data\/(evaluations|subject-cards|weather-details)$|catalog\/digests$|health$|feedback$|feedback\/config$|admin\/feedback$|custom_places$|conditions\/parse$|subject_sets$|subject_sets\/eval$|subject_sets\/eval_batch$)/.test(path)
   ) return "read";
   if (/^\/auth\/(line|google|apple)\/callback$|^\/auth\/mock\/start$|^\/auth\/refresh$/.test(path)) return "auth";
   return "write";
@@ -44,6 +44,7 @@ import {
 } from "./subject-sets.js";
 // CL-APP-08: private-place grid dedup — background one-shot re-group sweep.
 import { regroupExistingPlaces } from "./place-groups.js";
+import { handleDataEvaluations, handleDataSubjectCards, handleDataWeatherDetails } from "./data.js";
 
 // CL-API-03: rule limits by member level (402 = upgrade semantics).
 // CL-DATA-70 owner ruling (Stage 1): grading column users.member_level
@@ -1128,6 +1129,17 @@ export default {
       return json(request, 200, { ok: true, service: "chaselights-api", version: "v2-auth", time: new Date().toISOString() });
     }
 
+    // PLAN-API-1: plan-aware data endpoints for the App (public Pages bundle is
+    // trimmed to today+tomorrow by ops/pages/trim_public_days.py).
+    if (path === "/data/evaluations" && request.method === "GET") {
+      return handleDataEvaluations(request, env, await requireSession(request, env), json);
+    }
+    if (path === "/data/subject-cards" && request.method === "GET") {
+      return handleDataSubjectCards(request, env, await requireSession(request, env), json);
+    }
+    if (path === "/data/weather-details" && request.method === "GET") {
+      return handleDataWeatherDetails(request, env, await requireSession(request, env), json);
+    }
     if (path === "/evaluations" && request.method === "GET") {
       const placeId = url.searchParams.get("place_id");
       if (placeId) {

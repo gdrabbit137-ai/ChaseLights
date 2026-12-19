@@ -38,11 +38,11 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Fetch latest evaluations bundle
+      - name: Copy the full evaluation bundle from the repo
         if: steps.token.outputs.skip == 'false'
         run: |
-          curl -fsSL --retry 3 -o evaluations-latest.json \
-            "https://chaselights.app/apps/web-v2/evaluations-latest.json?nc=$GITHUB_RUN_ID"
+          # PLAN-API-1: read the FULL repo bundle — the public Pages copy is trimmed
+          cp apps/web-v2/evaluations-latest.json evaluations-latest.json
           python3 -c "import json;d=json.load(open('evaluations-latest.json'));print('bundle',d['generated_at'],d['place_count'],'places')"
 
       - name: Fetch per-place weather_details hourly inputs (CL-UI-99)
@@ -106,6 +106,17 @@ jobs:
           for pid, rec in data["places"].items():
               put(f"accounts/{account}/storage/kv/namespaces/{ns}/values/v1%3Aevals%3A{pid}",
                   json.dumps(rec, ensure_ascii=False, separators=(",", ":")))
+          # PLAN-API-1: full bundles back GET /data/evaluations|subject-cards
+          # (the worker trims per plan; the public Pages copy is 2 days only).
+          import glob
+          put(f"accounts/{account}/storage/kv/namespaces/{ns}/values/v1%3Afull%3Aevaluations",
+              open("evaluations-latest.json").read())
+          cards = sorted(glob.glob("data/v2/evaluations/subject-cards-*.json"))
+          if not cards:
+              raise SystemExit("no subject-cards bundle in the repo")
+          put(f"accounts/{account}/storage/kv/namespaces/{ns}/values/v1%3Afull%3Asubject-cards",
+              open(cards[-1]).read())
+          print(f"uploaded full evaluations + {cards[-1]}")
           print(f"uploaded index + {len(data['places'])} places to KV")
         env:
           CHASELIGHTS_CF_API_TOKEN: ${{ secrets.CHASELIGHTS_CF_API_TOKEN }}
