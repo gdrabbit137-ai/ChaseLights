@@ -50,7 +50,9 @@ import { regroupExistingPlaces } from "./place-groups.js";
 // (free/paid/owner) drives the reminder cap — free 3 / paid 20 / owner
 // unlimited. Until billing is live a KV flag (same style as the feedback
 // gray flag) treats every free member as paid for testing.
-const NOTIFY_RULE_CAPS = { free: 3, paid: 20 };
+// Owner 2026-12-20 (subscription): free 3 reminders; Pro is unlimited, so the
+// paid ceiling only exists to stop a runaway script.
+const NOTIFY_RULE_CAPS = { free: 3, paid: 500 };
 // CL-APP-03 (owner ruling): reminder delivery default is APP PUSH (FCM);
 // telegram/web_push stay accepted for legacy rules.
 const NOTIFY_CHANNELS = new Set(["push", "telegram", "web_push"]);
@@ -126,6 +128,16 @@ async function handleFavorites(req, env, url) {
     if (action === "remove") {
       await env.DB.prepare("DELETE FROM favorites WHERE user_id = ?1 AND place_id = ?2").bind(uid, placeId).run();
       return json(req, 200, { ok: true, action, placeId });
+    }
+    // PLAN-CAP-1 (owner 2026-12-20): free holds 20 favorites; Pro is unlimited.
+    // Checked before insert so an existing favorite can always be re-sent.
+    const level = await userLevel(env, uid);
+    if (level === "free") {
+      const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM favorites WHERE user_id = ?1").bind(uid).first();
+      const already = await env.DB.prepare("SELECT 1 AS x FROM favorites WHERE user_id = ?1 AND place_id = ?2").bind(uid, placeId).first();
+      if (!already && Number(row && row.n) >= FREE_FAVORITES_CAP) {
+        return json(req, 402, { error: "upgrade_required", limit: FREE_FAVORITES_CAP, code: "favorites_cap" });
+      }
     }
     await env.DB.prepare(
       "INSERT INTO favorites (user_id, place_id) VALUES (?1, ?2) ON CONFLICT(user_id, place_id) DO NOTHING"
@@ -655,6 +667,9 @@ async function requireSession(req, env) {
   return { ...session, sub: await resolvePrimaryDeviceId(env, session.sub) };
 }
 
+// PLAN-CAP-1: free-tier ceilings that the App shows as "upgrade to Pro".
+const FREE_FAVORITES_CAP = 20;
+
 async function userLevel(env, sub, fallback) {
   const row = await env.DB.prepare("SELECT level FROM users WHERE device_id = ?1").bind(sub).first();
   return (row && row.level) || fallback || "free";
@@ -686,9 +701,9 @@ const NOTIFY_RULE_LIMIT_MESSAGES = {
     "ja": "無料プランのリマインダー上限は3件です。既存のリマインダーは保持され、上限以下にすると追加できます。",
   },
   paid: {
-    "zh-TW": "付費版上限 20 條提醒。既有提醒會保留，刪除至上限內即可再新增。",
-    "en": "Paid plan is capped at 20 reminders. Existing reminders are kept — delete down below the cap to add more.",
-    "ja": "有料プランのリマインダー上限は20件です。既存のリマインダーは保持され、上限以下にすると追加できます。",
+    "zh-TW": "Pro 版提醒數量已達安全上限（500）。既有提醒會保留。",
+    "en": "Pro has reached the safety ceiling (500 reminders). Existing reminders are kept.",
+    "ja": "Pro のリマインダーは安全上限（500件）に達しました。既存のリマインダーは保持されます。",
   },
 };
 
