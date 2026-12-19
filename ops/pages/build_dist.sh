@@ -177,6 +177,23 @@ rm -f "$OUT/.files.tmp"
 
 cp -p "$SCRIPT_DIR/_headers" "$OUT/_headers"
 
+# WEB-FREE-2D: the public site carries today + tomorrow only. The seven-day
+# artifacts stay in the repo; the App (Pro) reads them through the Worker.
+# Doing it here keeps `update_evaluations.yml` untouched (owner red line).
+TRIM_PY="$SCRIPT_DIR/trim_public_days.py"
+TRIM_OUT="$OUT"
+# MSYS bash hands `F:/...` paths to the Windows python as `F:\f\...`; convert.
+if command -v cygpath >/dev/null 2>&1; then
+  TRIM_PY="$(cygpath -w "$TRIM_PY")"
+  TRIM_OUT="$(cygpath -w "$TRIM_OUT")"
+fi
+if [ -f "$SCRIPT_DIR/trim_public_days.py" ]; then
+  if ! python3 "$TRIM_PY" "$TRIM_OUT"; then
+    echo "build_dist: WEB-FREE-2D trim failed — refusing to publish a 7-day public bundle" >&2
+    exit 3
+  fi
+fi
+
 # Belt and braces: nothing generated, no metadata, no caches.
 find "$OUT" \( -name '__pycache__' -o -name '.git' -o -name '.DS_Store' -o -name '*.pyc' -o -name '.manifest.tmp' \) -prune -exec rm -rf {} + 2>/dev/null || true
 

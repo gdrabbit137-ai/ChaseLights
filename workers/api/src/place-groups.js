@@ -91,7 +91,9 @@ export async function fetchDemElevations(points, env, opts = {}) {
   const lat = points.map((p) => p[0].toFixed(5)).join(",");
   const lng = points.map((p) => p[1].toFixed(5)).join(",");
   const api = env.OPEN_METEO_ELEVATION_BASE || "https://api.open-meteo.com/v1/elevation";
-  const res = await fetch(`${api}?latitude=${lat}&longitude=${lng}`);
+  const k = (env && env.OPEN_METEO_API_KEY) || "";
+  const key = k ? `&apikey=${encodeURIComponent(k)}` : "";
+  const res = await fetch(`${api}?latitude=${lat}&longitude=${lng}${key}`);
   if (!res.ok) throw new Error(`DEM HTTP ${res.status}`);
   const body = await res.json();
   return Array.isArray(body.elevation) ? body.elevation.map(Number) : [];

@@ -1781,7 +1781,17 @@ def _build_open_meteo_url(spot):
     elevation = spot.get("elevation")
     if elevation is not None:
         params.append(f"elevation={float(elevation):.1f}")
-    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params)
+    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params) + _om_key_suffix()
+
+
+def _om_key_suffix() -> str:
+    """Open-Meteo commercial subscription: append `apikey` when the env carries one.
+
+    The key never appears in source, tests or logs — an unset variable simply
+    keeps the free-tier behaviour (owner 2026-12-20 purchased the subscription).
+    """
+    key = os.environ.get("OPEN_METEO_API_KEY", "").strip()
+    return f"&apikey={key}" if key else ""
 
 
 def _fetch_weather_response(spot):
@@ -1853,7 +1863,7 @@ def build_batched_forecast_url(spots):
     ]
     if all(s.get("elevation") is not None for s in spots):
         params.append("elevation=" + ",".join(f"{float(s['elevation']):.1f}" for s in spots))
-    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params)
+    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params) + _om_key_suffix()
 
 
 def _split_batched_forecast_response(spots, payload):
@@ -2015,7 +2025,7 @@ def _build_visibility_url(spot):
         "timeformat=unixtime",
         "cell_selection=land",
     ]
-    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params)
+    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params) + _om_key_suffix()
 
 
 def build_batched_visibility_url(spots):
@@ -2034,7 +2044,7 @@ def build_batched_visibility_url(spots):
         "timeformat=unixtime",
         "cell_selection=land",
     ]
-    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params)
+    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params) + _om_key_suffix()
 
 
 def _index_visibility_series(raw):
@@ -2384,7 +2394,7 @@ def _build_spatial_open_meteo_url(plan):
         "wind_speed_unit=ms",
         f"models={OPEN_METEO_WEATHER_MODEL}",
     ]
-    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params)
+    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params) + _om_key_suffix()
 
 
 def _build_spatial_visibility_url(plan):
@@ -2404,7 +2414,7 @@ def _build_spatial_visibility_url(plan):
         "timeformat=unixtime",
         "cell_selection=land",
     ]
-    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params)
+    return "https://api.open-meteo.com/v1/forecast?" + "&".join(params) + _om_key_suffix()
 
 
 _SPATIAL_VISIBILITY_CACHE = {}

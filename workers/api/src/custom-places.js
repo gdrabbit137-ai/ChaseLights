@@ -32,6 +32,13 @@ import {
 } from "./place-groups.js";
 import { validateCustomConditions, parseCustomConditions, findNextCustomWindow, slotTimeMs, placeCtxFromRec, validateWindowSegment } from "./notify.js";
 
+// Owner 2026-12-20: commercial Open-Meteo plan. The key is a Worker secret
+// (`OPEN_METEO_API_KEY`); unset keeps the free tier so local/dev still works.
+function omKey(env) {
+  const k = (env && env.OPEN_METEO_API_KEY) || "";
+  return k ? `&apikey=${encodeURIComponent(k)}` : "";
+}
+
 export const TRIAL_DAYS = 90;
 export const CAPS = { freeTrial: 3, freeExpired: 0, paid: 50 };
 // Owner ruling (updated): the daily add cooldown is a HARD block at 60/day
@@ -1370,7 +1377,8 @@ export async function handleCustomPlacePinInfo(req, env, url) {
   }
   try {
     const api = env.OPEN_METEO_API_BASE || "https://api.open-meteo.com/v1/forecast";
-    const res = await fetch(`${api}?latitude=${lat}&longitude=${lng}&timezone=auto`);
+    const key = omKey(env);
+    const res = await fetch(`${api}?latitude=${lat}&longitude=${lng}&timezone=auto${key}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const body = await res.json();
     const elevation = Number(body.elevation);
@@ -1499,7 +1507,8 @@ export async function processCustomFetchQueue(env, nowMs = Date.now(), opts = {}
 
     try {
       const api = env.OPEN_METEO_API_BASE || "https://api.open-meteo.com/v1/forecast";
-      const res = await fetch(`${api}?latitude=${row.lat}&longitude=${row.lng}&hourly=${OM_HOURLY}&timezone=auto&forecast_days=2`);
+      const key = omKey(env);
+      const res = await fetch(`${api}?latitude=${row.lat}&longitude=${row.lng}&hourly=${OM_HOURLY}&timezone=auto&forecast_days=2${key}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const body = await res.json();
       const h = body.hourly || {};

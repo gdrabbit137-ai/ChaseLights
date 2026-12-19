@@ -5,6 +5,8 @@ copied or modified here. No import performs I/O against a weather provider.
 """
 from __future__ import annotations
 
+import os
+
 from datetime import date, datetime, timedelta, timezone
 import hashlib
 from importlib import resources
@@ -130,8 +132,14 @@ def request_metadata(inputs):
 
 def build_request(inputs):
     from urllib.parse import urlencode
-    return ENDPOINT + "?" + urlencode({k: v for k, v in request_metadata(inputs).items()
-                                       if k != "coordinate_role"})
+    params = {k: v for k, v in request_metadata(inputs).items()
+              if k != "coordinate_role"}
+    # Owner 2026-12-20: commercial Open-Meteo plan — the key rides in the query
+    # and never in source. Unset env keeps the free tier.
+    key = os.environ.get("OPEN_METEO_API_KEY", "").strip()
+    if key:
+        params["apikey"] = key
+    return ENDPOINT + "?" + urlencode(params)
 
 
 def taipei_zone():

@@ -71,6 +71,13 @@ AQ_MAX_FORECAST_HOURS = 168
 # best_match value and never for a value whose leg is unknown.
 VISIBILITY_SOURCE = "best_match"
 FORECAST_MAX_HOURS = 384  # Open-Meteo forecast API ceiling (16 days)
+def _with_key(params: dict) -> dict:
+    """Owner 2026-12-20: commercial Open-Meteo plan. Unset env -> free tier."""
+    key = os.environ.get("OPEN_METEO_API_KEY", "").strip()
+    if key:
+        return {**params, "apikey": key}
+    return params
+
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 AQ_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 # A per-request wall clock. urllib applies it to every blocking socket
@@ -311,9 +318,9 @@ def fetch_place(lat, lon, forecast_hours):
     retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     forecast_params = _forecast_params(lat, lon, forecast_hours)
     aq_params = _aq_params(lat, lon, forecast_hours)
-    forecast, forecast_url, forecast_sha = _get_json(FORECAST_URL, forecast_params)
+    forecast, forecast_url, forecast_sha = _get_json(FORECAST_URL, _with_key(forecast_params))
     time.sleep(0.25)
-    aq, aq_url, aq_sha = _get_json(AQ_URL, aq_params)
+    aq, aq_url, aq_sha = _get_json(AQ_URL, _with_key(aq_params))
     return _artifact_from_payload(lat, lon, forecast, forecast_url, forecast_sha,
                                   aq, aq_url, aq_sha, retrieved_at)
 
@@ -597,7 +604,7 @@ def _fetch_forecast_chunk(coords, indices, forecast_hours, results):
     try:
         _count_request("forecast")
         payload, _url, _sha = _get_json(
-            FORECAST_URL, _batched_params(_forecast_params, pairs, forecast_hours),
+            FORECAST_URL, _with_key(_batched_params(_forecast_params, pairs, forecast_hours)),
             timeout=BATCH_TIMEOUT_S, max_bytes=MAX_BATCH_BODY_BYTES)
         rows = _location_rows(payload, len(pairs), "FORECAST")
     except FetchFailure as failure:
@@ -623,7 +630,7 @@ def _fetch_aq_chunk(coords, indices, forecast_hours, results):
     try:
         _count_request("air_quality")
         payload, _url, _sha = _get_json(
-            AQ_URL, _batched_params(_aq_params, pairs, forecast_hours),
+            AQ_URL, _with_key(_batched_params(_aq_params, pairs, forecast_hours)),
             timeout=BATCH_TIMEOUT_S, max_bytes=MAX_BATCH_BODY_BYTES)
         rows = _location_rows(payload, len(pairs), "AIR_QUALITY")
     except FetchFailure as failure:

@@ -127,7 +127,11 @@ def fetch_responses(
             try:
                 # CL-CI-08: generous read timeout — CAMS responses can take
                 # well over a minute on the free tier.
-                response = session.get(API_URL, params=params, timeout=(10, 300))
+                _params = dict(params)
+                _key = os.environ.get("OPEN_METEO_API_KEY", "").strip()
+                if _key:
+                    _params["apikey"] = _key
+                response = session.get(API_URL, params=_params, timeout=(10, 300))
             except requests.RequestException as exc:
                 # CL-CI-08: ReadTimeout/connection errors are just as
                 # transient as a 429/5xx — retry with backoff instead of
