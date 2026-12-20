@@ -75,6 +75,10 @@ jobs:
           print(f"fetched weather_details for {len(got)}/{len(ids)} places")
           PY
 
+      - name: Install boto3 for the R2 upload
+        if: steps.token.outputs.skip == 'false'
+        run: python3 -m pip install --quiet 'boto3>=1.34'
+
       - name: Distill to per-place results
         if: steps.token.outputs.skip == 'false'
         run: python3 scripts/kv_distill.py evaluations-latest.json distilled.json --weather-dir weather_details
@@ -103,21 +107,73 @@ jobs:
                     raise SystemExit(f"KV put failed: {r.status}")
           put(f"accounts/{account}/storage/kv/namespaces/{ns}/values/v1%3Aevals%3Aindex",
               json.dumps(data["index"], ensure_ascii=False, separators=(",", ":")))
+          # KV free tier allows 1,000 WRITES/day and a 456-place refresh is 457.
+          # Keep a hash index so a run only writes the places whose record
+          # actually changed (typically a few dozen), then rewrite the index.
+          import hashlib, urllib.request as _u
+          def get(path):
+              req = urllib.request.Request(
+                  f"https://api.cloudflare.com/client/v4/{path}",
+                  headers={"Authorization": f"Bearer {token}"})
+              try:
+                  with _u.urlopen(req) as r:
+                      return r.read().decode("utf-8")
+              except Exception:
+                  return None
+          hashes_raw = get(f"accounts/{account}/storage/kv/namespaces/{ns}/values/v1%3Aevals%3Ahashes")
+          try:
+              old_hashes = json.loads(hashes_raw) if hashes_raw else {}
+          except Exception:
+              old_hashes = {}
+          new_hashes = {}
+          written = 0
           for pid, rec in data["places"].items():
-              put(f"accounts/{account}/storage/kv/namespaces/{ns}/values/v1%3Aevals%3A{pid}",
-                  json.dumps(rec, ensure_ascii=False, separators=(",", ":")))
-          # PLAN-API-1: full bundles back GET /data/evaluations|subject-cards
-          # (the worker trims per plan; the public Pages copy is 2 days only).
-          import glob
-          put(f"accounts/{account}/storage/kv/namespaces/{ns}/values/v1%3Afull%3Aevaluations",
-              open("evaluations-latest.json").read())
+              body = json.dumps(rec, ensure_ascii=False, separators=(",", ":"))
+              digest = hashlib.sha1(body.encode("utf-8")).hexdigest()
+              new_hashes[pid] = digest
+              if old_hashes.get(pid) == digest:
+                  continue
+              put(f"accounts/{account}/storage/kv/namespaces/{ns}/values/v1%3Aevals%3A{pid}", body)
+              written += 1
+          put(f"accounts/{account}/storage/kv/namespaces/{ns}/values/v1%3Aevals%3Ahashes",
+              json.dumps(new_hashes, separators=(",", ":")))
+          print(f"wrote {written}/{len(data['places'])} changed place records (hash index updated)")
+          print(f"uploaded index + {len(data['places'])} places to KV")
+
+      # PLAN-API-1: the FULL bundles live in R2, not KV. KV counts every write
+      # against 1,000/day (a 456-place refresh is already 457), and a 14 MB value
+      # is the wrong shape for it. The worker reads these two keys from the DATA
+      # binding (GET /data/evaluations|subject-cards).
+      - name: Upload the full bundles to R2
+        if: steps.token.outputs.skip == 'false'
+        shell: python3 {0}
+        run: |
+          import glob, os, boto3
+          s3 = boto3.client(
+              "s3",
+              endpoint_url=os.environ["R2_ENDPOINT"],
+              aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],
+              aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"],
+              region_name="auto",
+          )
+          bucket = os.environ.get("R2_BUCKET", "chaselights-data")
           cards = sorted(glob.glob("data/v2/evaluations/subject-cards-*.json"))
           if not cards:
               raise SystemExit("no subject-cards bundle in the repo")
-          put(f"accounts/{account}/storage/kv/namespaces/{ns}/values/v1%3Afull%3Asubject-cards",
-              open(cards[-1]).read())
-          print(f"uploaded full evaluations + {cards[-1]}")
-          print(f"uploaded index + {len(data['places'])} places to KV")
+          pairs = [("api/full/evaluations.json", "evaluations-latest.json"),
+                   ("api/full/subject-cards.json", cards[-1])]
+          for key, path in pairs:
+              with open(path, "rb") as fh:
+                  body = fh.read()
+              s3.put_object(Bucket=bucket, Key=key, Body=body,
+                            ContentType="application/json; charset=utf-8",
+                            CacheControl="private, max-age=300")
+              print(f"r2 {key} <- {path} ({len(body)/1048576:.1f} MiB)")
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: chaselights-data
+          R2_ENDPOINT: https://218303e56b40f3bc72f70bcc975fda64.r2.cloudflarestorage.com
         env:
           CHASELIGHTS_CF_API_TOKEN: ${{ secrets.CHASELIGHTS_CF_API_TOKEN }}
           CF_ACCOUNT_ID: "218303e56b40f3bc72f70bcc975fda64"

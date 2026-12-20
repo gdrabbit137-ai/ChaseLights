@@ -90,6 +90,19 @@ async function readKVJson(env, key) {
   try { return JSON.parse(raw); } catch { return null; }
 }
 
+/// Full bundles live in R2 (`api/full/…`) because KV charges a write for every
+/// key and caps the free tier at 1,000/day. KV `v1:full:*` stays as a fallback
+/// for the window between a KV-era deploy and the next R2 sync.
+async function readFullJson(env, r2Key, kvKey) {
+  if (env.DATA) {
+    const obj = await env.DATA.get(r2Key);
+    if (obj) {
+      try { return JSON.parse(await obj.text()); } catch { /* fall through */ }
+    }
+  }
+  return readKVJson(env, kvKey);
+}
+
 function cachedJson(request, body, maxAge) {
   return new Response(JSON.stringify(body), {
     status: 200,
@@ -107,7 +120,7 @@ export async function handleDataEvaluations(request, env, session, json) {
   const plan = await callerPlan(env, session);
   const asked = num(url.searchParams.get("days"), FREE_DAYS);
   const days = effectiveDays(asked, plan);
-  const full = await readKVJson(env, "v1:full:evaluations");
+  const full = await readFullJson(env, "api/full/evaluations.json", "v1:full:evaluations");
   if (!full) return json(request, 503, { error: "evaluations bundle not synced yet" });
   const body = trimEvaluations(full, days);
   body.plan = plan;
@@ -121,7 +134,7 @@ export async function handleDataSubjectCards(request, env, session, json) {
   const plan = await callerPlan(env, session);
   const asked = num(url.searchParams.get("days"), FREE_DAYS);
   const days = effectiveDays(asked, plan);
-  const full = await readKVJson(env, "v1:full:subject-cards");
+  const full = await readFullJson(env, "api/full/subject-cards.json", "v1:full:subject-cards");
   if (!full) return json(request, 503, { error: "subject cards not synced yet" });
   const body = trimSubjectCards(full, days);
   body.plan = plan;
