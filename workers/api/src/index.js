@@ -44,6 +44,11 @@ import {
 } from "./subject-sets.js";
 // CL-APP-08: private-place grid dedup — background one-shot re-group sweep.
 import { regroupExistingPlaces } from "./place-groups.js";
+import {
+  deleteAccountData, saveAppleRefreshToken, revokeAppleToken,
+  pkceMatches, validPkceChallenge, validState,
+  storeNativeCode, takeNativeCode, nativeCode,
+} from "./account.js";
 import { handleDataEvaluations, handleDataSubjectCards, handleDataWeatherDetails } from "./data.js";
 
 // CL-API-03: rule limits by member level (402 = upgrade semantics).
@@ -407,7 +412,7 @@ async function fetchOAuthIdentity(env, creds, provider, code, st) {
     if (!claims) return null;
     const parsed = creds.provider.parseUser(claims);
     if (!parsed || !parsed.providerUserId) return null;
-    return parsed;
+    return { ...parsed, refreshToken: typeof tokens.refresh_token === "string" ? tokens.refresh_token : null };
   }
   const { accessToken } = creds.provider.parseToken(tokens);
   if (!accessToken) return null;
@@ -447,6 +452,10 @@ async function handleOAuthCallback(req, env, provider, url) {
     env, provider, identity.providerUserId, identity.displayName,
     identity.emailVerified ? normalizeEmail(identity.email) : null,
   );
+  // T6-1: Apple's refresh token is needed later by DELETE /auth/me → /auth/revoke.
+  if (provider === "apple" && identity.refreshToken) {
+    await saveAppleRefreshToken(env, user, identity.refreshToken);
+  }
   // CL-APP-07: resolve the link — explicit member-center intent, then email
   // auto-link, then the identity itself (see resolveLoginUser).
   const session = await getSession(req, env);
@@ -529,6 +538,136 @@ async function handleAuthMe(req, env) {
 async function handleAuthLogout(req, env) {
   return json(req, 200, { ok: true }, {
     "Set-Cookie": [cookieHeader(SESSION_COOKIE, "", 0), cookieHeader(REFRESH_COOKIE, "", 0)],
+  });
+}
+
+// ---------------------------------------------------------------------------
+// T6 — account deletion + native (ASWebAuthenticationSession) OAuth
+// ---------------------------------------------------------------------------
+
+async function uidHash(uid) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(uid)));
+  return [...new Uint8Array(digest)].slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * DELETE /auth/me — idempotent 204. Apple's revoke failure is logged, never
+ * turned into an error: the member asked for deletion, not for a retry loop.
+ */
+async function handleAccountDelete(req, env) {
+  const session = await requireSession(req, env);
+  if (!session) return json(req, 401, { error: "unauthorized" });
+  const uid = await resolvePrimaryDeviceId(env, session.sub);
+  const result = await deleteAccountData(env, uid);
+  console.log(JSON.stringify({
+    event: "account_deleted", uid_hash: await uidHash(uid),
+    tables: result.touched, apple_revoke: result.appleRevoke,
+  }));
+  return new Response(null, { status: 204, headers: corsHeaders(req) });
+}
+
+/** GET /auth/native/start?provider=&code_challenge=&state= */
+async function handleNativeStart(req, env, url) {
+  const provider = url.searchParams.get("provider") || "";
+  const creds = providerCredentials(env, provider);
+  if (!creds) return json(req, 400, { error: "unknown provider" });
+  if (!providerConfigured(env, provider)) {
+    return json(req, 503, { error: `${provider} OAuth credentials not configured` });
+  }
+  const challenge = url.searchParams.get("code_challenge") || "";
+  const state = url.searchParams.get("state") || "";
+  if (!validPkceChallenge(challenge)) {
+    return json(req, 400, { error: "code_challenge must be base64url(SHA256(verifier)), 43-128 chars" });
+  }
+  if (!validState(state)) return json(req, 400, { error: "state must be 8-128 url-safe chars" });
+
+  const redirectUri = `${url.origin}/api/v1/auth/native/callback`;
+  await putAuthState(env, state, {
+    provider, redirectUri, native: true, challenge, exp: Date.now() + 600_000,
+  });
+  const q = new URLSearchParams({
+    response_type: "code",
+    client_id: creds.id,
+    redirect_uri: redirectUri,
+    state,
+    scope: creds.provider.scope,
+    code_challenge: challenge,
+    code_challenge_method: "S256",
+  });
+  if (provider === "line") q.set("prompt", "consent");
+  if (provider === "apple") q.set("response_mode", "form_post");
+  return Response.redirect(`${creds.provider.authorizeUrl}?${q}`, 302);
+}
+
+/** GET|POST /auth/native/callback — provider → one-time code in the app scheme. */
+async function handleNativeCallback(req, env, url) {
+  const state0 = url.searchParams.get("state") || "";
+  const st = state0 ? await takeAuthState(env, state0) : null;
+  if (!st || !st.native) return new Response("invalid state", { status: 400 });
+  const provider = st.provider;
+  const creds = providerCredentials(env, provider);
+  if (!creds) return new Response("provider unavailable", { status: 503 });
+
+  let code = url.searchParams.get("code");
+  let state = state0;
+  if (!code && req.method === "POST") {
+    try {
+      const form = await req.formData();
+      code = form.get("code") || null;
+      state = form.get("state") || state;
+    } catch { /* fall through */ }
+  }
+  if (!code) return new Response("missing code", { status: 400 });
+
+  const identity = await fetchOAuthIdentity(env, creds, provider, code, st);
+  if (!identity) return new Response("identity exchange failed", { status: 400 });
+
+  const user = await ensureOAuthUser(
+    env, provider, identity.providerUserId, identity.displayName,
+    identity.emailVerified ? normalizeEmail(identity.email) : null,
+  );
+  if (provider === "apple" && identity.refreshToken) {
+    await saveAppleRefreshToken(env, user, identity.refreshToken);
+  }
+  const resolved = await resolveLoginUser(env, user, {});
+  const uid = resolved && (resolved.device_id || resolved.id || resolved);
+  const row = await env.DB.prepare(
+    "SELECT device_id, display_name, level, verified_email FROM users WHERE device_id = ?1"
+  ).bind(uid).first();
+  const level = (row && row.level) || "free";
+  const tokens = await makeTokens(env, uid, (row && row.display_name) || null, level);
+
+  const oneTime = nativeCode();
+  await storeNativeCode(env, oneTime, {
+    uid, challenge: st.challenge,
+    access: tokens.access, refresh: tokens.refresh,
+    user: {
+      id: uid,
+      email: (row && row.verified_email) || null,
+      name: (row && row.display_name) || null,
+      provider, level,
+    },
+  });
+  const loc = `chaselights://auth/callback?code=${encodeURIComponent(oneTime)}&state=${encodeURIComponent(state)}`;
+  return new Response(null, { status: 302, headers: { Location: loc } });
+}
+
+/** POST /auth/native/exchange {code, code_verifier} → tokens in the body. */
+async function handleNativeExchange(req, env) {
+  const body = await req.json().catch(() => null);
+  const code = body && (body.code || body.native_code);
+  const verifier = body && (body.code_verifier || body.codeVerifier);
+  if (!code || !verifier) return json(req, 400, { error: "invalid_grant" });
+  const rec = await takeNativeCode(env, code);
+  if (!rec) return json(req, 400, { error: "invalid_grant" });
+  const ok = await pkceMatches(verifier, rec.challenge);
+  if (!ok) return json(req, 400, { error: "invalid_grant" });
+  return json(req, 200, {
+    access_token: rec.access,
+    refresh_token: rec.refresh,
+    token_type: "Bearer",
+    expires_in: 15 * 60,
+    user: rec.user,
   });
 }
 
@@ -1273,6 +1412,10 @@ export default {
     if (path === "/auth/link/start" && request.method === "POST") return handleLinkStart(request, env, url);
     if (path === "/auth/link/verify" && request.method === "GET") return handleLinkVerify(request, env, url);
     if (path === "/auth/me" && request.method === "GET") return handleAuthMe(request, env);
+    if (path === "/auth/me" && request.method === "DELETE") return handleAccountDelete(request, env);
+    if (path === "/auth/native/start" && request.method === "GET") return handleNativeStart(request, env, url);
+    if (path === "/auth/native/callback" && request.method === "GET") return handleNativeCallback(request, env, url);
+    if (path === "/auth/native/exchange" && request.method === "POST") return handleNativeExchange(request, env);
     if (path === "/auth/profile" && request.method === "PATCH") return handleAuthProfile(request, env);
     if (path === "/auth/logout" && request.method === "POST") return handleAuthLogout(request, env);
     if (path === "/auth/refresh" && request.method === "POST") return handleAuthRefresh(request, env);
