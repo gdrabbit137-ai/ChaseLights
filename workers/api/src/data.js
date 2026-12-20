@@ -39,9 +39,18 @@ export function effectiveDays(asked, plan) {
   return want;
 }
 
+function todayTaipei() {
+  // en-CA formats as YYYY-MM-DD; the site's "today" is Asia/Taipei everywhere.
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei" }).format(new Date());
+}
+
 function keepDates(dates, days) {
   const ordered = [...new Set(dates.filter((d) => typeof d === "string" && d.length === 10))].sort();
-  return new Set(ordered.slice(0, days));
+  // Never serve yesterday as one of the two days: the bundle still carries the
+  // previous local date early in the morning.
+  const today = todayTaipei();
+  const forward = ordered.filter((d) => d >= today);
+  return new Set((forward.length ? forward : ordered.slice(-days)).slice(0, days));
 }
 
 export function trimEvaluations(doc, days) {
