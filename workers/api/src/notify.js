@@ -975,7 +975,11 @@ export async function runNotifyCron(env, nowMs = Date.now()) {
       let lastError = null;
       for (const t of tokens) {
         try {
-          const r = await deliverPush(env, t, { title, body: bodyText });
+          const r = await deliverPush(env, t, {
+            title,
+            body: bodyText,
+            deepLink: `chaselights://place/${rule.place_id}`,
+          });
           if (r.ok) anyOk = true; else lastError = r.error || "unknown";
         } catch (e) {
           lastError = e && e.message;

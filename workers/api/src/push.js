@@ -72,7 +72,7 @@ export async function getFcmAccessToken(env, nowMs = Date.now()) {
 
 // Send one notification to one FCM registration token. title/body are plain
 // strings; message copy is produced by notify.buildMessage (results only).
-export async function sendPush(env, token, { title, body }) {
+export async function sendPush(env, token, { title, body, deepLink = null }) {
   const auth = await getFcmAccessToken(env);
   if (!auth.ok) return auth; // fail-closed skip shape
   const res = await fetch(`https://fcm.googleapis.com/v1/projects/${auth.project_id}/messages:send`, {
@@ -82,6 +82,7 @@ export async function sendPush(env, token, { title, body }) {
       message: {
         token,
         notification: { title, body },
+        ...(deepLink ? { data: { url: deepLink } } : {}),
         android: { notification: { channel_id: "chaselights_reminders" } },
       },
     }),
