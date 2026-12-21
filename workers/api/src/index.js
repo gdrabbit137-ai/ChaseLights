@@ -489,6 +489,12 @@ async function handleMockStart(req, env, url) {
   return issueSession(req, env, resolved, merge);
 }
 
+// T6 contract (0225 §2.1): the App reads `plan` and `email`; the stored column
+// is `level` ("free" | "paid" | "owner"). One normaliser, used everywhere.
+function planOf(level) {
+  return level === "paid" || level === "pro" || level === "owner" ? "pro" : "free";
+}
+
 async function handleAuthMe(req, env) {
   const session = await getSession(req, env);
   if (!session) return json(req, 401, { error: "unauthorized" });
@@ -517,6 +523,9 @@ async function handleAuthMe(req, env) {
     user: {
       id: row.device_id, provider: row.provider, providerUserId: row.provider_user_id,
       displayName: row.display_name, level: row.level,
+      // Flat aliases for the App (0155/0225 §2): plan is the only billing state
+      // it trusts, email is the verified address (may be null).
+      plan: planOf(row.level), email: row.verified_email || null,
       // CL-APP-07: the verified email (linking key); null until provided by a
       // verified-email provider or the member-center email flow.
       verifiedEmail: row.verified_email || null,
@@ -645,7 +654,7 @@ async function handleNativeCallback(req, env, url) {
       id: uid,
       email: (row && row.verified_email) || null,
       name: (row && row.display_name) || null,
-      provider, level,
+      provider, level, plan: planOf(level),
     },
   });
   const loc = `chaselights://auth/callback?code=${encodeURIComponent(oneTime)}&state=${encodeURIComponent(state)}`;
