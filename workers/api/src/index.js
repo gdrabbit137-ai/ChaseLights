@@ -44,6 +44,7 @@ import {
 } from "./subject-sets.js";
 // CL-APP-08: private-place grid dedup — background one-shot re-group sweep.
 import { regroupExistingPlaces } from "./place-groups.js";
+import { readState as readSyncState, applyChanges as applySyncChanges, limitsFor } from "./sync.js";
 import {
   deleteAccountData, saveAppleRefreshToken, revokeAppleToken,
   pkceMatches, validPkceChallenge, validState,
@@ -498,6 +499,31 @@ async function handleMockStart(req, env, url) {
 // is `level` ("free" | "paid" | "owner"). One normaliser, used everywhere.
 function planOf(level) {
   return level === "paid" || level === "pro" || level === "owner" ? "pro" : "free";
+}
+
+/**
+ * GET|PUT /api/v1/sync/state — cross-device sync (08-SYNC.md).
+ * GET  → full state + limits. PUT → apply a delta guarded by base_revision.
+ */
+async function handleSyncState(req, env) {
+  const session = await requireSession(req, env);
+  if (!session) return json(req, 401, { error: "unauthorized" });
+  const uid = await resolvePrimaryDeviceId(env, session.sub);
+  const level = await userLevel(env, uid);
+  const plan = level === "paid" || level === "pro" || level === "owner" ? "pro" : "free";
+  if (plan !== "pro") {
+    // Cross-device sync is Pro-only (09-ENTITLEMENTS §2). The App shows the
+    // paywall; the data itself is untouched so an expired member keeps it local.
+    return json(req, 402, { error: "upgrade_required", code: "sync", upgrade: true, limits: limitsFor(level) });
+  }
+  if (req.method === "GET") {
+    const state = await readSyncState(env, uid, level);
+    return json(req, 200, state, { ETag: `"rev-${state.revision}"` });
+  }
+  const body = await req.json().catch(() => null);
+  if (!body || typeof body !== "object") return json(req, 400, { error: "invalid_body" });
+  const result = await applySyncChanges(env, uid, level, body);
+  return json(req, result.status, result.body);
 }
 
 async function handleAuthMe(req, env) {
@@ -1430,6 +1456,7 @@ export default {
     if (path === "/auth/link/status" && request.method === "GET") return handleLinkStatus(request, env);
     if (path === "/auth/link/start" && request.method === "POST") return handleLinkStart(request, env, url);
     if (path === "/auth/link/verify" && request.method === "GET") return handleLinkVerify(request, env, url);
+    if (path === "/sync/state" && (request.method === "GET" || request.method === "PUT")) return handleSyncState(request, env);
     if (path === "/auth/me" && request.method === "GET") return handleAuthMe(request, env);
     if (path === "/auth/me" && request.method === "DELETE") return handleAccountDelete(request, env);
     if (path === "/auth/native/start" && request.method === "GET") return handleNativeStart(request, env, url);
