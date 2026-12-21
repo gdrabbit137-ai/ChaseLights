@@ -346,8 +346,13 @@ function randomId() {
 // deletes rows older than 15 minutes (state TTL is 10 minutes).
 // ---------------------------------------------------------------------------
 async function putAuthState(env, state, obj) {
-  await env.DB.prepare("INSERT INTO auth_states (state, payload) VALUES (?1, ?2)")
-    .bind(state, JSON.stringify(obj)).run();
+  // A retried /auth/native/start with the same state used to hit the PRIMARY KEY
+  // and throw (Cloudflare 1101 → 500 at the edge). The App retries on network
+  // errors, so a repeated state must simply refresh its payload.
+  await env.DB.prepare(
+    `INSERT INTO auth_states (state, payload) VALUES (?1, ?2)
+     ON CONFLICT(state) DO UPDATE SET payload = excluded.payload, created_at = datetime('now')`
+  ).bind(state, JSON.stringify(obj)).run();
 }
 
 async function takeAuthState(env, state) {
@@ -591,9 +596,14 @@ async function handleNativeStart(req, env, url) {
   if (!validState(state)) return json(req, 400, { error: "state must be 8-128 url-safe chars" });
 
   const redirectUri = `${url.origin}/api/v1/auth/native/callback`;
-  await putAuthState(env, state, {
-    provider, redirectUri, native: true, challenge, exp: Date.now() + 600_000,
-  });
+  try {
+    await putAuthState(env, state, {
+      provider, redirectUri, native: true, challenge, exp: Date.now() + 600_000,
+    });
+  } catch (err) {
+    // Never let a storage hiccup surface as an edge 500/1101: the App shows 503.
+    return json(req, 503, { error: "auth_state_unavailable", detail: String(err && err.message || err).slice(0, 120) });
+  }
   const q = new URLSearchParams({
     response_type: "code",
     client_id: creds.id,
