@@ -695,7 +695,7 @@ async function handleAuthRefresh(req, env) {
   const m = (req.headers.get("Cookie") || "").match(new RegExp(`(?:^|;\\s*)${REFRESH_COOKIE}=([^;]+)`));
   if (m) token = m[1];
   const body = await req.json().catch(() => null);
-  if (!token && body && body.refreshToken) token = body.refreshToken;
+  if (!token && body) token = body.refreshToken || body.refresh_token || null;
   const payload = token ? await verifyJWT(token, authSecret(env)) : null;
   if (!payload || payload.typ !== "refresh") return json(req, 401, { error: "invalid refresh token" });
   // CL-APP-07: refresh re-keys onto the primary when the account was linked
