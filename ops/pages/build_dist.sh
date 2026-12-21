@@ -67,6 +67,7 @@ SITE_FILES=(
   genre-eval.html
   field-intake.html
   sources.html
+  privacy.html
 )
 SITE_DIRS=(
   assets
