@@ -45,6 +45,7 @@ import {
 // CL-APP-08: private-place grid dedup — background one-shot re-group sweep.
 import { regroupExistingPlaces } from "./place-groups.js";
 import { readState as readSyncState, applyChanges as applySyncChanges, limitsFor } from "./sync.js";
+import { verifyTransaction, billingStatus, handleAssn } from "./billing.js";
 import {
   deleteAccountData, saveAppleRefreshToken, revokeAppleToken,
   pkceMatches, validPkceChallenge, validState,
@@ -505,6 +506,30 @@ function planOf(level) {
  * GET|PUT /api/v1/sync/state — cross-device sync (08-SYNC.md).
  * GET  → full state + limits. PUT → apply a delta guarded by base_revision.
  */
+/**
+ * Billing endpoints (01-BILLING-TICKETS.md):
+ *   GET  /billing/status          — what the member has, from D1
+ *   POST /billing/verify          — {transaction_jws} → bind + return plan
+ *   POST /billing/appstore/notify — ASSN v2 (Apple → us, no session)
+ */
+async function handleBilling(req, env, mode) {
+  if (mode === "assn") {
+    const body = await req.json().catch(() => null);
+    if (!body) return json(req, 400, { error: "invalid_payload" });
+    const r = await handleAssn(env, body);
+    return json(req, r.status, r.body);
+  }
+  const session = await requireSession(req, env);
+  if (!session) return json(req, 401, { error: "unauthorized" });
+  const uid = await resolvePrimaryDeviceId(env, session.sub);
+  if (mode === "status") {
+    return json(req, 200, await billingStatus(env, uid));
+  }
+  const body = await req.json().catch(() => null);
+  const r = await verifyTransaction(env, uid, body);
+  return json(req, r.status, r.body);
+}
+
 async function handleSyncState(req, env) {
   const session = await requireSession(req, env);
   if (!session) return json(req, 401, { error: "unauthorized" });
@@ -1485,6 +1510,9 @@ export default {
     if (path === "/auth/link/start" && request.method === "POST") return handleLinkStart(request, env, url);
     if (path === "/auth/link/verify" && request.method === "GET") return handleLinkVerify(request, env, url);
     if (path === "/sync/state" && (request.method === "GET" || request.method === "PUT")) return handleSyncState(request, env);
+    if (path === "/billing/status" && request.method === "GET") return handleBilling(request, env, "status");
+    if (path === "/billing/verify" && request.method === "POST") return handleBilling(request, env, "verify");
+    if (path === "/billing/appstore/notify" && request.method === "POST") return handleBilling(request, env, "assn");
     if (path === "/auth/me" && request.method === "GET") return handleAuthMe(request, env);
     if (path === "/auth/me" && request.method === "DELETE") return handleAccountDelete(request, env);
     if (path === "/auth/native/start" && request.method === "GET") return handleNativeStart(request, env, url);
