@@ -80,6 +80,8 @@ export async function fetchTransaction(env, transactionId, environment) {
   const token = await ascToken(env);
   const order = environment === "Sandbox" ? [API_SANDBOX, API_PROD] : [API_PROD, API_SANDBOX];
   let lastStatus = 0;
+  // A sandbox transaction does not exist in production (and Apple answers 401
+  // with an empty body there), so both 404 and 401 mean "try the other host".
   for (const base of order) {
     const res = await fetch(`${base}/inApps/v1/transactions/${encodeURIComponent(transactionId)}`, {
       headers: { Authorization: `Bearer ${token}` },
@@ -91,7 +93,7 @@ export async function fetchTransaction(env, transactionId, environment) {
       return { payload: null, env: base === API_SANDBOX ? "Sandbox" : "Production" };
     }
     lastStatus = res.status;
-    if (res.status !== 404) break; // 401/500: no point trying the other host
+    if (res.status !== 404 && res.status !== 401) break; // 5xx: stop
   }
   const err = new Error(`apple transaction lookup failed (${lastStatus})`);
   err.status = lastStatus;
