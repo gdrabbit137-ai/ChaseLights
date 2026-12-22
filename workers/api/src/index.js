@@ -59,7 +59,7 @@ import { handleDataEvaluations, handleDataSubjectCards, handleDataWeatherDetails
 // gray flag) treats every free member as paid for testing.
 // Owner 2026-12-20 (subscription): free 3 reminders; Pro is unlimited, so the
 // paid ceiling only exists to stop a runaway script.
-const NOTIFY_RULE_CAPS = { free: 3, paid: 500 };
+const NOTIFY_RULE_CAPS = { free: 3, paid: 20 };
 // CL-APP-03 (owner ruling): reminder delivery default is APP PUSH (FCM);
 // telegram/web_push stay accepted for legacy rules.
 const NOTIFY_CHANNELS = new Set(["push", "telegram", "web_push"]);
@@ -968,7 +968,7 @@ async function handleNotifyRules(req, env) {
     const freeAsPaid = level !== "owner" && level !== "paid" ? await memberFreeAsPaid(env) : false;
     const effLevel = effectiveMemberLevel(level, freeAsPaid);
     const limit = effLevel === "owner" ? Infinity : NOTIFY_RULE_CAPS[effLevel];
-    const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM notify_rules WHERE user_id = ?1").bind(uid).first();
+    const row = await env.DB.prepare("SELECT COUNT(DISTINCT place_id) AS n FROM notify_rules WHERE user_id = ?1").bind(uid).first();
     const count = row ? row.n : 0;
     if (count >= limit) {
       // CL-DATA-70 owner ruling: 403 (not 402) + tri-lingual reason. Rules that

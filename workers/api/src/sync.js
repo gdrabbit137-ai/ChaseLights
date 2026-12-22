@@ -94,7 +94,7 @@ export async function readState(env, uid, level) {
     readRevision(env, uid),
     env.DB.prepare("SELECT place_id, created_at, updated_at FROM favorites WHERE user_id = ?1 ORDER BY created_at").bind(uid).all(),
     env.DB.prepare(
-      "SELECT id, place_id, opportunity_id, channel, enabled, created_at, updated_at FROM notify_rules WHERE user_id = ?1 ORDER BY created_at"
+      "SELECT id, place_id, opportunity_id, channel, enabled, created_at, updated_at, subject_key, local_date FROM notify_rules WHERE user_id = ?1 ORDER BY created_at"
     ).bind(uid).all(),
     env.DB.prepare(
       "SELECT id, name, lat, lng, elevation, timezone, created_at, updated_at FROM custom_places WHERE user_id = ?1 AND status = 'active' ORDER BY created_at"
@@ -110,6 +110,7 @@ export async function readState(env, uid, level) {
     })),
     reminders: (rems.results || []).map((r) => ({
       id: r.id, place_id: r.place_id, opportunity_id: r.opportunity_id || null,
+      subject_key: r.subject_key || null, local_date: r.local_date || null,
       channel: r.channel, enabled: r.enabled === 1 || r.enabled === true,
       created_at: r.created_at, updated_at: r.updated_at || r.created_at,
     })),
@@ -142,7 +143,7 @@ export async function applyChanges(env, uid, level, body) {
 
   const [favRows, remRows, cusRows] = await Promise.all([
     env.DB.prepare("SELECT place_id FROM favorites WHERE user_id = ?1").bind(uid).all(),
-    env.DB.prepare("SELECT id FROM notify_rules WHERE user_id = ?1").bind(uid).all(),
+    env.DB.prepare("SELECT DISTINCT place_id AS id FROM notify_rules WHERE user_id = ?1").bind(uid).all(),
     env.DB.prepare("SELECT id FROM custom_places WHERE user_id = ?1 AND status = 'active'").bind(uid).all(),
   ]);
   const favIds = (favRows.results || []).map((r) => r.place_id);
@@ -184,16 +185,23 @@ export async function applyChanges(env, uid, level, body) {
     if (changes.reminders.remove.includes(r.id)) continue;
     if (!r.place_id) continue;
     stmts.push(env.DB.prepare(
-      `INSERT INTO notify_rules (id, user_id, place_id, opportunity_id, channel, enabled, created_at, updated_at)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7)
+      `INSERT INTO notify_rules (id, user_id, place_id, opportunity_id, subject_key, local_date, channel, enabled, created_at, updated_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?9)
        ON CONFLICT(id) DO UPDATE SET
          place_id = excluded.place_id,
          opportunity_id = excluded.opportunity_id,
+         subject_key = excluded.subject_key,
+         local_date = excluded.local_date,
          channel = excluded.channel,
          enabled = excluded.enabled,
          updated_at = excluded.updated_at
        WHERE notify_rules.user_id = ?2`
-    ).bind(r.id, uid, r.place_id, r.opportunity_id || null, r.channel || "push", r.enabled === false ? 0 : 1, ts));
+    ).bind(
+      r.id, uid, r.place_id, r.opportunity_id || null,
+      typeof r.subject_key === "string" ? r.subject_key.slice(0, 64) : null,
+      typeof r.local_date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.local_date) ? r.local_date : null,
+      r.channel || "push", r.enabled === false ? 0 : 1, ts,
+    ));
   }
 
   for (const id of changes.custom_places.remove) {
