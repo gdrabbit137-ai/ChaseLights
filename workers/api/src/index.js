@@ -21,7 +21,7 @@ function rateClass(path, method) {
 }
 import {
   PROVIDERS, providerCredentials, providerConfigured, oauthUserKey, makeTokens, getSession,
-  cookieHeader, SESSION_COOKIE, REFRESH_COOKIE, authSecret, MERGE_SQL, verifyJWT,
+  cookieHeader, SESSION_COOKIE, REFRESH_COOKIE, authSecret, MERGE_SQL, verifyJWT, signJWT,
   appleClientSecret, verifyAppleIdToken, resolvePrimaryDeviceId,
 } from "./auth.js";
 import { runNotifyCron, validateCustomConditions, parseCustomConditions, validateScheduleFields } from "./notify.js";
@@ -524,6 +524,33 @@ async function handleSyncState(req, env) {
   if (!body || typeof body !== "object") return json(req, 400, { error: "invalid_body" });
   const result = await applySyncChanges(env, uid, level, body);
   return json(req, result.status, result.body);
+}
+
+/**
+ * POST /api/v1/internal/test-token — mint a short-lived access token for testing.
+ *
+ * Fail-closed: the route answers 503 unless BOTH `TEST_TOKEN_KEY` (worker secret)
+ * and a matching `X-Test-Key` header are present. The owner mints a token, then
+ * deletes the secret, which disables the route without another deploy.
+ */
+async function handleTestToken(req, env) {
+  const expected = env.TEST_TOKEN_KEY;
+  if (!expected) return json(req, 503, { error: "test token disabled" });
+  const got = req.headers.get("X-Test-Key") || "";
+  if (got !== expected) return json(req, 401, { error: "unauthorized" });
+  const body = await req.json().catch(() => null);
+  const uid = body && typeof body.uid === "string" && body.uid.length >= 3 ? body.uid : "p:test:opus";
+  const level = body && body.level === "free" ? "free" : "paid";
+  const hours = Math.min(Math.max(Number((body && body.hours) || 24), 1), 168);
+  const exp = Math.floor(Date.now() / 1000) + hours * 3600;
+  const payload = { sub: uid, name: "Opus Test", level, iat: Math.floor(Date.now() / 1000), exp };
+  const token = await signJWT({ ...payload, typ: "access" }, authSecret(env));
+  console.log(JSON.stringify({ event: "test_token_minted", uid, level, hours }));
+  return json(req, 200, {
+    access_token: token, token_type: "Bearer", expires_in: hours * 3600,
+    expires_at: new Date(exp * 1000).toISOString(),
+    user: { id: uid, level, plan: level === "free" ? "free" : "pro" },
+  });
 }
 
 async function handleAuthMe(req, env) {
@@ -1309,6 +1336,7 @@ export default {
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     if (rateLimited(ip, path, request.method, Date.now())) return json(request, 429, { error: "rate limited" });
 
+    if (path === "/internal/test-token" && request.method === "POST") return handleTestToken(request, env);
     if (path === "/health") {
       return json(request, 200, { ok: true, service: "chaselights-api", version: "v2-auth", time: new Date().toISOString() });
     }
