@@ -18,7 +18,12 @@ function makeMockD1() {
       const runner = (args) => ({
         run: async () => runSql(t, sql, args),
         first: async () => {
-          // SELECT COUNT(*) FROM notify_rules WHERE user_id = ?
+          // SELECT COUNT(*) / COUNT(DISTINCT place_id) FROM notify_rules WHERE user_id = ?
+          const dm = sql.match(/COUNT\(DISTINCT place_id\) AS n FROM notify_rules WHERE user_id = \?1/);
+          if (dm) {
+            const places = new Set(t.notify_rules.filter((r) => r.user_id === args[0]).map((r) => r.place_id));
+            return { n: places.size };
+          }
           const cm = sql.match(/COUNT\(\*\) AS n FROM notify_rules WHERE user_id = \?1/);
           if (cm) return { n: t.notify_rules.filter((r) => r.user_id === args[0]).length };
           const lm = sql.match(/SELECT level FROM users/);
