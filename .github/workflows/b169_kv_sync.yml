@@ -174,7 +174,6 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET: chaselights-data
           R2_ENDPOINT: https://218303e56b40f3bc72f70bcc975fda64.r2.cloudflarestorage.com
-        env:
           CHASELIGHTS_CF_API_TOKEN: ${{ secrets.CHASELIGHTS_CF_API_TOKEN }}
           CF_ACCOUNT_ID: "218303e56b40f3bc72f70bcc975fda64"
           CF_KV_NAMESPACE_ID: "330ba59f50bc47e7b5aef11d7da059c6"
