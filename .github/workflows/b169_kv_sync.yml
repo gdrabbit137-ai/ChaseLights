@@ -139,6 +139,10 @@ jobs:
               json.dumps(new_hashes, separators=(",", ":")))
           print(f"wrote {written}/{len(data['places'])} changed place records (hash index updated)")
           print(f"uploaded index + {len(data['places'])} places to KV")
+        env:
+          CHASELIGHTS_CF_API_TOKEN: ${{ secrets.CHASELIGHTS_CF_API_TOKEN }}
+          CF_ACCOUNT_ID: "218303e56b40f3bc72f70bcc975fda64"
+          CF_KV_NAMESPACE_ID: "330ba59f50bc47e7b5aef11d7da059c6"
 
       # PLAN-API-1: the FULL bundles live in R2, not KV. KV counts every write
       # against 1,000/day (a 456-place refresh is already 457), and a 14 MB value
