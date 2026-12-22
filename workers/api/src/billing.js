@@ -157,6 +157,33 @@ export async function verifyTransaction(env, uid, body) {
   };
 }
 
+/**
+ * The plan every endpoint should report for a member.
+ *
+ * Order matters: `owner` is a hand-set level and must never be downgraded by a
+ * missing or expired entitlement; an entitlement row (even an expired one) is
+ * authoritative for everyone else; with no row we fall back to users.level so
+ * the legacy shells and test tokens keep working.
+ */
+export async function effectivePlan(env, uid, level) {
+  if (level === "owner") return "pro";
+  let row = null;
+  try {
+    row = await env.DB.prepare(
+      "SELECT plan, expires_at, revoked_at FROM entitlements WHERE user_id = ?1"
+    ).bind(uid).first();
+  } catch {
+    return level === "paid" || level === "pro" ? "pro" : "free"; // table not migrated yet
+  }
+  if (row) {
+    if (isActive(row)) return "pro";
+    // Expired or refunded: keep the shells honest on the way out.
+    try { await env.DB.prepare("UPDATE users SET level = 'free' WHERE device_id = ?1 AND level = 'paid'").bind(uid).run(); } catch { /* best effort */ }
+    return "free";
+  }
+  return level === "paid" || level === "pro" ? "pro" : "free";
+}
+
 /** GET /billing/status — what the member actually has, straight from D1. */
 export async function billingStatus(env, uid) {
   const row = await env.DB.prepare(

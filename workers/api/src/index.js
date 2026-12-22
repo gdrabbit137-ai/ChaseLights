@@ -45,7 +45,7 @@ import {
 // CL-APP-08: private-place grid dedup — background one-shot re-group sweep.
 import { regroupExistingPlaces } from "./place-groups.js";
 import { readState as readSyncState, applyChanges as applySyncChanges, limitsFor } from "./sync.js";
-import { verifyTransaction, billingStatus, handleAssn } from "./billing.js";
+import { verifyTransaction, billingStatus, handleAssn, effectivePlan } from "./billing.js";
 import {
   deleteAccountData, saveAppleRefreshToken, revokeAppleToken,
   pkceMatches, validPkceChallenge, validState,
@@ -608,7 +608,7 @@ async function handleAuthMe(req, env) {
       displayName: row.display_name, level: row.level,
       // Flat aliases for the App (0155/0225 §2): plan is the only billing state
       // it trusts, email is the verified address (may be null).
-      plan: planOf(row.level), email: row.verified_email || null,
+      plan: await effectivePlan(env, row.device_id, row.level), email: row.verified_email || null,
       // CL-APP-07: the verified email (linking key); null until provided by a
       // verified-email provider or the member-center email flow.
       verifiedEmail: row.verified_email || null,
