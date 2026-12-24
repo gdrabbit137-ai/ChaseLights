@@ -687,7 +687,7 @@ REGIONS = {
             (24.5558111, 120.846273, "墨硯山琉璃光", "Moyanshan liuli-glow night", "墨硯山の琉璃光", "墨硯山", "本島", ["city", "starlight"]),  # CL-DATA-66
             (25.053278, 121.73011, "姜子寮山觀景台", "Jiangziliao Mountain viewing platform", "姜子寮山の展望台", "姜子寮山", "本島", ["mountain", "starlight", "city"]),  # CL-DATA-66
             (24.6675183, 121.2820376, "宇老觀景台", "Yulao viewing platform (Jianshi)", "宇老観景台", "宇老觀景台", "本島", ["mountain", "starlight", "city"]),  # CL-DATA-66
-            (24.6047, 121.089, "山上人家農場", "Shanshang Renjia Forest Farm", "山上人家森林農場", "山上人家森林農場", "本島", ["mountain", "forest", "starlight"]),  # CL-DATA-66
+            (24.6047, 121.089, "白蘭部落", "Bailan Tribe", "パイラン部落", "山上人家森林農場", "本島", ["mountain", "forest", "starlight"]),  # CL-DATA-66
             (24.9672358, 121.6196361, "石門二格山觀景台", "Ergeshan viewing platform (Shiding)", "二格山の展望台", "二格山", "本島", ["mountain", "starlight", "city"]),  # CL-DATA-66
             (23.854861, 120.83806, "集集大山轉播站", "Jiji Dashan broadcast-station viewpoint", "集集大山の中継局展望", "集集大山", "本島", ["mountain", "starlight", "city"]),  # CL-DATA-66
             (23.559532, 120.6789157, "1314觀景台", "1314 Observation Deck (Meishan Ruifeng)", "1314観景台", "1314觀景台", "本島", ["mountain", "starlight", "city"]),  # CL-DATA-66
