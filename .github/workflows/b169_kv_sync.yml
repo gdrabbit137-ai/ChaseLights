@@ -152,7 +152,7 @@ jobs:
         if: steps.token.outputs.skip == 'false'
         shell: python3 {0}
         run: |
-          import glob, os, boto3
+          import glob, json, os, boto3
           s3 = boto3.client(
               "s3",
               endpoint_url=os.environ["R2_ENDPOINT"],
@@ -161,9 +161,20 @@ jobs:
               region_name="auto",
           )
           bucket = os.environ.get("R2_BUCKET", "chaselights-data")
-          cards = sorted(glob.glob("data/v2/evaluations/subject-cards-*.json"))
+          cards = sorted(p for p in glob.glob("data/v2/evaluations/subject-cards-*.json")
+                         if "weather-input" not in os.path.basename(p))
           if not cards:
               raise SystemExit("no subject-cards bundle in the repo")
+          # Guard: the DayCard artifact must not be the derived weather snapshot.
+          # `subject-cards-weather-input.json` also matches the glob and sorts
+          # AFTER the dated pointer ("w" > "2"), so without the filter it wins
+          # cards[-1] and the app receives hourly weather rows instead of cards
+          # (missing temp/tier/suitable — reported by iOS as vanished values).
+          probe = json.load(open(cards[-1], "rb"))
+          if str(probe.get("schema", "")).endswith("weather-input@1"):
+              raise SystemExit(f"refusing to publish weather snapshot as subject-cards: {cards[-1]}")
+          if not any(isinstance(v, dict) for v in (probe.get("places") or {}).values()):
+              raise SystemExit(f"subject-cards artifact has no day cards: {cards[-1]}")
           pairs = [("api/full/evaluations.json", "evaluations-latest.json"),
                    ("api/full/subject-cards.json", cards[-1])]
           for key, path in pairs:
