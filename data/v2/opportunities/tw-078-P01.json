@@ -1,288 +1,165 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-078-P01",
- "place_id": "tw-078",
- "revision": 4,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "建功嶼退潮石板道景觀",
-  "en": "建功嶼退潮石板道景觀",
-  "ja": "建功嶼退潮石板道景觀"
- },
- "description_i18n": {
-  "zh-TW": "金門金城鎮浯江溪口的建功嶼：一條約 500 m 的石板道在退潮時浮現，被稱為金門版摩西分海，兩側「牡蠣人」裝置藝術與夕陽是招牌構圖。契約判讀金色時刻、風速（≤7 m/s）、降水與能見度；登島時段由潮汐與縣府公告決定，請自行查表。",
-  "en": "建功嶼 sits at the mouth of the 浯江溪 in Kinmen's Jincheng township: a ~500 m slab path surfaces on the ebb (Kinmen's own 'parting of the sea'), with the 'oyster-man' sculptures and the setting sun as the signature frame. The contract judges golden hour, wind (<= 7 m/s), rain and visibility; the landing window is set by the tide and the county's daily notice.",
-  "ja": "金門・金城鎮の浯江溪河口にある建功嶼。約500 m の石板道が干潮時に浮かび上がり「金門版モーゼ分海」と呼ばれる。両側の「牡蠣人」オブジェと夕日が定番構図。契約はゴールデンアワー、風速（≤7 m/s）、降水、視程を判定し、渡島時間は潮汐と県公告で決まる。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-078-P01-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      118.304369,
-      24.426386
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-77 2026-11-20: point kept as the causeway-east-end reference (no conflict: OSM 建功嶼 island node 24.4273629,118.2999844 lies ~0.46 km west — the stone causeway runs west from the Kinmen shore to the island).",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "representative",
-   "evidence_refs": [],
-   "access_notes_i18n": {
-    "zh-TW": "存取資訊尚未核實；請依現場公告與規定。",
-    "en": "Access information not yet verified; follow on-site notices and rules.",
-    "ja": "アクセス情報は未確認。現地の告知と規定に従ってください。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": null
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-078-P01-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.1.0",
+  "opportunity_id": "tw-078-P01",
+  "place_id": "tw-078",
+  "revision": 2,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "建功嶼退潮石板道景觀",
     "en": "建功嶼退潮石板道景觀",
     "ja": "建功嶼退潮石板道景觀"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      118.2999844,
-      24.4273629
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "CL-DATA-77 2026-11-20: 建功嶼 (Jiangong Islet) OSM Nominatim node 24.4273629,118.2999844.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-078-P01-01",
-   "camera_context_id": "CZ-tw-078-P01-01",
-   "target_id": "SG-tw-078-P01-01",
-   "type": "foreground_background",
-   "geometry_mode": "static_verified",
-   "azimuth_deg": 283.7,
-   "elevation_deg": null,
-   "distance_m": 457.6,
-   "evidence_refs": [
-    "e-d77-geo-tw-078-P01"
-   ],
-   "derivation_method": "WGS84 ellipsoidal inverse (pyproj Geod; re-derived 2026-12-02, fix round 2): 457.6 m at 283.7 deg from the recorded camera point to the 建功嶼 causeway target node. Fills a distance the copy already stated but the relation left null.",
-   "uncertainty_note": "Recorded nodes are metre-level OSM points; the copy quotes the same value rounded to 0.01 km."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-078-P01-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 24.426386,
-   "lon": 118.304369,
-   "label_i18n": {
-    "zh-TW": "建功嶼／退潮石板道",
-    "en": "Jiangong Islet · Tidal Causeway",
-    "ja": "建功嶼・干潮石畳道"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-078-P01-v1",
-  "status": "draft",
-  "conditions": [
-   {
-    "id": "C-tw-078-P01-02",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "golden_hour_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-078-P01-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "時間窗＝太陽高度 +6°～−6°（金色時刻）。建功嶼的招牌畫面是夕陽把潮間帶與「牡蠣人」裝置染成金紅；正午硬光下濕地反光變成一片死白。",
-     "en": "Time window = sun elevation between +6 and -6 deg (golden hour). The signature frame is the setting sun turning the tidal flat and the 'oyster-man' sculptures gold-red; at midday the wet flat blows out to flat white.",
-     "ja": "時間窓＝太陽高度 +6〜−6°（ゴールデンアワー）。定番は夕日が潮間帯と「牡蠣人」オブジェを金紅色に染める瞬間。正午の硬い光では湿った干潟が白飛びする。"
+  },
+  "description_i18n": {
+    "zh-TW": "建功嶼退潮石板道景觀（V1 最佳時段：官方可登島退潮窗口；V1 季節：全年。V1 遷移骨架；內容待第二輪研究完善。）",
+    "en": "建功嶼退潮石板道景觀 (V1 best time: 官方可登島退潮窗口; V1 season: 全年 V1 migration skeleton; content to be refined in round 2.)",
+    "ja": "建功嶼退潮石板道景觀（V1ベスト時間帯: 官方可登島退潮窗口；V1季節: 全年。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
+  },
+  "camera_contexts": [
+    {
+      "id": "CZ-tw-078-P01-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            118.304369,
+            24.426386
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "imported_from_v1_viewpoint_reference",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "存取資訊尚未核實；請依現場公告與規定。",
+        "en": "Access information not yet verified; follow on-site notices and rules.",
+        "ja": "アクセス情報は未確認。現地の告知と規定に従ってください。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 1727
     }
-   },
-   {
-    "id": "C-tw-078-P01-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "wind_speed_10m",
-    "operator": "lte",
-    "threshold": 7.0,
-    "unit": "m/s",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-078-P01-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "formula_derived",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "風速 ≤7.0 m/s（Beaufort 4 界）：相機到建功嶼約 0.46 km，石板道兩側的濕泥與淺水是畫面的一半；4 級以上風把這層鏡面打碎，牡蠣人的倒影消失。此條件取代原本無資料源的 water_surface_state。",
-     "en": "Wind <= 7.0 m/s (the Beaufort 4 line): the islet is ~0.46 km out and the wet mud and shallow water flanking the slab path are half the picture; force-4 wind shatters that sheen and the sculptures lose their reflections. Replaces the source-less water_surface_state.",
-     "ja": "風速 ≤7.0 m/s（Beaufort 4 の境界）：建功嶼まで約0.46 km、石板道両側の湿った泥と浅水が画面の半分を占める。風力4以上でこの鏡面が砕け、牡蠣人の反射が消える。データ源のない water_surface_state を置き換える。"
-    },
-    "notes_i18n": {
-     "zh-TW": "潮汐與開放自理：連接本島與建功嶼的石板道約 500 m，只在退潮時浮現，金門縣政府依潮汐每日公告建議登島時段（通常僅乾潮前後一小時）。本系統沒有潮汐模型，契約只判讀天氣與光線；請查金門觀光旅遊網潮汐表並遵守現場管制。",
-     "en": "Tide and access are the visitor's responsibility: the ~500 m slab path to 建功嶼 surfaces only on the ebb, and the Kinmen county government publishes a daily recommended landing window (usually about an hour around low water). This system has no tide model; the contract judges weather and light only. Check the Kinmen tourism tide table and obey on-site control.",
-     "ja": "潮汐と立入は利用者側の確認事項：本島と建功嶼を結ぶ約500 m の石板道は干潮時のみ浮かび上がり、金門県政府が潮汐に基づく毎日の渡島推奨時間（通常は干潮前後1時間）を公告する。本システムに潮汐モデルはなく、契約は気象と光のみを判定。金門観光旅遊網の潮汐表と現地規制に従うこと。"
-    }
-   },
-   {
-    "id": "C-tw-078-P01-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "precipitation",
-    "operator": "lt",
-    "threshold": 0.2,
-    "unit": "mm/h",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-078-P01-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "SHOOT",
-    "threshold_source": "formula_derived",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "降水 <0.2 mm/h：這個題材靠濕泥的鏡面反射，雨滴會在泥面上打出麻點、也讓石板道溼滑；0.2 mm/h 是「雨滴可辨」的界線，比 tw-060/tw-059 的廣角地景嚴格。",
-     "en": "Precipitation < 0.2 mm/h: the subject lives on the wet-mud specular, and raindrops pit that surface while making the slabs treacherous. 0.2 mm/h is the 'visible raindrop' line - stricter than the wide-landform tw-060/tw-059 pair.",
-     "ja": "降水 <0.2 mm/h：湿った泥の鏡面反射が主題で、雨粒は泥面に点穴を開け石板道も滑る。0.2 mm/h は「雨粒が判別できる」境界で、広角地景の tw-060/tw-059 より厳しい。"
-    }
-   },
-   {
-    "id": "C-tw-078-P01-04",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 4,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-078-P01-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "formula_derived",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥4 km：被攝體 0.46 km，但構圖含浯江溪口與對岸廈門方向的水平線；4 km 讓島影與遠岸仍分離，同時只宣稱「沒有霧／霾」，不對近景加空品門檻。",
-     "en": "Visibility >= 4 km: the subject is 0.46 km out, but the frame includes the 浯江溪 mouth and the horizon toward Xiamen; 4 km keeps the islet silhouette separate from the far shore while claiming only 'no fog/haze'.",
-     "ja": "視程 ≥4 km：被写体は 0.46 km だが、構図には浯江溪の河口と対岸・廈門方向の水平線が入る。4 km で島影と遠岸が分離し、「霧・霾がない」ことだけを主張する。"
-    }
-   }
   ],
-  "recommendation_policy_version": null,
-  "genre_template": "tidal",
-  "template_version": "tidal-v0.1",
-  "windows": {
-   "time_of_day": [
-    "golden_hour"
-   ],
-   "seasonal": null
-  },
-  "conditions_v2": {
-   "required": [
+  "targets": [
     {
-     "id": "C-tw-078-P01-01",
-     "metric": "wind_speed_10m",
-     "op": "lte",
-     "value": 7.0
-    },
-    {
-     "id": "C-tw-078-P01-03",
-     "metric": "precipitation",
-     "op": "lt",
-     "value": 0.2
-    },
-    {
-     "id": "C-tw-078-P01-04",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 4
+      "id": "SG-tw-078-P01-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "建功嶼退潮石板道景觀",
+        "en": "建功嶼退潮石板道景觀",
+        "ja": "建功嶼退潮石板道景觀"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            118.304369,
+            24.426386
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "imported_from_v1_viewpoint_reference",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
     }
-   ],
-   "quality": []
-  }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-078-P01-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [],
-   "audit_status": "UNKNOWN",
-   "scope_note": "Skeleton import from V1 catalog; no independent evidence attached yet."
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-078-P01-01",
+      "camera_context_id": "CZ-tw-078-P01-01",
+      "target_id": "SG-tw-078-P01-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": 270,
+      "elevation_deg": null,
+      "distance_m": null,
+      "evidence_refs": [],
+      "derivation_method": "legacy_weather_details_v1_view_azimuth_backfill",
+      "uncertainty_note": "CL-DATA-13 backfill: legacy V1 weather_details view_azimuth 270 (north=0, clockwise); view_tolerance 80.0 (legacy spot-level, camera-pan width, not a hard arc). Original note: Imported V1 reference; angles and distance unknown."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-078-P01-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 24.426386,
+      "lon": 118.304369,
+      "label_i18n": {
+        "zh-TW": "建功嶼／退潮石板道",
+        "en": "Jiangong Islet · Tidal Causeway",
+        "ja": "建功嶼・干潮石畳道"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-078-P01-v1",
+    "status": "draft",
+    "conditions": [
+      {
+        "id": "C-tw-078-P01-01",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "legacy_mountain_view",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-078-P01-claim-01"
+        ],
+        "model_binding": null,
+        "notes_i18n": {
+          "zh-TW": "CL-DATA-20（2026-11-06）：本筆標記為潮汐主導題材（genre_template=tidal）。支配條件是潮汐（摩西分海／退潮石板道），非天氣；系統現無潮汐資料源，誠實 not_evaluatable 待潮汐模組實作後再建契約，不提供天氣契約以免誤導（2026-11-01 既定語意）。",
+          "en": "CL-DATA-20 (2026-11-06): this subject is tidal-governed (genre_template=tidal). The governing condition is the tide (Moses sea-parting / exposed flagstone causeway), not weather; the system has no tidal data source, so it is honestly not_evaluatable until a tidal module is implemented - no weather contract is offered to avoid misleading (established 2026-11-01 semantics).",
+          "ja": "CL-DATA-20（2026-11-06）：本件は潮汐支配の題材（genre_template=tidal）。支配的条件は潮汐（モーゼの海割り／干潮で石畳道が露出）であり天気ではない。潮汐データソースが現状ないため、潮汐モジュール実装までは誠実に not_evaluatable。誤解を避けるため気象契約は提供しない（2026-11-01の既定語義）。"
+        },
+        "validation_status": "provisional"
+      }
+    ],
+    "recommendation_policy_version": null,
+    "genre_template": "tidal",
+    "template_version": "tidal-v0.1"
   },
-  {
-   "claim_id": "tw-078-P01-claim-77geo",
-   "claim_type": "target_geometry",
-   "evidence_refs": [
-    "e-d77-geo-tw-078-P01"
-   ],
-   "audit_status": "OK",
-   "scope_note": "CL-DATA-77 2026-11-20: 建功嶼 OSM https://www.openstreetmap.org/search?query=%E5%BB%BA%E5%8A%9F%E5%B6%BC. Bearing 284 deg computed geodesically; legacy 270 documented as consistent-within-tolerance."
+  "evidence_claims": [
+    {
+      "claim_id": "tw-078-P01-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [],
+      "audit_status": "UNKNOWN",
+      "scope_note": "Skeleton import from V1 catalog; no independent evidence attached yet."
+    }
+  ],
+  "readiness": {
+    "research_level": "R0",
+    "gaps": [
+      "RESEARCH_GAP",
+      "GEOMETRY_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "runtime_catalog_v004_r4_2.json",
+    "source_revision": "v1-spot-tw-078",
+    "imported_at": "2026-10-21T20:51:45Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- ],
- "readiness": {
-  "research_level": "R0",
-  "gaps": [
-   "RESEARCH_GAP",
-   "GEOMETRY_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "runtime_catalog_v004_r4_2.json",
-  "source_revision": "v1-spot-tw-078",
-  "imported_at": "2026-10-21T20:51:45Z",
-  "review_status": "pending",
-  "reviewed_by": null
- }
 }

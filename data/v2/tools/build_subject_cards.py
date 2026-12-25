@@ -827,6 +827,22 @@ def derive_place_days(bundle, genres, fails):
                     if metric is not None:
                         row["votes"][metric] = row["votes"].get(metric, 0) + 1
 
+        # CL-UI-62 bugfix (2026-12-25): deduplicate same-genre chips within
+        # one place-day — when multiple opportunities share a genre_template
+        # (e.g. tw-024-P01 sunrise + tw-024-P03 sunrise), keep the chip with
+        # the shortest window (sunrise/sunset merit tight bounds; a 10-hour
+        # sunrise chip is a contract error or over-generous threshold).
+        for date in by_date:
+            row = by_date[date]
+            if len(row["suitable"]) > 1:
+                seen = {}
+                for entry in row["suitable"]:
+                    g = entry["genre"]
+                    w_len = len(entry.get("window") or [])
+                    if g not in seen or w_len < len(seen[g].get("window") or []):
+                        seen[g] = entry
+                row["suitable"] = list(seen.values())
+
         if place_id not in weather_cache:
             weather_cache[place_id] = load_place_hourly_weather(place_id)
         place_weather = weather_cache[place_id]
