@@ -149,11 +149,16 @@ test('CL-UI-62: suitable rows match bundle GUIDANCE_SATISFIED days with qualifyi
       if (opp.genre_template === 'general') continue; // CL-UI-65: never a chip
       for (const day of opp.days) {
         if (day.state === 'GUIDANCE_SATISFIED' && (day.good_hours || []).length > 0) {
-          expectedByDate.set(day.local_date, (expectedByDate.get(day.local_date) || 0) + 1);
+          // CL-UI-62 (2026-12-25 bugfix): same-genre chips get deduplicated
+          // per place-day — count unique genres, not opportunities.
+          const key = day.local_date;
+          if (!expectedByDate.has(key)) expectedByDate.set(key, new Set());
+          expectedByDate.get(key).add(opp.genre_template);
         }
       }
     }
-    for (const [date, expected] of expectedByDate) {
+    for (const [date, genreSet] of expectedByDate) {
+      const expected = genreSet.size;
       const actual = days[date].suitable.length;
       assert.equal(actual, expected, `suitable count mismatch ${place.place_id} ${date}`);
       // every subject_short must be a dictionary entry for a genre actually
