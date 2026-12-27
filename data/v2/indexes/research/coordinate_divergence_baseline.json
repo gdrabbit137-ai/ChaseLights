@@ -5,74 +5,6 @@
   "generated_by": "ops/v2/coordinate_consistency.py --write then reviewed by the CL-COORD-01 owner",
   "places": [
     {
-      "place_id": "jp-037",
-      "name": "雲海テラス（トマム）",
-      "region": "jp",
-      "offset_m": 2591.0,
-      "altitude_delta_m": 0.0,
-      "v1": {
-        "lat": 43.0617,
-        "lon": 142.6228
-      },
-      "v2": {
-        "lat": 43.07712,
-        "lon": 142.598886
-      },
-      "ticket": "CL-COORD-02",
-      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
-    },
-    {
-      "place_id": "jp-047",
-      "name": "八甲田山樹氷（八甲田ロープウェー）",
-      "region": "jp",
-      "offset_m": 2355.2,
-      "altitude_delta_m": 0.0,
-      "v1": {
-        "lat": 40.6808,
-        "lon": 140.8317
-      },
-      "v2": {
-        "lat": 40.675856,
-        "lon": 140.858858
-      },
-      "ticket": "CL-COORD-03",
-      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
-    },
-    {
-      "place_id": "jp-066",
-      "name": "新倉山淺間公園",
-      "region": "jp",
-      "offset_m": 19480.0,
-      "altitude_delta_m": -595.0,
-      "v1": {
-        "lat": 35.3631,
-        "lon": 138.6692
-      },
-      "v2": {
-        "lat": 35.501287,
-        "lon": 138.801356
-      },
-      "ticket": "CL-COORD-04",
-      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
-    },
-    {
-      "place_id": "jp-068",
-      "name": "立山みくりが池／雪之大谷",
-      "region": "jp",
-      "offset_m": 1153.9,
-      "altitude_delta_m": -187.0,
-      "v1": {
-        "lat": 36.5702,
-        "lon": 137.5964
-      },
-      "v2": {
-        "lat": 36.580556,
-        "lon": 137.597222
-      },
-      "ticket": "CL-COORD-05",
-      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
-    },
-    {
       "place_id": "tw-023",
       "name": "頂石棹",
       "region": "tw",
@@ -87,23 +19,6 @@
         "lon": 120.70311
       },
       "ticket": "CL-COORD-06",
-      "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
-    },
-    {
-      "place_id": "tw-047",
-      "name": "北大武山",
-      "region": "tw",
-      "offset_m": 2717.2,
-      "altitude_delta_m": -942.0,
-      "v1": {
-        "lat": 22.627056,
-        "lon": 120.76139
-      },
-      "v2": {
-        "lat": 22.61478,
-        "lon": 120.7385
-      },
-      "ticket": "CL-COORD-07",
       "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
     },
     {
@@ -360,6 +275,74 @@
       },
       "ticket": "CL-COORD-22",
       "status": "OPEN — owner to confirm which side is canonical (V1 fetch point vs V2 camera geometry) before editing either"
+    },
+    {
+      "place_id": "jp-070",
+      "name": "奥入瀬渓流",
+      "region": "jp",
+      "offset_m": 89301.9,
+      "altitude_delta_m": 0.0,
+      "v1": {
+        "lat": 40.52484,
+        "lon": 140.9752
+      },
+      "v2": {
+        "lat": 39.7221,
+        "lon": 141.0071
+      },
+      "ticket": "CL-COORD-PENDING",
+      "status": "OPEN — discovered 2026-12-26 during CI fix, V2 coordinate likely wrong (89 km offset)"
+    },
+    {
+      "place_id": "jp-074",
+      "name": "竹田城跡",
+      "region": "jp",
+      "offset_m": 1048.0,
+      "altitude_delta_m": 0.0,
+      "v1": {
+        "lat": 35.28524,
+        "lon": 134.84135
+      },
+      "v2": {
+        "lat": 35.2945,
+        "lon": 134.8392
+      },
+      "ticket": "CL-COORD-PENDING",
+      "status": "OPEN — discovered 2026-12-26 during CI fix"
+    },
+    {
+      "place_id": "tw-057",
+      "name": "加羅湖",
+      "region": "tw",
+      "offset_m": 5339.2,
+      "altitude_delta_m": 0.0,
+      "v1": {
+        "lat": 24.47557,
+        "lon": 121.47876
+      },
+      "v2": {
+        "lat": 24.5218,
+        "lon": 121.4645
+      },
+      "ticket": "CL-COORD-PENDING",
+      "status": "OPEN — discovered 2026-12-26 during CI fix"
+    },
+    {
+      "place_id": "tw-089",
+      "name": "觀霧國家森林遊樂區 榛山步道",
+      "region": "tw",
+      "offset_m": 1722.4,
+      "altitude_delta_m": 0.0,
+      "v1": {
+        "lat": 24.490653,
+        "lon": 121.114228
+      },
+      "v2": {
+        "lat": 24.506139,
+        "lon": 121.113833
+      },
+      "ticket": "CL-COORD-PENDING",
+      "status": "OPEN — discovered 2026-12-26 during CI fix"
     }
   ],
   "unpaired": [
