@@ -12,7 +12,9 @@ on:
     paths:
       - "weathergrid/**"
       - "weather_details/**"
+      - "app/**"
       - "ops/pages/r2_sync.py"
+      - "ops/app/build_app_v1_data.py"
       - ".github/workflows/r2-sync.yml"
   workflow_dispatch:
     inputs:
@@ -85,7 +87,7 @@ jobs:
             exit 0
           fi
           git diff --name-only "$before" "${{ github.sha }}" > /tmp/all.txt || true
-          grep -E '^(weathergrid|weather_details)/' /tmp/all.txt > /tmp/changed.txt || true
+          grep -E '^(weathergrid|weather_details|app)/' /tmp/all.txt > /tmp/changed.txt || true
           # a non-data commit (this workflow, or the sync script) must not trigger
           # a full 1.2 GiB re-upload
           if [ ! -s /tmp/changed.txt ]; then
