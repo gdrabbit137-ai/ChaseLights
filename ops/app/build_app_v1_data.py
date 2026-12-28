@@ -30,6 +30,7 @@ BASE_URL = "https://data.chaselights.app/app/v1"
 # Source files to include in the app/v1 bundle
 SOURCES = {
     "evaluations-latest.json": "apps/web-v2/evaluations-latest.json",
+    "now-latest.json": "apps/web-v2/now-latest.json",
     "live_cam.json": "data/v2/copy/live_cam.json",
     "catalog.places.json": "apps/web-v2/catalog.places.json",
 }
