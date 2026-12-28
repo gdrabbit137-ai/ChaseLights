@@ -20,7 +20,8 @@ Cache-Control (matches ops/pages/_headers):
     */manifest.json                      public, max-age=60
     app/v1/index.json                    public, max-age=60
     app/v1/*                             public, max-age=300
-    weathergrid/v2/*, weathergrid/png/*  public, max-age=31536000, immutable
+    weathergrid/png/*                    public, max-age=600 (was immutable; fixed cycle reuse)
+    weathergrid/v2/*                     public, max-age=31536000, immutable
     weathergrid/*                        public, max-age=600
     weather_details/*                    public, max-age=300, stale-while-revalidate=60
 """
@@ -51,7 +52,11 @@ def cache_control(key: str) -> str:
         if key.endswith("/index.json"):
             return CACHE_MANIFEST
         return "public, max-age=300"
-    if key.startswith("weathergrid/v2/") or key.startswith("weathergrid/png/"):
+    if key.startswith("weathergrid/png/"):
+        # PNG frames rotate per cycle with same filenames (f000.png etc.)
+        # so immutable would serve stale images. Use 10min cache instead.
+        return "public, max-age=600"
+    if key.startswith("weathergrid/v2/"):
         return CACHE_IMMUTABLE
     if key.startswith("weather_details/"):
         return CACHE_DETAILS
