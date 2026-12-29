@@ -1096,8 +1096,8 @@ def _precheck_visibility_v2(vis, rh, cloud_low, temp, dewpoint):
     if vis == 0:
         return ('unknown', 'visibility_zero_as_missing', diagnostic)
     
-    if vis < 0 or vis > FOG_CONFLICT_CHECK_MAX_KM:
-        return ('pending', f'visibility_abnormal_{vis}km', diagnostic)
+    if vis < 0:
+        return ('pending', f'visibility_abnormal_negative_{vis}km', diagnostic)
     
     # 2. White-wall hard brake (within normal range but < 50m)
     if vis < FOG_WHITE_WALL_KM:
@@ -1107,13 +1107,12 @@ def _precheck_visibility_v2(vis, rh, cloud_low, temp, dewpoint):
     conflicts = []
     
     # High vis vs saturated RH
-    if 1.0 < vis <= FOG_CONFLICT_CHECK_MAX_KM and rh is not None and rh >= 95:
+    if vis > 5.0 and vis <= FOG_CONFLICT_CHECK_MAX_KM and rh is not None and rh >= 95:
         if temp is not None and dewpoint is not None and (temp - dewpoint) < 1.0:
             conflicts.append('vis-rh_conflict')
     
-    # High vis vs high cloud cover
-    if 2.0 < vis <= FOG_CONFLICT_CHECK_MAX_KM and cloud_low is not None and cloud_low >= 80:
-        conflicts.append('vis-cloud_conflict')
+    # High vis vs high cloud cover (removed: too many false positives)
+    # vis > 2km + cloud_low >= 80% catches too many normal cloudy days
     
     if conflicts:
         diagnostic['conflicts'] = conflicts
@@ -1171,7 +1170,7 @@ def _check_orographic_fog_v2(altitude_m, values):
         if cloud_low is not None and cloud_low >= 60:
             reasons.append(f'cloud_low={cloud_low}%>=60%')
             # Mark for diagnostic review (CL-DATA-73-v2 requirement)
-            if _cell_value(values, 'visibility') is not None and _cell_value(values, 'visibility') > 1000:
+            if _cell_value(values, 'visibility') is not None and _cell_value(values, 'visibility') > 1.0:
                 diagnostic['cloud_only_pass'] = True
     
     # Path B: no altitude → strict ground saturation
@@ -1192,7 +1191,7 @@ def _check_orographic_fog_v2(altitude_m, values):
         cloud_low = diagnostic['cloud_cover_low']
         if cloud_low is not None and cloud_low >= 60:
             reasons.append(f'降級:cloud_low={cloud_low}%>=60%')
-            if _cell_value(values, 'visibility') is not None and _cell_value(values, 'visibility') > 1000:
+            if _cell_value(values, 'visibility') is not None and _cell_value(values, 'visibility') > 1.0:
                 diagnostic['cloud_only_pass'] = True
     
     return {
