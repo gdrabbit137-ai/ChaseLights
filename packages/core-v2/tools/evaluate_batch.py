@@ -1028,6 +1028,405 @@ def fog_states(hours):
     return states_out
 
 
+# CL-DATA-73-v2: fog_state_v2 — improved fog判定 with type-specific logic
+# Feature flags (owner-controlled):
+# - FOG_STATE_V2_ENABLED: False = keep using legacy fog_states(), True = evaluate fog_state_v2 metric
+# - FOG_DENSITY_DIAGNOSTIC_ONLY: True = log fog_density_optimal but don't affect recommendations
+FOG_STATE_V2_ENABLED = False
+FOG_DENSITY_DIAGNOSTIC_ONLY = True
+
+# White-wall threshold (hard brake)
+FOG_WHITE_WALL_M = 50
+
+# Data conflict detection range
+FOG_CONFLICT_CHECK_MAX_M = 40000
+
+# Fog type routing table (opportunity_id -> fog_type)
+FOG_TYPE_ROUTING = {
+    # Orographic (mountain forest fog) — 13 points
+    'tw-024-P07': 'orographic',  # 阿里山祝山
+    'tw-032-P04': 'orographic',  # 見晴懷古
+    'tw-053-P03': 'orographic',  # 杉林溪
+    'tw-089-P02': 'orographic',  # 觀霧榛山
+    'tw-091-P03': 'orographic',  # 司馬庫斯
+    'tw-104-P02': 'orographic',  # 忘憂森林
+    'tw-120-P03': 'orographic',  # 武陵農場
+    'tw-140-P04': 'orographic',  # 太平山
+    'tw-144-P01': 'orographic',  # 東眼山
+    'tw-146-P01': 'orographic',  # 藤枝
+    'tw-177-P02': 'orographic',  # 特富野
+    'tw-151-P03': 'orographic',  # 內洞（山谷）
+    'us-020-P02': 'orographic',  # Lady Bird Johnson（海岸山林，無海拔）
+    
+    # Radiation fog (lakeside) — 1 point
+    'tw-082-P09': 'radiation',   # 鯉魚潭
+    
+    # Coastal fog (river mouth advection) — 1 point
+    'tw-086-P01': 'coastal',     # 淡江大橋
+    
+    # Hybrid (orographic OR radiation) — 2 points
+    'tw-088-P03': 'hybrid',      # 翠峰湖
+    'tw-173-P03': 'hybrid',      # 明池
+}
+
+
+def _precheck_visibility_v2(vis, rh, cloud_low, temp, dewpoint):
+    """Precheck visibility for white-wall and data conflicts (corrected order).
+    
+    Order (CL-DATA-73-v2 fix):
+    1. Abnormal value check (< 0 or > 40000)
+    2. White-wall hard brake (正常範圍內 < 50m)
+    3. Data conflict detection (vis 1000-40000 but saturated RH/cloud)
+    4. Explicitly no fog (vis > 40000 with no conflicts)
+    5. Normal range (50-40000, no conflicts)
+    
+    Returns: (status, reason, diagnostic)
+        status: 'ok' | 'fail_white_wall' | 'fail_no_fog' | 'pending' | 'unknown'
+    """
+    diagnostic = {'vis': vis, 'rh': rh, 'cloud_low': cloud_low}
+    
+    # 1. Abnormal value check
+    if vis is None:
+        return ('unknown', 'visibility_missing', diagnostic)
+    
+    # Treat vis == 0 as missing (possible data gap)
+    if vis == 0:
+        return ('unknown', 'visibility_zero_as_missing', diagnostic)
+    
+    if vis < 0 or vis > FOG_CONFLICT_CHECK_MAX_M:
+        return ('pending', f'visibility_abnormal_{vis}m', diagnostic)
+    
+    # 2. White-wall hard brake (within normal range but < 50m)
+    if vis < FOG_WHITE_WALL_M:
+        return ('fail_white_wall', f'vis_{vis}m_below_50m', diagnostic)
+    
+    # 3. Data conflict detection (vis 1000-40000 but saturated)
+    conflicts = []
+    
+    # High vis vs saturated RH
+    if 1000 < vis <= FOG_CONFLICT_CHECK_MAX_M and rh is not None and rh >= 95:
+        if temp is not None and dewpoint is not None and (temp - dewpoint) < 1.0:
+            conflicts.append('vis-rh_conflict')
+    
+    # High vis vs high cloud cover
+    if 2000 < vis <= FOG_CONFLICT_CHECK_MAX_M and cloud_low is not None and cloud_low >= 80:
+        conflicts.append('vis-cloud_conflict')
+    
+    if conflicts:
+        diagnostic['conflicts'] = conflicts
+        return ('pending', '_'.join(conflicts), diagnostic)
+    
+    # 4. Explicitly no fog (vis > 40000 with no conflicts)
+    # NOTE: This is now unreachable due to step 1 check, but kept for clarity
+    if vis > FOG_CONFLICT_CHECK_MAX_M:
+        return ('fail_no_fog', f'vis_{vis}m_no_fog', diagnostic)
+    
+    # 5. Normal range (50-40000, no conflicts)
+    return ('ok', None, diagnostic)
+
+
+def _check_orographic_fog_v2(altitude_m, values):
+    """Check orographic (mountain forest) fog conditions.
+    
+    Core logic (CL-DATA-73-v2):
+    - Path A (has altitude): RH_at_altitude >= 90% OR cloud_cover_low >= 60%
+    - Path B (no altitude): RH_2m >= 95% AND (T-Td) < 1°C  (strict degradation)
+    
+    Args:
+        altitude_m: viewpoint elevation (can be None for us-020-P02)
+        values: hour_row['values'] dict
+    
+    Returns: dict with keys: pass, fog_type, reason, diagnostic
+    """
+    diagnostic = {
+        'altitude_m': altitude_m,
+        'rh_at_altitude': None,
+        'cloud_cover_low': _cell_value(values, 'cloud_cover_low'),
+        'rh_2m': _cell_value(values, 'relative_humidity_2m'),
+        'temp_dewpoint_diff': None
+    }
+    
+    reasons = []
+    
+    # Path A: has altitude → interpolate RH at viewpoint
+    if altitude_m is not None:
+        # TODO: implement RH interpolation using geopotential_height levels
+        # For now, use a placeholder (will be implemented when dry-run reveals format)
+        rh_at_altitude = None  # interpolate_rh_at_altitude(altitude_m, values)
+        
+        # Fallback: if interpolation fails, use ground RH as approximation
+        if rh_at_altitude is None:
+            rh_at_altitude = _cell_value(values, 'relative_humidity_2m')
+        
+        diagnostic['rh_at_altitude'] = rh_at_altitude
+        
+        # Condition 1: high RH at viewpoint
+        if rh_at_altitude is not None and rh_at_altitude >= 90:
+            reasons.append(f'RH@{altitude_m}m={rh_at_altitude:.1f}%>=90%')
+        
+        # Condition 2: in low cloud
+        cloud_low = diagnostic['cloud_cover_low']
+        if cloud_low is not None and cloud_low >= 60:
+            reasons.append(f'cloud_low={cloud_low}%>=60%')
+            # Mark for diagnostic review (CL-DATA-73-v2 requirement)
+            if _cell_value(values, 'visibility') is not None and _cell_value(values, 'visibility') > 1000:
+                diagnostic['cloud_only_pass'] = True
+    
+    # Path B: no altitude → strict ground saturation
+    else:
+        temp = _cell_value(values, 'temperature_2m')
+        dewpoint = _cell_value(values, 'dew_point_2m')
+        rh_2m = diagnostic['rh_2m']
+        
+        if temp is not None and dewpoint is not None:
+            temp_dewpoint_diff = temp - dewpoint
+            diagnostic['temp_dewpoint_diff'] = temp_dewpoint_diff
+            
+            # Condition: RH >= 95% AND T-Td < 1°C (strict)
+            if rh_2m is not None and rh_2m >= 95 and temp_dewpoint_diff < 1.0:
+                reasons.append(f'降級:RH_2m={rh_2m:.1f}%>=95%,T-Td={temp_dewpoint_diff:.2f}<1')
+        
+        # Or: in low cloud
+        cloud_low = diagnostic['cloud_cover_low']
+        if cloud_low is not None and cloud_low >= 60:
+            reasons.append(f'降級:cloud_low={cloud_low}%>=60%')
+            if _cell_value(values, 'visibility') is not None and _cell_value(values, 'visibility') > 1000:
+                diagnostic['cloud_only_pass'] = True
+    
+    return {
+        'pass': len(reasons) > 0,
+        'fog_type': 'orographic',
+        'reason': ';'.join(reasons) if reasons else 'orographic_not_met',
+        'diagnostic': diagnostic
+    }
+
+
+def _check_radiation_fog_v2(values, prev_day_data, nearby_water_body=True):
+    """Check radiation fog conditions (lakeside/valley, N/5 scoring aligned with v5.3).
+    
+    CL-DATA-73-v2 fixes:
+    - Item 3: 清晨 T-Td <= 2°C (not wind)
+    - Item 4: wind_speed_10m <= 2.0 m/s (not RH, avoid duplicate)
+    - Item 5: prev 48h precip OR water body (not is_morning)
+    
+    Args:
+        values: hour_row['values'] dict
+        prev_day_data: dict with 'temp_range', 'cloud_night_avg', 'precip_48h'
+        nearby_water_body: bool, from opportunity config or tags
+    
+    Returns: dict with keys: pass, fog_type, reason, diagnostic
+    """
+    score = 0
+    details = []
+    diagnostic = {}
+    
+    # 1. Previous day temp range >= 10°C
+    temp_range = prev_day_data.get('temp_range', 0)
+    diagnostic['prev_day_temp_range'] = temp_range
+    
+    if temp_range >= 10.0:
+        score += 1
+        details.append(f'temp_range={temp_range:.1f}>=10(+1)')
+    else:
+        details.append(f'temp_range={temp_range:.1f}<10(0)')
+    
+    # 2. Night cloud cover <= 30%
+    cloud_night = prev_day_data.get('cloud_night_avg', 100)
+    diagnostic['cloud_night_avg'] = cloud_night
+    
+    if cloud_night <= 30.0:
+        score += 1
+        details.append(f'cloud_night={cloud_night}%<=30(+1)')
+    else:
+        details.append(f'cloud_night={cloud_night}%>30(0)')
+    
+    # 3. Morning T-Td <= 2°C (saturation)
+    temp = _cell_value(values, 'temperature_2m')
+    dewpoint = _cell_value(values, 'dew_point_2m')
+    
+    if temp is not None and dewpoint is not None:
+        temp_dewpoint_diff = temp - dewpoint
+        diagnostic['temp_dewpoint_diff'] = temp_dewpoint_diff
+        
+        if temp_dewpoint_diff <= 2.0:
+            score += 1
+            details.append(f'T-Td={temp_dewpoint_diff:.2f}<=2(+1)')
+        else:
+            details.append(f'T-Td={temp_dewpoint_diff:.2f}>2(0)')
+    else:
+        details.append('T-Td_missing(0)')
+        diagnostic['temp_dewpoint_diff'] = None
+    
+    # 4. Light wind <= 2.0 m/s (CL-DATA-73-v2 fix: not RH)
+    wind = _cell_value(values, 'wind_speed_10m')
+    diagnostic['wind_speed_10m'] = wind
+    
+    if wind is not None and wind <= 2.0:
+        score += 1
+        details.append(f'wind={wind:.1f}<=2.0(+1)')
+    else:
+        details.append(f'wind={wind}(0)' if wind is not None else 'wind_missing(0)')
+    
+    # 5. Prev 48h precip OR water body
+    precip_48h = prev_day_data.get('precip_48h', 0)
+    diagnostic['precip_48h'] = precip_48h
+    diagnostic['nearby_water_body'] = nearby_water_body
+    
+    if precip_48h > 0 or nearby_water_body:
+        score += 1
+        if nearby_water_body:
+            details.append('water_body(+1)')
+        else:
+            details.append(f'precip_48h={precip_48h:.1f}mm(+1)')
+    else:
+        details.append('no_precip_no_water(0)')
+    
+    return {
+        'pass': score >= 4,
+        'fog_type': 'radiation',
+        'reason': f'radiation_score={score}/5(need>=4):' + ';'.join(details),
+        'diagnostic': {
+            'score': score,
+            'breakdown': details,
+            **diagnostic
+        }
+    }
+
+
+def _check_coastal_fog_v2(values, vis):
+    """Check coastal (river mouth advection) fog conditions.
+    
+    CL-DATA-73-v2 fixes:
+    - Remove wind speed lower bound 0.5 (calm is best)
+    - Logic: (50 <= vis <= 600) OR (RH_2m >= 95 AND T-Td < 1.0)
+           Must have real fog evidence, not just fall through REQUIRED wind check
+    
+    Args:
+        values: hour_row['values'] dict
+        vis: visibility in meters
+    
+    Returns: dict with keys: pass, fog_type, reason, diagnostic
+    """
+    rh = _cell_value(values, 'relative_humidity_2m')
+    wind = _cell_value(values, 'wind_speed_10m')
+    temp = _cell_value(values, 'temperature_2m')
+    dewpoint = _cell_value(values, 'dew_point_2m')
+    
+    diagnostic = {
+        'rh_2m': rh,
+        'wind_speed_10m': wind,
+        'visibility': vis,
+        'temp_dewpoint_diff': None
+    }
+    
+    reasons = []
+    
+    # Path A: Visibility evidence (50-600m)
+    if vis is not None and 50 <= vis <= 600:
+        reasons.append(f'vis={vis}m(50-600)')
+    
+    # Path B: Ground saturation evidence
+    if rh is not None and rh >= 95:
+        if temp is not None and dewpoint is not None:
+            temp_dewpoint_diff = temp - dewpoint
+            diagnostic['temp_dewpoint_diff'] = temp_dewpoint_diff
+            
+            if temp_dewpoint_diff < 1.0:
+                reasons.append(f'RH={rh:.1f}%>=95,T-Td={temp_dewpoint_diff:.2f}<1')
+    
+    # Must have at least one real fog evidence
+    return {
+        'pass': len(reasons) > 0,
+        'fog_type': 'coastal',
+        'reason': ';'.join(reasons) if reasons else 'coastal_not_met',
+        'diagnostic': diagnostic
+    }
+
+
+def fog_state_v2(opportunity_id, altitude_m, values, prev_day_data=None):
+    """Main fog_state_v2 entry — routing + evaluation for 17 misty opportunities.
+    
+    CL-DATA-73-v2: type-specific logic with corrected precheck order and bug fixes.
+    
+    Args:
+        opportunity_id: str, e.g. 'tw-024-P07'
+        altitude_m: float or None, viewpoint elevation
+        values: hour_row['values'] dict
+        prev_day_data: dict for radiation fog (temp_range, cloud_night_avg, precip_48h)
+    
+    Returns: dict with keys: pass (bool or None for PENDING), reason, diagnostic
+    """
+    fog_type = FOG_TYPE_ROUTING.get(opportunity_id, 'orographic')  # default orographic
+    vis = _cell_value(values, 'visibility')
+    rh = _cell_value(values, 'relative_humidity_2m')
+    cloud_low = _cell_value(values, 'cloud_cover_low')
+    temp = _cell_value(values, 'temperature_2m')
+    dewpoint = _cell_value(values, 'dew_point_2m')
+    
+    # 1. Precheck
+    precheck_status, precheck_reason, precheck_diag = _precheck_visibility_v2(
+        vis, rh, cloud_low, temp, dewpoint
+    )
+    
+    if precheck_status != 'ok':
+        return {
+            'pass': False if 'fail' in precheck_status else None,  # None = PENDING
+            'precheck_status': precheck_status,
+            'reason': precheck_reason,
+            'diagnostic': precheck_diag
+        }
+    
+    # 2. Type-specific evaluation
+    if prev_day_data is None:
+        prev_day_data = {}  # placeholder for missing data
+    
+    if fog_type == 'orographic':
+        return _check_orographic_fog_v2(altitude_m, values)
+    
+    elif fog_type == 'radiation':
+        # TODO: nearby_water_body should come from opportunity config
+        nearby_water = True
+        return _check_radiation_fog_v2(values, prev_day_data, nearby_water)
+    
+    elif fog_type == 'coastal':
+        return _check_coastal_fog_v2(values, vis)
+    
+    elif fog_type == 'hybrid':
+        # Hybrid: orographic OR radiation (any pass -> pass)
+        result_oro = _check_orographic_fog_v2(altitude_m, values)
+        nearby_water = True
+        result_rad = _check_radiation_fog_v2(values, prev_day_data, nearby_water)
+        
+        if result_oro['pass'] or result_rad['pass']:
+            return {
+                'pass': True,
+                'fog_type': 'hybrid',
+                'reason': f"hybrid:{'oro ' if result_oro['pass'] else ''}{'rad' if result_rad['pass'] else ''}",
+                'diagnostic': {
+                    'orographic': result_oro,
+                    'radiation': result_rad
+                }
+            }
+        else:
+            return {
+                'pass': False,
+                'fog_type': 'hybrid',
+                'reason': 'hybrid_both_not_met',
+                'diagnostic': {
+                    'orographic': result_oro,
+                    'radiation': result_rad
+                }
+            }
+    
+    else:
+        return {
+            'pass': False,
+            'reason': f'unknown_fog_type_{fog_type}'
+        }
+
+
+
+
 def _cell_value(values, name):
     cell = (values or {}).get(name)
     if (isinstance(cell, dict) and cell.get("state") == "AVAILABLE"
