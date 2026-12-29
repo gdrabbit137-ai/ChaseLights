@@ -1035,14 +1035,14 @@ def fog_states(hours):
 FOG_STATE_V2_ENABLED = False
 FOG_DENSITY_DIAGNOSTIC_ONLY = True
 
-# White-wall threshold (hard brake)
-FOG_WHITE_WALL_M = 50
+# White-wall threshold (hard brake, in km)
+FOG_WHITE_WALL_KM = 0.05  # 50m
 
-# Explicit no-fog threshold (CL-DATA-73-v2: vis > 10000m with no conflicts)
-FOG_NO_FOG_THRESHOLD_M = 10000
+# Explicit no-fog threshold (CL-DATA-73-v2: vis > 10km with no conflicts)
+FOG_NO_FOG_THRESHOLD_KM = 10.0
 
-# Data conflict detection range (up to 40000m for abnormal value check)
-FOG_CONFLICT_CHECK_MAX_M = 40000
+# Data conflict detection range (up to 40km for abnormal value check)
+FOG_CONFLICT_CHECK_MAX_KM = 40.0
 
 # Fog type routing table (opportunity_id -> fog_type)
 FOG_TYPE_ROUTING = {
@@ -1096,34 +1096,34 @@ def _precheck_visibility_v2(vis, rh, cloud_low, temp, dewpoint):
     if vis == 0:
         return ('unknown', 'visibility_zero_as_missing', diagnostic)
     
-    if vis < 0 or vis > FOG_CONFLICT_CHECK_MAX_M:
-        return ('pending', f'visibility_abnormal_{vis}m', diagnostic)
+    if vis < 0 or vis > FOG_CONFLICT_CHECK_MAX_KM:
+        return ('pending', f'visibility_abnormal_{vis}km', diagnostic)
     
     # 2. White-wall hard brake (within normal range but < 50m)
-    if vis < FOG_WHITE_WALL_M:
-        return ('fail_white_wall', f'vis_{vis}m_below_50m', diagnostic)
+    if vis < FOG_WHITE_WALL_KM:
+        return ('fail_white_wall', f'vis_{vis}km_below_50m', diagnostic)
     
     # 3. Data conflict detection (vis 1000-40000 but saturated)
     conflicts = []
     
     # High vis vs saturated RH
-    if 1000 < vis <= FOG_CONFLICT_CHECK_MAX_M and rh is not None and rh >= 95:
+    if 1.0 < vis <= FOG_CONFLICT_CHECK_MAX_KM and rh is not None and rh >= 95:
         if temp is not None and dewpoint is not None and (temp - dewpoint) < 1.0:
             conflicts.append('vis-rh_conflict')
     
     # High vis vs high cloud cover
-    if 2000 < vis <= FOG_CONFLICT_CHECK_MAX_M and cloud_low is not None and cloud_low >= 80:
+    if 2.0 < vis <= FOG_CONFLICT_CHECK_MAX_KM and cloud_low is not None and cloud_low >= 80:
         conflicts.append('vis-cloud_conflict')
     
     if conflicts:
         diagnostic['conflicts'] = conflicts
         return ('pending', '_'.join(conflicts), diagnostic)
     
-    # 4. Explicitly no fog (vis > 10000m with no conflicts)
-    if vis > FOG_NO_FOG_THRESHOLD_M:
-        return ('fail_no_fog', f'vis_{vis}m_no_fog', diagnostic)
+    # 4. Explicitly no fog (vis > 10km with no conflicts)
+    if vis > FOG_NO_FOG_THRESHOLD_KM:
+        return ('fail_no_fog', f'vis_{vis}km_no_fog', diagnostic)
     
-    # 5. Normal range (50-10000, no conflicts)
+    # 5. Normal range (0.05-10km, no conflicts)
     return ('ok', None, diagnostic)
 
 
@@ -1300,12 +1300,12 @@ def _check_coastal_fog_v2(values, vis):
     
     CL-DATA-73-v2 fixes:
     - Remove wind speed lower bound 0.5 (calm is best)
-    - Logic: (50 <= vis <= 600) OR (RH_2m >= 95 AND T-Td < 1.0)
+    - Logic: (0.05 <= vis <= 0.6 km) OR (RH_2m >= 95 AND T-Td < 1.0)
            Must have real fog evidence, not just fall through REQUIRED wind check
     
     Args:
         values: hour_row['values'] dict
-        vis: visibility in meters
+        vis: visibility in km
     
     Returns: dict with keys: pass, fog_type, reason, diagnostic
     """
@@ -1323,9 +1323,9 @@ def _check_coastal_fog_v2(values, vis):
     
     reasons = []
     
-    # Path A: Visibility evidence (50-600m)
-    if vis is not None and 50 <= vis <= 600:
-        reasons.append(f'vis={vis}m(50-600)')
+    # Path A: Visibility evidence (50-600m = 0.05-0.6 km)
+    if vis is not None and 0.05 <= vis <= 0.6:
+        reasons.append(f'vis={vis:.3f}km(50-600m)')
     
     # Path B: Ground saturation evidence
     if rh is not None and rh >= 95:
