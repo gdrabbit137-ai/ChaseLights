@@ -134,7 +134,7 @@
   "condition_contract": {
     "contract_id": "CC-tw-089-P02-v1",
     "status": "draft",
-    "genre_template": "misty_forest",
+    "genre_template": "misty",
     "recommendation_policy_version": null,
     "conditions": [
       {
@@ -163,8 +163,33 @@
         }
       },
       {
-        "id": "C-tw-089-P02-02",
+        "id": "C-tw-089-P02-light-window",
         "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-089-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "日光窗口（必要條件）：需要民用光線（太陽高度角 > -6°）才能看見樹木與霧的層次。",
+          "en": "Light window (required): civil light (sun elevation > -6 deg) required to see trees and fog layers.",
+          "ja": "光の窓（必要条件）：市民光（太陽高度角 > -6°）が必要（樹木と霧の層を見るため）。"
+        }
+      },
+      {
+        "id": "C-tw-089-P02-02",
+        "role": "QUALITY",
         "domain": "ASTRONOMY",
         "evaluation_mode": "GUIDANCE",
         "capability": "CONDITIONS",

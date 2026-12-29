@@ -239,6 +239,34 @@
           "en": "Required light window: an all-day visible-light subject only qualifies in civil light (sun > -6 deg); the survey's suggested window is 08:07–15:23 (recompute for the season).",
           "ja": "必要な光の窓：全日可視光題材は市民光（太陽高度 > −6°）でのみ成立。本列の推奨時間帯は08:07–15:23（季節に応じて再確認）。"
         }
+      },
+      {
+        "role": "QUALITY",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "cloud_cover_total",
+        "operator": "between",
+        "threshold": [
+          20,
+          60
+        ],
+        "unit": "%",
+        "unknown_policy": "propagate_unknown",
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MODIFIER",
+        "threshold_source": "formula_derived",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "總雲量 20–60%（加分項）：雲與彩霞在鏡面裡的對稱構圖是倒影的加分主體；全晴只有山形、全陰無色彩。屬 MODIFIER——不單獨否決。",
+          "en": "Total cloud 20-60% (advisory bonus): clouds and colored sky in the mirror provide the bonus subject for reflections; all-clear has only mountain shapes, overcast has no color. MODIFIER tier, never a lone veto.",
+          "ja": "全雲量20-60%（加点項）：雲と彩空が鏡面に映る対称構図は反射の加点主題。快晴は山形のみ、曇天は色彩なし。MODIFIER——単独では否決しない。"
+        },
+        "id": "C-tw-018-P04-Q6",
+        "claim_refs": [
+          "tw-018-P04-claim-01"
+        ]
       }
     ],
     "windows": {

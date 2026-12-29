@@ -1,280 +1,330 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "us-020-P02",
- "place_id": "us-020",
- "revision": 4,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "Lady Bird Johnson Grove・霧中紅木森林",
-  "en": "Lady Bird Johnson Grove・霧中紅木森林",
-  "ja": "Lady Bird Johnson Grove・霧中紅木森林"
- },
- "description_i18n": {
-  "zh-TW": "Lady Bird Johnson Grove・霧中紅木森林（V1 最佳時段：實際有林間霧／低雲進入紅木林時；夏季沿岸霧常見但不得由月份保證；V1 季節：全年可發生；NPS指出夏季霧常見。V1 遷移骨架；內容待第二輪研究完善。）",
-  "en": "Lady Bird Johnson Grove・霧中紅木森林 (V1 best time: 實際有林間霧／低雲進入紅木林時；夏季沿岸霧常見但不得由月份保證; V1 season: 全年可發生；NPS指出夏季霧常見 V1 migration skeleton; content to be refined in round 2.)",
-  "ja": "Lady Bird Johnson Grove・霧中紅木森林（V1ベスト時間帯: 實際有林間霧／低雲進入紅木林時；夏季沿岸霧常見但不得由月份保證；V1季節: 全年可發生；NPS指出夏季霧常見。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-us-020-P02-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      -124.018237,
-      41.30408
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-38 2026-11-09: geometry no-conflict — no conflicting authoritative coordinate found in this pass; provisional/derived geometry retained as-is (documented, batch4-progress.json)",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d38-access-redwood-nsp"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "紅木國家與州立公園（加州）無收費站、全天開放，景點多沿101號公路與Newton B. Drury景觀大道。景觀道路免費（少數州立公園日間使用區收費，如Gold Bluffs Beach/Fern Canyon 12美元且5月15日–9月6日需免費預約）。每年10月至5月每月第一個週六景觀大道禁止汽車（單車／步行日）；冬季因倒木可能連日封路。霧常見，紅木與麋鹿拍攝宜柔光；晨昏行車注意野生動物、減速慢行。",
-    "en": "Redwood National and State Parks (California) have no entrance stations and are open at all hours; most attractions lie along Highway 101 and the Newton B. Drury Scenic Parkway. No entrance fee for the scenic roads (state-park day-use fees apply in a few areas, e.g. Gold Bluffs Beach/Fern Canyon $12 with free reservations required May 15–Sep 6). From October to May the parkway closes to motor vehicles on the first Saturday of each month (bike/hike day); winter storms can close it for days due to fallen trees. Fog is frequent — redwood and elk photography is best in soft light; drive wildlife roads slowly at dawn/dusk.",
-    "ja": "レッドウッド国立・州立公園（カリフォルニア）には入口ゲートがなく終日開放；見どころの多くはハイウェイ101とNewton B. Druryシーニックパークウェイ沿い。景観道路は無料（一部の州立公園日帰り区域は有料、例：Gold Bluffs Beach/Fern Canyonは12ドル、5月15日〜9月6日は無料予約が必要）。10月〜5月は毎月第1土曜日、パークウェイは自動車進入禁止（自転車・徒歩デー）；冬季は倒木で数日間閉鎖されることがある。霧が多く、セコイアとヘラジカ撮影は柔光が最適；朝夕は野生動物に注意し減速運転。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": null
-  }
- ],
- "targets": [
-  {
-   "id": "SG-us-020-P02-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "us-020-P02",
+  "place_id": "us-020",
+  "revision": 4,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "Lady Bird Johnson Grove・霧中紅木森林",
     "en": "Lady Bird Johnson Grove・霧中紅木森林",
     "ja": "Lady Bird Johnson Grove・霧中紅木森林"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      -124.018237,
-      41.30408
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [
-    "e-d38-access-redwood-nsp"
-   ],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-us-020-P02-01",
-   "camera_context_id": "CZ-us-020-P02-01",
-   "target_id": "SG-us-020-P02-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": null,
-   "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Imported V1 reference; angles and distance unknown."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-us-020-P02-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 41.30408,
-   "lon": -124.018237,
-   "label_i18n": {
-    "zh-TW": "紅木國家公園",
-    "en": "Redwood National Park",
-    "ja": "レッドウッド国立公園"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-us-020-P02-v1",
-  "status": "draft",
-  "genre_template": "misty_forest",
-  "template_version": "cloud_sea-v0.1",
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-us-020-P02-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "fog_state",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "us-020-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "formula_derived",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "森林霧判據：能見度進濃霧帶，或視程在候選帶內且濕度與露點差同時達飽和。",
-     "en": "Forest-fog gate: dense-fog visibility, or visibility inside the candidate band with humidity and dew-point spread both at saturation.",
-     "ja": "森林霧の判定：視程が濃霧帯にあるか、候補帯で湿度と露点差が同時に飽和に達した場合。"
-    }
-   },
-   {
-    "id": "C-us-020-P02-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "soft_light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "us-020-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "formula_derived",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "柔光窗條件：整段在民用日光內，且太陽高度不超過柔光上限。",
-     "en": "Soft-light window: every sampled instant inside civil daylight with the sun below the soft-light cap.",
-     "ja": "柔光窓条件：サンプル時刻のすべてが民用薄明内で、太陽高度が柔光上限以下であること。"
-    }
-   },
-   {
-    "id": "C-us-020-P02-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "precipitation",
-    "operator": "lt",
-    "threshold": 0.5,
-    "unit": "mm/h",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "us-020-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "formula_derived",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "降水條件：降水強度低於門檻，避免雨幕遮蔽主體。",
-     "en": "Precipitation gate: intensity below the threshold so rain does not veil the subject.",
-     "ja": "降水条件：降水強度が閾値未満であること。"
-    }
-   },
-   {
-    "id": "C-us-020-P02-04",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "wind_speed_10m",
-    "operator": "lte",
-    "threshold": 6.5,
-    "unit": "m/s",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "us-020-P02-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "formula_derived",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "地面風速條件：風速不超過門檻，否則霧層被吹散、枝葉晃動。",
-     "en": "Surface-wind gate: wind at or below the threshold, otherwise the fog disperses and foliage blurs.",
-     "ja": "地上風速条件：風速が閾値以下であること。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "Lady Bird Johnson Grove・霧中紅木森林（V1 最佳時段：實際有林間霧／低雲進入紅木林時；夏季沿岸霧常見但不得由月份保證；V1 季節：全年可發生；NPS指出夏季霧常見。V1 遷移骨架；內容待第二輪研究完善。）",
+    "en": "Lady Bird Johnson Grove・霧中紅木森林 (V1 best time: 實際有林間霧／低雲進入紅木林時；夏季沿岸霧常見但不得由月份保證; V1 season: 全年可發生；NPS指出夏季霧常見 V1 migration skeleton; content to be refined in round 2.)",
+    "ja": "Lady Bird Johnson Grove・霧中紅木森林（V1ベスト時間帯: 實際有林間霧／低雲進入紅木林時；夏季沿岸霧常見但不得由月份保證；V1季節: 全年可發生；NPS指出夏季霧常見。V1移行スケルトン。内容は第2ラウンドで精緻化予定。）"
+  },
+  "camera_contexts": [
     {
-     "id": "C-us-020-P02-01",
-     "metric": "fog_state"
-    },
-    {
-     "id": "C-us-020-P02-02",
-     "metric": "soft_light_window"
-    },
-    {
-     "id": "C-us-020-P02-03",
-     "metric": "precipitation",
-     "op": "lt",
-     "value": 0.5
-    },
-    {
-     "id": "C-us-020-P02-04",
-     "metric": "wind_speed_10m",
-     "op": "lte",
-     "value": 6.5
+      "id": "CZ-us-020-P02-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            -124.018237,
+            41.30408
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-38 2026-11-09: geometry no-conflict — no conflicting authoritative coordinate found in this pass; provisional/derived geometry retained as-is (documented, batch4-progress.json)",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [
+        "e-d38-access-redwood-nsp"
+      ],
+      "access_notes_i18n": {
+        "zh-TW": "紅木國家與州立公園（加州）無收費站、全天開放，景點多沿101號公路與Newton B. Drury景觀大道。景觀道路免費（少數州立公園日間使用區收費，如Gold Bluffs Beach/Fern Canyon 12美元且5月15日–9月6日需免費預約）。每年10月至5月每月第一個週六景觀大道禁止汽車（單車／步行日）；冬季因倒木可能連日封路。霧常見，紅木與麋鹿拍攝宜柔光；晨昏行車注意野生動物、減速慢行。",
+        "en": "Redwood National and State Parks (California) have no entrance stations and are open at all hours; most attractions lie along Highway 101 and the Newton B. Drury Scenic Parkway. No entrance fee for the scenic roads (state-park day-use fees apply in a few areas, e.g. Gold Bluffs Beach/Fern Canyon $12 with free reservations required May 15–Sep 6). From October to May the parkway closes to motor vehicles on the first Saturday of each month (bike/hike day); winter storms can close it for days due to fallen trees. Fog is frequent — redwood and elk photography is best in soft light; drive wildlife roads slowly at dawn/dusk.",
+        "ja": "レッドウッド国立・州立公園（カリフォルニア）には入口ゲートがなく終日開放；見どころの多くはハイウェイ101とNewton B. Druryシーニックパークウェイ沿い。景観道路は無料（一部の州立公園日帰り区域は有料、例：Gold Bluffs Beach/Fern Canyonは12ドル、5月15日〜9月6日は無料予約が必要）。10月〜5月は毎月第1土曜日、パークウェイは自動車進入禁止（自転車・徒歩デー）；冬季は倒木で数日間閉鎖されることがある。霧が多く、セコイアとヘラジカ撮影は柔光が最適；朝夕は野生動物に注意し減速運転。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": null
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-us-020-P02-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "Lady Bird Johnson Grove・霧中紅木森林",
+        "en": "Lady Bird Johnson Grove・霧中紅木森林",
+        "ja": "Lady Bird Johnson Grove・霧中紅木森林"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            -124.018237,
+            41.30408
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "imported_from_v1_viewpoint_reference",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [
+        "e-d38-access-redwood-nsp"
+      ],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-us-020-P02-01",
+      "camera_context_id": "CZ-us-020-P02-01",
+      "target_id": "SG-us-020-P02-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": null,
+      "evidence_refs": [],
+      "derivation_method": null,
+      "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-us-020-P02-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 41.30408,
+      "lon": -124.018237,
+      "label_i18n": {
+        "zh-TW": "紅木國家公園",
+        "en": "Redwood National Park",
+        "ja": "レッドウッド国立公園"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-us-020-P02-v1",
+    "status": "draft",
+    "genre_template": "misty",
+    "template_version": "cloud_sea-v0.1",
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-us-020-P02-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "fog_state",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "us-020-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "formula_derived",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "森林霧判據：能見度進濃霧帶，或視程在候選帶內且濕度與露點差同時達飽和。",
+          "en": "Forest-fog gate: dense-fog visibility, or visibility inside the candidate band with humidity and dew-point spread both at saturation.",
+          "ja": "森林霧の判定：視程が濃霧帯にあるか、候補帯で湿度と露点差が同時に飽和に達した場合。"
+        }
+      },
+      {
+        "id": "C-us-020-P02-light-window",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "us-020-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "日光窗口（必要條件）：需要民用光線（太陽高度角 > -6°）才能看見樹木與霧的層次。",
+          "en": "Light window (required): civil light required to see trees and fog layers.",
+          "ja": "光の窓（必要条件）：市民光が必要（樹木と霧の層を見るため）。"
+        }
+      },
+      {
+        "id": "C-us-020-P02-02",
+        "role": "QUALITY",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "soft_light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "us-020-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "formula_derived",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "柔光窗條件：整段在民用日光內，且太陽高度不超過柔光上限。",
+          "en": "Soft-light window: every sampled instant inside civil daylight with the sun below the soft-light cap.",
+          "ja": "柔光窓条件：サンプル時刻のすべてが民用薄明内で、太陽高度が柔光上限以下であること。"
+        }
+      },
+      {
+        "id": "C-us-020-P02-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "precipitation",
+        "operator": "lt",
+        "threshold": 0.5,
+        "unit": "mm/h",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "us-020-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "formula_derived",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "降水條件：降水強度低於門檻，避免雨幕遮蔽主體。",
+          "en": "Precipitation gate: intensity below the threshold so rain does not veil the subject.",
+          "ja": "降水条件：降水強度が閾値未満であること。"
+        }
+      },
+      {
+        "id": "C-us-020-P02-04",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "wind_speed_10m",
+        "operator": "lte",
+        "threshold": 6.5,
+        "unit": "m/s",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "us-020-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "formula_derived",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "地面風速條件：風速不超過門檻，否則霧層被吹散、枝葉晃動。",
+          "en": "Surface-wind gate: wind at or below the threshold, otherwise the fog disperses and foliage blurs.",
+          "ja": "地上風速条件：風速が閾値以下であること。"
+        }
+      },
+      {
+        "id": "C-us-020-P02-Q1",
+        "role": "QUALITY",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "morning_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "us-020-P02-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MODIFIER",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "晨窗（優先窗，加分項）：日出後 1–3 小時是光線斜射最佳的時段；沿岸紅木巨樹在低角度晨光中更顯壯觀，屬 MODIFIER——不單獨否決（沿岸平流霧全天都可能存在，無明確晨間高峰）。",
+          "en": "Morning window (priority, advisory): the 1-3 h after sunrise is when slant light is best — coastal redwood giants appear most majestic in low-angle morning light; MODIFIER tier, never a lone veto (coastal advection fog can occur all day with no pronounced morning peak).",
+          "ja": "朝の窓（優先窓、加点項）：日の出後1-3時間は斜光が最良の時間帯；沿岸の巨大なセコイアは低角度の朝光で最も雄大に現れる。MODIFIER——単独では否決しない（沿岸平流霧は終日発生し得て明確な朝のピークはない）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-us-020-P02-01",
+          "metric": "fog_state"
+        },
+        {
+          "id": "C-us-020-P02-02",
+          "metric": "soft_light_window"
+        },
+        {
+          "id": "C-us-020-P02-03",
+          "metric": "precipitation",
+          "op": "lt",
+          "value": 0.5
+        },
+        {
+          "id": "C-us-020-P02-04",
+          "metric": "wind_speed_10m",
+          "op": "lte",
+          "value": 6.5
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "us-020-P02-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [
+        "e-d38-access-redwood-nsp"
+      ],
+      "audit_status": "UNKNOWN",
+      "scope_note": "CL-DATA-38 batch4 access verification 2026-11-09: transport/parking/hours/closures/permits verified against official sources (https://www.nps.gov/redw/faqs.htm | https://home.nps.gov/thingstodo/drivenbdparkway.htm); unverifiable on-site details left to on-site notices (honest unknown)"
+    }
+  ],
+  "readiness": {
+    "research_level": "R0",
+    "gaps": [
+      "RESEARCH_GAP",
+      "GEOMETRY_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "runtime_catalog_v004_r4_2.json",
+    "source_revision": "v1-spot-us-020",
+    "imported_at": "2026-10-21T20:51:45Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "us-020-P02-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [
-    "e-d38-access-redwood-nsp"
-   ],
-   "audit_status": "UNKNOWN",
-   "scope_note": "CL-DATA-38 batch4 access verification 2026-11-09: transport/parking/hours/closures/permits verified against official sources (https://www.nps.gov/redw/faqs.htm | https://home.nps.gov/thingstodo/drivenbdparkway.htm); unverifiable on-site details left to on-site notices (honest unknown)"
-  }
- ],
- "readiness": {
-  "research_level": "R0",
-  "gaps": [
-   "RESEARCH_GAP",
-   "GEOMETRY_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "runtime_catalog_v004_r4_2.json",
-  "source_revision": "v1-spot-us-020",
-  "imported_at": "2026-10-21T20:51:45Z",
-  "review_status": "pending",
-  "reviewed_by": null
- }
 }

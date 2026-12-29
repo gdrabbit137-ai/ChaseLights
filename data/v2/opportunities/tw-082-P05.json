@@ -1,282 +1,282 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-082-P05",
- "place_id": "tw-082",
- "revision": 4,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "鯉魚潭鳥類、水鳥與自然生態紀錄",
-  "en": "Bird and waterfowl wildlife photography at Liyu Lake",
-  "ja": "鯉魚潭の鳥・水鳥と自然生態の記録"
- },
- "description_i18n": {
-  "zh-TW": "鯉魚潭（花蓮壽豐）湖畔與環潭步道的一般白天可拍紀錄——湖面、林緣與步道皆可入鏡，不綁定特定活動、水鳥或遊湖主題。判定只看一般白天條件：日光時段、降雨 <0.2 mm/h、能見度 ≥2 km、風 ≤5 m/s；營運與活動資訊不作為氣象否決。本題材設定上限為可拍（max_tier=PLAYABLE），卡片最高顯示 ○ 可拍。",
-  "en": "A general daytime record of Liyu Lake (Shoufeng, Hualien) — the lake surface, forest edge and lakeside trail, with no fixed activity, waterbird or boating theme. The verdict reads only general daylight conditions: a daylight window, rain < 0.2 mm/h, visibility >= 2 km and wind <= 5 m/s; operations and event information never veto the weather. The subject is capped at PLAYABLE, so a card never shows more than ○ shootable.",
-  "ja": "鯉魚潭（花蓮・寿豊）湖畔と環潭歩道の一般的な日中撮影記録——湖面・林縁・歩道を対象とし、特定の活動・水鳥・遊湖を主題に固定しない。判定は一般の日中条件のみ：日中の時間帯、降水 <0.2 mm/h、視程 ≥2 km、風 ≤5 m/s。運営・イベント情報は気象判定に用いない。上限は PLAYABLE のため、カードは最大でも ○ 撮影可 までしか表示しない。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-082-P05-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.50803,
-      23.93493
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-38 2026-11-09: geometry no-conflict — no conflicting authoritative coordinate found in this pass; provisional/derived geometry retained as-is (documented, batch4-progress.json)",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "provisional",
-   "evidence_refs": [
-    "e-d38-access-liyu-lake"
-   ],
-   "access_notes_i18n": {
-    "zh-TW": "位於花蓮縣壽豐鄉池南村環潭北路100號（台9丙線約16K東轉入），全天開放；潭北遊客中心08:30–17:30。環潭自行車道約5公里，潭北與潭南均有停車場。大眾運輸：台灣好行縱谷花蓮線303（或303B/C）至鯉魚潭潭北遊客中心站，或花蓮客運1139。晚春螢火蟲季有夜間賞螢活動與專車（依縱管處公告），一般夜間湖畔無照明，沿環潭道路拍攝請穿反光衣物並靠邊行走；湖面晨霧與鯉魚山倒影以清晨光線最佳。",
-    "en": "At 100, Huantan North Rd, Chinan Village, Shoufeng Township, Hualien (turn east at ~16K on Hwy 9-C); open 24 h. Tanbei Visitor Center: 08:30–17:30. The ~5 km lakeside bike loop has parking at both the north and south ends. Transit: Taiwan Tourist Shuttle Valley-Hualien line 303 (or 303B/C) to Liyu Lake Tanbei Visitor Center stop, or Hualien Bus 1139. In late spring there are firefly-viewing nights and shuttle buses (per the East Rift Valley NSA notices); at other times the lakeshore is unlit — walk at the road edge in reflective clothing when shooting at night. Morning mist on the lake and the Carp Mountain reflection are best in early light.",
-    "ja": "花蓮県寿豊郷池南村環潭北路100号（台9丙線約16Kから東へ）。終日開放。潭北ビジターセンターは08:30〜17:30。約5kmの環湖自転車道があり、潭北・潭南双方に駐車場。交通：台湾好行縦谷花蓮線303（303B/Cも）で鯉魚潭潭北遊客中心下車、または花蓮客運1139。晩春の蛍シーズンは夜間鑑賞イベントと専用バスあり（縦谷風管処の発表による）。通常の夜間は湖畔に照明がないため、反射材を着けて道路端を歩くこと。湖面の朝霧と鯉魚山の倒影は早朝の光が最適。"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動。",
-    "en": "Follow on-site safety guidance.",
-    "ja": "現地の安全指示に従ってください。"
-   },
-   "altitude_m": null
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-082-P05-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-082-P05",
+  "place_id": "tw-082",
+  "revision": 4,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "鯉魚潭鳥類、水鳥與自然生態紀錄",
-    "en": "鯉魚潭鳥類、水鳥與自然生態紀錄",
-    "ja": "鯉魚潭鳥類、水鳥與自然生態紀錄"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "provisional",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.50803,
-      23.93493
-     ]
-    },
-    "uncertainty_m": null,
-    "derivation_method": "imported_from_v1_viewpoint_reference",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [
-    "e-d38-access-liyu-lake"
-   ],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-082-P05-01",
-   "camera_context_id": "CZ-tw-082-P05-01",
-   "target_id": "SG-tw-082-P05-01",
-   "type": "foreground_background",
-   "geometry_mode": "unknown",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": null,
-   "evidence_refs": [],
-   "derivation_method": null,
-   "uncertainty_note": "Imported V1 reference; angles and distance unknown."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-082-P05-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 23.93493,
-   "lon": 121.50803,
-   "label_i18n": {
-    "zh-TW": "鯉魚潭",
-    "en": "Liyu Lake · North Shore",
-    "ja": "鯉魚潭・北岸"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-082-P05-v2",
-  "status": "draft",
-  "genre_template": "general",
-  "template_version": "general-v0.1",
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-082-P05-01",
-    "role": "REQUIRED",
-    "domain": "ASTRONOMY",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-082-P05-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "computed",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "白天可拍時段：取樣時刻須落在民用日光（太陽 > −6°），夜間不成立。",
-     "en": "Daytime shooting hours: every sampled instant must be inside civil daylight (sun > -6 deg); night never qualifies.",
-     "ja": "日中撮影可能時間帯：サンプル時刻は民用薄明（太陽 > −6°）内であること。夜間は不成立。"
-    }
-   },
-   {
-    "id": "C-tw-082-P05-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "precipitation",
-    "operator": "lt",
-    "threshold": 0.2,
-    "unit": "mm/h",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-082-P05-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "降雨 <0.2 mm/h：一般白天紀錄以無雨為準；微雨容許度低於柔光題材，鏡頭與步道濕滑是安全考量。",
-     "en": "Rain < 0.2 mm/h: a general daytime record wants dry weather; the tolerance is tighter than a soft-light subject because a wet lens and trail are a safety concern.",
-     "ja": "降水 <0.2 mm/h：一般の日中記録は無雨基準。柔光題材より許容度が低いのはレンズ・遊歩道の濡れによる安全配慮。"
-    }
-   },
-   {
-    "id": "C-tw-082-P05-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "visibility",
-    "operator": "gte",
-    "threshold": 2.0,
-    "unit": "km",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-082-P05-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "evidence_review",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "能見度 ≥2 km：一般紀錄要看清湖面與對岸輪廓；濃霧或霾害時湖景失去可辨識度。",
-     "en": "Visibility >= 2 km: a general record must still read the lake surface and the far shore; fog or haze removes the landmark legibility.",
-     "ja": "視程 ≥2 km：一般記録では湖面と対岸の輪郭が判別できること。濃霧・霧霾時は景観の識別性が失われる。"
-    }
-   },
-   {
-    "id": "C-tw-082-P05-04",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "wind_speed_10m",
-    "operator": "lte",
-    "threshold": 5.0,
-    "unit": "m/s",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-082-P05-claim-01"
-    ],
-    "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "formula_derived",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "風 ≤5 m/s：一般白天紀錄的合理微風上限；強風掀浪、影響湖面倒影與手持穩定，但非營運資訊。",
-     "en": "Wind <= 5 m/s: a reasonable light-wind ceiling for a general daytime record; strong wind roughens the lake and hurts hand-held stability — weather, not an operations rule.",
-     "ja": "風 ≤5 m/s：一般日中記録の妥当な微風上限。強風は湖面を荒らし手持ち安定を損なう（気象条件であり運営情報ではない）。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
+    "en": "Bird and waterfowl wildlife photography at Liyu Lake",
+    "ja": "鯉魚潭の鳥・水鳥と自然生態の記録"
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "鯉魚潭（花蓮壽豐）湖畔與環潭步道的一般白天可拍紀錄——湖面、林緣與步道皆可入鏡，不綁定特定活動、水鳥或遊湖主題。判定只看一般白天條件：日光時段、降雨 <0.2 mm/h、能見度 ≥2 km、風 ≤5 m/s；營運與活動資訊不作為氣象否決。本題材設定上限為可拍（max_tier=PLAYABLE），卡片最高顯示 ○ 可拍。",
+    "en": "A general daytime record of Liyu Lake (Shoufeng, Hualien) — the lake surface, forest edge and lakeside trail, with no fixed activity, waterbird or boating theme. The verdict reads only general daylight conditions: a daylight window, rain < 0.2 mm/h, visibility >= 2 km and wind <= 5 m/s; operations and event information never veto the weather. The subject is capped at PLAYABLE, so a card never shows more than ○ shootable.",
+    "ja": "鯉魚潭（花蓮・寿豊）湖畔と環潭歩道の一般的な日中撮影記録——湖面・林縁・歩道を対象とし、特定の活動・水鳥・遊湖を主題に固定しない。判定は一般の日中条件のみ：日中の時間帯、降水 <0.2 mm/h、視程 ≥2 km、風 ≤5 m/s。運営・イベント情報は気象判定に用いない。上限は PLAYABLE のため、カードは最大でも ○ 撮影可 までしか表示しない。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-082-P05-01",
-     "metric": "light_window"
-    },
-    {
-     "id": "C-tw-082-P05-02",
-     "metric": "precipitation",
-     "op": "lt",
-     "value": 0.2
-    },
-    {
-     "id": "C-tw-082-P05-03",
-     "metric": "visibility",
-     "op": "gte",
-     "value": 2.0
-    },
-    {
-     "id": "C-tw-082-P05-04",
-     "metric": "wind_speed_10m",
-     "op": "lte",
-     "value": 5.0
+      "id": "CZ-tw-082-P05-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.50803,
+            23.93493
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "imported_from_v1_viewpoint_reference CL-DATA-38 2026-11-09: geometry no-conflict — no conflicting authoritative coordinate found in this pass; provisional/derived geometry retained as-is (documented, batch4-progress.json)",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "provisional",
+      "evidence_refs": [
+        "e-d38-access-liyu-lake"
+      ],
+      "access_notes_i18n": {
+        "zh-TW": "位於花蓮縣壽豐鄉池南村環潭北路100號（台9丙線約16K東轉入），全天開放；潭北遊客中心08:30–17:30。環潭自行車道約5公里，潭北與潭南均有停車場。大眾運輸：台灣好行縱谷花蓮線303（或303B/C）至鯉魚潭潭北遊客中心站，或花蓮客運1139。晚春螢火蟲季有夜間賞螢活動與專車（依縱管處公告），一般夜間湖畔無照明，沿環潭道路拍攝請穿反光衣物並靠邊行走；湖面晨霧與鯉魚山倒影以清晨光線最佳。",
+        "en": "At 100, Huantan North Rd, Chinan Village, Shoufeng Township, Hualien (turn east at ~16K on Hwy 9-C); open 24 h. Tanbei Visitor Center: 08:30–17:30. The ~5 km lakeside bike loop has parking at both the north and south ends. Transit: Taiwan Tourist Shuttle Valley-Hualien line 303 (or 303B/C) to Liyu Lake Tanbei Visitor Center stop, or Hualien Bus 1139. In late spring there are firefly-viewing nights and shuttle buses (per the East Rift Valley NSA notices); at other times the lakeshore is unlit — walk at the road edge in reflective clothing when shooting at night. Morning mist on the lake and the Carp Mountain reflection are best in early light.",
+        "ja": "花蓮県寿豊郷池南村環潭北路100号（台9丙線約16Kから東へ）。終日開放。潭北ビジターセンターは08:30〜17:30。約5kmの環湖自転車道があり、潭北・潭南双方に駐車場。交通：台湾好行縦谷花蓮線303（303B/Cも）で鯉魚潭潭北遊客中心下車、または花蓮客運1139。晩春の蛍シーズンは夜間鑑賞イベントと専用バスあり（縦谷風管処の発表による）。通常の夜間は湖畔に照明がないため、反射材を着けて道路端を歩くこと。湖面の朝霧と鯉魚山の倒影は早朝の光が最適。"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動。",
+        "en": "Follow on-site safety guidance.",
+        "ja": "現地の安全指示に従ってください。"
+      },
+      "altitude_m": 137
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-082-P05-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "鯉魚潭鳥類、水鳥與自然生態紀錄",
+        "en": "鯉魚潭鳥類、水鳥與自然生態紀錄",
+        "ja": "鯉魚潭鳥類、水鳥與自然生態紀錄"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "provisional",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.50803,
+            23.93493
+          ]
+        },
+        "uncertainty_m": null,
+        "derivation_method": "imported_from_v1_viewpoint_reference",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [
+        "e-d38-access-liyu-lake"
+      ],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-082-P05-01",
+      "camera_context_id": "CZ-tw-082-P05-01",
+      "target_id": "SG-tw-082-P05-01",
+      "type": "foreground_background",
+      "geometry_mode": "unknown",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": null,
+      "evidence_refs": [],
+      "derivation_method": null,
+      "uncertainty_note": "Imported V1 reference; angles and distance unknown."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-082-P05-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 23.93493,
+      "lon": 121.50803,
+      "label_i18n": {
+        "zh-TW": "鯉魚潭",
+        "en": "Liyu Lake · North Shore",
+        "ja": "鯉魚潭・北岸"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-082-P05-v2",
+    "status": "draft",
+    "genre_template": "general",
+    "template_version": "general-v0.1",
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-082-P05-01",
+        "role": "REQUIRED",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-082-P05-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "白天可拍時段：取樣時刻須落在民用日光（太陽 > −6°），夜間不成立。",
+          "en": "Daytime shooting hours: every sampled instant must be inside civil daylight (sun > -6 deg); night never qualifies.",
+          "ja": "日中撮影可能時間帯：サンプル時刻は民用薄明（太陽 > −6°）内であること。夜間は不成立。"
+        }
+      },
+      {
+        "id": "C-tw-082-P05-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "precipitation",
+        "operator": "lt",
+        "threshold": 0.2,
+        "unit": "mm/h",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-082-P05-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "降雨 <0.2 mm/h：一般白天紀錄以無雨為準；微雨容許度低於柔光題材，鏡頭與步道濕滑是安全考量。",
+          "en": "Rain < 0.2 mm/h: a general daytime record wants dry weather; the tolerance is tighter than a soft-light subject because a wet lens and trail are a safety concern.",
+          "ja": "降水 <0.2 mm/h：一般の日中記録は無雨基準。柔光題材より許容度が低いのはレンズ・遊歩道の濡れによる安全配慮。"
+        }
+      },
+      {
+        "id": "C-tw-082-P05-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "visibility",
+        "operator": "gte",
+        "threshold": 2.0,
+        "unit": "km",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-082-P05-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "evidence_review",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "能見度 ≥2 km：一般紀錄要看清湖面與對岸輪廓；濃霧或霾害時湖景失去可辨識度。",
+          "en": "Visibility >= 2 km: a general record must still read the lake surface and the far shore; fog or haze removes the landmark legibility.",
+          "ja": "視程 ≥2 km：一般記録では湖面と対岸の輪郭が判別できること。濃霧・霧霾時は景観の識別性が失われる。"
+        }
+      },
+      {
+        "id": "C-tw-082-P05-04",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "wind_speed_10m",
+        "operator": "lte",
+        "threshold": 5.0,
+        "unit": "m/s",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-082-P05-claim-01"
+        ],
+        "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "formula_derived",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "風 ≤5 m/s：一般白天紀錄的合理微風上限；強風掀浪、影響湖面倒影與手持穩定，但非營運資訊。",
+          "en": "Wind <= 5 m/s: a reasonable light-wind ceiling for a general daytime record; strong wind roughens the lake and hurts hand-held stability — weather, not an operations rule.",
+          "ja": "風 ≤5 m/s：一般日中記録の妥当な微風上限。強風は湖面を荒らし手持ち安定を損なう（気象条件であり運営情報ではない）。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-082-P05-01",
+          "metric": "light_window"
+        },
+        {
+          "id": "C-tw-082-P05-02",
+          "metric": "precipitation",
+          "op": "lt",
+          "value": 0.2
+        },
+        {
+          "id": "C-tw-082-P05-03",
+          "metric": "visibility",
+          "op": "gte",
+          "value": 2.0
+        },
+        {
+          "id": "C-tw-082-P05-04",
+          "metric": "wind_speed_10m",
+          "op": "lte",
+          "value": 5.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-082-P05-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [
+        "e-d38-access-liyu-lake"
+      ],
+      "audit_status": "UNKNOWN",
+      "scope_note": "CL-DATA-38 batch4 access verification 2026-11-09: transport/parking/hours/closures/permits verified against official sources (https://tour-hualien.hl.gov.tw/TourContent.aspx?n=44&s=1463 | https://www.taiwan.net.tw/m1.aspx?sno=0001124&id=3); unverifiable on-site details left to on-site notices (honest unknown)"
+    }
+  ],
+  "readiness": {
+    "research_level": "R0",
+    "gaps": [
+      "RESEARCH_GAP",
+      "GEOMETRY_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "runtime_catalog_v004_r4_2.json",
+    "source_revision": "v1-spot-tw-082",
+    "imported_at": "2026-10-21T20:51:45Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-082-P05-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [
-    "e-d38-access-liyu-lake"
-   ],
-   "audit_status": "UNKNOWN",
-   "scope_note": "CL-DATA-38 batch4 access verification 2026-11-09: transport/parking/hours/closures/permits verified against official sources (https://tour-hualien.hl.gov.tw/TourContent.aspx?n=44&s=1463 | https://www.taiwan.net.tw/m1.aspx?sno=0001124&id=3); unverifiable on-site details left to on-site notices (honest unknown)"
-  }
- ],
- "readiness": {
-  "research_level": "R0",
-  "gaps": [
-   "RESEARCH_GAP",
-   "GEOMETRY_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "runtime_catalog_v004_r4_2.json",
-  "source_revision": "v1-spot-tw-082",
-  "imported_at": "2026-10-21T20:51:45Z",
-  "review_status": "pending",
-  "reviewed_by": null
- }
 }

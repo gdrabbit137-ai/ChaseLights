@@ -334,6 +334,57 @@
           "when_condition": "C-tw-040-P06-06",
           "mode": "when_not_met"
         }
+      },
+      {
+        "id": "C-tw-040-P06-Q1",
+        "role": "QUALITY",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "galactic_core_altitude",
+        "operator": "gte",
+        "threshold": 20,
+        "unit": "degrees",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-040-P06-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MODIFIER",
+        "threshold_source": "formula_derived",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "銀河核心仰角加分（≥20°）：核心高懸時完全脫離地平線霾層，畫面品質最佳。冬季核心低於地平線不封殺星空（僅作品質層訊號）。3952m 高山環境，視野開闊，20° 是合理的優質門檻。",
+          "en": "Galactic core elevation bonus (>= 20 deg): when the core is elevated it clears the horizon haze completely, delivering the best image quality. Winter months when the core is below the horizon do not veto starry sky (quality signal only). At 3952 m with open views, 20 deg is a reasonable premium threshold.",
+          "ja": "銀河核心仰角加点（≥20°）：核心が高く昇れば地平線の霞を完全に脱し、画質が最良となる。冬季に核心が地平線下でも星空は否決しない（品質層のシグナルのみ）。3952m の高山環境で視野が開けており、20°は妥当な優良閾値。"
+        },
+        "genre_scope": "milky_way"
+      },
+      {
+        "id": "C-tw-040-P06-precipitation",
+        "role": "REQUIRED",
+        "domain": "ATMOSPHERIC_THERMODYNAMICS",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "precipitation",
+        "operator": "lt",
+        "threshold": 0.2,
+        "unit": "mm",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-040-P06-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "降水量（必要條件）：< 0.2 mm/h 確保無降雨，不影響星空拍攝與設備安全。",
+          "en": "Precipitation (required): < 0.2 mm/h ensures no rainfall affecting night sky photography and equipment safety.",
+          "ja": "降水量（必要条件）：< 0.2 mm/h で降雨なし、星空撮影と機材の安全を確保。"
+        }
       }
     ]
   },

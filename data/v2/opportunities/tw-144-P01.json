@@ -1,306 +1,331 @@
 {
- "schema_version": "2.2.0",
- "opportunity_id": "tw-144-P01",
- "place_id": "tw-144",
- "revision": 1,
- "lifecycle_status": "draft",
- "name_i18n": {
-  "zh-TW": "東眼山雲霧柳杉林",
-  "en": "Dongyanshan cloud-mist over cedar forest",
-  "ja": "東眼山の雲霧と柳杉林"
- },
- "description_i18n": {
-  "zh-TW": "「雲霧繚繞、整齊美麗的柳杉林」登頂海拔1,212m 一覽桃園到大台北（林業保育署官方原文）；與既有 拉拉山等點題材錯位。",
-  "en": "'Cloud-wrapped, neatly planted Japan-cedar forest' up to the 1,212 m summit with views to Taipei (Forestry Bureau official wording); disjoint from Lalashan subjects.",
-  "ja": "「雲霧に包まれた柳杉林」、標高1212mから桃園〜台北を一望（林業保育署公式）。"
- },
- "camera_contexts": [
-  {
-   "id": "CZ-tw-144-P01-01",
-   "kind": "area",
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.417492,
-      24.825135
-     ]
-    },
-    "uncertainty_m": 15,
-    "derivation_method": "CL-DATA-128 camera correction 2026-11-30: OSM node 5588811615 三等三角點 6261 ele 1213.165 (https://www.openstreetmap.org/node/5588811615, retrieved 2026-11-30) 24.825135,121.417492, with 東眼山 summit board node 12468291911 (3 m) and 東眼山瞭望台 tourism=viewpoint node 1474247330 (26 m) — the 東眼山 summit the place is named for (林業保育署 1,212 m). Supersedes the CL-DATA-66 point 24.8187490,121.4161228, 721 m N — the 東滿步道 traverse 720 m SSE below the summit, 1,200 m-ish contour, no summit feature nearby. Ground 1,212 m (林業保育署 東眼山 1,212 m; 三等三角點 6261 ele 1213.165).",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "verification_status": "verified",
-   "evidence_refs": [],
-   "access_notes_i18n": {
-    "zh-TW": "「雲霧繚繞、整齊美麗的柳杉林」登頂海拔1,212m 一覽桃園到大台北（林業保育署官方原文）；與既有 拉拉山等點題材錯位。（開放/營運狀態以現場公告為準。）",
-    "en": "'Cloud-wrapped, neatly planted Japan-cedar forest' up to the 1,212 m summit with views to Taipei (Forestry Bureau official wording); disjoint from Lalashan subjects. (Opening/operating status follows on-site notices.)",
-    "ja": "「雲霧に包まれた柳杉林」、標高1212mから桃園〜台北を一望（林業保育署公式）。（開放・営業状況は現地の案内に従う。）"
-   },
-   "safety_notes_i18n": {
-    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
-    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
-    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
-   },
-   "altitude_m": 1212.0
-  }
- ],
- "targets": [
-  {
-   "id": "SG-tw-144-P01-01",
-   "kind": "multi_component",
-   "name_i18n": {
+  "schema_version": "2.2.0",
+  "opportunity_id": "tw-144-P01",
+  "place_id": "tw-144",
+  "revision": 1,
+  "lifecycle_status": "draft",
+  "name_i18n": {
     "zh-TW": "東眼山雲霧柳杉林",
     "en": "Dongyanshan cloud-mist over cedar forest",
     "ja": "東眼山の雲霧と柳杉林"
-   },
-   "geometry": {
-    "kind": "point",
-    "status": "verified",
-    "geojson": {
-     "type": "Point",
-     "coordinates": [
-      121.417492,
-      24.825135
-     ]
-    },
-    "uncertainty_m": 15,
-    "derivation_method": "CL-DATA-128 target correction 2026-11-30: the subject is the place's own landscape/feature, so the camera stands on it; camera and subject share the same verified anchor 24.825135,121.417492.",
-    "source_geometry_revision": null,
-    "reason_if_absent": null
-   },
-   "phenomenon_model_id": null,
-   "evidence_refs": [],
-   "components": []
-  }
- ],
- "observation_relations": [
-  {
-   "id": "VR-tw-144-P01-01",
-   "camera_context_id": "CZ-tw-144-P01-01",
-   "target_id": "SG-tw-144-P01-01",
-   "type": "foreground_background",
-   "geometry_mode": "static_derived",
-   "azimuth_deg": null,
-   "elevation_deg": null,
-   "distance_m": 0.0,
-   "evidence_refs": [],
-   "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-128): the two recorded points are identical, so 0.0 m and an undefined bearing.",
-   "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
-  }
- ],
- "navigation_targets": [
-  {
-   "id": "NAV-tw-144-P01-01",
-   "status": "needs_review",
-   "target_type": "other",
-   "lat": 24.825135,
-   "lon": 121.417492,
-   "label_i18n": {
-    "zh-TW": "東眼山",
-    "en": "Dongyanshan tri-point (Fuxing)",
-    "ja": "東眼山"
-   },
-   "evidence_refs": [],
-   "confidence": "low"
-  }
- ],
- "condition_contract": {
-  "contract_id": "CC-tw-144-P01-v1",
-  "status": "draft",
-  "genre_template": "misty_forest",
-  "template_version": "cloud_sea-v0.1",
-  "recommendation_policy_version": null,
-  "conditions": [
-   {
-    "id": "C-tw-144-P01-01",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "fog_state",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-144-P01-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "formula_derived",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "森林霧判據：能見度進濃霧帶，或視程在候選帶內且濕度與露點差同時達飽和。",
-     "en": "Forest-fog gate: dense-fog visibility, or visibility inside the candidate band with humidity and dew-point spread both at saturation.",
-     "ja": "森林霧の判定：視程が濃霧帯にあるか、候補帯で湿度と露点差が同時に飽和に達した場合。"
-    }
-   },
-   {
-    "id": "C-tw-144-P01-02",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "light_window",
-    "operator": "none",
-    "threshold": null,
-    "unit": null,
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-144-P01-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "formula_derived",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "光窗條件：整段取樣時刻必須落在民用日光內。",
-     "en": "Light window: every sampled instant must fall inside civil daylight.",
-     "ja": "光窓条件：サンプル時刻のすべてが民用薄明の範囲内であること。"
-    }
-   },
-   {
-    "id": "C-tw-144-P01-03",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "precipitation",
-    "operator": "lt",
-    "threshold": 0.2,
-    "unit": "mm/h",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-144-P01-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "formula_derived",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "降水條件：降水強度低於門檻，避免雨幕遮蔽主體。",
-     "en": "Precipitation gate: intensity below the threshold so rain does not veil the subject.",
-     "ja": "降水条件：降水強度が閾値未満であること。"
-    }
-   },
-   {
-    "id": "C-tw-144-P01-04",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "wind_speed_10m",
-    "operator": "lte",
-    "threshold": 3.5,
-    "unit": "m/s",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-144-P01-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "formula_derived",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "地面風速條件：風速不超過門檻，否則霧層被吹散、枝葉晃動。",
-     "en": "Surface-wind gate: wind at or below the threshold, otherwise the fog disperses and foliage blurs.",
-     "ja": "地上風速条件：風速が閾値以下であること。"
-    }
-   },
-   {
-    "id": "C-tw-144-P01-05",
-    "role": "REQUIRED",
-    "domain": "WEATHER",
-    "evaluation_mode": "GUIDANCE",
-    "capability": "CONDITIONS",
-    "metric": "temperature_2m",
-    "operator": "gt",
-    "threshold": 0.0,
-    "unit": "°C",
-    "unknown_policy": "propagate_unknown",
-    "claim_refs": [
-     "tw-144-P01-claim-01"
-    ],
-    "model_binding": null,
-    "validation_status": "provisional",
-    "condition_tier": "MAIN",
-    "threshold_source": "formula_derived",
-    "calibration_status": "provisional",
-    "rationale_i18n": {
-     "zh-TW": "氣溫條件：氣溫高於 0 °C，避免降水以雪或霜出現。",
-     "en": "Temperature gate: air temperature above 0 °C so precipitation does not fall as snow or rime.",
-     "ja": "気温条件：気温が 0 °C を超えること。"
-    }
-   }
-  ],
-  "windows": {
-   "time_of_day": [
-    "civil_daylight"
-   ],
-   "seasonal": null
   },
-  "conditions_v2": {
-   "required": [
+  "description_i18n": {
+    "zh-TW": "「雲霧繚繞、整齊美麗的柳杉林」登頂海拔1,212m 一覽桃園到大台北（林業保育署官方原文）；與既有 拉拉山等點題材錯位。",
+    "en": "'Cloud-wrapped, neatly planted Japan-cedar forest' up to the 1,212 m summit with views to Taipei (Forestry Bureau official wording); disjoint from Lalashan subjects.",
+    "ja": "「雲霧に包まれた柳杉林」、標高1212mから桃園〜台北を一望（林業保育署公式）。"
+  },
+  "camera_contexts": [
     {
-     "id": "C-tw-144-P01-01",
-     "metric": "fog_state"
-    },
-    {
-     "id": "C-tw-144-P01-02",
-     "metric": "light_window"
-    },
-    {
-     "id": "C-tw-144-P01-03",
-     "metric": "precipitation",
-     "op": "lt",
-     "value": 0.2
-    },
-    {
-     "id": "C-tw-144-P01-04",
-     "metric": "wind_speed_10m",
-     "op": "lte",
-     "value": 3.5
-    },
-    {
-     "id": "C-tw-144-P01-05",
-     "metric": "temperature_2m",
-     "op": "gt",
-     "value": 0.0
+      "id": "CZ-tw-144-P01-01",
+      "kind": "area",
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.417492,
+            24.825135
+          ]
+        },
+        "uncertainty_m": 15,
+        "derivation_method": "CL-DATA-128 camera correction 2026-11-30: OSM node 5588811615 三等三角點 6261 ele 1213.165 (https://www.openstreetmap.org/node/5588811615, retrieved 2026-11-30) 24.825135,121.417492, with 東眼山 summit board node 12468291911 (3 m) and 東眼山瞭望台 tourism=viewpoint node 1474247330 (26 m) — the 東眼山 summit the place is named for (林業保育署 1,212 m). Supersedes the CL-DATA-66 point 24.8187490,121.4161228, 721 m N — the 東滿步道 traverse 720 m SSE below the summit, 1,200 m-ish contour, no summit feature nearby. Ground 1,212 m (林業保育署 東眼山 1,212 m; 三等三角點 6261 ele 1213.165).",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "verification_status": "verified",
+      "evidence_refs": [],
+      "access_notes_i18n": {
+        "zh-TW": "「雲霧繚繞、整齊美麗的柳杉林」登頂海拔1,212m 一覽桃園到大台北（林業保育署官方原文）；與既有 拉拉山等點題材錯位。（開放/營運狀態以現場公告為準。）",
+        "en": "'Cloud-wrapped, neatly planted Japan-cedar forest' up to the 1,212 m summit with views to Taipei (Forestry Bureau official wording); disjoint from Lalashan subjects. (Opening/operating status follows on-site notices.)",
+        "ja": "「雲霧に包まれた柳杉林」、標高1212mから桃園〜台北を一望（林業保育署公式）。（開放・営業状況は現地の案内に従う。）"
+      },
+      "safety_notes_i18n": {
+        "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+        "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+        "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+      },
+      "altitude_m": 1212.0
     }
-   ],
-   "quality": []
+  ],
+  "targets": [
+    {
+      "id": "SG-tw-144-P01-01",
+      "kind": "multi_component",
+      "name_i18n": {
+        "zh-TW": "東眼山雲霧柳杉林",
+        "en": "Dongyanshan cloud-mist over cedar forest",
+        "ja": "東眼山の雲霧と柳杉林"
+      },
+      "geometry": {
+        "kind": "point",
+        "status": "verified",
+        "geojson": {
+          "type": "Point",
+          "coordinates": [
+            121.417492,
+            24.825135
+          ]
+        },
+        "uncertainty_m": 15,
+        "derivation_method": "CL-DATA-128 target correction 2026-11-30: the subject is the place's own landscape/feature, so the camera stands on it; camera and subject share the same verified anchor 24.825135,121.417492.",
+        "source_geometry_revision": null,
+        "reason_if_absent": null
+      },
+      "phenomenon_model_id": null,
+      "evidence_refs": [],
+      "components": []
+    }
+  ],
+  "observation_relations": [
+    {
+      "id": "VR-tw-144-P01-01",
+      "camera_context_id": "CZ-tw-144-P01-01",
+      "target_id": "SG-tw-144-P01-01",
+      "type": "foreground_background",
+      "geometry_mode": "static_derived",
+      "azimuth_deg": null,
+      "elevation_deg": null,
+      "distance_m": 0.0,
+      "evidence_refs": [],
+      "derivation_method": "WGS84 Vincenty inverse camera->subject anchor, recomputed 2026-11-30 (CL-DATA-128): the two recorded points are identical, so 0.0 m and an undefined bearing.",
+      "uncertainty_note": "Single-point scene: the camera stands on the subject anchor, so the recorded points coincide and the bearing is undefined."
+    }
+  ],
+  "navigation_targets": [
+    {
+      "id": "NAV-tw-144-P01-01",
+      "status": "needs_review",
+      "target_type": "other",
+      "lat": 24.825135,
+      "lon": 121.417492,
+      "label_i18n": {
+        "zh-TW": "東眼山",
+        "en": "Dongyanshan tri-point (Fuxing)",
+        "ja": "東眼山"
+      },
+      "evidence_refs": [],
+      "confidence": "low"
+    }
+  ],
+  "condition_contract": {
+    "contract_id": "CC-tw-144-P01-v1",
+    "status": "draft",
+    "genre_template": "misty",
+    "template_version": "cloud_sea-v0.1",
+    "recommendation_policy_version": null,
+    "conditions": [
+      {
+        "id": "C-tw-144-P01-01",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "fog_state",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-144-P01-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "formula_derived",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "森林霧判據：能見度進濃霧帶，或視程在候選帶內且濕度與露點差同時達飽和。",
+          "en": "Forest-fog gate: dense-fog visibility, or visibility inside the candidate band with humidity and dew-point spread both at saturation.",
+          "ja": "森林霧の判定：視程が濃霧帯にあるか、候補帯で湿度と露点差が同時に飽和に達した場合。"
+        }
+      },
+      {
+        "id": "C-tw-144-P01-02",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "light_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-144-P01-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "formula_derived",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "光窗條件：整段取樣時刻必須落在民用日光內。",
+          "en": "Light window: every sampled instant must fall inside civil daylight.",
+          "ja": "光窓条件：サンプル時刻のすべてが民用薄明の範囲内であること。"
+        }
+      },
+      {
+        "id": "C-tw-144-P01-03",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "precipitation",
+        "operator": "lt",
+        "threshold": 0.2,
+        "unit": "mm/h",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-144-P01-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "formula_derived",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "降水條件：降水強度低於門檻，避免雨幕遮蔽主體。",
+          "en": "Precipitation gate: intensity below the threshold so rain does not veil the subject.",
+          "ja": "降水条件：降水強度が閾値未満であること。"
+        }
+      },
+      {
+        "id": "C-tw-144-P01-04",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "wind_speed_10m",
+        "operator": "lte",
+        "threshold": 3.5,
+        "unit": "m/s",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-144-P01-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "formula_derived",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "地面風速條件：風速不超過門檻，否則霧層被吹散、枝葉晃動。",
+          "en": "Surface-wind gate: wind at or below the threshold, otherwise the fog disperses and foliage blurs.",
+          "ja": "地上風速条件：風速が閾値以下であること。"
+        }
+      },
+      {
+        "id": "C-tw-144-P01-05",
+        "role": "REQUIRED",
+        "domain": "WEATHER",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "temperature_2m",
+        "operator": "gt",
+        "threshold": 0.0,
+        "unit": "°C",
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-144-P01-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MAIN",
+        "threshold_source": "formula_derived",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "氣溫條件：氣溫高於 0 °C，避免降水以雪或霜出現。",
+          "en": "Temperature gate: air temperature above 0 °C so precipitation does not fall as snow or rime.",
+          "ja": "気温条件：気温が 0 °C を超えること。"
+        }
+      },
+      {
+        "id": "C-tw-144-P01-Q1",
+        "role": "QUALITY",
+        "domain": "ASTRONOMY",
+        "evaluation_mode": "GUIDANCE",
+        "capability": "CONDITIONS",
+        "metric": "morning_window",
+        "operator": "none",
+        "threshold": null,
+        "unit": null,
+        "unknown_policy": "propagate_unknown",
+        "claim_refs": [
+          "tw-144-P01-claim-01"
+        ],
+        "model_binding": null,
+        "validation_status": "provisional",
+        "condition_tier": "MODIFIER",
+        "threshold_source": "computed",
+        "calibration_status": "provisional",
+        "rationale_i18n": {
+          "zh-TW": "晨窗（優先窗，加分項）：日出後 1–3 小時是森林輻射霧最濃、光線斜射最佳的重疊段；此窗成立時拍攝優先度最高，但屬 MODIFIER——不單獨否決。1212m 中海拔柳杉林，晨光斜射下整齊林相更顯結構美。",
+          "en": "Morning window (priority, advisory): the 1-3 h after sunrise is where radiation fog is thickest and slant light best — the highest-priority shooting overlap; MODIFIER tier, never a lone veto. At 1212 m in orderly cedar rows, slant morning light reveals structural beauty.",
+          "ja": "朝の窓（優先窓、加点項）：日の出後1-3時間は放射霧が最も濃く斜光が最良の重なり；成立時は最優先だが MODIFIER——単独では否決しない。1212m の整然とした柳杉林では斜光が構造美を引き立てる。"
+        }
+      }
+    ],
+    "windows": {
+      "time_of_day": [
+        "civil_daylight"
+      ],
+      "seasonal": null
+    },
+    "conditions_v2": {
+      "required": [
+        {
+          "id": "C-tw-144-P01-01",
+          "metric": "fog_state"
+        },
+        {
+          "id": "C-tw-144-P01-02",
+          "metric": "light_window"
+        },
+        {
+          "id": "C-tw-144-P01-03",
+          "metric": "precipitation",
+          "op": "lt",
+          "value": 0.2
+        },
+        {
+          "id": "C-tw-144-P01-04",
+          "metric": "wind_speed_10m",
+          "op": "lte",
+          "value": 3.5
+        },
+        {
+          "id": "C-tw-144-P01-05",
+          "metric": "temperature_2m",
+          "op": "gt",
+          "value": 0.0
+        }
+      ],
+      "quality": []
+    }
+  },
+  "evidence_claims": [
+    {
+      "claim_id": "tw-144-P01-claim-01",
+      "claim_type": "existence",
+      "evidence_refs": [
+        "e-d66-web-dongyanshan-tripoint"
+      ],
+      "audit_status": "UNKNOWN",
+      "scope_note": "CL-DATA-66 wave-1 scoreless admission (owner ruling 2026-11-11: verification + 5km subject-disjoint dedupe; NO rubric/AGLI scoring); coordinates/elevation web-verified 2026-11-11 (sources in camera derivation_method and data/v2/audits/cl-data-66_web_evidence.json); 查無權威源之海拔誠實留空 (null); thresholds provisional pending real-shoot calibration."
+    }
+  ],
+  "readiness": {
+    "research_level": "R1",
+    "gaps": [
+      "RESEARCH_GAP"
+    ]
+  },
+  "provenance": {
+    "source_catalog": "CL-DATA-66 Tier-A wave-1 intake (owner-list streams, scoreless 2026-11-11)",
+    "source_revision": "cl-data-66:dongyanshan-tripoint",
+    "imported_at": "2026-11-11T00:00:00Z",
+    "review_status": "pending",
+    "reviewed_by": null
   }
- },
- "evidence_claims": [
-  {
-   "claim_id": "tw-144-P01-claim-01",
-   "claim_type": "existence",
-   "evidence_refs": [
-    "e-d66-web-dongyanshan-tripoint"
-   ],
-   "audit_status": "UNKNOWN",
-   "scope_note": "CL-DATA-66 wave-1 scoreless admission (owner ruling 2026-11-11: verification + 5km subject-disjoint dedupe; NO rubric/AGLI scoring); coordinates/elevation web-verified 2026-11-11 (sources in camera derivation_method and data/v2/audits/cl-data-66_web_evidence.json); 查無權威源之海拔誠實留空 (null); thresholds provisional pending real-shoot calibration."
-  }
- ],
- "readiness": {
-  "research_level": "R1",
-  "gaps": [
-   "RESEARCH_GAP"
-  ]
- },
- "provenance": {
-  "source_catalog": "CL-DATA-66 Tier-A wave-1 intake (owner-list streams, scoreless 2026-11-11)",
-  "source_revision": "cl-data-66:dongyanshan-tripoint",
-  "imported_at": "2026-11-11T00:00:00Z",
-  "review_status": "pending",
-  "reviewed_by": null
- }
 }
