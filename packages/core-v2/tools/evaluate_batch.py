@@ -1038,7 +1038,10 @@ FOG_DENSITY_DIAGNOSTIC_ONLY = True
 # White-wall threshold (hard brake)
 FOG_WHITE_WALL_M = 50
 
-# Data conflict detection range
+# Explicit no-fog threshold (CL-DATA-73-v2: vis > 10000m with no conflicts)
+FOG_NO_FOG_THRESHOLD_M = 10000
+
+# Data conflict detection range (up to 40000m for abnormal value check)
 FOG_CONFLICT_CHECK_MAX_M = 40000
 
 # Fog type routing table (opportunity_id -> fog_type)
@@ -1056,7 +1059,7 @@ FOG_TYPE_ROUTING = {
     'tw-146-P01': 'orographic',  # 藤枝
     'tw-177-P02': 'orographic',  # 特富野
     'tw-151-P03': 'orographic',  # 內洞（山谷）
-    'us-020-P02': 'orographic',  # Lady Bird Johnson（海岸山林，無海拔）
+    'us-020-P02': 'orographic',  # Lady Bird Johnson（海岸山林，SRTM 439m）
     
     # Radiation fog (lakeside) — 1 point
     'tw-082-P09': 'radiation',   # 鯉魚潭
@@ -1116,12 +1119,11 @@ def _precheck_visibility_v2(vis, rh, cloud_low, temp, dewpoint):
         diagnostic['conflicts'] = conflicts
         return ('pending', '_'.join(conflicts), diagnostic)
     
-    # 4. Explicitly no fog (vis > 40000 with no conflicts)
-    # NOTE: This is now unreachable due to step 1 check, but kept for clarity
-    if vis > FOG_CONFLICT_CHECK_MAX_M:
+    # 4. Explicitly no fog (vis > 10000m with no conflicts)
+    if vis > FOG_NO_FOG_THRESHOLD_M:
         return ('fail_no_fog', f'vis_{vis}m_no_fog', diagnostic)
     
-    # 5. Normal range (50-40000, no conflicts)
+    # 5. Normal range (50-10000, no conflicts)
     return ('ok', None, diagnostic)
 
 
