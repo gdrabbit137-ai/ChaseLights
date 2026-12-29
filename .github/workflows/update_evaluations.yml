@@ -430,9 +430,13 @@ jobs:
           python ops/app/build_app_v1_data.py
           python -m pip install --quiet 'boto3>=1.34'
           python ops/pages/r2_sync.py --apply --only app --workers 4
+          # Report what this run wrote. Deliberately NOT a fetch of the public URL:
+          # app/v1/index.json is served with max-age=60, so a read-back here races
+          # the CDN and reds a run whose upload already landed.
           python - <<'PY'
-          import json, urllib.request
-          with urllib.request.urlopen("https://data.chaselights.app/app/v1/index.json") as fh:
-              index = json.load(fh)
+          import json
+          index = json.load(open("app/v1/index.json", encoding="utf-8"))
           print("app/v1 generated:", index.get("generated"), "files:", len(index.get("files") or []))
+          for entry in index.get("files") or []:
+              print("  ", entry.get("file"), entry.get("modified"))
           PY
