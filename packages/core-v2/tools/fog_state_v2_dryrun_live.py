@@ -421,6 +421,7 @@ def compare_fog_states(opp_id, altitude_m, hour_rows, open_meteo_data, start_off
         'cloud_only_pass_count': 0,
         'radiation_4of5_count': 0,
         'radiation_5of5_count': 0,
+        'fog_density_optimal_count': 0,  # CL-DATA-73-v2 #6: 0.1-0.35km (100-350m)
         'differences': [],
         'white_wall_samples': [],
         'conflict_samples': [],
@@ -459,6 +460,10 @@ def compare_fog_states(opp_id, altitude_m, hour_rows, open_meteo_data, start_off
         
         if v2_pass is True:
             stats['v2_pass'] += 1
+            
+            # CL-DATA-73-v2 #6: fog_density_optimal (0.1-0.35km / 100-350m)
+            if vis is not None and 0.1 <= vis <= 0.35:
+                stats['fog_density_optimal_count'] += 1
             
             # Check cloud_only_pass flag
             if v2_diagnostic.get('cloud_only_pass'):
