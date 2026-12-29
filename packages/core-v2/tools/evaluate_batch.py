@@ -1151,11 +1151,10 @@ def _check_orographic_fog_v2(altitude_m, values):
     
     # Path A: has altitude → interpolate RH at viewpoint
     if altitude_m is not None:
-        # TODO: implement RH interpolation using geopotential_height levels
-        # For now, use a placeholder (will be implemented when dry-run reveals format)
-        rh_at_altitude = None  # interpolate_rh_at_altitude(altitude_m, values)
+        # CL-DATA-73-v2 #2: Use pre-computed rh_at_altitude if available (from dry-run)
+        rh_at_altitude = _cell_value(values, 'rh_at_altitude')
         
-        # Fallback: if interpolation fails, use ground RH as approximation
+        # Fallback: if not provided, use ground RH_2m as approximation
         if rh_at_altitude is None:
             rh_at_altitude = _cell_value(values, 'relative_humidity_2m')
         
