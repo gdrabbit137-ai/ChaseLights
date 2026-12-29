@@ -275,43 +275,91 @@ def build_hour_rows(open_meteo_data, start_offset_hours=48):
 
 
 def compute_prev_day_data(open_meteo_data, current_hour_index):
-    """Compute prev_day_data for radiation fog scoring.
+    """Compute prev_day_data for radiation fog scoring (CL-DATA-73-v2 #4).
+    
+    Fixed calculation aligned with v5.3 spec (not sliding window):
     
     Args:
         open_meteo_data: dict from Open-Meteo API (includes past_days history)
         current_hour_index: index of current hour in hourly array (includes past offset)
     
     Returns: dict with keys:
-        - temp_range: 前一日最高溫 − 當日清晨最低溫
-        - cloud_night_avg: 當日 00-06 平均總雲量
+        - temp_range: 前一日（D-1）白天 06-18 最高溫 − 當日（D）清晨 00-06 最低溫
+        - cloud_night_avg: 當日（D）00-06 平均總雲量
         - precip_48h: 前 48h 累積降水
     """
     hourly = open_meteo_data.get('hourly', {})
+    times = hourly.get('time', [])
     
-    # Get time series
+    if current_hour_index >= len(times):
+        # Out of bounds, return default
+        return {
+            'temp_range': 0.0,
+            'cloud_night_avg': 100.0,
+            'precip_48h': 0.0
+        }
+    
+    from datetime import datetime, timedelta
+    
+    # Parse current hour time (ISO 8601, e.g. "2026-12-30T12:00")
+    current_time_str = times[current_hour_index]
+    current_dt = datetime.fromisoformat(current_time_str.replace('Z', '+00:00'))
+    
+    # === temp_range: 前一日白天最高溫 - 當日清晨最低溫 ===
+    # 當日 00:00 (midnight)
+    today_midnight = current_dt.replace(hour=0, minute=0, second=0, microsecond=0)
+    
+    # 前一日 06:00-18:00 (白天)
+    prev_day_daytime_start = today_midnight - timedelta(hours=18)  # 前日 06:00
+    prev_day_daytime_end = today_midnight - timedelta(hours=6)     # 前日 18:00
+    
+    # 當日 00:00-06:00 (清晨)
+    morning_start = today_midnight
+    morning_end = today_midnight + timedelta(hours=6)
+    
+    # Find indices for prev_day daytime (06-18)
     temps = hourly.get('temperature_2m', [])
-    clouds = hourly.get('cloud_cover', [])
-    precips = hourly.get('precipitation', [])
+    prev_day_daytime_temps = []
+    morning_temps = []
     
-    # Prev day temp range (previous 24h max - current hour min)
-    prev_24h_start = max(0, current_hour_index - 24)
-    prev_24h_temps = [t for t in temps[prev_24h_start:current_hour_index] if t is not None]
+    for idx, t_str in enumerate(times):
+        t_dt = datetime.fromisoformat(t_str.replace('Z', '+00:00'))
+        
+        if prev_day_daytime_start <= t_dt < prev_day_daytime_end:
+            if idx < len(temps) and temps[idx] is not None:
+                prev_day_daytime_temps.append(temps[idx])
+        
+        if morning_start <= t_dt < morning_end:
+            if idx < len(temps) and temps[idx] is not None:
+                morning_temps.append(temps[idx])
     
     temp_range = 0.0
-    if prev_24h_temps:
-        temp_max = max(prev_24h_temps)
-        temp_min = min(prev_24h_temps)
-        temp_range = temp_max - temp_min
+    if prev_day_daytime_temps and morning_temps:
+        temp_max_prev_day = max(prev_day_daytime_temps)
+        temp_min_morning = min(morning_temps)
+        temp_range = temp_max_prev_day - temp_min_morning
     
-    # Night cloud avg (assume 00-06 local time, approximate as last 6h before current)
-    night_start = max(0, current_hour_index - 6)
-    night_clouds = [c for c in clouds[night_start:current_hour_index] if c is not None]
+    # === cloud_night_avg: 當日 00-06 平均總雲量 ===
+    clouds = hourly.get('cloud_cover', [])
+    morning_clouds = []
     
-    cloud_night_avg = sum(night_clouds) / len(night_clouds) if night_clouds else 100.0
+    for idx, t_str in enumerate(times):
+        t_dt = datetime.fromisoformat(t_str.replace('Z', '+00:00'))
+        
+        if morning_start <= t_dt < morning_end:
+            if idx < len(clouds) and clouds[idx] is not None:
+                morning_clouds.append(clouds[idx])
     
-    # Precip 48h
-    precip_48h_start = max(0, current_hour_index - 48)
-    precip_48h_vals = [p for p in precips[precip_48h_start:current_hour_index] if p is not None]
+    cloud_night_avg = sum(morning_clouds) / len(morning_clouds) if morning_clouds else 100.0
+    
+    # === precip_48h: 前 48h 累積降水 ===
+    precips = hourly.get('precipitation', [])
+    precip_48h_start = current_hour_index - 48
+    precip_48h_vals = []
+    
+    for idx in range(max(0, precip_48h_start), current_hour_index):
+        if idx < len(precips) and precips[idx] is not None:
+            precip_48h_vals.append(precips[idx])
     
     precip_48h = sum(precip_48h_vals) if precip_48h_vals else 0.0
     
