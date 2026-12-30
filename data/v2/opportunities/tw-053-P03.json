@@ -1,347 +1,347 @@
 {
-  "schema_version": "2.2.0",
-  "opportunity_id": "tw-053-P03",
-  "place_id": "tw-053",
-  "revision": 2,
-  "lifecycle_status": "draft",
-  "name_i18n": {
-    "zh-TW": "杉林溪迷霧森林",
-    "en": "Sun Link Sea morning fog forest",
-    "ja": "杉林渓の朝霧の森"
-  },
-  "description_i18n": {
-    "zh-TW": "杉林溪中海拔濕潤溪谷森林的晨霧——霧沿松瀧岩溪谷爬升、漫進針闊葉樹冠。霧是主角：能見度 50–500 m 的清晨斜光最優；本題材與松瀧岩瀑布（水流特寫）題材錯位——本點拍的是霧與樹影。 可拍底線：霧成立、降雨 <0.2 mm/h、微風與日光時段；晨窗與柔光窗為加分項，符合時列為推薦。",
-    "en": "Morning fog in the humid mid-elevation valley forest of Sun Link Sea — mist climbs the Songluoyan ravine and drifts into the mixed canopy. The fog IS the subject: 50-500 m visibility in slanted morning light is prime; disjoint from the waterfall subject (this shoots fog and tree silhouettes). Shootable floor: fog present, rain < 0.2 mm/h, light wind and a daylight window; the morning and soft-light windows are bonuses that lift the hour to recommended.",
-    "ja": "杉林渓の中標高・湿潤な渓谷林の朝霧——霧は松瀧岩の谷を這い上がり混生の樹冠へ。霧が主役：視程50-500mの朝の斜光が狙い目。滝の被写体とは別物（この題材は霧と樹影）。 撮影可の下限：霧の成立、降水 <0.2 mm/h、微風、日中の時間帯。朝の窓と柔光の窓は加点項で、成立すれば推奨になる。"
-  },
-  "camera_contexts": [
-    {
-      "id": "CZ-tw-053-P03-01",
-      "kind": "area",
-      "geometry": {
-        "kind": "point",
-        "status": "provisional",
-        "geojson": {
-          "type": "Point",
-          "coordinates": [
-            120.792,
-            23.632
-          ]
-        },
-        "uncertainty_m": null,
-        "derivation_method": "inherited_from_place_opportunity_geometry",
-        "source_geometry_revision": null,
-        "reason_if_absent": null
-      },
-      "verification_status": "provisional",
-      "evidence_refs": [],
-      "access_notes_i18n": {
-        "zh-TW": "存取資訊沿用該遊樂區／步道既有入口記錄；清晨拍霧請先確認入園與道路開放時間。",
-        "en": "Access reuses the recreation area / trail's existing entrance records; confirm park entry and road opening hours before pre-dawn fog shoots.",
-        "ja": "アクセスは当該遊楽区・遊歩道の既存入口情報に従う。早朝の霧撮影の前に入園・道路開放時間を確認すること。"
-      },
-      "safety_notes_i18n": {
-        "zh-TW": "霧中能見度低，請結伴、穿亮色衣物並攜照明；濕滑步道小心。",
-        "en": "Visibility inside fog is low: hike in company, wear bright clothing, carry a light; beware slippery trail sections.",
-        "ja": "霧中は視界が悪い。同行者を連れ、目立つ服装とライトを携行し、滑りやすい遊歩道に注意すること。"
-      },
-      "altitude_m": 1693.0
-    }
-  ],
-  "targets": [
-    {
-      "id": "SG-tw-053-P03-01",
-      "kind": "multi_component",
-      "name_i18n": {
-        "zh-TW": "杉林溪晨霧森林（霧）",
-        "en": "Sun Link Sea morning fog forest (fog)",
-        "ja": "杉林渓の朝霧の森（霧）"
-      },
-      "geometry": {
-        "kind": "point",
-        "status": "provisional",
-        "geojson": {
-          "type": "Point",
-          "coordinates": [
-            120.792,
-            23.632
-          ]
-        },
-        "uncertainty_m": null,
-        "derivation_method": "inherited_from_place_opportunity_geometry",
-        "source_geometry_revision": null,
-        "reason_if_absent": null
-      },
-      "phenomenon_model_id": null,
-      "evidence_refs": [],
-      "components": []
-    }
-  ],
-  "observation_relations": [
-    {
-      "id": "VR-tw-053-P03-01",
-      "camera_context_id": "CZ-tw-053-P03-01",
-      "target_id": "SG-tw-053-P03-01",
-      "type": "foreground_background",
-      "geometry_mode": "unknown",
-      "azimuth_deg": null,
-      "elevation_deg": null,
-      "distance_m": null,
-      "evidence_refs": [],
-      "derivation_method": null,
-      "uncertainty_note": "Inherited from the place's existing canonical opportunity geometry (provisional)."
-    }
-  ],
-  "navigation_targets": [
-    {
-      "id": "NAV-tw-053-P03-01",
-      "status": "needs_review",
-      "target_type": "other",
-      "lat": 23.632,
-      "lon": 120.792,
-      "label_i18n": {
-        "zh-TW": "杉林溪",
-        "en": "Sun Link Sea Forest Recreation Area",
-        "ja": "杉林渓"
-      },
-      "evidence_refs": [],
-      "confidence": "low"
-    }
-  ],
-  "evidence_claims": [
-    {
-      "claim_id": "tw-053-P03-claim-01",
-      "claim_type": "existence",
-      "evidence_refs": [],
-      "audit_status": "UNKNOWN",
-      "scope_note": "CL-DATA-73 misty-forest mount from the canonical place record; owner-approved fog-subject genre (CL-DATA-73 ticket directive); no independent photographic evidence attached yet."
-    }
-  ],
-  "readiness": {
-    "research_level": "R0",
-    "gaps": [
-      "RESEARCH_GAP",
-      "GEOMETRY_GAP"
-    ]
-  },
-  "provenance": {
-    "source_catalog": "misty_forest_mount_v0.1",
-    "source_revision": "mount-misty-tw-053-from-tw-053-P01",
-    "imported_at": "2026-11-16T00:00:00Z",
-    "review_status": "pending",
-    "reviewed_by": null
-  },
-  "condition_contract": {
-    "contract_id": "CC-tw-053-P03-v1",
-    "status": "draft",
-    "genre_template": "misty",
-    "recommendation_policy_version": null,
-    "conditions": [
-      {
-        "id": "C-tw-053-P03-01",
-        "role": "REQUIRED",
-        "domain": "WEATHER",
-        "evaluation_mode": "GUIDANCE",
-        "capability": "CONDITIONS",
-        "metric": "fog_state",
-        "operator": "none",
-        "threshold": null,
-        "unit": null,
-        "unknown_policy": "propagate_unknown",
-        "claim_refs": [
-          "tw-053-P03-claim-01"
-        ],
-        "model_binding": null,
-        "validation_status": "provisional",
-        "condition_tier": "MAIN",
-        "threshold_source": "formula_derived",
-        "calibration_status": "provisional",
-        "rationale_i18n": {
-          "zh-TW": "森林霧判據：能見度進濃霧帶，或視程在候選帶內且濕度與露點差同時達飽和。",
-          "en": "Forest-fog gate: dense-fog visibility, or visibility inside the candidate band with humidity and dew-point spread both at saturation.",
-          "ja": "森林霧の判定：視程が濃霧帯にあるか、候補帯で湿度と露点差が同時に飽和に達した場合。"
-        }
-      },
-      {
-        "id": "C-tw-053-P03-02",
-        "role": "REQUIRED",
-        "domain": "ASTRONOMY",
-        "evaluation_mode": "GUIDANCE",
-        "capability": "CONDITIONS",
-        "metric": "light_window",
-        "operator": "none",
-        "threshold": null,
-        "unit": null,
-        "unknown_policy": "propagate_unknown",
-        "claim_refs": [],
-        "model_binding": null,
-        "validation_status": "provisional",
-        "condition_tier": "MAIN",
-        "threshold_source": "computed",
-        "calibration_status": "provisional",
-        "rationale_i18n": {
-          "zh-TW": "可拍時段（必要條件）：取樣時刻必須落在民用日光（太陽 > −6°）；夜間不成立（看不見樹）。這是可拍底線的時段門檻；晨昏斜光另列加分項。",
-          "en": "Shootable hours (necessary condition): every sampled instant must fall inside civil daylight (sun > -6 deg); night never qualifies (the trees cannot be seen). This is the time-of-day floor; slanted light is a separate bonus.",
-          "ja": "撮影可能時間帯（必要条件）：サンプル時刻はすべて民用薄明（太陽 > −6°）内であること。夜間は不成立（木が見えない）。斜光は別途の加点項。"
-        }
-      },
-      {
-        "id": "C-tw-053-P03-03",
-        "role": "REQUIRED",
-        "domain": "WEATHER",
-        "evaluation_mode": "GUIDANCE",
-        "capability": "CONDITIONS",
-        "metric": "precipitation",
-        "operator": "lt",
-        "threshold": 0.2,
-        "unit": "mm/h",
-        "unknown_policy": "propagate_unknown",
-        "claim_refs": [
-          "tw-053-P03-claim-01"
-        ],
-        "model_binding": null,
-        "validation_status": "provisional",
-        "condition_tier": "MAIN",
-        "threshold_source": "formula_derived",
-        "calibration_status": "provisional",
-        "rationale_i18n": {
-          "zh-TW": "降水條件：降水強度低於門檻，避免雨幕遮蔽主體。",
-          "en": "Precipitation gate: intensity below the threshold so rain does not veil the subject.",
-          "ja": "降水条件：降水強度が閾値未満であること。"
-        }
-      },
-      {
-        "id": "C-tw-053-P03-04",
-        "role": "REQUIRED",
-        "domain": "WEATHER",
-        "evaluation_mode": "GUIDANCE",
-        "capability": "CONDITIONS",
-        "metric": "wind_speed_10m",
-        "operator": "lte",
-        "threshold": 3.0,
-        "unit": "m/s",
-        "unknown_policy": "propagate_unknown",
-        "claim_refs": [],
-        "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
-        "validation_status": "provisional",
-        "condition_tier": "MAIN",
-        "threshold_source": "formula_derived",
-        "calibration_status": "provisional",
-        "rationale_i18n": {
-          "zh-TW": "微風 ≤3.0 m/s：風是霧的侵蝕媒介——風吹散霧，林內霧幕隨風速上升快速消散；此值依本點地形設定（深谷遮蔽點依實況放寬）。",
-          "en": "Light wind <= 3.0 m/s: wind erodes fog — gusts disperse the forest fog veil and it decays fast as wind rises; this value is set for this spot's terrain (deep sheltered valleys may be relaxed).",
-          "ja": "微風 3.0 m/s 以下：風は霧を侵食し、風速上昇とともに林内の霧は急速に消える。値は本地点の地形に合わせて設定（深い谷の遮蔽点は実況により緩和）。"
-        }
-      },
-      {
-        "id": "C-tw-053-P03-05",
-        "role": "REQUIRED",
-        "domain": "WEATHER",
-        "evaluation_mode": "GUIDANCE",
-        "capability": "CONDITIONS",
-        "metric": "temperature_2m",
-        "operator": "gt",
-        "threshold": 0.0,
-        "unit": "°C",
-        "unknown_policy": "propagate_unknown",
-        "claim_refs": [
-          "tw-053-P03-claim-01"
-        ],
-        "model_binding": null,
-        "validation_status": "provisional",
-        "condition_tier": "MAIN",
-        "threshold_source": "formula_derived",
-        "calibration_status": "provisional",
-        "rationale_i18n": {
-          "zh-TW": "氣溫條件：氣溫高於 0 °C，避免降水以雪或霜出現。",
-          "en": "Temperature gate: air temperature above 0 °C so precipitation does not fall as snow or rime.",
-          "ja": "気温条件：気温が 0 °C を超えること。"
-        }
-      },
-      {
-        "id": "C-tw-053-P03-06",
-        "role": "QUALITY",
-        "domain": "ASTRONOMY",
-        "evaluation_mode": "GUIDANCE",
-        "capability": "CONDITIONS",
-        "metric": "soft_light_window",
-        "operator": "none",
-        "threshold": null,
-        "unit": null,
-        "unknown_policy": "propagate_unknown",
-        "claim_refs": [],
-        "model_binding": null,
-        "validation_status": "provisional",
-        "condition_tier": "BONUS",
-        "threshold_source": "computed",
-        "calibration_status": "provisional",
-        "rationale_i18n": {
-          "zh-TW": "柔光窗（加分項，非門檻）：斜射柔光讓霧幕層次與苔綠更細緻；成立時提高推薦度，不成立不否決——可拍底線只要求日光時段、霧、無雨與微風。",
-          "en": "Soft-light window (bonus, never a gate): slant diffuse light renders the fog veil and the moss more finely; it lifts the recommendation when present and never vetoes when absent — the shootable floor only requires daylight, fog, no rain and light wind.",
-          "ja": "柔光の窓（加点項、ゲートではない）：斜光の拡散光は霧の層と苔の緑を繊細に描く。成立時に推奨度を上げ、不成立でも否決しない——撮影可の下限は日中・霧・無雨・微風のみ。"
-        }
-      },
-      {
-        "id": "C-tw-053-P03-07",
-        "role": "QUALITY",
-        "domain": "ASTRONOMY",
-        "evaluation_mode": "GUIDANCE",
-        "capability": "CONDITIONS",
-        "metric": "morning_window",
-        "operator": "none",
-        "threshold": null,
-        "unit": null,
-        "unknown_policy": "propagate_unknown",
-        "claim_refs": [],
-        "model_binding": null,
-        "validation_status": "provisional",
-        "condition_tier": "MODIFIER",
-        "threshold_source": "computed",
-        "calibration_status": "provisional",
-        "rationale_i18n": {
-          "zh-TW": "晨窗（優先窗，加分項）：日出後 1–3 小時是輻射霧最濃、斜光最佳的重疊段；成立時推薦度最高，屬加分項、不單獨否決（夜間由可拍時段排除）。極區無日出事件時誠實 UNKNOWN。",
-          "en": "Morning window (priority, bonus): the 1-3 h after sunrise is where radiation fog is thickest and slant light best — the highest-priority overlap; a bonus that never vetoes alone (night is excluded by the shootable-hours gate). Polar no-sunrise spans degrade honestly to UNKNOWN.",
-          "ja": "朝の窓（優先窓、加点項）：日の出後1-3時間は放射霧が最も濃く斜光が最良の重なり。成立時は最優先だが加点項であり単独では否決しない（夜間は撮影可能時間帯で排除）。極域で日の出がない場合は誠実にUNKNOWN。"
-        }
-      }
-    ],
-    "windows": {
-      "time_of_day": [
-        "civil_daylight"
-      ],
-      "seasonal": null
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-053-P03",
+ "place_id": "tw-053",
+ "revision": 2,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "杉林溪晨霧森林",
+  "en": "Sun Link Sea morning fog forest",
+  "ja": "杉林渓の朝霧の森"
+ },
+ "description_i18n": {
+  "zh-TW": "杉林溪中海拔濕潤溪谷森林的晨霧——霧沿松瀧岩溪谷爬升、漫進針闊葉樹冠。霧是主角：能見度 50–500 m 的清晨斜光最優；本題材與松瀧岩瀑布（水流特寫）題材錯位——本點拍的是霧與樹影。 可拍底線：霧成立、降雨 <0.2 mm/h、微風與日光時段；晨窗與柔光窗為加分項，符合時列為推薦。",
+  "en": "Morning fog in the humid mid-elevation valley forest of Sun Link Sea — mist climbs the Songluoyan ravine and drifts into the mixed canopy. The fog IS the subject: 50-500 m visibility in slanted morning light is prime; disjoint from the waterfall subject (this shoots fog and tree silhouettes). Shootable floor: fog present, rain < 0.2 mm/h, light wind and a daylight window; the morning and soft-light windows are bonuses that lift the hour to recommended.",
+  "ja": "杉林渓の中標高・湿潤な渓谷林の朝霧——霧は松瀧岩の谷を這い上がり混生の樹冠へ。霧が主役：視程50-500mの朝の斜光が狙い目。滝の被写体とは別物（この題材は霧と樹影）。 撮影可の下限：霧の成立、降水 <0.2 mm/h、微風、日中の時間帯。朝の窓と柔光の窓は加点項で、成立すれば推奨になる。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-053-P03-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.792,
+      23.632
+     ]
     },
-    "conditions_v2": {
-      "required": [
-        {
-          "id": "C-tw-053-P03-01",
-          "metric": "fog_state"
-        },
-        {
-          "id": "C-tw-053-P03-02",
-          "metric": "light_window"
-        },
-        {
-          "id": "C-tw-053-P03-03",
-          "metric": "precipitation",
-          "op": "lt",
-          "value": 0.2
-        },
-        {
-          "id": "C-tw-053-P03-04",
-          "metric": "wind_speed_10m",
-          "op": "lte",
-          "value": 3.0
-        },
-        {
-          "id": "C-tw-053-P03-05",
-          "metric": "temperature_2m",
-          "op": "gt",
-          "value": 0.0
-        }
-      ],
-      "quality": []
-    },
-    "template_version": "misty_forest-v0.1"
+    "uncertainty_m": null,
+    "derivation_method": "inherited_from_place_opportunity_geometry",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [],
+   "access_notes_i18n": {
+    "zh-TW": "存取資訊沿用該遊樂區／步道既有入口記錄；清晨拍霧請先確認入園與道路開放時間。",
+    "en": "Access reuses the recreation area / trail's existing entrance records; confirm park entry and road opening hours before pre-dawn fog shoots.",
+    "ja": "アクセスは当該遊楽区・遊歩道の既存入口情報に従う。早朝の霧撮影の前に入園・道路開放時間を確認すること。"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "霧中能見度低，請結伴、穿亮色衣物並攜照明；濕滑步道小心。",
+    "en": "Visibility inside fog is low: hike in company, wear bright clothing, carry a light; beware slippery trail sections.",
+    "ja": "霧中は視界が悪い。同行者を連れ、目立つ服装とライトを携行し、滑りやすい遊歩道に注意すること。"
+   },
+   "altitude_m": 1693.0
   }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-053-P03-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "杉林溪晨霧森林（霧）",
+    "en": "Sun Link Sea morning fog forest (fog)",
+    "ja": "杉林渓の朝霧の森（霧）"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      120.792,
+      23.632
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "inherited_from_place_opportunity_geometry",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-053-P03-01",
+   "camera_context_id": "CZ-tw-053-P03-01",
+   "target_id": "SG-tw-053-P03-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": null,
+   "evidence_refs": [],
+   "derivation_method": null,
+   "uncertainty_note": "Inherited from the place's existing canonical opportunity geometry (provisional)."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-053-P03-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 23.632,
+   "lon": 120.792,
+   "label_i18n": {
+    "zh-TW": "杉林溪",
+    "en": "Sun Link Sea Forest Recreation Area",
+    "ja": "杉林渓"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "evidence_claims": [
+  {
+   "claim_id": "tw-053-P03-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [],
+   "audit_status": "UNKNOWN",
+   "scope_note": "CL-DATA-73 misty-forest mount from the canonical place record; owner-approved fog-subject genre (CL-DATA-73 ticket directive); no independent photographic evidence attached yet."
+  }
+ ],
+ "readiness": {
+  "research_level": "R0",
+  "gaps": [
+   "RESEARCH_GAP",
+   "GEOMETRY_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "misty_forest_mount_v0.1",
+  "source_revision": "mount-misty-tw-053-from-tw-053-P01",
+  "imported_at": "2026-11-16T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ },
+ "condition_contract": {
+  "contract_id": "CC-tw-053-P03-v1",
+  "status": "draft",
+  "genre_template": "misty_forest",
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-053-P03-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "fog_state",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-053-P03-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "森林霧判據：能見度進濃霧帶，或視程在候選帶內且濕度與露點差同時達飽和。",
+     "en": "Forest-fog gate: dense-fog visibility, or visibility inside the candidate band with humidity and dew-point spread both at saturation.",
+     "ja": "森林霧の判定：視程が濃霧帯にあるか、候補帯で湿度と露点差が同時に飽和に達した場合。"
+    }
+   },
+   {
+    "id": "C-tw-053-P03-02",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "可拍時段（必要條件）：取樣時刻必須落在民用日光（太陽 > −6°）；夜間不成立（看不見樹）。這是可拍底線的時段門檻；晨昏斜光另列加分項。",
+     "en": "Shootable hours (necessary condition): every sampled instant must fall inside civil daylight (sun > -6 deg); night never qualifies (the trees cannot be seen). This is the time-of-day floor; slanted light is a separate bonus.",
+     "ja": "撮影可能時間帯（必要条件）：サンプル時刻はすべて民用薄明（太陽 > −6°）内であること。夜間は不成立（木が見えない）。斜光は別途の加点項。"
+    }
+   },
+   {
+    "id": "C-tw-053-P03-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "precipitation",
+    "operator": "lt",
+    "threshold": 0.2,
+    "unit": "mm/h",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-053-P03-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "降水條件：降水強度低於門檻，避免雨幕遮蔽主體。",
+     "en": "Precipitation gate: intensity below the threshold so rain does not veil the subject.",
+     "ja": "降水条件：降水強度が閾値未満であること。"
+    }
+   },
+   {
+    "id": "C-tw-053-P03-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "wind_speed_10m",
+    "operator": "lte",
+    "threshold": 3.0,
+    "unit": "m/s",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [],
+    "model_binding": "dataset:gfs_0p25|field:wind_speed_10m_m_s|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "微風 ≤3.0 m/s：風是霧的侵蝕媒介——風吹散霧，林內霧幕隨風速上升快速消散；此值依本點地形設定（深谷遮蔽點依實況放寬）。",
+     "en": "Light wind <= 3.0 m/s: wind erodes fog — gusts disperse the forest fog veil and it decays fast as wind rises; this value is set for this spot's terrain (deep sheltered valleys may be relaxed).",
+     "ja": "微風 3.0 m/s 以下：風は霧を侵食し、風速上昇とともに林内の霧は急速に消える。値は本地点の地形に合わせて設定（深い谷の遮蔽点は実況により緩和）。"
+    }
+   },
+   {
+    "id": "C-tw-053-P03-05",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "temperature_2m",
+    "operator": "gt",
+    "threshold": 0.0,
+    "unit": "°C",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-053-P03-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "氣溫條件：氣溫高於 0 °C，避免降水以雪或霜出現。",
+     "en": "Temperature gate: air temperature above 0 °C so precipitation does not fall as snow or rime.",
+     "ja": "気温条件：気温が 0 °C を超えること。"
+    }
+   },
+   {
+    "id": "C-tw-053-P03-06",
+    "role": "QUALITY",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "soft_light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "BONUS",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "柔光窗（加分項，非門檻）：斜射柔光讓霧幕層次與苔綠更細緻；成立時提高推薦度，不成立不否決——可拍底線只要求日光時段、霧、無雨與微風。",
+     "en": "Soft-light window (bonus, never a gate): slant diffuse light renders the fog veil and the moss more finely; it lifts the recommendation when present and never vetoes when absent — the shootable floor only requires daylight, fog, no rain and light wind.",
+     "ja": "柔光の窓（加点項、ゲートではない）：斜光の拡散光は霧の層と苔の緑を繊細に描く。成立時に推奨度を上げ、不成立でも否決しない——撮影可の下限は日中・霧・無雨・微風のみ。"
+    }
+   },
+   {
+    "id": "C-tw-053-P03-07",
+    "role": "QUALITY",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "morning_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MODIFIER",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "晨窗（優先窗，加分項）：日出後 1–3 小時是輻射霧最濃、斜光最佳的重疊段；成立時推薦度最高，屬加分項、不單獨否決（夜間由可拍時段排除）。極區無日出事件時誠實 UNKNOWN。",
+     "en": "Morning window (priority, bonus): the 1-3 h after sunrise is where radiation fog is thickest and slant light best — the highest-priority overlap; a bonus that never vetoes alone (night is excluded by the shootable-hours gate). Polar no-sunrise spans degrade honestly to UNKNOWN.",
+     "ja": "朝の窓（優先窓、加点項）：日の出後1-3時間は放射霧が最も濃く斜光が最良の重なり。成立時は最優先だが加点項であり単独では否決しない（夜間は撮影可能時間帯で排除）。極域で日の出がない場合は誠実にUNKNOWN。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-053-P03-01",
+     "metric": "fog_state"
+    },
+    {
+     "id": "C-tw-053-P03-02",
+     "metric": "light_window"
+    },
+    {
+     "id": "C-tw-053-P03-03",
+     "metric": "precipitation",
+     "op": "lt",
+     "value": 0.2
+    },
+    {
+     "id": "C-tw-053-P03-04",
+     "metric": "wind_speed_10m",
+     "op": "lte",
+     "value": 3.0
+    },
+    {
+     "id": "C-tw-053-P03-05",
+     "metric": "temperature_2m",
+     "op": "gt",
+     "value": 0.0
+    }
+   ],
+   "quality": []
+  },
+  "template_version": "misty_forest-v0.1"
+ }
 }

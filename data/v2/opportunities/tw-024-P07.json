@@ -1,11 +1,11 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "opportunity_id": "tw-024-P07",
   "place_id": "tw-024",
   "revision": 1,
   "lifecycle_status": "draft",
   "name_i18n": {
-    "zh-TW": "阿里山祝山迷霧森林",
+    "zh-TW": "阿里山祝山晨霧森林",
     "en": "Alishan Zhushan morning fog forest",
     "ja": "阿里山祝山の朝霧の森"
   },
@@ -134,7 +134,7 @@
   "condition_contract": {
     "contract_id": "CC-tw-024-P07-v1",
     "status": "draft",
-    "genre_template": "misty",
+    "genre_template": "misty_forest",
     "recommendation_policy_version": null,
     "conditions": [
       {
@@ -163,33 +163,8 @@
         }
       },
       {
-        "id": "C-tw-024-P07-light-window",
-        "role": "REQUIRED",
-        "domain": "ASTRONOMY",
-        "evaluation_mode": "GUIDANCE",
-        "capability": "CONDITIONS",
-        "metric": "light_window",
-        "operator": "none",
-        "threshold": null,
-        "unit": null,
-        "unknown_policy": "propagate_unknown",
-        "claim_refs": [
-          "tw-024-P07-claim-01"
-        ],
-        "model_binding": null,
-        "validation_status": "provisional",
-        "condition_tier": "MAIN",
-        "threshold_source": "computed",
-        "calibration_status": "provisional",
-        "rationale_i18n": {
-          "zh-TW": "日光窗口（必要條件）：需要民用光線（太陽高度角 > -6°）才能看見樹木與霧的層次。",
-          "en": "Light window (required): civil light (sun elevation > -6 deg) required to see trees and fog layers.",
-          "ja": "光の窓（必要条件）：市民光（太陽高度角 > -6°）が必要（樹木と霧の層を見るため）。"
-        }
-      },
-      {
         "id": "C-tw-024-P07-02",
-        "role": "QUALITY",
+        "role": "REQUIRED",
         "domain": "ASTRONOMY",
         "evaluation_mode": "GUIDANCE",
         "capability": "CONDITIONS",

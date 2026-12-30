@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "opportunity_id": "tw-089-P02",
   "place_id": "tw-089",
   "revision": 1,
@@ -29,8 +29,8 @@
           ]
         },
         "uncertainty_m": null,
-        "derivation_method": "SRTM_30m_DEM_query",
-        "source_geometry_revision": "CL-DATA-127_coord_fix",
+        "derivation_method": "inherited_from_place_opportunity_geometry",
+        "source_geometry_revision": null,
         "reason_if_absent": null
       },
       "verification_status": "provisional",
@@ -45,7 +45,7 @@
         "en": "Visibility inside fog is low: hike in company, wear bright clothing, carry a light; beware slippery trail sections.",
         "ja": "霧中は視界が悪い。同行者を連れ、目立つ服装とライトを携行し、滑りやすい遊歩道に注意すること。"
       },
-      "altitude_m": 2294.0
+      "altitude_m": 2294
     }
   ],
   "targets": [
@@ -134,7 +134,7 @@
   "condition_contract": {
     "contract_id": "CC-tw-089-P02-v1",
     "status": "draft",
-    "genre_template": "misty",
+    "genre_template": "misty_forest",
     "recommendation_policy_version": null,
     "conditions": [
       {
@@ -163,33 +163,8 @@
         }
       },
       {
-        "id": "C-tw-089-P02-light-window",
-        "role": "REQUIRED",
-        "domain": "ASTRONOMY",
-        "evaluation_mode": "GUIDANCE",
-        "capability": "CONDITIONS",
-        "metric": "light_window",
-        "operator": "none",
-        "threshold": null,
-        "unit": null,
-        "unknown_policy": "propagate_unknown",
-        "claim_refs": [
-          "tw-089-P02-claim-01"
-        ],
-        "model_binding": null,
-        "validation_status": "provisional",
-        "condition_tier": "MAIN",
-        "threshold_source": "computed",
-        "calibration_status": "provisional",
-        "rationale_i18n": {
-          "zh-TW": "日光窗口（必要條件）：需要民用光線（太陽高度角 > -6°）才能看見樹木與霧的層次。",
-          "en": "Light window (required): civil light (sun elevation > -6 deg) required to see trees and fog layers.",
-          "ja": "光の窓（必要条件）：市民光（太陽高度角 > -6°）が必要（樹木と霧の層を見るため）。"
-        }
-      },
-      {
         "id": "C-tw-089-P02-02",
-        "role": "QUALITY",
+        "role": "REQUIRED",
         "domain": "ASTRONOMY",
         "evaluation_mode": "GUIDANCE",
         "capability": "CONDITIONS",
