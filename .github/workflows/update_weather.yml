@@ -36,6 +36,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write   # watchdog: re-dispatch the evaluation refresh when app/v1 stalls
 
 jobs:
   update-weather:
@@ -143,3 +144,62 @@ jobs:
           else
             echo "No weather data changes found."
           fi
+
+      # GitHub's cron scheduler drops or delays runs for minutes-to-hours under
+      # queue pressure; on 2026-12-30 the 3-hourly evaluation refresh produced no
+      # run between 07:10Z and 15:20Z, so app/v1 (and the App's cards) sat eight
+      # hours stale while this workflow kept running on time. Weather runs every
+      # three hours regardless, so it can repair the chain: if the published
+      # app/v1 index is older than APP_V1_MAX_AGE_HOURS, dispatch the evaluation
+      # workflow once. Bounded by the evaluation workflow's own concurrency group,
+      # so a duplicate dispatch queues rather than doubling the work.
+      - name: Watchdog - refresh evaluations when app/v1 is stale
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APP_V1_MAX_AGE_HOURS: "4"
+        run: |
+          # curl, not urllib: Cloudflare fronts data.chaselights.app and answers a
+          # bare Python-urllib User-Agent with 403, which would turn every tick
+          # into "index unreadable -> dispatch anyway".
+          curl -fsSL --max-time 30             "https://data.chaselights.app/app/v1/index.json?nc=$(date +%s)"             -o /tmp/app_v1_index.json || echo "{}" > /tmp/app_v1_index.json
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+
+          try:
+              index = json.load(open("/tmp/app_v1_index.json", encoding="utf-8"))
+              generated = datetime.fromisoformat(index["generated"])
+          except Exception as exc:
+              print(f"::warning::app/v1 index unreadable ({exc}); dispatching a refresh anyway")
+              index, generated = {}, None
+
+          limit = float(os.environ.get("APP_V1_MAX_AGE_HOURS", "4"))
+          if generated is not None:
+              age_h = (datetime.now(timezone.utc) - generated).total_seconds() / 3600
+              print(f"app/v1 generated={index['generated']} age={age_h:.1f}h limit={limit}h")
+              if age_h <= limit:
+                  raise SystemExit(0)
+
+          import subprocess
+          subprocess.run(
+              ["gh", "workflow", "run", "update_evaluations.yml", "--ref", "main"],
+              check=True,
+          )
+          print("dispatched update_evaluations.yml")
+          PY
+
+      # The weathergrid PNG producer lives outside this repo and keeps rewriting
+      # the old immutable Cache-Control onto rotating frame names. The hourly
+      # guard workflow is best-effort (see the same cron-reliability note above),
+      # so re-stamp here as well: this workflow runs on time and already holds
+      # the R2 credentials.
+      - name: Re-stamp weathergrid PNG cache headers
+        continue-on-error: true
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: chaselights-data
+          R2_ENDPOINT: https://218303e56b40f3bc72f70bcc975fda64.r2.cloudflarestorage.com
+        run: |
+          python -m pip install --quiet 'boto3>=1.34'
+          python ops/pages/r2_png_header_guard.py --apply
