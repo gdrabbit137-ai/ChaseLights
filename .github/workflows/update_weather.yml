@@ -125,7 +125,7 @@ jobs:
           git rm -f --ignore-unmatch             *_weather_zh-TW.json             *_weather_en.json             *_weather_ja.json
 
           if ! git diff-index --quiet HEAD; then
-            git commit -m "Auto-update ChaseLights weather data [skip ci]"
+            git commit -m "Auto-update ChaseLights weather data"
             pushed=false
             for i in {1..5}; do
               if git pull --rebase && git push; then

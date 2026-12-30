@@ -42,6 +42,7 @@ REQUIRED = [
     "data/v2/copy/fail_reason_overrides.json",
     "data/v2/copy/live_cam.json",
     "apps/web-v2/evaluations-latest.json",
+    "apps/web-v2/now-latest.json",
     "apps/web-v2/catalog.v2.json",
     "apps/web-v2/browse-index.v2.json",
     "apps/web-v2/opportunity-contracts.json",

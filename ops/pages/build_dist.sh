@@ -79,7 +79,10 @@ SITE_JSON=(
   apps/web-v2/evaluations-latest.json
   # CL-DATA-115: the compact per-place "current hour" sidecar the card reads
   # instead of fetching a 2.3 MB weather_details shard per card (~47 KB total).
-  apps/web-v2/evaluations-latest.json
+  # It was listed here twice under the evaluations-latest name, so the sidecar
+  # itself never reached dist and assets/app.js got a 404 for it (fallback: day
+  # chip) on every card.
+  apps/web-v2/now-latest.json
   apps/web-v2/catalog.v2.json
   apps/web-v2/catalog.places.json
   apps/web-v2/browse-index.v2.json
