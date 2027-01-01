@@ -784,6 +784,12 @@ REGIONS = {
             (23.5370055, 120.6077341, "獨立山古道螺旋三迴旋", "Dulishan railway-spiral historic trail (Zhuqi)", "独立山古道の螺旋部", "獨立山步道", "本島", ["mountain", "forest"]),  # CL-DATA-66
             (25.0004256, 121.9933249, "萊萊海蝕平台魔鬼洗衣板", "Lailai wave-cut platform and volcanic dikes", "萊萊の海食台地", "萊萊海蝕平台", "本島", ["coast", "geology"]),  # CL-DATA-66
             (24.5450793, 120.9109545, "鳴鳳古道", "Mingfeng historic trail (Shitan)", "鳴鳳古道", "鳴鳳古道", "本島", ["mountain", "forest"]),  # CL-DATA-66
+            # 2027-01-02：有官方 24 小時直播、目錄原本沒有對應景點的三個點。
+            # 座標取自各直播頁的相機位置；海拔為 Open-Meteo DEM（provisional）。
+            # 契約尚未建立，public-tier 先標 hidden，不會出現在站上。
+            (25.10987, 121.84518, "九份老街", "Jiufen Old Street", "九份老街", "九份老街", "本島", ["city", "mountain"]),  # CL-CAM-01
+            (24.86414, 121.55162, "烏來吊橋", "Wulai Suspension Bridge", "烏来吊橋", "烏來吊橋", "本島", ["forest", "waterfall"]),  # CL-CAM-02
+            (25.16164, 121.53894, "陽明書屋", "Yangmingshuwu", "陽明書屋", "陽明書屋", "本島", ["mountain", "city"]),  # CL-CAM-03
         ],
     },
     "jp": {
