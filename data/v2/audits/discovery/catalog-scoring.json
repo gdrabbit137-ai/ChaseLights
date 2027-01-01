@@ -9,14 +9,14 @@
   "differentiation": 15,
   "scenic_beauty": 20
  },
- "inputs_fingerprint_sha256": "4efba75ab7b39b8e58406035ba3b7fb640e25d5cab1706285a97682e9ce2521e",
+ "inputs_fingerprint_sha256": "16a8c4bea6caa14d21943178f63ee3f46a57cc8b397644953261897e8fde78c6",
  "summary": {
   "places": 463,
   "opportunities": 887,
   "canonical_locked_opportunities": 887,
   "places_with_unknown_scenic_beauty": 282,
   "mean_weighted_total": 3.93,
-  "median_weighted_total": 3.95,
+  "median_weighted_total": 3.93,
   "mean_basis": "places with evidenced scenic_beauty only (rubric v2 honest-unknown rule)",
   "region_counts": {
    "jp": 94,
@@ -24,8 +24,8 @@
    "us": 148
   },
   "weakness_counts": {
-   "low_weather_light_opportunities": 16,
-   "low_verifiability_opportunities": 17,
+   "low_weather_light_opportunities": 17,
+   "low_verifiability_opportunities": 16,
    "clusters_within_5km": 50
   }
  },
@@ -126,8 +126,8 @@
     ]
    },
    "weighted_total": 4.47,
-   "nearest_place": "jp-007",
-   "nearest_km": 59.21,
+   "nearest_place": "jp-070",
+   "nearest_km": 50.09,
    "coords": [
     39.976117,
     140.522491
@@ -1800,8 +1800,8 @@
     ]
    },
    "weighted_total": 4.17,
-   "nearest_place": "jp-007",
-   "nearest_km": 102.74,
+   "nearest_place": "jp-070",
+   "nearest_km": 85.66,
    "coords": [
     39.97934,
     141.953
@@ -2091,41 +2091,6 @@
    "coords": [
     37.187579,
     -110.919085
-   ]
-  },
-  {
-   "place_id": "tw-089",
-   "name_zh": "觀霧榛山步道觀景點",
-   "region": "tw",
-   "n_opportunities": 3,
-   "opportunity_ids": [
-    "tw-089-P01",
-    "tw-089-P02",
-    "tw-089-P03"
-   ],
-   "rubric": {
-    "subject_strength": 4.67,
-    "weather_light_dependency": 5,
-    "verifiability": 3.83,
-    "differentiation": 4,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 0,
-    "s3": 1,
-    "top": 0,
-    "distinct_evidence_hosts": [
-     "recreation.forest.gov.tw",
-     "zh.wikipedia.org"
-    ]
-   },
-   "weighted_total": 4.13,
-   "nearest_place": "tw-119",
-   "nearest_km": 10.54,
-   "coords": [
-    24.490653,
-    121.114228
    ]
   },
   {
@@ -2784,6 +2749,41 @@
    ]
   },
   {
+   "place_id": "tw-089",
+   "name_zh": "觀霧榛山步道觀景點",
+   "region": "tw",
+   "n_opportunities": 3,
+   "opportunity_ids": [
+    "tw-089-P01",
+    "tw-089-P02",
+    "tw-089-P03"
+   ],
+   "rubric": {
+    "subject_strength": 4.67,
+    "weather_light_dependency": 5,
+    "verifiability": 3.17,
+    "differentiation": 4,
+    "scenic_beauty": 3
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 0,
+    "s3": 1,
+    "top": 0,
+    "distinct_evidence_hosts": [
+     "recreation.forest.gov.tw",
+     "zh.wikipedia.org"
+    ]
+   },
+   "weighted_total": 4.0,
+   "nearest_place": "tw-119",
+   "nearest_km": 10.54,
+   "coords": [
+    24.490653,
+    121.114228
+   ]
+  },
+  {
    "place_id": "tw-136",
    "name_zh": "埔里虎頭山虎嘯山莊",
    "region": "tw",
@@ -2942,42 +2942,6 @@
    "coords": [
     33.8928,
     -116.1888
-   ]
-  },
-  {
-   "place_id": "tw-040",
-   "name_zh": "玉山主峰",
-   "region": "tw",
-   "n_opportunities": 7,
-   "opportunity_ids": [
-    "tw-040-P01",
-    "tw-040-P02",
-    "tw-040-P03",
-    "tw-040-P04",
-    "tw-040-P05",
-    "tw-040-P06",
-    "tw-040-P07"
-   ],
-   "rubric": {
-    "subject_strength": 4.86,
-    "weather_light_dependency": 5,
-    "verifiability": 3.43,
-    "differentiation": 3,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 1,
-    "s3": 0,
-    "top": 0,
-    "distinct_evidence_hosts": []
-   },
-   "weighted_total": 3.95,
-   "nearest_place": "tw-095",
-   "nearest_km": 7.16,
-   "coords": [
-    23.470018,
-    120.95727
    ]
   },
   {
@@ -3448,6 +3412,42 @@
    "coords": [
     21.964933,
     120.719517
+   ]
+  },
+  {
+   "place_id": "tw-040",
+   "name_zh": "玉山主峰",
+   "region": "tw",
+   "n_opportunities": 7,
+   "opportunity_ids": [
+    "tw-040-P01",
+    "tw-040-P02",
+    "tw-040-P03",
+    "tw-040-P04",
+    "tw-040-P05",
+    "tw-040-P06",
+    "tw-040-P07"
+   ],
+   "rubric": {
+    "subject_strength": 4.57,
+    "weather_light_dependency": 5,
+    "verifiability": 3.43,
+    "differentiation": 3,
+    "scenic_beauty": 3
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 1,
+    "s3": 0,
+    "top": 0,
+    "distinct_evidence_hosts": []
+   },
+   "weighted_total": 3.88,
+   "nearest_place": "tw-095",
+   "nearest_km": 7.16,
+   "coords": [
+    23.470018,
+    120.95727
    ]
   },
   {
@@ -4881,6 +4881,43 @@
    ]
   },
   {
+   "place_id": "tw-024",
+   "name_zh": "阿里山祝山觀日平台",
+   "region": "tw",
+   "n_opportunities": 8,
+   "opportunity_ids": [
+    "tw-024-P01",
+    "tw-024-P02",
+    "tw-024-P03",
+    "tw-024-P04",
+    "tw-024-P05",
+    "tw-024-P06",
+    "tw-024-P07",
+    "tw-024-P08"
+   ],
+   "rubric": {
+    "subject_strength": 4.62,
+    "weather_light_dependency": 5,
+    "verifiability": 3.31,
+    "differentiation": 1,
+    "scenic_beauty": 3
+   },
+   "scenic_beauty_evidence": {
+    "s1": 0,
+    "s2": 1,
+    "s3": 0,
+    "top": 0,
+    "distinct_evidence_hosts": []
+   },
+   "weighted_total": 3.57,
+   "nearest_place": "tw-177",
+   "nearest_km": 3.21,
+   "coords": [
+    23.512215,
+    120.822892
+   ]
+  },
+  {
    "place_id": "tw-046",
    "name_zh": "大霸尖山",
    "region": "tw",
@@ -5037,43 +5074,6 @@
    "coords": [
     23.9617648,
     120.6298199
-   ]
-  },
-  {
-   "place_id": "tw-024",
-   "name_zh": "阿里山祝山觀日平台",
-   "region": "tw",
-   "n_opportunities": 8,
-   "opportunity_ids": [
-    "tw-024-P01",
-    "tw-024-P02",
-    "tw-024-P03",
-    "tw-024-P04",
-    "tw-024-P05",
-    "tw-024-P06",
-    "tw-024-P07",
-    "tw-024-P08"
-   ],
-   "rubric": {
-    "subject_strength": 4.62,
-    "weather_light_dependency": 5,
-    "verifiability": 3.19,
-    "differentiation": 1,
-    "scenic_beauty": 3
-   },
-   "scenic_beauty_evidence": {
-    "s1": 0,
-    "s2": 1,
-    "s3": 0,
-    "top": 0,
-    "distinct_evidence_hosts": []
-   },
-   "weighted_total": 3.54,
-   "nearest_place": "tw-177",
-   "nearest_km": 3.21,
-   "coords": [
-    23.512215,
-    120.822892
    ]
   },
   {
@@ -6049,7 +6049,7 @@
     "subject_strength": 5,
     "weather_light_dependency": 5,
     "verifiability": 3.5,
-    "differentiation": 4,
+    "differentiation": 5,
     "scenic_beauty": "unknown"
    },
    "scenic_beauty_evidence": {
@@ -6061,8 +6061,8 @@
     "distinct_evidence_hosts": []
    },
    "weighted_total": null,
-   "nearest_place": "jp-070",
-   "nearest_km": 12.89,
+   "nearest_place": "jp-071",
+   "nearest_km": 19.92,
    "coords": [
     40.426538,
     140.894325
@@ -6175,7 +6175,7 @@
     "jp-012-P03"
    ],
    "rubric": {
-    "subject_strength": 4,
+    "subject_strength": 4.33,
     "weather_light_dependency": 5,
     "verifiability": 4.17,
     "differentiation": 5,
@@ -7032,7 +7032,7 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-074",
-   "nearest_km": 62.33,
+   "nearest_km": 61.69,
    "coords": [
     35.5425,
     134.23028
@@ -7415,8 +7415,8 @@
    "rubric": {
     "subject_strength": 4,
     "weather_light_dependency": 2,
-    "verifiability": 4.5,
-    "differentiation": 4,
+    "verifiability": 3.75,
+    "differentiation": 5,
     "scenic_beauty": "unknown"
    },
    "scenic_beauty_evidence": {
@@ -7430,11 +7430,11 @@
     ]
    },
    "weighted_total": null,
-   "nearest_place": "jp-071",
-   "nearest_km": 8.69,
+   "nearest_place": "jp-042",
+   "nearest_km": 50.09,
    "coords": [
-    40.52484,
-    140.9752
+    39.7221,
+    141.0071
    ]
   },
   {
@@ -7463,8 +7463,8 @@
     ]
    },
    "weighted_total": null,
-   "nearest_place": "jp-070",
-   "nearest_km": 8.69,
+   "nearest_place": "jp-047",
+   "nearest_km": 11.36,
    "coords": [
     40.60061,
     140.9499
@@ -7482,7 +7482,7 @@
    "rubric": {
     "subject_strength": 4.5,
     "weather_light_dependency": 5,
-    "verifiability": 4.25,
+    "verifiability": 3.5,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -7498,10 +7498,10 @@
    },
    "weighted_total": null,
    "nearest_place": "jp-053",
-   "nearest_km": 44.78,
+   "nearest_km": 44.19,
    "coords": [
-    35.28524,
-    134.84135
+    35.2945,
+    134.8392
    ]
   },
   {
@@ -8549,7 +8549,7 @@
    "rubric": {
     "subject_strength": 4.67,
     "weather_light_dependency": 5,
-    "verifiability": 3.33,
+    "verifiability": 3.5,
     "differentiation": 3,
     "scenic_beauty": "unknown"
    },
@@ -8986,7 +8986,7 @@
    "rubric": {
     "subject_strength": 4.5,
     "weather_light_dependency": 5,
-    "verifiability": 4.88,
+    "verifiability": 3.75,
     "differentiation": 5,
     "scenic_beauty": "unknown"
    },
@@ -9000,10 +9000,10 @@
    },
    "weighted_total": null,
    "nearest_place": "tw-154",
-   "nearest_km": 22.17,
+   "nearest_km": 19.67,
    "coords": [
-    22.61478,
-    120.7385
+    22.627056,
+    120.76139
    ]
   },
   {
@@ -9216,7 +9216,7 @@
    "rubric": {
     "subject_strength": 4.67,
     "weather_light_dependency": 5,
-    "verifiability": 4.83,
+    "verifiability": 3.83,
     "differentiation": 3,
     "scenic_beauty": "unknown"
    },
@@ -9230,10 +9230,10 @@
    },
    "weighted_total": null,
    "nearest_place": "tw-032",
-   "nearest_km": 5.81,
+   "nearest_km": 6.46,
    "coords": [
-    24.47557,
-    121.47876
+    24.5218,
+    121.4645
    ]
   },
   {
@@ -9567,9 +9567,9 @@
     "tw-078-P01"
    ],
    "rubric": {
-    "subject_strength": 4,
-    "weather_light_dependency": 5,
-    "verifiability": 1.5,
+    "subject_strength": 2,
+    "weather_light_dependency": 1,
+    "verifiability": 1.0,
     "differentiation": 1,
     "scenic_beauty": "unknown"
    },
@@ -15262,7 +15262,7 @@
    "opportunity_id": "jp-012-P01",
    "place_id": "jp-012",
    "scores": {
-    "subject_strength": 4,
+    "subject_strength": 5,
     "weather_light_dependency": 5,
     "verifiability": 4.0
    },
@@ -16822,9 +16822,10 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 2,
-    "verifiability": 4.5
+    "verifiability": 3.0
    },
    "verif_gaps": [
+    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -16922,9 +16923,10 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 4.0
+    "verifiability": 2.5
    },
    "verif_gaps": [
+    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -18050,7 +18052,7 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 3.5
+    "verifiability": 4.0
    },
    "verif_gaps": [
     "geometry_not_verified"
@@ -18642,12 +18644,11 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 1.5
+    "verifiability": 2.5
    },
    "verif_gaps": [
     "geometry_not_verified",
-    "targets_missing_evidence_refs",
-    "conditions_missing_claim_or_threshold_source"
+    "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
    "lifecycle_status": "draft"
@@ -19599,7 +19600,7 @@
    "opportunity_id": "tw-040-P05",
    "place_id": "tw-040",
    "scores": {
-    "subject_strength": 5,
+    "subject_strength": 4,
     "weather_light_dependency": 5,
     "verifiability": 3.5
    },
@@ -19613,7 +19614,7 @@
    "opportunity_id": "tw-040-P06",
    "place_id": "tw-040",
    "scores": {
-    "subject_strength": 5,
+    "subject_strength": 4,
     "weather_light_dependency": 5,
     "verifiability": 3.5
    },
@@ -20070,9 +20071,11 @@
    "scores": {
     "subject_strength": 4,
     "weather_light_dependency": 5,
-    "verifiability": 5.0
+    "verifiability": 3.5
    },
-   "verif_gaps": [],
+   "verif_gaps": [
+    "geometry_not_verified"
+   ],
    "canonical_locked": true,
    "lifecycle_status": "draft"
   },
@@ -20082,9 +20085,11 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 5.0
+    "verifiability": 3.5
    },
-   "verif_gaps": [],
+   "verif_gaps": [
+    "geometry_not_verified"
+   ],
    "canonical_locked": true,
    "lifecycle_status": "draft"
   },
@@ -20094,9 +20099,11 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 5.0
+    "verifiability": 3.5
    },
-   "verif_gaps": [],
+   "verif_gaps": [
+    "geometry_not_verified"
+   ],
    "canonical_locked": true,
    "lifecycle_status": "draft"
   },
@@ -20482,9 +20489,11 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 5.0
+    "verifiability": 3.5
    },
-   "verif_gaps": [],
+   "verif_gaps": [
+    "geometry_not_verified"
+   ],
    "canonical_locked": true,
    "lifecycle_status": "draft"
   },
@@ -20494,9 +20503,11 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 5.0
+    "verifiability": 3.5
    },
-   "verif_gaps": [],
+   "verif_gaps": [
+    "geometry_not_verified"
+   ],
    "canonical_locked": true,
    "lifecycle_status": "draft"
   },
@@ -21140,13 +21151,14 @@
    "opportunity_id": "tw-078-P01",
    "place_id": "tw-078",
    "scores": {
-    "subject_strength": 4,
-    "weather_light_dependency": 5,
-    "verifiability": 1.5
+    "subject_strength": 2,
+    "weather_light_dependency": 1,
+    "verifiability": 1.0
    },
    "verif_gaps": [
     "geometry_not_verified",
     "targets_missing_evidence_refs",
+    "conditions_missing_claim_or_threshold_source",
     "access_note_placeholder"
    ],
    "canonical_locked": true,
@@ -21634,9 +21646,10 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 4.0
+    "verifiability": 2.5
    },
    "verif_gaps": [
+    "geometry_not_verified",
     "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
@@ -21648,11 +21661,11 @@
    "scores": {
     "subject_strength": 5,
     "weather_light_dependency": 5,
-    "verifiability": 3.0
+    "verifiability": 2.5
    },
    "verif_gaps": [
-    "targets_missing_evidence_refs",
-    "conditions_missing_claim_or_threshold_source"
+    "geometry_not_verified",
+    "targets_missing_evidence_refs"
    ],
    "canonical_locked": true,
    "lifecycle_status": "draft"
@@ -27814,6 +27827,12 @@
     "recommendation": "改題材"
    },
    {
+    "opportunity_id": "tw-078-P01",
+    "place_id": "tw-078",
+    "score": 1,
+    "recommendation": "改題材"
+   },
+   {
     "opportunity_id": "tw-146-P01",
     "place_id": "tw-146",
     "score": 2,
@@ -27845,17 +27864,6 @@
    }
   ],
   "low_verifiability": [
-   {
-    "opportunity_id": "tw-024-P07",
-    "place_id": "tw-024",
-    "score": 1.5,
-    "gaps": [
-     "geometry_not_verified",
-     "targets_missing_evidence_refs",
-     "conditions_missing_claim_or_threshold_source"
-    ],
-    "recommendation": "補資料"
-   },
    {
     "opportunity_id": "tw-032-P04",
     "place_id": "tw-032",
@@ -27892,10 +27900,11 @@
    {
     "opportunity_id": "tw-078-P01",
     "place_id": "tw-078",
-    "score": 1.5,
+    "score": 1.0,
     "gaps": [
      "geometry_not_verified",
      "targets_missing_evidence_refs",
+     "conditions_missing_claim_or_threshold_source",
      "access_note_placeholder"
     ],
     "recommendation": "補資料"

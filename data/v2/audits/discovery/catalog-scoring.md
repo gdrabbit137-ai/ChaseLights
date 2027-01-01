@@ -2,11 +2,11 @@
 
 評分範圍：463 places × 887 opportunities（全數來自庫內契約；唯讀分析）。
 Rubric 權重（v2）：subject 25 / weather_light 20 / verifiability 20 / differentiation 15 / scenic_beauty 20（CL-DATA-26 owner ruling 2026-11-07：safe_access 移除、scenic_beauty 20）。
-輸入指紋：`4efba75ab7b39b8e…`（重跑可驗證確定性）。
+輸入指紋：`16a8c4bea6caa14d…`（重跑可驗證確定性）。
 
-- 全庫加權均分：**3.93 / 5**；中位數：**3.95 / 5**（僅計 scenic_beauty 有庫內證據的景點；scenic_beauty 無證據者誠實標 unknown＝**282** 個，不虛構分數）。
+- 全庫加權均分：**3.93 / 5**；中位數：**3.93 / 5**（僅計 scenic_beauty 有庫內證據的景點；scenic_beauty 無證據者誠實標 unknown＝**282** 個，不虛構分數）。
 - 區域分布：jp=94, tw=221, us=148
-- 弱點清單筆數：低 weather_light **16**、低 verifiability **17**、5km 群聚 **50**。
+- 弱點清單筆數：低 weather_light **17**、低 verifiability **16**、5km 群聚 **50**。
 
 ## 五維判定規則（機械、可重跑）
 
@@ -85,6 +85,7 @@ Rubric 權重（v2）：subject 25 / weather_light 20 / verifiability 20 / diffe
 | `jp-091-P02` | jp-091 | 2 |
 | `tw-053-P04` | tw-053 | 2 |
 | `tw-055-P02` | tw-055 | 2 |
+| `tw-078-P01` | tw-078 | 1 |
 | `tw-146-P01` | tw-146 | 2 |
 | `tw-151-P01` | tw-151 | 2 |
 | `tw-224-P01` | tw-224 | 2 |
@@ -95,11 +96,10 @@ Rubric 權重（v2）：subject 25 / weather_light 20 / verifiability 20 / diffe
 
 | opportunity | place | 分數 | 缺口 |
 |---|---|---|---|
-| `tw-024-P07` | tw-024 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source |
 | `tw-032-P04` | tw-032 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source |
 | `tw-053-P03` | tw-053 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source |
 | `tw-059-P01` | tw-059 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, access_note_placeholder |
-| `tw-078-P01` | tw-078 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, access_note_placeholder |
+| `tw-078-P01` | tw-078 | 1.0 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source, access_note_placeholder |
 | `tw-088-P03` | tw-088 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source |
 | `tw-104-P02` | tw-104 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source |
 | `tw-120-P03` | tw-120 | 1.5 | geometry_not_verified, targets_missing_evidence_refs, conditions_missing_claim_or_threshold_source |
