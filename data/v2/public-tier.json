@@ -11,10 +11,14 @@
     "live_cam": [
       "tw-022",
       "tw-105",
-      "tw-008"
+      "tw-008",
+      "tw-002",
+      "tw-003",
+      "tw-074"
     ],
     "metar_anchor_km": 20,
-    "cwa_station": "2027-01-04 取得 key 後補上山區站比對"
+    "cwa_station": "2027-01-04 取得 key 後補上山區站比對",
+    "note": "2027-01-02 接入台北/新北官方 24h 直播：象山 z_fY1pj1VBw、淡水漁人碼頭 xwAWSh35uuw、野柳 ZjuY4qKaj40、觀音山 gNWeZsaqD98"
   },
   "core": [
     {
@@ -80,6 +84,10 @@
     {
       "place_id": "tw-187",
       "why": "貓空樟樹步道：台北市，夜景"
+    },
+    {
+      "place_id": "tw-074",
+      "why": "野柳地質公園官方 4K 直播（2027-01-02 接入）"
     }
   ],
   "elevation_overrides": {
@@ -135,6 +143,10 @@
     "tw-105": {
       "elevation_m": 916,
       "source": "official_dem_cloudsea_workshop"
+    },
+    "tw-074": {
+      "elevation_m": 0.0,
+      "source": "open_meteo_dem_provisional"
     }
   }
 }
