@@ -16,7 +16,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 OUTPUT = ROOT / "apps/web-v2/catalog.places.json"
 
+PUBLIC_TIER = ROOT / "data" / "v2" / "public-tier.json"
+
+
+def load_public_tier():
+    """對外顯示範圍（owner 2027-01-02 決策）。沒有設定檔時回傳空 dict = 全部照舊。"""
+    if not PUBLIC_TIER.exists():
+        return {"core": {}, "elevation": {}}
+    doc = json.loads(PUBLIC_TIER.read_text(encoding="utf-8"))
+    core = {entry["place_id"]: entry.get("why", "") for entry in doc.get("core", [])}
+    elev = {pid: v for pid, v in (doc.get("elevation_overrides") or {}).items()
+            if isinstance(v, dict)}
+    return {"core": core, "elevation": elev}
+
+
 def main():
+    tier = load_public_tier()
     regions = ["tw", "jp", "us"]
     all_places = []
     
@@ -41,7 +56,12 @@ def main():
                 "lat": spot["lat"],
                 "lon": spot["lon"],
                 "timezone": spot.get("timezone"),
-                "elevation": spot.get("elevation"),
+                "elevation": (tier["elevation"].get(spot["spot_id"], {}).get("elevation_m")
+                              if spot.get("elevation") is None else spot.get("elevation")),
+                "elevation_source": (tier["elevation"].get(spot["spot_id"], {}).get("source")
+                                     if spot.get("elevation") is None else spot.get("elevation_source")),
+                "public_tier": ("core" if spot["spot_id"] in tier["core"] else
+                                ("hidden" if tier["core"] else "core")),
                 "view_azimuth": spot.get("view_azimuth"),
                 "scenes": spot.get("scenes", []),
                 "themes": spot.get("themes", []),

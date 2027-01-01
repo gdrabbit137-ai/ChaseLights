@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "updated": "2027-01-02",
+  "note": "ChaseLights 顯示範圍管制。owner 2027-01-02：景點與題材太多無法逐點核對預報，先只顯示可驗證的點與台北市／新北的點，其餘隱藏；資料仍照常生成，隨時可放寬。",
+  "policy": {
+    "core": "對外顯示，且進入驗收回測",
+    "provisional": "可顯示但標『校準中』，不給推薦（目前未使用）",
+    "hidden": "不顯示（預設值）"
+  },
+  "verification": {
+    "live_cam": [
+      "tw-022",
+      "tw-105",
+      "tw-008"
+    ],
+    "metar_anchor_km": 20,
+    "cwa_station": "2027-01-04 取得 key 後補上山區站比對"
+  },
+  "core": [
+    {
+      "place_id": "tw-022",
+      "why": "二延平直播 + 六天實況標籤"
+    },
+    {
+      "place_id": "tw-105",
+      "why": "太平雲梯直播 + 六天實況標籤"
+    },
+    {
+      "place_id": "tw-008",
+      "why": "觀音山直播（2027-01-02 接入）+ 距松山機場 14 km"
+    },
+    {
+      "place_id": "tw-001",
+      "why": "大屯山助航站：台北市，雲海／藍調熱點"
+    },
+    {
+      "place_id": "tw-002",
+      "why": "象山六巨石：台北市，夜景代表性"
+    },
+    {
+      "place_id": "tw-003",
+      "why": "淡水漁人碼頭：新北，天空霞光"
+    },
+    {
+      "place_id": "tw-005",
+      "why": "大稻埕碼頭：台北市，霞光／倒影"
+    },
+    {
+      "place_id": "tw-007",
+      "why": "碧潭：新北，霧／倒影"
+    },
+    {
+      "place_id": "tw-004",
+      "why": "不厭亭：新北，雲海／日出（已有海拔 531 m）"
+    },
+    {
+      "place_id": "tw-086",
+      "why": "八里崁頭里：新北，雲海／霧"
+    },
+    {
+      "place_id": "tw-100",
+      "why": "石碇千島湖：新北，雲海／霧"
+    },
+    {
+      "place_id": "tw-135",
+      "why": "五分山雷達站：新北，雲海／星空（已有海拔 740 m）"
+    },
+    {
+      "place_id": "tw-151",
+      "why": "內洞：新北，霧／斜光"
+    },
+    {
+      "place_id": "tw-176",
+      "why": "汐止翠湖：新北，霧／倒影"
+    },
+    {
+      "place_id": "tw-179",
+      "why": "碧山巖：台北市，夜景"
+    },
+    {
+      "place_id": "tw-187",
+      "why": "貓空樟樹步道：台北市，夜景"
+    }
+  ],
+  "elevation_overrides": {
+    "note": "已有官方核對值的點不覆蓋（tw-008 616、tw-004 531、tw-135 740）。tw-022／tw-105 的官方 DEM 值來自雲海工作區 cloudsea-dem.csv。tw-176 的值偏低，待現場核對。",
+    "tw-002": {
+      "elevation_m": 127,
+      "source": "open_meteo_dem_provisional"
+    },
+    "tw-001": {
+      "elevation_m": 1082,
+      "source": "open_meteo_dem_provisional"
+    },
+    "tw-005": {
+      "elevation_m": 1,
+      "source": "open_meteo_dem_provisional"
+    },
+    "tw-003": {
+      "elevation_m": 5,
+      "source": "open_meteo_dem_provisional"
+    },
+    "tw-007": {
+      "elevation_m": 9,
+      "source": "open_meteo_dem_provisional"
+    },
+    "tw-179": {
+      "elevation_m": 253,
+      "source": "open_meteo_dem_provisional"
+    },
+    "tw-187": {
+      "elevation_m": 268,
+      "source": "open_meteo_dem_provisional"
+    },
+    "tw-086": {
+      "elevation_m": 261,
+      "source": "open_meteo_dem_provisional"
+    },
+    "tw-100": {
+      "elevation_m": 351,
+      "source": "open_meteo_dem_provisional"
+    },
+    "tw-151": {
+      "elevation_m": 620,
+      "source": "open_meteo_dem_provisional"
+    },
+    "tw-176": {
+      "elevation_m": 61,
+      "source": "open_meteo_dem_provisional_UNCERTAIN"
+    },
+    "tw-022": {
+      "elevation_m": 1324,
+      "source": "official_dem_cloudsea_workshop"
+    },
+    "tw-105": {
+      "elevation_m": 916,
+      "source": "official_dem_cloudsea_workshop"
+    }
+  }
+}

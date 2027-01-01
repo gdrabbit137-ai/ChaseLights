@@ -457,6 +457,29 @@ def _detail_hourly_projection(hourly):
     return projected
 
 
+def _load_public_tier():
+    """對外顯示範圍（owner 2027-01-02：只顯示可驗證與台北／新北的點）。
+
+    沒有設定檔時回傳 None，代表「不啟用」——所有景點照舊輸出，維持回溯相容。
+    """
+    import json as _json
+    from pathlib import Path as _Path
+    path = _Path(__file__).resolve().parent / "data" / "v2" / "public-tier.json"
+    if not path.exists():
+        return None
+    try:
+        doc = _json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    core = {entry["place_id"] for entry in doc.get("core", []) if entry.get("place_id")}
+    elev = {pid: v for pid, v in (doc.get("elevation_overrides") or {}).items()
+            if isinstance(v, dict) and v.get("elevation_m") is not None}
+    return {"core": core, "elevation": elev}
+
+
+PUBLIC_TIER = _load_public_tier()
+
+
 def analyze_spot(spot, kp_rows=None):
     raw = fetch_weather_for_spot(spot, "zh-TW", kp_rows=kp_rows)
     if not isinstance(raw, dict) or not raw:
@@ -475,7 +498,12 @@ def analyze_spot(spot, kp_rows=None):
         "active_in_catalog": spot.get("active_in_catalog", True),
         "lat": spot.get("lat"),
         "lon": spot.get("lon"),
-        "elevation": spot.get("elevation"),
+        "elevation": (PUBLIC_TIER["elevation"][spot["spot_id"]]["elevation_m"]
+                      if PUBLIC_TIER and spot.get("elevation") is None
+                      and spot.get("spot_id") in PUBLIC_TIER["elevation"]
+                      else spot.get("elevation")),
+        "public_tier": (("core" if spot.get("spot_id") in PUBLIC_TIER["core"] else "hidden")
+                        if PUBLIC_TIER else "core"),
         "api_elevation": raw.get("api_elevation"),
         "timezone": raw.get("timezone"),
         "timezone_abbr": raw.get("timezone_abbr"),
