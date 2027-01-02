@@ -3,6 +3,16 @@
   "ticket": "CL-UI-62",
   "purpose": "Shortest weather word (trilingual) for EVERY condition metric that can be violated in an evaluation. This is the honest mechanical fallback behind dominant_reason; per-opportunity handwritten copy still lives in fail_reason_overrides.json and always wins when a consumer needs a full sentence.",
   "words": {
+    "air_quality_class": {
+      "zh-TW": "霧霾",
+      "en": "haze",
+      "ja": "霧靄"
+    },
+    "alpenglow_window": {
+      "zh-TW": "非金山窗",
+      "en": "outside alpenglow band",
+      "ja": "アルペングロー帯外"
+    },
     "aod_550nm": {
       "zh-TW": "霾",
       "en": "haze",
@@ -22,6 +32,16 @@
       "zh-TW": "非拍攝時段",
       "en": "outside shooting window",
       "ja": "撮影時間帯外"
+    },
+    "clear_streak_hours": {
+      "zh-TW": "晴窗不足",
+      "en": "clear window too short",
+      "ja": "晴れ窓不足"
+    },
+    "cloud_base_height": {
+      "zh-TW": "雲底高度不合",
+      "en": "cloud base out of window",
+      "ja": "雲底が高度窓外"
     },
     "cloud_cover_low": {
       "zh-TW": "低雲",
@@ -43,10 +63,40 @@
       "en": "overcast",
       "ja": "曇り"
     },
+    "cloud_sea_inversion": {
+      "zh-TW": "逆溫濕層不足",
+      "en": "weak inversion moisture",
+      "ja": "逆転層の湿り不足"
+    },
+    "data_contradiction": {
+      "zh-TW": "資料矛盾",
+      "en": "conflicting data",
+      "ja": "データ矛盾"
+    },
+    "data_floor": {
+      "zh-TW": "資料不足",
+      "en": "not enough data",
+      "ja": "データ不足"
+    },
+    "daylight_subject_window": {
+      "zh-TW": "天黑",
+      "en": "dark",
+      "ja": "日没後"
+    },
     "daylight_window": {
       "zh-TW": "非拍攝時段",
       "en": "outside shooting window",
       "ja": "撮影時間帯外"
+    },
+    "fog_state": {
+      "zh-TW": "無霧",
+      "en": "no fog",
+      "ja": "霧なし"
+    },
+    "fog_visibility": {
+      "zh-TW": "濃霧",
+      "en": "fog",
+      "ja": "濃霧"
     },
     "galactic_core_altitude": {
       "zh-TW": "銀河偏低",
@@ -58,6 +108,11 @@
       "en": "outside shooting window",
       "ja": "撮影時間帯外"
     },
+    "in_cloud_fog": {
+      "zh-TW": "雲霧籠罩",
+      "en": "enveloped in cloud/fog",
+      "ja": "雲霧に包まれる"
+    },
     "landform_present": {
       "zh-TW": "地形不合",
       "en": "landform not present",
@@ -67,11 +122,6 @@
       "zh-TW": "雲底低",
       "en": "low cloud base",
       "ja": "雲底が低い"
-    },
-    "cloud_base_height": {
-      "zh-TW": "雲底高度不合",
-      "en": "cloud base out of window",
-      "ja": "雲底が高度窓外"
     },
     "legacy_drift_ice": {
       "zh-TW": "無流冰",
@@ -133,6 +183,11 @@
       "en": "moon position",
       "ja": "月の位置"
     },
+    "morning_window": {
+      "zh-TW": "非晨窗時段",
+      "en": "outside morning window",
+      "ja": "朝の窓の時間帯外"
+    },
     "nearshore_surf_state": {
       "zh-TW": "浪大",
       "en": "heavy surf",
@@ -147,6 +202,16 @@
       "zh-TW": "雨",
       "en": "rain",
       "ja": "雨"
+    },
+    "relative_humidity": {
+      "zh-TW": "濕度太高",
+      "en": "humidity too high",
+      "ja": "湿度が高すぎる"
+    },
+    "relative_humidity_2m": {
+      "zh-TW": "濕度不足",
+      "en": "low humidity",
+      "ja": "湿度不足"
     },
     "relative_humidity_600hpa": {
       "zh-TW": "濕度不合",
@@ -173,10 +238,40 @@
       "en": "river conditions wrong",
       "ja": "川の状態が悪い"
     },
+    "season_window_policy": {
+      "zh-TW": "非花季",
+      "en": "off-season",
+      "ja": "季節外"
+    },
     "seasonal_state": {
       "zh-TW": "非季節",
       "en": "off-season",
       "ja": "季節外れ"
+    },
+    "snow_cover_state": {
+      "zh-TW": "無雪",
+      "en": "no snow",
+      "ja": "雪なし"
+    },
+    "snow_depth": {
+      "zh-TW": "無積雪",
+      "en": "no snow cover",
+      "ja": "積雪なし"
+    },
+    "snowfall": {
+      "zh-TW": "無降雪",
+      "en": "no snowfall",
+      "ja": "降雪なし"
+    },
+    "soft_light_window": {
+      "zh-TW": "非柔光時段",
+      "en": "outside soft light",
+      "ja": "柔光の時間帯外"
+    },
+    "spring_tide_state": {
+      "zh-TW": "非大潮帶",
+      "en": "outside the spring-tide band",
+      "ja": "大潮帯の外"
     },
     "sunrise_time_window": {
       "zh-TW": "非拍攝時段",
@@ -208,6 +303,11 @@
       "en": "atmosphere not in range",
       "ja": "大気条件外"
     },
+    "venue_hours_policy": {
+      "zh-TW": "未開放",
+      "en": "closed",
+      "ja": "営業時間外"
+    },
     "venue_open_window": {
       "zh-TW": "未開放",
       "en": "closed",
@@ -223,15 +323,15 @@
       "en": "volcanic conditions off",
       "ja": "火山の条件外"
     },
-    "water_surface_state": {
-      "zh-TW": "水面不佳",
-      "en": "water surface not still",
-      "ja": "水面の状態が悪い"
-    },
     "water_reflection_state": {
       "zh-TW": "水面不平靜",
       "en": "water surface disturbed",
       "ja": "水面がざわつき"
+    },
+    "water_surface_state": {
+      "zh-TW": "水面不佳",
+      "en": "water surface not still",
+      "ja": "水面の状態が悪い"
     },
     "wind_speed_10m": {
       "zh-TW": "風強",
@@ -252,101 +352,6 @@
       "zh-TW": "風強",
       "en": "strong wind",
       "ja": "強風"
-    },
-    "fog_state": {
-      "zh-TW": "無霧",
-      "en": "no fog",
-      "ja": "霧なし"
-    },
-    "soft_light_window": {
-      "zh-TW": "非柔光時段",
-      "en": "outside soft light",
-      "ja": "柔光の時間帯外"
-    },
-    "morning_window": {
-      "zh-TW": "非晨窗時段",
-      "en": "outside morning window",
-      "ja": "朝の窓の時間帯外"
-    },
-    "alpenglow_window": {
-      "zh-TW": "非金山窗",
-      "en": "outside alpenglow band",
-      "ja": "アルペングロー帯外"
-    },
-    "clear_streak_hours": {
-      "zh-TW": "晴窗不足",
-      "en": "clear window too short",
-      "ja": "晴れ窓不足"
-    },
-    "relative_humidity_2m": {
-      "zh-TW": "濕度不足",
-      "en": "low humidity",
-      "ja": "湿度不足"
-    },
-    "snow_cover_state": {
-      "zh-TW": "無雪",
-      "en": "no snow",
-      "ja": "雪なし"
-    },
-    "snow_depth": {
-      "zh-TW": "無積雪",
-      "en": "no snow cover",
-      "ja": "積雪なし"
-    },
-    "snowfall": {
-      "zh-TW": "無降雪",
-      "en": "no snowfall",
-      "ja": "降雪なし"
-    },
-    "spring_tide_state": {
-      "zh-TW": "非大潮帶",
-      "en": "outside the spring-tide band",
-      "ja": "大潮帯の外"
-    },
-    "in_cloud_fog": {
-      "zh-TW": "雲霧籠罩",
-      "en": "enveloped in cloud/fog",
-      "ja": "雲霧に包まれる"
-    },
-    "data_contradiction": {
-      "zh-TW": "資料矛盾",
-      "en": "conflicting data",
-      "ja": "データ矛盾"
-    },
-    "cloud_sea_inversion": {
-      "zh-TW": "逆溫濕層不足",
-      "en": "weak inversion moisture",
-      "ja": "逆転層の湿り不足"
-    },
-    "fog_visibility": {
-      "zh-TW": "濃霧",
-      "en": "fog",
-      "ja": "濃霧"
-    },
-    "season_window_policy": {
-      "zh-TW": "非花季",
-      "en": "off-season",
-      "ja": "季節外"
-    },
-    "venue_hours_policy": {
-      "zh-TW": "未開放",
-      "en": "closed",
-      "ja": "営業時間外"
-    },
-    "data_floor": {
-      "zh-TW": "資料不足",
-      "en": "not enough data",
-      "ja": "データ不足"
-    },
-    "daylight_subject_window": {
-      "zh-TW": "天黑",
-      "en": "dark",
-      "ja": "日没後"
-    },
-    "air_quality_class": {
-      "zh-TW": "霧霾",
-      "en": "haze",
-      "ja": "霧靄"
     }
   },
   "metric_priority": [
@@ -360,6 +365,7 @@
     "cloud_cover_mid_and_high",
     "cloud_cover_total",
     "wind_speed_10m",
+    "relative_humidity",
     "lcl_height_m_agl",
     "cloud_base_height",
     "relative_humidity_2m",
