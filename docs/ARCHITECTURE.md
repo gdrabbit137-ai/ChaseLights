@@ -153,3 +153,22 @@ git log -1 --format=%cd docs/ARCHITECTURE.md
 ```
 
 若 `ARCHITECTURE-GENERATED.md` 的契約數與本檔描述的「890 條」差距超過 5%，代表有人加了契約卻沒更新本檔。
+
+---
+
+## 9. 新增或修改契約的檢查清單（踩過的坑）
+
+依序做完，任何一項沒做都會讓 `update_evaluations` 在某一步 fail-closed：
+
+1. **schema 驗證**：`jsonschema.validate(contract, specs/v2/schema/opportunity-v2.2.0.schema.json)`
+2. **文案字典**：契約用到的每個 `metric` 必須同時存在於
+   - `data/v2/copy/fail_reason_short.json` 的 `words`（zh-TW／en／ja）
+   - 同檔的 `metric_priority`
+   缺一個 → `build_subject_cards.py` 以 exit 2 結束：
+   `FAIL: metrics/genres missing from the copy dictionaries: ['<metric>']`
+   （2027-01-02 的 tw-229-P01 用了 `relative_humidity` 就是這樣炸的）
+3. **題材名**：新 genre 要進 `data/v2/copy/genre_short_names.json`
+4. **重生 subject-cards**：`build_subject_cards.py --bundle <最新的 bundle> --out data/v2/evaluations/subject-cards-20261112T202312Z.json`
+   否則 `test_cl_ui_62_subject_cards` 的 determinism 測試會紅（它拿 committed artifact 對比重新推導）
+5. **跑測試**：`test_cl_ui_62_subject_cards`、`test_metric_copy_coverage`、`test_cl_ui_65_subject_card_baseline`、`data/v2/tests/test_public_tier.py`
+6. 改前端 HTML 的 `?v=` 時，**所有** `.html` 都要同步（404.html、sources.html 曾漏掉，導致拿一年 immutable 的舊 CSS）
