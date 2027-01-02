@@ -1,6 +1,6 @@
 # 文件索引（自動產生，勿手改）
 
-產生時間：2027-01-02 17:34　｜　指令：`python ops/docs/build_project_map.py`
+產生時間：2027-01-02 23:01　｜　指令：`python ops/docs/build_project_map.py`
 
 ## 規則
 
@@ -17,11 +17,11 @@
 - 部署／維運記錄：19
 - 待辦／診斷：10
 - 前端文件：9
+- 其他：6
 - 引擎文件：5
-- 其他：4
-- 架構（入口）：1
+- 架構（入口）：2
 - 題材規格：1
-- **合計：369**
+- **合計：372**
 
 ## 根目錄報告（凍結歷史）
 
@@ -326,6 +326,7 @@
 
 | 檔案 | 標題 | 更新 | KB |
 |---|---|---|---|
+| `AGENTS.md` | AGENTS.md — ChaseLights contributor and coding-agent rules | 2027-01-02 | 4 |
 | `specs/v2/tests/logs/task-w-task-u-followup/RESULTS.md` | Task U attachment follow-up — actual W1 results | 2026-12-30 | 2 |
 | `specs/v2/tests/logs/task-w/RESULTS.md` | Task W actual W1 validation | 2026-12-30 | 2 |
 | `specs/v2/ACCESS_ADVISORY_SPEC.md` | ChaseLights V2 — Non-scoring Access Advisory Policy | 2026-12-30 | 2 |
@@ -356,7 +357,6 @@
 | `specs/v2/tests/logs/hourly-pilot-gate-20261019/RESULTS.md` | W1/W2 hourly pilot gate validation — 2026-10-19 | 2026-12-30 | 2 |
 | `NAVIGATION_SPEC_R4_2.md` | ChaseLights R4.2 — Navigation Target Specification | 2026-12-30 | 10 |
 | `RESEARCH_EVIDENCE_SPEC_R4_2.md` | ChaseLights Research Evidence Specification R4.2 | 2026-12-30 | 54 |
-| `AGENTS.md` | AGENTS.md — ChaseLights contributor and coding-agent rules | 2026-12-30 | 3 |
 
 ## 部署／維運記錄
 
@@ -411,6 +411,17 @@
 | `apps/web-v2/audits/design-mockups/clui114-basemap-ab-notes.md` | CL-UI-114 — 深色底圖地形改善 A/B 截圖與雲層可讀性評註 | 2026-12-30 | 6 |
 | `apps/mobile/README.md` | ChaseLights Mobile — Capacitor APP shell (CL-APP-01) | 2026-12-30 | 2 |
 
+## 其他
+
+| 檔案 | 標題 | 更新 | KB |
+|---|---|---|---|
+| `docs/WORKSPACE.md` | 工作區與磁碟政策（2027-01-02 重整後） | 2027-01-02 | 2 |
+| `docs/worktree-inventory.md` | Worktree 盤點（自動產生） | 2027-01-02 | 22 |
+| `docs/DOC-INDEX.md` | 文件索引（自動產生，勿手改） | 2027-01-02 | 44 |
+| `docs/UGC_BLUEPRINT-critique-r1.md` | 攝影氣象站 UGC 長期藍圖批判報告（第一版） | 2026-12-30 | 1 |
+| `docs/UGC_BLUEPRINT.md` | UGC 長期藍圖：使用者共建的攝影氣象資料庫 | 2026-12-30 | 8 |
+| `assets/brand/README.md` | ChaseLights brand assets (task CL-APP-05) | 2026-12-30 | 1 |
+
 ## 引擎文件
 
 | 檔案 | 標題 | 更新 | KB |
@@ -421,20 +432,12 @@
 | `packages/core-v2/tests/fixtures/open-meteo/README.md` | Synthetic Open-Meteo-shaped input | 2026-12-30 | 0 |
 | `packages/models-v2/README.md` | W3 M6a: First deterministic solar WINDOW model | 2026-12-30 | 4 |
 
-## 其他
-
-| 檔案 | 標題 | 更新 | KB |
-|---|---|---|---|
-| `docs/DOC-INDEX.md` | 文件索引（自動產生，勿手改） | 2027-01-02 | 44 |
-| `docs/UGC_BLUEPRINT-critique-r1.md` | 攝影氣象站 UGC 長期藍圖批判報告（第一版） | 2026-12-30 | 1 |
-| `docs/UGC_BLUEPRINT.md` | UGC 長期藍圖：使用者共建的攝影氣象資料庫 | 2026-12-30 | 8 |
-| `assets/brand/README.md` | ChaseLights brand assets (task CL-APP-05) | 2026-12-30 | 1 |
-
 ## 架構（入口）
 
 | 檔案 | 標題 | 更新 | KB |
 |---|---|---|---|
 | `docs/ARCHITECTURE-GENERATED.md` | 架構索引（自動產生，勿手改） | 2027-01-02 | 6 |
+| `docs/ARCHITECTURE.md` | ChaseLights 架構總圖（唯一入口） | 2027-01-02 | 8 |
 
 ## 題材規格
 
