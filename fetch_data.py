@@ -1002,7 +1002,13 @@ def _build_factors(theme, d, lang):
         elif vis_km < 8 and theme not in {"fog_mist"}: minus.append(_factor("minus", "vis_low", vis_km, lang))
     if _field_available(d, "c_low"):
         if low <= 15 and tag in {"mountain", "city", "coast", "twilight", "starlight", "aurora"}: plus.append(_factor("plus", "low_cloud", low, lang))
-        elif low >= 65 and tag in {"mountain", "city", "coast", "twilight", "starlight", "aurora"}: minus.append(_factor("minus", "low_cloud_high", low, lang))
+        # CL-HONESTY-01: 當能見度 >= 10 km 時，不採信 c_low 高為「不宜」主因。
+        # METAR RCSS 020430Z（象山 tw-002 2027-01-02 13:00）：FEW020 BKN030 9999；
+        # 能見度 ≥10 km 且直播清楚可見 101，證明「c_low=100% 與 vis=30.5km」互相矛盾。
+        # 高能見度證明景點不在雲中，此時 c_low 高只表達「陰天」（overcast），不得作為
+        #「起霧／低雲／山頭沒入雲中」的扣分理由。
+        elif low >= 65 and tag in {"mountain", "city", "coast", "twilight", "starlight", "aurora"} and vis_km < 10:
+            minus.append(_factor("minus", "low_cloud_high", low, lang))
     if _field_available(d, "wind"):
         if wind <= 2.5: plus.append(_factor("plus", "calm", wind, lang))
         elif wind >= 6: minus.append(_factor("minus", "windy", wind, lang))
@@ -1214,6 +1220,12 @@ def evaluate_tag_condition(theme, item_data, hour=None, lang="zh-TW"):
             raw=88-c_low*0.32-pop*0.45-max(0,wind-8)*1.5
             if vis>=20000: raw+=5
             elif vis<10000: raw-=(10000-vis)/1000*2.0
+            # CL-HONESTY-03: city_night 在 cloud_cover_total=100% 時最高給「可拍」，不得推薦。
+            # 2027-01-02 tw-002 20:00 c_total=100% 但 status_key=OPPORTUNITY_PARTIAL（可拍），
+            # 前端卻顯示綠底「推薦」——全密閉雲層不宜當推薦，最高限制為 64（PARTIAL）。
+            c_total = c_low + c_mid + c_high
+            if c_total >= 100:
+                raw = min(raw, 64)
             if city_scene:
                 status_key,indicator_key=("CITY_NIGHT_CLEAR","IND_CITY_NIGHT_CLEAR") if raw>=85 else (("CITY_NIGHT_FAIR","IND_CITY_NIGHT_HAZE") if raw>=60 else ("CITY_NIGHT_POOR","IND_CITY_NIGHT_BLOCK"))
             else:
@@ -1231,6 +1243,11 @@ def evaluate_tag_condition(theme, item_data, hour=None, lang="zh-TW"):
     if pop>=55:
         raw=min(raw,42); status_key,indicator_key="RAIN_RISK","IND_RAIN_RISK"
     score=_calibrate_score(raw,theme,item_data); score=min(score,_eligibility_cap(theme,item_data)); score=_apply_light_pollution(score,theme,item_data)
+    # CL-HONESTY-03(B): city_night c_total >= 100% 時最高限制 64，在校準後再次確保。
+    if tag=="city" and not item_data.get("is_day") and item_data.get("sun_elevation", 0) <= -2:
+        c_total = float(item_data.get("c_low", 0) or 0) + float(item_data.get("c_mid", 0) or 0) + float(item_data.get("c_high", 0) or 0)
+        if c_total >= 100:
+            score = min(score, 64)
     b=item_data.get("bortle_class")
     if tag=="starlight":
         if score>=86: status_key,indicator_key="STARLIGHT_GREAT","IND_CLEAR_SKY"
