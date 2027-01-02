@@ -1,0 +1,304 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-228-P01",
+ "place_id": "tw-228",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "九份老街山城夜眺",
+  "en": "Jiufen mountain town night view",
+  "ja": "九份山城の夜景"
+ },
+ "description_i18n": {
+  "zh-TW": "九份老街夜間俯瞰山城聚落燈火（官方 24h 直播 XSD5ptYisw8）；與本點計畫中的霧景契約分列。",
+  "en": "Night look down at the Jiufen mountain town lights (official 24h livestream XSD5ptYisw8); separate from the planned misty-forest contract.",
+  "ja": "九份山城の夜の灯り（公式24h配信 XSD5ptYisw8）。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-228-P01-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.84518,
+      25.10987
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-DATA-127 新北/台北官方24h直播補點 2027-01-02: owner指定座標 九份老街 25.10987,121.84518 海拔291m (公共層規畫值 open_meteo_dem_provisional)。官方直播頻道 XSD5ptYisw8。",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [],
+   "access_notes_i18n": {
+    "zh-TW": "九份老街夜間俯瞰山城聚落燈火（官方 24h 直播 XSD5ptYisw8）；與本點計畫中的霧景契約分列。（開放/營運狀態以現場公告為準。）",
+    "en": "Night look down at the Jiufen mountain town lights (official 24h livestream XSD5ptYisw8); separate from the planned misty-forest contract. (Opening/operating status follows on-site notices.)",
+    "ja": "九份山城の夜の灯り（公式24h配信 XSD5ptYisw8）。（開放・営業状況は現地の案内に従う。）"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+   },
+   "altitude_m": 291.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-228-P01-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "九份老街山城夜眺",
+    "en": "Jiufen mountain town night view",
+    "ja": "九份山城の夜景"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.84518,
+      25.10987
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-DATA-127 新北/台北官方24h直播補點 2027-01-02",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-228-P01-01",
+   "camera_context_id": "CZ-tw-228-P01-01",
+   "target_id": "SG-tw-228-P01-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": null,
+   "evidence_refs": [],
+   "derivation_method": null,
+   "uncertainty_note": "CL-DATA-127 admission reference; angles and distance unknown pending field survey."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-228-P01-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 25.10987,
+   "lon": 121.84518,
+   "label_i18n": {
+    "zh-TW": "九份老街",
+    "en": "Jiufen Old Street",
+    "ja": "九份老街"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-228-P01-v1",
+  "status": "draft",
+  "genre_template": "city_night",
+  "template_version": "city_night-v0.1",
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-228-P01-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_total",
+    "operator": "lte",
+    "threshold": 30,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-228-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_total_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "夜景主體是山城聚落燈火：總雲量 ≤30% 保證天際線與燈火可見。",
+     "en": "The subject is mountain town lights: total cloud <= 30% keeps the skyline and light field visible.",
+     "ja": "主題は山城の灯り。全雲量≤30%でスカイラインと灯りの層が見える。"
+    }
+   },
+   {
+    "id": "C-tw-228-P01-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 10,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-228-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥10 km：夜間霧霾讓遠處燈火糊化，能見度是夜景清晰度的主要代理。",
+     "en": "Visibility >= 10 km: night haze smears distant lights, so visibility is the main proxy for night clarity.",
+     "ja": "視程≥10km。夜間の煙霾は遠方の灯りをぼかす。"
+    }
+   },
+   {
+    "id": "C-tw-228-P01-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "precipitation",
+    "operator": "lt",
+    "threshold": 0.2,
+    "unit": "mm/h",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-228-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "降雨 <0.2 mm/h：拍攝不受雨影響。",
+     "en": "Precipitation < 0.2 mm/h: shooting unaffected by rain.",
+     "ja": "降水<0.2mm/h。撮影への影響なし。"
+    }
+   },
+   {
+    "id": "C-tw-228-P01-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.5,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-228-P01-claim-01"
+    ],
+    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+    "validation_status": "provisional",
+    "condition_tier": "MODIFIER",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "AOD ≤0.5 為加分項：白天溶膠厚度指示夜間煙霾殘留程度；僅為傾向指標。",
+     "en": "AOD <= 0.5 is a bonus: daytime aerosol thickness hints at residual night haze; a tendency indicator only.",
+     "ja": "AOD≤0.5は加点。昼間のエアロゾル厚は夜間煙霾の残存の目安。"
+    }
+   },
+   {
+    "id": "C-tw-228-P01-LW1",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "city_night_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-228-P01-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "時間窗＝太陽仰角 ≤ −6°（民用暮光後）。夜間光雕主體需要黑暗天空。",
+     "en": "Time window = sun elevation <= -6 deg (after civil dusk). A night-illumination subject needs a dark sky.",
+     "ja": "時間窓＝太陽高度 ≤ −6°（市民薄明後）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "city_night"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-228-P01-01",
+     "metric": "cloud_cover_total",
+     "op": "lte",
+     "value": 30
+    },
+    {
+     "id": "C-tw-228-P01-02",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 10
+    },
+    {
+     "id": "C-tw-228-P01-03",
+     "metric": "precipitation",
+     "op": "lt",
+     "value": 0.2
+    },
+    {
+     "id": "C-tw-228-P01-04",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.5
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-228-P01-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [
+    "e-d127-cam-jiufen"
+   ],
+   "audit_status": "UNKNOWN",
+   "scope_note": "CL-DATA-127 新北/台北官方24h直播補點 2027-01-02; thresholds provisional pending livestream validation."
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "CL-DATA-127 官方24h直播補點",
+  "source_revision": "cl-data-127:jiufen",
+  "imported_at": "2027-01-02T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ }
+}

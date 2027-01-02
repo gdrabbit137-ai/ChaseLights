@@ -152,6 +152,8 @@ MINIMUM_SUFFICIENT_LOCAL_SCENE_PROFILES = {
     # seasonal scenes. Sunbeam is intentionally excluded and remains a
     # dedicated pending cloud-geometry Opportunity.
     "tw-035-P07", "tw-035-P08", "tw-035-P10",
+    # CL-DATA-127 official 24h livestream subjects: local visibility/night scenes.
+    "tw-228-P01", "tw-229-P01", "tw-230-P01",
 }
 
 

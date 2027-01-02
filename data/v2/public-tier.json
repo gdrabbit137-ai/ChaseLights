@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2027-01-02",
-  "note": "ChaseLights 顯示範圍管制。owner 2027-01-02：景點與題材太多無法逐點核對預報，先只顯示可驗證的點與台北市／新北的點，其餘隱藏；資料仍照常生成，隨時可放寬。",
+  "note": "ChaseLights 顯示範圍管制。owner 2027-01-02：景點與題材太多無法逐點核對預報，先只顯示可驗證的點與台北市／新北的點，其餘隱藏；資料仍照常生成，隨時可放寬。 CL-DATA-127 2027-01-02：補入九份老街、烏來吊橋、陽明書屋三處官方24h直播及其契約，從 pending 移入 core。",
   "policy": {
     "core": "對外顯示，且進入驗收回測",
     "provisional": "可顯示但標『校準中』，不給推薦（目前未使用）",
@@ -88,6 +88,18 @@
     {
       "place_id": "tw-074",
       "why": "野柳地質公園官方 4K 直播（2027-01-02 接入）"
+    },
+    {
+      "place_id": "tw-228",
+      "why": "九份老街官方 24h 直播（2027-01-02 接入，XSD5ptYisw8）+ 契約已完成"
+    },
+    {
+      "place_id": "tw-229",
+      "why": "烏來吊橋官方 24h 直播（2027-01-02 接入，-nyTOqcRDIQ）+ 契約已完成"
+    },
+    {
+      "place_id": "tw-230",
+      "why": "陽明書屋官方 24h 直播（2027-01-02 接入，RttyIGHbN_w）+ 契約已完成"
     }
   ],
   "elevation_overrides": {
@@ -162,22 +174,7 @@
     }
   },
   "pending_places": {
-    "note": "有官方 24h 直播、景點已建立但尚無 opportunity 契約，因此維持 hidden。契約完成後移入 core。",
-    "tw-228": {
-      "name": "九份老街",
-      "cam": "XSD5ptYisw8",
-      "genre_planned": "city_night + misty_forest"
-    },
-    "tw-229": {
-      "name": "烏來吊橋",
-      "cam": "-nyTOqcRDIQ",
-      "genre_planned": "misty_forest + reflection"
-    },
-    "tw-230": {
-      "name": "陽明書屋",
-      "cam": "RttyIGHbN_w",
-      "genre_planned": "overlook + city_night"
-    }
+    "note": "有官方 24h 直播、景點已建立但尚無 opportunity 契約，因此維持 hidden。契約完成後移入 core。"
   },
   "weather_proxies": {}
 }

@@ -14,10 +14,10 @@
   "runtime_catalog_v004_r4_2_b35_liyu_subjects.json"
  ],
  "counts": {
-  "spots": 472,
-  "opportunities": 725,
-  "condition_variants": 740,
-  "profile_viewpoint_relations": 731
+  "spots": 475,
+  "opportunities": 728,
+  "condition_variants": 743,
+  "profile_viewpoint_relations": 734
  },
  "spots": [
   {
@@ -51558,6 +51558,204 @@
        "geometry_note": "CL-DATA-25 admission: web-verified place anchor (sources in research_sources); exact tripod position and access not field-surveyed."
       }
      ]
+    }
+   ]
+  },
+  {
+   "spot_id": "tw-228",
+   "canonical_name": "九份老街",
+   "product_status": "KEEP",
+   "product_review_stage": "CL_DATA_127_OFFICIAL_CAM_ADDITIONS",
+   "research_sources": [
+    {
+     "authority": "CL-DATA-127",
+     "url": "https://www.youtube.com/watch?v=XSD5ptYisw8",
+     "verified_on": "2027-01-02",
+     "supports": "九份老街官方24h直播"
+    }
+   ],
+   "opportunities": [
+    {
+     "opportunity_id": "tw-228-P01",
+     "spot_id": "tw-228",
+     "name_zh": "九份老街山城夜眺",
+     "legacy_theme": "city_night",
+     "mode": "area_opportunity",
+     "sampling_topology": "local_area",
+     "geometry_required": false,
+     "template_id": "city_night",
+     "template_version": "city_night-v0.1",
+     "research_sources": [
+      {
+       "authority": "CL-DATA-127",
+       "url": "https://github.com/gdrabbit137-ai/ChaseLights",
+       "verified_on": "2027-01-02",
+       "supports": "官方24h直播補點契約"
+      }
+     ],
+     "conditions": [],
+     "runtime_policy": "minimum_sufficient_available",
+     "runtime_status": "AVAILABLE",
+     "readiness": "R1",
+     "created_at": "2027-01-02T00:00:00Z",
+     "condition_variants": [
+      {
+       "variant_id": "tw-228-P01-VAR-01",
+       "variant_name": "九份老街山城夜眺",
+       "condition_geometry": "{\"camera_zone\": \"九份老街 Camera Zone\", \"subject\": \"city_night\"}",
+       "hard_gates": "官方24h直播驗證可達；符合拍攝時段",
+       "required_conditions": "city_night 題材所需天氣條件（詳見契約）"
+      }
+     ],
+     "viewpoints": [
+      {
+       "viewpoint_id": "tw-228-VP01",
+       "relation_role": "reference",
+       "sort_order": 1,
+       "note": "CL-DATA-127 official 24h livestream anchor; coordinates provisional pending field survey.",
+       "name": "九份老街 viewing platform",
+       "lat": 25.10987,
+       "lon": 121.84518
+      }
+     ],
+     "formula_status": "minimum_sufficient_local_scene",
+     "formula_confidence": 65,
+     "opportunity_confidence": "medium",
+     "formula_version": "city_night-v0.1_provisional",
+     "best_time": "夜間（民用暮光後，太陽仰角 ≤ -6°）",
+     "best_season": "全年（氣象條件許可時）"
+    }
+   ]
+  },
+  {
+   "spot_id": "tw-229",
+   "canonical_name": "烏來吊橋",
+   "product_status": "KEEP",
+   "product_review_stage": "CL_DATA_127_OFFICIAL_CAM_ADDITIONS",
+   "research_sources": [
+    {
+     "authority": "CL-DATA-127",
+     "url": "https://www.youtube.com/watch?v=-nyTOqcRDIQ",
+     "verified_on": "2027-01-02",
+     "supports": "烏來吊橋官方24h直播"
+    }
+   ],
+   "opportunities": [
+    {
+     "opportunity_id": "tw-229-P01",
+     "spot_id": "tw-229",
+     "name_zh": "烏來吊橋溪谷霧景",
+     "legacy_theme": "misty_forest",
+     "mode": "area_opportunity",
+     "sampling_topology": "local_area",
+     "geometry_required": false,
+     "template_id": "misty_forest",
+     "template_version": "misty_forest-v0.1",
+     "research_sources": [
+      {
+       "authority": "CL-DATA-127",
+       "url": "https://github.com/gdrabbit137-ai/ChaseLights",
+       "verified_on": "2027-01-02",
+       "supports": "官方24h直播補點契約"
+      }
+     ],
+     "conditions": [],
+     "runtime_policy": "minimum_sufficient_available",
+     "runtime_status": "AVAILABLE",
+     "readiness": "R1",
+     "created_at": "2027-01-02T00:00:00Z",
+     "condition_variants": [
+      {
+       "variant_id": "tw-229-P01-VAR-01",
+       "variant_name": "烏來吊橋溪谷霧景",
+       "condition_geometry": "{\"camera_zone\": \"烏來吊橋 Camera Zone\", \"subject\": \"misty_forest\"}",
+       "hard_gates": "官方24h直播驗證可達；符合拍攝時段",
+       "required_conditions": "misty_forest 題材所需天氣條件（詳見契約）"
+      }
+     ],
+     "viewpoints": [
+      {
+       "viewpoint_id": "tw-229-VP01",
+       "relation_role": "reference",
+       "sort_order": 1,
+       "note": "CL-DATA-127 official 24h livestream anchor; coordinates provisional pending field survey.",
+       "name": "烏來吊橋 viewing platform",
+       "lat": 24.86414,
+       "lon": 121.55162
+      }
+     ],
+     "formula_status": "minimum_sufficient_local_scene",
+     "formula_confidence": 65,
+     "opportunity_confidence": "medium",
+     "formula_version": "misty_forest-v0.1_provisional",
+     "best_time": "晨昏清晨（霧景出現時段）",
+     "best_season": "全年（氣象條件許可時）"
+    }
+   ]
+  },
+  {
+   "spot_id": "tw-230",
+   "canonical_name": "陽明書屋",
+   "product_status": "KEEP",
+   "product_review_stage": "CL_DATA_127_OFFICIAL_CAM_ADDITIONS",
+   "research_sources": [
+    {
+     "authority": "CL-DATA-127",
+     "url": "https://www.youtube.com/watch?v=RttyIGHbN_w",
+     "verified_on": "2027-01-02",
+     "supports": "陽明書屋官方24h直播"
+    }
+   ],
+   "opportunities": [
+    {
+     "opportunity_id": "tw-230-P01",
+     "spot_id": "tw-230",
+     "name_zh": "陽明書屋盆地展望",
+     "legacy_theme": "overlook",
+     "mode": "area_opportunity",
+     "sampling_topology": "local_area",
+     "geometry_required": false,
+     "template_id": "overlook",
+     "template_version": "overlook-v0.1",
+     "research_sources": [
+      {
+       "authority": "CL-DATA-127",
+       "url": "https://github.com/gdrabbit137-ai/ChaseLights",
+       "verified_on": "2027-01-02",
+       "supports": "官方24h直播補點契約"
+      }
+     ],
+     "conditions": [],
+     "runtime_policy": "minimum_sufficient_available",
+     "runtime_status": "AVAILABLE",
+     "readiness": "R1",
+     "created_at": "2027-01-02T00:00:00Z",
+     "condition_variants": [
+      {
+       "variant_id": "tw-230-P01-VAR-01",
+       "variant_name": "陽明書屋盆地展望",
+       "condition_geometry": "{\"camera_zone\": \"陽明書屋 Camera Zone\", \"subject\": \"overlook\"}",
+       "hard_gates": "官方24h直播驗證可達；符合拍攝時段",
+       "required_conditions": "overlook 題材所需天氣條件（詳見契約）"
+      }
+     ],
+     "viewpoints": [
+      {
+       "viewpoint_id": "tw-230-VP01",
+       "relation_role": "reference",
+       "sort_order": 1,
+       "note": "CL-DATA-127 official 24h livestream anchor; coordinates provisional pending field survey.",
+       "name": "陽明書屋 viewing platform",
+       "lat": 25.16164,
+       "lon": 121.53894
+      }
+     ],
+     "formula_status": "minimum_sufficient_local_scene",
+     "formula_confidence": 65,
+     "opportunity_confidence": "medium",
+     "formula_version": "overlook-v0.1_provisional",
+     "best_time": "晨昏全日（民用光，太陽仰角 > -6°）",
+     "best_season": "全年（氣象條件許可時）"
     }
    ]
   }
