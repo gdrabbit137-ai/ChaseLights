@@ -1,0 +1,304 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-230-P01",
+ "place_id": "tw-230",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "陽明書屋盆地展望",
+  "en": "Yangming Shuwu basin outlook",
+  "ja": "陽明書屋の盆地展望"
+ },
+ "description_i18n": {
+  "zh-TW": "陽明書屋晨昏時段俯瞰台北盆地展望（官方 24h 直播 RttyIGHbN_w）；與本點計畫中的夜景契約分列。",
+  "en": "Dawn/dusk basin outlook from Yangming Shuwu (official 24h livestream RttyIGHbN_w); separate from the planned night-view contract.",
+  "ja": "陽明書屋からの朝夕の盆地展望（公式24h配信 RttyIGHbN_w）。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-230-P01-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.53894,
+      25.16164
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-DATA-127 新北/台北官方24h直播補點 2027-01-02: owner指定座標 陽明書屋 25.16164,121.53894 海拔545m (公共層規畫值 open_meteo_dem_provisional)。官方直播頻道 RttyIGHbN_w。",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [],
+   "access_notes_i18n": {
+    "zh-TW": "陽明書屋晨昏時段俯瞰台北盆地展望（官方 24h 直播 RttyIGHbN_w）；與本點計畫中的夜景契約分列。（開放/營運狀態以現場公告為準。）",
+    "en": "Dawn/dusk basin outlook from Yangming Shuwu (official 24h livestream RttyIGHbN_w); separate from the planned night-view contract. (Opening/operating status follows on-site notices.)",
+    "ja": "陽明書屋からの朝夕の盆地展望（公式24h配信 RttyIGHbN_w）。（開放・営業状況は現地の案内に従う。）"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動；夜間/冬季天候險惡時請勿冒進。",
+    "en": "Follow on-site safety guidance; do not push on in severe night/winter weather.",
+    "ja": "現地の安全指示に従う。夜間・冬季の悪天候では無理をしない。"
+   },
+   "altitude_m": 545.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-230-P01-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "陽明書屋盆地展望",
+    "en": "Yangming Shuwu basin outlook",
+    "ja": "陽明書屋の盆地展望"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.53894,
+      25.16164
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-DATA-127 新北/台北官方24h直播補點 2027-01-02",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-230-P01-01",
+   "camera_context_id": "CZ-tw-230-P01-01",
+   "target_id": "SG-tw-230-P01-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": null,
+   "evidence_refs": [],
+   "derivation_method": null,
+   "uncertainty_note": "CL-DATA-127 admission reference; angles and distance unknown pending field survey."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-230-P01-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 25.16164,
+   "lon": 121.53894,
+   "label_i18n": {
+    "zh-TW": "陽明書屋",
+    "en": "Yangming Shuwu",
+    "ja": "陽明書屋"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-230-P01-v1",
+  "status": "draft",
+  "genre_template": "overlook",
+  "template_version": "overlook-v0.1",
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-230-P01-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "visibility",
+    "operator": "gte",
+    "threshold": 8,
+    "unit": "km",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-230-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:visibility_km|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "能見度 ≥ 8 km：遠景清晰度的直接代理。",
+     "en": "Visibility >= 8 km: the direct proxy for distant-layer clarity.",
+     "ja": "視程≥8km。遠景の鮮明さの直接的代理。"
+    }
+   },
+   {
+    "id": "C-tw-230-P01-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "aod_550nm",
+    "operator": "lte",
+    "threshold": 0.4,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-230-P01-claim-01"
+    ],
+    "model_binding": "dataset:cams_global|field:aerosol_optical_depth_550nm|role:AEROSOL",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "AOD ≤0.4：長程能見度的實際決定因子（氣溶膠消光）。provisional。",
+     "en": "AOD <= 0.4: the actual determinant of long-range visibility (aerosol extinction). Provisional.",
+     "ja": "AOD≤0.4。長距離視程の実質的决定因子。暫定値。"
+    }
+   },
+   {
+    "id": "C-tw-230-P01-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "lte",
+    "threshold": 30,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-230-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≤30%：盆地低雲是夜間逆溫形成的層雲／平流霧，≤30% 才看得到市區天際線與河彎。",
+     "en": "Low cloud <= 30%: basin low cloud is the nocturnal-inversion stratus; <= 30% keeps the skyline visible.",
+     "ja": "下層雲≤30%。盆地の下層雲は夜間逆転層の層雲。≤30%ならスカイラインが見える。"
+    }
+   },
+   {
+    "id": "C-tw-230-P01-04",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "precipitation",
+    "operator": "lt",
+    "threshold": 0.2,
+    "unit": "mm/h",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-230-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:precipitation_rate_mm_h|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "降雨 <0.2 mm/h：拍攝本身不受影響。",
+     "en": "Precipitation < 0.2 mm/h: shooting unaffected.",
+     "ja": "降水<0.2mm/h。撮影への影響なし。"
+    }
+   },
+   {
+    "id": "C-tw-230-P01-LW1",
+    "role": "REQUIRED",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "light_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-230-P01-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "晨昏全日題材補 light_window（civil，太陽仰角 > −6°）。",
+     "en": "All-day subject requires civil light_window (sun elevation > -6 deg).",
+     "ja": "全日題材に light_window を追加（市民光、太陽高度 > -6°）。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-230-P01-01",
+     "metric": "visibility",
+     "op": "gte",
+     "value": 8
+    },
+    {
+     "id": "C-tw-230-P01-02",
+     "metric": "aod_550nm",
+     "op": "lte",
+     "value": 0.4
+    },
+    {
+     "id": "C-tw-230-P01-03",
+     "metric": "cloud_cover_low",
+     "op": "lte",
+     "value": 30
+    },
+    {
+     "id": "C-tw-230-P01-04",
+     "metric": "precipitation",
+     "op": "lt",
+     "value": 0.2
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-230-P01-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [
+    "e-d127-cam-yangming-shuwu"
+   ],
+   "audit_status": "UNKNOWN",
+   "scope_note": "CL-DATA-127 新北/台北官方24h直播補點 2027-01-02; thresholds provisional pending livestream validation."
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "CL-DATA-127 官方24h直播補點",
+  "source_revision": "cl-data-127:yangming-shuwu",
+  "imported_at": "2027-01-02T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ }
+}

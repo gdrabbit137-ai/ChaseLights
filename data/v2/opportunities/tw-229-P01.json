@@ -1,0 +1,273 @@
+{
+ "schema_version": "2.2.0",
+ "opportunity_id": "tw-229-P01",
+ "place_id": "tw-229",
+ "revision": 1,
+ "lifecycle_status": "draft",
+ "name_i18n": {
+  "zh-TW": "烏來吊橋溪谷霧景",
+  "en": "Wulai suspension bridge misty valley",
+  "ja": "烏来吊り橋の渓谷霧景"
+ },
+ "description_i18n": {
+  "zh-TW": "烏來吊橋溪谷霧景與水面倒影（官方 24h 直播 -nyTOqcRDIQ）；與本點計畫中的倒影契約分列。",
+  "en": "Misty valley view from Wulai suspension bridge (official 24h livestream -nyTOqcRDIQ); separate from the planned reflection contract.",
+  "ja": "烏来吊り橋からの渓谷霧景（公式24h配信 -nyTOqcRDIQ）。"
+ },
+ "camera_contexts": [
+  {
+   "id": "CZ-tw-229-P01-01",
+   "kind": "area",
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.55162,
+      24.86414
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-DATA-127 新北/台北官方24h直播補點 2027-01-02: owner指定座標 烏來吊橋 24.86414,121.55162 海拔113m (公共層規畫值 open_meteo_dem_provisional)。官方直播頻道 -nyTOqcRDIQ。",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "verification_status": "provisional",
+   "evidence_refs": [],
+   "access_notes_i18n": {
+    "zh-TW": "烏來吊橋溪谷霧景與水面倒影（官方 24h 直播 -nyTOqcRDIQ）；與本點計畫中的倒影契約分列。（開放/營運狀態以現場公告為準。）",
+    "en": "Misty valley view from Wulai suspension bridge (official 24h livestream -nyTOqcRDIQ); separate from the planned reflection contract. (Opening/operating status follows on-site notices.)",
+    "ja": "烏来吊り橋からの渓谷霧景（公式24h配信 -nyTOqcRDIQ）。（開放・営業状況は現地の案内に従う。）"
+   },
+   "safety_notes_i18n": {
+    "zh-TW": "請依現場安全指示行動；溪谷濕滑時請小心。",
+    "en": "Follow on-site safety guidance; be careful when trails are wet.",
+    "ja": "現地の安全指示に従う。渓谷が濡れている時は注意。"
+   },
+   "altitude_m": 113.0
+  }
+ ],
+ "targets": [
+  {
+   "id": "SG-tw-229-P01-01",
+   "kind": "multi_component",
+   "name_i18n": {
+    "zh-TW": "烏來吊橋溪谷霧景",
+    "en": "Wulai suspension bridge misty valley",
+    "ja": "烏来吊り橋の渓谷霧景"
+   },
+   "geometry": {
+    "kind": "point",
+    "status": "provisional",
+    "geojson": {
+     "type": "Point",
+     "coordinates": [
+      121.55162,
+      24.86414
+     ]
+    },
+    "uncertainty_m": null,
+    "derivation_method": "CL-DATA-127 新北/台北官方24h直播補點 2027-01-02",
+    "source_geometry_revision": null,
+    "reason_if_absent": null
+   },
+   "phenomenon_model_id": null,
+   "evidence_refs": [],
+   "components": []
+  }
+ ],
+ "observation_relations": [
+  {
+   "id": "VR-tw-229-P01-01",
+   "camera_context_id": "CZ-tw-229-P01-01",
+   "target_id": "SG-tw-229-P01-01",
+   "type": "foreground_background",
+   "geometry_mode": "unknown",
+   "azimuth_deg": null,
+   "elevation_deg": null,
+   "distance_m": null,
+   "evidence_refs": [],
+   "derivation_method": null,
+   "uncertainty_note": "CL-DATA-127 admission reference; angles and distance unknown pending field survey."
+  }
+ ],
+ "navigation_targets": [
+  {
+   "id": "NAV-tw-229-P01-01",
+   "status": "needs_review",
+   "target_type": "other",
+   "lat": 24.86414,
+   "lon": 121.55162,
+   "label_i18n": {
+    "zh-TW": "烏來吊橋",
+    "en": "Wulai Suspension Bridge",
+    "ja": "烏来吊り橋"
+   },
+   "evidence_refs": [],
+   "confidence": "low"
+  }
+ ],
+ "condition_contract": {
+  "contract_id": "CC-tw-229-P01-v1",
+  "status": "draft",
+  "genre_template": "misty_forest",
+  "template_version": "misty_forest-v0.1",
+  "recommendation_policy_version": null,
+  "conditions": [
+   {
+    "id": "C-tw-229-P01-01",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "relative_humidity",
+    "operator": "gte",
+    "threshold": 85,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-229-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:relative_humidity_2m_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "相對濕度 ≥85%：溪谷霧景形成的基礎條件（provisional，待現場校準）。",
+     "en": "Relative humidity >= 85%: the foundation condition for valley mist formation (provisional, pending field calibration).",
+     "ja": "相対湿度≥85%。渓谷霧景の基礎条件（暫定、現場較正待ち）。"
+    }
+   },
+   {
+    "id": "C-tw-229-P01-02",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "cloud_cover_low",
+    "operator": "gte",
+    "threshold": 30,
+    "unit": "%",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-229-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:cloud_cover_low_percent|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "MAIN",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "低雲 ≥30%：溪谷低雲／霧的視覺存在條件。",
+     "en": "Low cloud >= 30%: the visual presence condition for valley fog/mist.",
+     "ja": "下層雲≥30%。渓谷霧の視覚的存在条件。"
+    }
+   },
+   {
+    "id": "C-tw-229-P01-03",
+    "role": "REQUIRED",
+    "domain": "WEATHER",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "precipitation",
+    "operator": "lte",
+    "threshold": 0.3,
+    "unit": "mm/h",
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-229-P01-claim-01"
+    ],
+    "model_binding": "dataset:gfs_0p25|field:precipitation_mm_h|role:MID",
+    "validation_status": "provisional",
+    "condition_tier": "SHOOT",
+    "threshold_source": "formula_derived",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "拍攝時降雨 ≤0.3 mm/h：輕霧時可拍攝，大雨時路滑僅作安全提示。",
+     "en": "Precipitation <= 0.3 mm/h at shoot time: light mist is shootable, heavy rain is a safety note.",
+     "ja": "撮影時の降水≤0.3mm/h。軽霧は撮影可、大雨時は安全表示。"
+    }
+   },
+   {
+    "id": "C-tw-229-P01-LW1",
+    "role": "QUALITY",
+    "domain": "ASTRONOMY",
+    "evaluation_mode": "GUIDANCE",
+    "capability": "CONDITIONS",
+    "metric": "golden_hour_window",
+    "operator": "none",
+    "threshold": null,
+    "unit": null,
+    "unknown_policy": "propagate_unknown",
+    "claim_refs": [
+     "tw-229-P01-claim-01"
+    ],
+    "model_binding": null,
+    "validation_status": "provisional",
+    "condition_tier": "BONUS",
+    "threshold_source": "computed",
+    "calibration_status": "provisional",
+    "rationale_i18n": {
+     "zh-TW": "金色時刻窗為加分項：低角度直射光在水霧上會形成光束，非必要條件。",
+     "en": "Golden-hour window is a bonus: low-angle direct light can make light beams on the mist, but is not required.",
+     "ja": "ゴールデンアワー帯は加点項目：低角度直射光は霧に光束を作るが必須ではない。"
+    }
+   }
+  ],
+  "windows": {
+   "time_of_day": [
+    "civil_daylight"
+   ],
+   "seasonal": null
+  },
+  "conditions_v2": {
+   "required": [
+    {
+     "id": "C-tw-229-P01-01",
+     "metric": "relative_humidity",
+     "op": "gte",
+     "value": 85
+    },
+    {
+     "id": "C-tw-229-P01-02",
+     "metric": "cloud_cover_low",
+     "op": "gte",
+     "value": 30
+    },
+    {
+     "id": "C-tw-229-P01-03",
+     "metric": "precipitation",
+     "op": "lte",
+     "value": 0.3
+    }
+   ],
+   "quality": []
+  }
+ },
+ "evidence_claims": [
+  {
+   "claim_id": "tw-229-P01-claim-01",
+   "claim_type": "existence",
+   "evidence_refs": [
+    "e-d127-cam-wulai-bridge"
+   ],
+   "audit_status": "UNKNOWN",
+   "scope_note": "CL-DATA-127 新北/台北官方24h直播補點 2027-01-02; thresholds provisional pending livestream validation."
+  }
+ ],
+ "readiness": {
+  "research_level": "R1",
+  "gaps": [
+   "RESEARCH_GAP"
+  ]
+ },
+ "provenance": {
+  "source_catalog": "CL-DATA-127 官方24h直播補點",
+  "source_revision": "cl-data-127:wulai",
+  "imported_at": "2027-01-02T00:00:00Z",
+  "review_status": "pending",
+  "reviewed_by": null
+ }
+}
