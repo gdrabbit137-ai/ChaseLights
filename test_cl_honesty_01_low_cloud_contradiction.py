@@ -139,11 +139,15 @@ class TestClHonesty03CityNightOverpraise(unittest.TestCase):
                                 f"c_total=75% 且條件優時應可給高分，實際 {score}")
 
     def test_city_night_exactly_100_total_cloud(self):
-        """邊界測試：c_total 剛好 100%，觸發上限 64。"""
-        night_exact = {
-            "c_low": 50,
-            "c_mid": 30,
-            "c_high": 20,  # c_total=100
+        """邊界測試：雲層真正密閉（低雲 100%）→ 總雲量 100% → 上限 64。
+
+        注意：分層雲量不能直接相加。50/30/20 相加是 100，但隨機重疊下
+        總量只有 72%，那是「多雲但可能露空」的夜空，不該套用密閉上限。
+        """
+        night_closed = {
+            "c_low": 100,
+            "c_mid": 0,
+            "c_high": 100,   # 隨機重疊後總量 100（象山 tw-002 20:00 真實值）
             "pop": 0,
             "vis": 35000,
             "wind": 1.5,
@@ -154,11 +158,37 @@ class TestClHonesty03CityNightOverpraise(unittest.TestCase):
             "hour": 22,
             "scenes": ["city"],
         }
-        score, _, _, status_key, _, _ = \
-            fetch_data.evaluate_tag_condition("city_night", night_exact, lang="zh-TW")
-        
+        score, _, _, status_key, _, _ =             fetch_data.evaluate_tag_condition("city_night", night_closed, lang="zh-TW")
+
         self.assertLessEqual(score, 64,
-                             f"c_total=100% 邊界測試：score 不得超過 64，實際 {score}")
+                             f"密閉雲層：score 不得超過 64，實際 {score}")
+
+    def test_city_night_layered_sum_is_not_used_as_total(self):
+        """回歸測試：50/30/20 相加等於 100 不可被當成密閉天空。"""
+        night_open = {
+            "c_low": 50,
+            "c_mid": 30,
+            "c_high": 20,   # 相加 100，隨機重疊實際 72%
+            "pop": 0,
+            "vis": 35000,
+            "wind": 1.5,
+            "temp": 14,
+            "is_day": False,
+            "astronomy_valid": True,
+            "sun_elevation": -20,
+            "hour": 22,
+            "scenes": ["city"],
+        }
+        score, _, _, status_key, _, _ =             fetch_data.evaluate_tag_condition("city_night", night_open, lang="zh-TW")
+        self.assertGreater(score, 64,
+                           f"72% 總雲量不應被當成密閉而壓到 64，實際 {score}")
+
+    def test_cloud_cover_total_helper(self):
+        """helper 必須符合隨機重疊，且不接受相加當總量。"""
+        self.assertEqual(fetch_data._cloud_cover_total(100, 0, 100), 100.0)
+        self.assertEqual(fetch_data._cloud_cover_total(100, 0, 0), 100.0)
+        self.assertEqual(fetch_data._cloud_cover_total(0, 0, 0), 0.0)
+        self.assertAlmostEqual(fetch_data._cloud_cover_total(50, 30, 20), 72.0, places=1)
 
 
 class TestClHonesty01IntegrationTw002(unittest.TestCase):

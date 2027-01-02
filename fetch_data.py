@@ -990,6 +990,20 @@ def _apply_light_pollution(score, theme, d):
     return int(round(max(10, score)))
 
 
+def _cloud_cover_total(low, mid, high):
+    """由低/中/高三層組合出總雲量（random overlap）。
+
+    Open-Meteo 只回分層雲量，直接相加會得出 200% 這種不可能值
+    （象山 tw-002 2027-01-02 20:00：low=100, mid=0, high=100）。
+    隨機重疊假設下 總量 = 1 - Π(1 - c_i)，與 API 的 cloud_cover 一致。
+    """
+    keep = 1.0
+    for c in (low, mid, high):
+        v = min(100.0, max(0.0, float(c or 0))) / 100.0
+        keep *= (1.0 - v)
+    return round((1.0 - keep) * 100.0, 1)
+
+
 def _build_factors(theme, d, lang):
     plus, minus = [], []
     tag = _canonical_theme(theme)
@@ -1223,7 +1237,7 @@ def evaluate_tag_condition(theme, item_data, hour=None, lang="zh-TW"):
             # CL-HONESTY-03: city_night 在 cloud_cover_total=100% 時最高給「可拍」，不得推薦。
             # 2027-01-02 tw-002 20:00 c_total=100% 但 status_key=OPPORTUNITY_PARTIAL（可拍），
             # 前端卻顯示綠底「推薦」——全密閉雲層不宜當推薦，最高限制為 64（PARTIAL）。
-            c_total = c_low + c_mid + c_high
+            c_total = _cloud_cover_total(c_low, c_mid, c_high)
             if c_total >= 100:
                 raw = min(raw, 64)
             if city_scene:
@@ -1245,7 +1259,7 @@ def evaluate_tag_condition(theme, item_data, hour=None, lang="zh-TW"):
     score=_calibrate_score(raw,theme,item_data); score=min(score,_eligibility_cap(theme,item_data)); score=_apply_light_pollution(score,theme,item_data)
     # CL-HONESTY-03(B): city_night c_total >= 100% 時最高限制 64，在校準後再次確保。
     if tag=="city" and not item_data.get("is_day") and item_data.get("sun_elevation", 0) <= -2:
-        c_total = float(item_data.get("c_low", 0) or 0) + float(item_data.get("c_mid", 0) or 0) + float(item_data.get("c_high", 0) or 0)
+        c_total = _cloud_cover_total(item_data.get("c_low"), item_data.get("c_mid"), item_data.get("c_high"))
         if c_total >= 100:
             score = min(score, 64)
     b=item_data.get("bortle_class")
